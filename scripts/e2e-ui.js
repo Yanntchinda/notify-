@@ -93,25 +93,24 @@ async function main() {
 
   const estimate = vdoc.getElementById('roro-estimate').textContent.replace(/\s+/g, ' ');
   if (!/92,25/.test(estimate)) throw new Error(`Estimation d’enlèvement absente : ${estimate}`);
+  console.log('✓ Estimation de l’enlèvement calculée :', estimate.trim().slice(0, 120));
+
+  // Le client qui amène son véhicule au terminal ne doit plus rien saisir du tout.
+  const pickupBlock = vdoc.getElementById('roro-pickup');
   const dropoff = vdoc.querySelector('input[name="roro-mode"][value="dropoff"]');
   dropoff.checked = true;
   dropoff.dispatchEvent(new vwindow.Event('change', { bubbles: true }));
   await wait(400);
-  const afterDropoff = vdoc.getElementById('roro-estimate').textContent;
-  if (!/Non demandé/.test(afterDropoff)) throw new Error('Le retrait des frais d’enlèvement n’est pas répercuté');
-  console.log('✓ Estimation 102,5 km × 0,90 € = 92,25 €, retirée en mode dépôt');
+  if (!pickupBlock.hidden) throw new Error('Le bloc localisation devrait être masqué en dépôt direct');
+  if (vdoc.getElementById('roro-estimate').textContent.trim()) throw new Error('Une estimation est encore affichée en dépôt direct');
+  if (vdoc.getElementById('roro-dropoff-help').hidden) throw new Error('Le message d’aide du dépôt direct est absent');
   const pickup = vdoc.querySelector('input[name="roro-mode"][value="pickup"]');
   pickup.checked = true;
   pickup.dispatchEvent(new vwindow.Event('change', { bubbles: true }));
   await wait(400);
-
-  const destination = vdoc.getElementById('roro-destination');
-  destination.value = 'Douala, Cameroun';
-  destination.dispatchEvent(new vwindow.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
-  await wait(1200);
-  const arrivalNote = vdoc.getElementById('roro-arrival-note').textContent.replace(/\s+/g, ' ');
-  if (!/Port de Douala/.test(arrivalNote)) throw new Error(`Port d’arrivée non résolu : ${arrivalNote}`);
-  console.log('✓ Port d’arrivée déduit de la destination :', arrivalNote.trim());
+  if (pickupBlock.hidden) throw new Error('Le bloc localisation devrait réapparaître pour l’enlèvement');
+  if (!/92,25/.test(vdoc.getElementById('roro-estimate').textContent)) throw new Error('Estimation non restaurée au retour en mode enlèvement');
+  console.log('✓ La localisation et l’estimation n’existent que pour l’enlèvement');
 
   vdoc.getElementById('roro-brand').value = 'Toyota';
   vdoc.getElementById('roro-model').value = 'Land Cruiser';
@@ -127,8 +126,33 @@ async function main() {
   const confirmText = vdoc.querySelector('.confirm-card').textContent.replace(/\s+/g, ' ');
   if (!/102/.test(confirmText)) throw new Error('Distance absente de la confirmation');
   if (!/92,25/.test(confirmText)) throw new Error('Estimation d’enlèvement absente de la confirmation');
-  if (!/Port de Douala/.test(confirmText)) throw new Error('Port d’arrivée absent de la confirmation');
-  console.log('✓ Réservation Ro-Ro confirmée avec distance et enlèvement :', vdoc.querySelector('.quote-ref strong').textContent.trim());
+  if (!/Port d'Anvers/.test(confirmText)) throw new Error('Port de départ absent de la confirmation');
+  if (/Port de Douala|Trajet/.test(confirmText)) throw new Error('Le trajet est encore demandé au client');
+  console.log('✓ Demande Ro-Ro confirmée avec distance et enlèvement :', vdoc.querySelector('.quote-ref strong').textContent.trim());
+
+  /* --------- Dépôt direct : références seules, ni ville ni distance --------- */
+  vwindow.location.hash = '#/home';
+  await wait(600);
+  vwindow.location.hash = '#/roro';
+  await wait(900);
+  vdoc.querySelector('input[name="roro-mode"][value="dropoff"]').checked = true;
+  vdoc.querySelector('input[name="roro-mode"][value="dropoff"]').dispatchEvent(new vwindow.Event('change', { bubbles: true }));
+  await wait(400);
+  if (!vdoc.getElementById('roro-pickup').hidden) throw new Error('Le formulaire de dépôt direct est incomplet');
+  vdoc.getElementById('roro-brand').value = 'Mercedes';
+  vdoc.getElementById('roro-model').value = 'Sprinter';
+  vdoc.getElementById('roro-type').value = 'Utilitaire';
+  vdoc.getElementById('roro-name').value = 'Dépôt Direct UI';
+  vdoc.getElementById('roro-phone').value = '+32460000099';
+  vdoc.getElementById('roro-form').dispatchEvent(new vwindow.Event('submit', { bubbles: true, cancelable: true }));
+  await wait(2200);
+  const dropoffConfirm = vdoc.querySelector('.confirm-card');
+  if (!dropoffConfirm) throw new Error('Confirmation absente pour la demande en dépôt direct');
+  const dropoffText = dropoffConfirm.textContent.replace(/\s+/g, ' ');
+  if (!/vous déposez le véhicule au terminal/.test(dropoffText)) throw new Error(`Récapitulatif de dépôt inattendu : ${dropoffText}`);
+  if (/Enlèvement|Distance/.test(dropoffText)) throw new Error('Une distance ou un frais apparaît en dépôt direct');
+  if (!/Port et départ : à vous confirmer/.test(dropoffText)) throw new Error('Le récapitulatif ne dit pas que le départ reste à confirmer');
+  console.log('✓ Dépôt direct : cotation sur les seules références —', vdoc.querySelector('.quote-ref strong').textContent.trim());
   vwindow.close();
 
   /* ------------------------------- Admin : réponse ------------------------------- */

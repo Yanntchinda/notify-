@@ -74,11 +74,22 @@ async function main() {
     type: 'roro',
     contact: { name: 'API Test Roro', phone: '+237600000002', email: 'api.roro@example.cm', city: 'Yaoundé', country: 'Cameroun' },
     payload: {
-      departureId: 'dep_atlantic',
       fromPortId: 'port_antwerp',
-      toPortId: 'port_douala',
       vehicle: { brand: 'Toyota', model: 'Hilux', vin: 'API123', type: 'Pick-up', year: 2022 },
-      pickup: { city: 'Yaoundé', country: 'Cameroun', address: 'Bastos' },
+      pickup: {
+        mode: 'pickup',
+        city: 'Liège',
+        country: 'Belgique',
+        address: 'Liège, Belgique',
+        portId: 'port_antwerp',
+        portName: "Port d'Anvers",
+        automatic: true,
+        distanceKm: 102.5,
+        distanceMode: 'road',
+        pricePerKm: 0.9,
+        amount: 92.25,
+        currency: 'EUR',
+      },
     },
     distance: {
       km: 247.4,
@@ -90,6 +101,24 @@ async function main() {
   });
   assert(roro.status === 201 && /^RR-\d{4}-\d{4}$/.test(roro.data.number), `Cotation Ro-Ro créée (${roro.data.number})`);
   assert(roro.data.quote.distance && roro.data.quote.distance.km === 247.4, 'Distance enregistrée avec la demande');
+  assert(roro.data.quote.payload.pickup.amount === 92.25, 'Estimation d’enlèvement enregistrée avec la demande');
+
+  /* Le client qui amène lui-même son véhicule au terminal n’indique ni ville ni port. */
+  const refsOnly = await anonymous.post('/api/quotes', {
+    type: 'roro',
+    contact: { name: 'API Test Depot', phone: '+32460000011', email: 'api.depot@example.be' },
+    payload: {
+      vehicle: { brand: 'Mercedes', model: 'Sprinter', vin: 'APIDEPOT0001', type: 'Utilitaire', year: 2021 },
+      pickup: { mode: 'dropoff' },
+    },
+  });
+  assert(refsOnly.status === 201 && /^RR-\d{4}-\d{4}$/.test(refsOnly.data.number), 'Cotation Ro-Ro sans port ni distance acceptée');
+  const unknownPort = await anonymous.post('/api/quotes', {
+    type: 'roro',
+    contact: { name: 'API Test Port Inconnu', phone: '+32460000012' },
+    payload: { fromPortId: 'port Atlantide', vehicle: { brand: 'Audi' } },
+  });
+  assert(unknownPort.status === 400, 'Un port inconnu est refusé');
   const roroId = roro.data.quote.id;
   const roroNumber = roro.data.number;
 
@@ -125,9 +154,8 @@ async function main() {
     contact: { name: 'Futur Client', email: testEmail, city: 'Douala', country: 'Cameroun' },
     payload: {
       fromPortId: 'port_antwerp',
-      toPortId: 'port_douala',
       vehicle: { brand: 'Peugeot', model: '3008', vin: 'ATTACH000000001', type: 'Voiture', year: 2021 },
-      pickup: { city: 'Douala', country: 'Cameroun' },
+      pickup: { mode: 'pickup', city: 'Anvers', country: 'Belgique' },
     },
     distance: null,
   });

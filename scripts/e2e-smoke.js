@@ -69,7 +69,6 @@ async function main() {
   vdoc.getElementById('roro-phone').value = '+237600112233';
   vdoc.getElementById('roro-email').value = 'visiteur.test@example.cm';
   vdoc.getElementById('roro-address').value = 'Liège, Belgique';
-  vdoc.getElementById('roro-destination').value = 'Douala, Cameroun';
   vdoc.getElementById('roro-form').dispatchEvent(new vwindow.Event('submit', { bubbles: true, cancelable: true }));
   await wait(2500);
   const confirmation = vdoc.querySelector('.confirm-card');
@@ -79,8 +78,8 @@ async function main() {
   if (!/^RR-\d{4}-\d{4}$/.test(number)) throw new Error(`Numéro de demande inattendu : ${number}`);
   const recap = confirmation.textContent.replace(/\s+/g, ' ');
   if (!/Port d'Anvers|Port de Marseille|Port de Hambourg/.test(recap)) throw new Error('Port de départ absent du récapitulatif');
-  if (!/Port de Douala/.test(recap)) throw new Error('Port d’arrivée absent du récapitulatif');
-  log('✓ Trajet Anvers → Douala et distance repris dans le récapitulatif');
+  if (/Votre trajet|Destination du véhicule/.test(recap)) throw new Error('Le trajet est encore demandé au client');
+  log('✓ Port de départ le plus proche et distance repris dans le récapitulatif');
   vwindow.close();
 
   /* -------------------------------- Admin -------------------------------- */

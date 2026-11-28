@@ -448,9 +448,11 @@ app.post('/api/quotes', (req, res) => {
 
   const payload = db.cleanObject(req.body.payload);
   if (type === 'roro') {
-    const fromPort = data.ports.find((p) => p.id === payload.fromPortId);
-    const toPort = data.ports.find((p) => p.id === payload.toPortId);
-    if (!fromPort || !toPort) return bad(res, 'Sélectionnez un port de départ et un port d’arrivée');
+    /* Les ports restent facultatifs : une demande de cotation peut n’être que
+       les références du véhicule. S'ils sont fournis, ils doivent exister. */
+    for (const key of ['fromPortId', 'toPortId']) {
+      if (payload[key] && !data.ports.find((p) => p.id === payload[key])) return bad(res, 'Port de départ ou d’arrivée inconnu');
+    }
     if (payload.departureId) {
       const departure = data.departures.find((d) => d.id === payload.departureId);
       if (!departure) return bad(res, 'Départ introuvable');

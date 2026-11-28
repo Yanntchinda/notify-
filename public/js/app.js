@@ -565,7 +565,7 @@
             <p class="eyebrow">Ro-Ro</p>
             <h2>Prochains départs</h2>
           </div>
-          <a href="#/roro" class="link-arrow">Réserver un départ ${icon('arrow-right', 16)}</a>
+          <a href="#/roro" class="link-arrow">Faire coter mon véhicule ${icon('arrow-right', 16)}</a>
         </div>
         <div class="departure-scroller">
           ${departures.map(departureCard).join('')}
@@ -577,7 +577,7 @@
   function departureCard(departure) {
     const from = port(departure.fromPortId);
     const to = port(departure.toPortId);
-    return `<a class="departure-card" href="#/roro?departure=${encodeURIComponent(departure.id)}">
+    return `<a class="departure-card" href="#/roro">
       <div class="dep-head">
         ${departurePill(departure.status)}
         <span class="dep-date">${icon('calendar', 15)} ${fmtDate(departure.departureDate)}</span>
@@ -687,7 +687,7 @@
               <select id="home-to">${countryOptions(dischargeCountries, to)}</select>
             </div>
             <a id="home-quote-link" class="btn btn-primary btn-block" href="#/roro">
-              Réserver un départ Ro-Ro ${icon('arrow-right', 18)}
+              Demander une cotation Ro-Ro ${icon('arrow-right', 18)}
             </a>
           </div>
           <div class="corridor-body" id="home-corridor" aria-live="polite"></div>
@@ -738,13 +738,6 @@
 
     const update = () => {
       root.innerHTML = corridorHtml(fromSelect.value, toSelect.value);
-      const link = document.getElementById('home-quote-link');
-      if (link) {
-        const portsA = corridorPorts(fromSelect.value, 'loading');
-        const portsB = corridorPorts(toSelect.value, 'discharge');
-        const next = corridorDepartures(portsA, portsB)[0];
-        link.href = `#/roro?to=${encodeURIComponent(toSelect.value)}${next ? `&departure=${next.id}` : ''}`;
-      }
     };
 
     fromSelect.addEventListener('change', update);
@@ -809,7 +802,7 @@
           <p>Notre équipe vous répond sous 24 h ouvrées, du lundi au samedi.</p>
         </div>
         <div class="cta-actions">
-          <a class="btn btn-amber" href="#/roro">Réserver un départ Ro-Ro</a>
+          <a class="btn btn-amber" href="#/roro">Demander une cotation Ro-Ro</a>
           <a class="btn btn-glass" href="mailto:contact@travex.app">${icon('mail', 18)} contact@travex.app</a>
         </div>
       </div>
@@ -828,75 +821,6 @@
   function loadingPorts() {
     if (!state.content || !state.content.ports) return [];
     return state.content.ports.filter((p) => p.role !== 'discharge');
-  }
-
-  function dischargePorts() {
-    if (!state.content || !state.content.ports) return [];
-    return state.content.ports.filter((p) => p.role === 'discharge');
-  }
-
-  const foldCity = (value) =>
-    String(value || '')
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .toLowerCase()
-      .replace(/[^a-z0-9 ]/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim();
-
-  /* « Douala » ou « Douala, Cameroun » suffisent : le port desservi le plus proche est
-     retenu localement, sans réseau. La géocodation ne sert que de secours. */
-  function matchDischargePort(text) {
-    const needle = foldCity(text);
-    if (!needle) return null;
-    const ports = dischargePorts();
-    const matches = (value) => {
-      const name = foldCity(value);
-      return name.length > 2 && (needle === name || needle.startsWith(`${name} `) || needle.endsWith(` ${name}`));
-    };
-    const exact = ports.find((p) => matches(p.city) || matches(p.country));
-    if (exact) return exact;
-    return ports.find((p) => {
-      const city = foldCity(p.city);
-      const name = foldCity(p.name);
-      return (city.length > 3 && needle.includes(city)) || (name.length > 5 && needle.includes(name));
-    });
-  }
-
-  function arrivalNoteHtml(port) {
-    if (!port) return `<span class="muted">Port d’arrivée déduit de la ville saisie — complétez « Ville, Pays » si besoin.</span>`;
-    return `${icon('route', 14)} Port d’arrivée retenu&nbsp;: <strong>${esc(port.name)}</strong> · ${esc(port.city || '')}${
-      port.country ? `, ${esc(port.country)}` : ''
-    }`;
-  }
-
-  /* Résout la destination libre du client en port de déchargement (obligatoire côté API). */
-  async function resolveArrivalPort(options = {}) {
-    const roro = state.roro;
-    if (!roro) return null;
-    const input = document.getElementById('roro-destination');
-    const note = document.getElementById('roro-arrival-note');
-    const raw = ((input && input.value) || roro.destination || '').trim();
-    if (raw.length < 3) {
-      roro.arrivalPort = null;
-      if (note) note.innerHTML = arrivalNoteHtml(null);
-      return null;
-    }
-    let found = matchDischargePort(raw);
-    if (!found && !options.localOnly) {
-      if (note) note.innerHTML = `<span class="muted">Recherche du port d’arrivée…</span>`;
-      try {
-        const located = await T.geo.search(raw);
-        if (located) found = T.geo.nearestPort(located.lat, located.lng, dischargePorts());
-      } catch (err) {
-        found = null;
-      }
-    }
-    roro.arrivalPort = found
-      ? { id: found.id, name: found.name, city: found.city, country: found.country, countryCode: found.countryCode }
-      : null;
-    if (note) note.innerHTML = arrivalNoteHtml(roro.arrivalPort);
-    return roro.arrivalPort;
   }
 
   function fmtMoney(value, currency) {
@@ -1057,7 +981,7 @@
     return `<div><dt>${esc(label)}</dt><dd>${value}${hint ? `<small>${esc(hint)}</small>` : ''}</dd></div>`;
   }
 
-  function roroEstimateHtml({ port, autoPort, location, distance }, mode) {
+  function roroEstimateHtml({ port, autoPort, location, distance }) {
     if (!port) {
       return `<div class="estimate-card estimate-idle">${icon('truck', 18)}<p>Entrez la ville du véhicule pour voir le port retenu, la distance et l’estimation de l’enlèvement.</p></div>`;
     }
@@ -1080,20 +1004,16 @@
           )
         : estimateRow('Distance véhicule → port', '<strong>—</strong>', 'calcul en cours')
     );
-    if (mode === 'dropoff') {
-      rows.push(estimateRow('Enlèvement du véhicule', '<strong>Non demandé</strong>', 'vous remisez le véhicule au port'));
-    } else {
-      const estimate = portageEstimate(distance);
-      rows.push(
-        estimate
-          ? estimateRow(
-              'Enlèvement par Travex',
-              `<strong class="estimate-amount">${fmtMoney(estimate.amount)}</strong>`,
-              `${fmtNumber(estimate.km, 0)} km × ${fmtMoney(estimate.pricePerKm)} / km`
-            )
-          : estimateRow('Enlèvement par Travex', '<strong>—</strong>', `prix de ${fmtMoney(PORTAGE_PRICE_PER_KM)} par km`)
-      );
-    }
+    const estimate = portageEstimate(distance);
+    rows.push(
+      estimate
+        ? estimateRow(
+            'Enlèvement par Travex',
+            `<strong class="estimate-amount">${fmtMoney(estimate.amount)}</strong>`,
+            `${fmtNumber(estimate.km, 0)} km × ${fmtMoney(estimate.pricePerKm)} / km`
+          )
+        : estimateRow('Enlèvement par Travex', '<strong>—</strong>', `prix de ${fmtMoney(PORTAGE_PRICE_PER_KM)} par km`)
+    );
     return `<div class="estimate-card">
       <p class="estimate-label">${icon('truck', 16)} Estimation jointe à votre réservation${location && location.city ? ` · ${esc(location.city)}` : ''}</p>
       <dl class="estimate-list">${rows.join('')}</dl>
@@ -1101,56 +1021,22 @@
     </div>`;
   }
 
-  function roroDepartureChip(departure) {
-    const from = port(departure.fromPortId);
-    const to = port(departure.toPortId);
-    return `<div class="container booking-bar">
-      <div class="booking-chip">
-        ${icon('ship', 20)}
-        <div class="booking-chip-text">
-          <strong>Départ réservé : ${esc(departure.ship)}</strong>
-          <small>${esc(from ? from.city || from.name : '')} → ${esc(to ? to.city || to.name : '')} · départ ${fmtDate(departure.departureDate)} · dépôt avant le ${fmtDate(departure.depositDeadline, false)}</small>
-        </div>
-        <button class="icon-btn" type="button" id="roro-clear-departure" aria-label="Retirer ce départ">${icon('x', 16)}</button>
-      </div>
-    </div>`;
-  }
-
   /* -------------------------------- Ro-Ro -------------------------------- */
+  /* Une demande de cotation = les références du véhicule, et rien d’autre.
+     La localisation n’est demandée que si Travex doit enlever le véhicule :
+     le port le plus proche, la distance et le prix du déplacement sont alors
+     calculés tout seuls et joints à la demande. */
 
   function initRoroState(params) {
     const s = {
-      departureId: '',
       portId: '',
       location: null,
+      port: null,
+      autoPort: null,
       distance: null,
       vehicle: null,
-      destination: '',
-      arrivalPort: null,
-      mode: 'pickup',
+      mode: params && params.mode === 'dropoff' ? 'dropoff' : 'pickup',
     };
-    if (params.departure) {
-      const departure = state.content.departures.find((d) => d.id === params.departure);
-      if (departure) {
-        s.departureId = departure.id;
-        s.portId = departure.fromPortId;
-        const to = port(departure.toPortId);
-        s.destination = to ? `${to.city}, ${to.country}` : '';
-        if (to) s.arrivalPort = { id: to.id, name: to.name, city: to.city, country: to.country, countryCode: to.countryCode };
-      }
-    }
-    if (!s.destination && params.to) {
-      const wanted = foldCity(params.to);
-      const byCountry = dischargePorts()
-        .filter((p) => foldCity(p.country) === wanted)
-        .sort((a, b) => foldCity(a.city) < foldCity(b.city) ? -1 : 1)[0];
-      if (byCountry) {
-        s.destination = `${byCountry.city}, ${byCountry.country}`;
-        s.arrivalPort = { id: byCountry.id, name: byCountry.name, city: byCountry.city, country: byCountry.country, countryCode: byCountry.countryCode };
-      } else {
-        s.destination = params.to;
-      }
-    }
     if (state.prefillVehicle) {
       s.vehicle = state.prefillVehicle;
       state.prefillVehicle = null;
@@ -1158,32 +1044,89 @@
     return s;
   }
 
+  function roroModeChoicesHtml(mode) {
+    return `<div class="mode-choices" role="radiogroup" aria-label="Acheminement jusqu’au port">
+      <label class="mode-choice">
+        <input type="radio" name="roro-mode" value="pickup" ${mode === 'pickup' ? 'checked' : ''} />
+        <span class="mode-body">
+          <span class="mode-title">${icon('truck', 18)} Je souhaite que vous déplaciez mon véhicule jusqu’au port</span>
+          <span class="mode-note">Vous indiquez où se trouve le véhicule : le port le plus proche, les kilomètres et le prix du déplacement (${fmtMoney(
+            PORTAGE_PRICE_PER_KM
+          )} par km) sont calculés automatiquement.</span>
+        </span>
+      </label>
+      <label class="mode-choice">
+        <input type="radio" name="roro-mode" value="dropoff" ${mode === 'dropoff' ? 'checked' : ''} />
+        <span class="mode-body">
+          <span class="mode-title">${icon('navigation', 18)} Je vais déplacer mon véhicule moi-même jusqu’au port</span>
+          <span class="mode-note">Aucune localisation à saisir, aucun frais d’enlèvement : vous remisez le véhicule au terminal.</span>
+        </span>
+      </label>
+    </div>`;
+  }
+
   function renderRoro(params) {
     state.roro = initRoroState(params || {});
     const s = state.roro;
-    const departure = state.content.departures.find((d) => d.id === s.departureId);
     const vehicle = s.vehicle || {};
     const contact = state.user ? { name: state.user.name, email: state.user.email, phone: state.user.phone } : loadContact();
+    const withPickup = s.mode !== 'dropoff';
 
     shell(
       `
       <section class="page-hero">
         <div class="container">
-          <p class="eyebrow">Ro-Ro · Réservation d’un départ</p>
-          <h1>Votre véhicule part du port<br />le plus proche de chez vous</h1>
-          <p class="lead">Saisissez la localisation du véhicule : Travex retient Anvers, Hambourg ou Marseille selon la distance, calcule les kilomètres et joint l’estimation de l’enlèvement à votre réservation.</p>
+          <p class="eyebrow">Travex Global Forwarding</p>
+          <h1>Votre véhicule, vos références<br />et c’est tout</h1>
+          <p class="lead">Marque, modèle et châssis suffisent pour établir la cotation. Le port de départ, le navire et la date de dépôt vous sont confirmés par Travex — sauf si vous nous demandez de déplacer le véhicule, auquel cas la distance et le prix sont calculés avec vous, tout de suite.</p>
         </div>
       </section>
-      ${departure ? roroDepartureChip(departure) : ''}
-      <div class="container page-grid roro-grid">
-        <div class="page-col">
-          <div class="card pickup-card">
-            <div class="card-head">
-              <div>
-                <h2>${icon('pin', 20)} Localisation du véhicule</h2>
-                <p>Ville ou adresse où le véhicule est garé. La distance jusqu’au port est calculée automatiquement.</p>
-              </div>
+
+      <div class="container narrow">
+        <form class="card form-card" id="roro-form" novalidate>
+          <div class="card-head">
+            <div>
+              <h2>${icon('ship', 20)} Votre véhicule</h2>
+              <p>Les références du véhicule à expédier.</p>
             </div>
+          </div>
+          ${
+            state.user && state.user.vehicles && state.user.vehicles.length
+              ? `<div class="field"><label for="roro-saved-vehicle">Référence enregistrée</label>
+                  <select id="roro-saved-vehicle">
+                    <option value="">— Choisir un véhicule enregistré —</option>
+                    ${state.user.vehicles
+                      .map((v) => `<option value="${esc(v.id)}">${esc(v.brand)} ${esc(v.model)}${v.vin ? ` · ${esc(v.vin)}` : ''}</option>`)
+                      .join('')}
+                  </select>
+                </div>`
+              : ''
+          }
+          <div class="field-grid two">
+            <div class="field">
+              <label for="roro-type">Type de véhicule</label>
+              <select id="roro-type">
+                ${['Voiture', '4x4', 'Pick-up', 'Utilitaire', 'Engin', 'Moto', 'Autre'].map((type) => option(type, type, vehicle.type)).join('')}
+              </select>
+            </div>
+            <div class="field">
+              <label for="roro-year">Année <span class="label-optional">facultatif</span></label>
+              <input id="roro-year" type="number" min="1950" max="2030" value="${esc(vehicle.year || '')}" placeholder="2020" />
+            </div>
+          </div>
+          <div class="field-grid two">
+            <div class="field"><label for="roro-brand">Marque</label><input id="roro-brand" type="text" value="${esc(vehicle.brand || '')}" placeholder="Toyota" /></div>
+            <div class="field"><label for="roro-model">Modèle</label><input id="roro-model" type="text" value="${esc(vehicle.model || '')}" placeholder="Land Cruiser" /></div>
+          </div>
+          <div class="field">
+            <label for="roro-vin">Châssis (VIN) <span class="label-optional">recommandé</span></label>
+            <input id="roro-vin" type="text" value="${esc(vehicle.vin || '')}" placeholder="JTEAB3CD300000001" />
+          </div>
+
+          <div class="divider"><span>Acheminement jusqu’au port</span></div>
+          ${roroModeChoicesHtml(s.mode)}
+
+          <div class="pickup-block" id="roro-pickup"${withPickup ? '' : ' hidden'}>
             <div class="field">
               <label for="roro-address">Où se trouve le véhicule ?</label>
               <input id="roro-address" type="text" value="${esc((s.location && s.location.displayName) || '')}" placeholder="Ex. Liège, Belgique" autocomplete="street-address" />
@@ -1191,94 +1134,22 @@
             <div id="roro-ports" class="ports-wrap"></div>
             <div id="roro-strip" class="strip-wrap"></div>
             <div id="roro-distance" class="distance-panel" aria-live="polite"></div>
-
-            <div class="divider"><span>Acheminement jusqu’au port</span></div>
-            <div class="mode-choices" role="radiogroup" aria-label="Acheminement jusqu’au port">
-              <label class="mode-choice">
-                <input type="radio" name="roro-mode" value="pickup" ${s.mode === 'pickup' ? 'checked' : ''} />
-                <span class="mode-body">
-                  <span class="mode-title">${icon('truck', 18)} Vous déplacez mon véhicule jusqu’au port</span>
-                  <span class="mode-note">Enlèvement à l’adresse indiquée, facturé ${fmtMoney(PORTAGE_PRICE_PER_KM)} par km — la distance calculée est reprise dans le devis.</span>
-                </span>
-              </label>
-              <label class="mode-choice">
-                <input type="radio" name="roro-mode" value="dropoff" ${s.mode === 'dropoff' ? 'checked' : ''} />
-                <span class="mode-body">
-                  <span class="mode-title">${icon('navigation', 18)} Je déplace moi-même mon véhicule jusqu’au port</span>
-                  <span class="mode-note">Aucun frais d’enlèvement : vous remisez le véhicule au terminal avant la date de dépôt.</span>
-                </span>
-              </label>
-            </div>
             <div id="roro-estimate" class="estimate-wrap"></div>
           </div>
-        </div>
+          <p class="mode-help" id="roro-dropoff-help"${withPickup ? ' hidden' : ''}>${icon(
+            'info',
+            16
+          )} Vous amenez le véhicule vous-même au terminal : rien à calculer ici. Le port de départ, le navire et la date de dépôt vous seront confirmés.</p>
 
-        <div class="page-col">
-          <form class="card form-card" id="roro-form" novalidate>
-            <div class="card-head">
-              <div>
-                <h2>${icon('ship', 20)} Votre véhicule</h2>
-                <p>Références, destination et coordonnées pour la réservation.</p>
-              </div>
-            </div>
-            ${
-              state.user && state.user.vehicles && state.user.vehicles.length
-                ? `<div class="field"><label for="roro-saved-vehicle">Référence enregistrée</label>
-                    <select id="roro-saved-vehicle">
-                      <option value="">— Choisir un véhicule enregistré —</option>
-                      ${state.user.vehicles
-                        .map(
-                          (v) =>
-                            `<option value="${esc(v.id)}">${esc(v.brand)} ${esc(v.model)}${v.vin ? ` · ${esc(v.vin)}` : ''}</option>`
-                        )
-                        .join('')}
-                    </select>
-                  </div>`
-                : ''
-            }
-            <div class="field-grid two">
-              <div class="field">
-                <label for="roro-type">Type de véhicule</label>
-                <select id="roro-type">
-                  ${['Voiture', '4x4', 'Pick-up', 'Utilitaire', 'Engin', 'Moto', 'Autre']
-                    .map((type) => option(type, type, vehicle.type))
-                    .join('')}
-                </select>
-              </div>
-              <div class="field">
-                <label for="roro-year">Année <span class="label-optional">facultatif</span></label>
-                <input id="roro-year" type="number" min="1950" max="2030" value="${esc(vehicle.year || '')}" placeholder="2020" />
-              </div>
-            </div>
-            <div class="field-grid two">
-              <div class="field"><label for="roro-brand">Marque</label><input id="roro-brand" type="text" value="${esc(vehicle.brand || '')}" placeholder="Toyota" /></div>
-              <div class="field"><label for="roro-model">Modèle</label><input id="roro-model" type="text" value="${esc(vehicle.model || '')}" placeholder="Land Cruiser" /></div>
-            </div>
-            <div class="field">
-              <label for="roro-vin">Châssis (VIN) <span class="label-optional">recommandé</span></label>
-              <input id="roro-vin" type="text" value="${esc(vehicle.vin || '')}" placeholder="JTEAB3CD300000001" />
-            </div>
-            <div class="field">
-              <label for="roro-destination">Destination du véhicule <span class="label-optional">ville, pays</span></label>
-              <input id="roro-destination" type="text" value="${esc(s.destination || '')}" placeholder="Ex. Douala, Cameroun" list="discharge-cities" autocomplete="off" />
-              <datalist id="discharge-cities">
-                ${dischargePorts()
-                  .map((p) => `<option value="${esc(`${p.city}, ${p.country}`)}">${esc(p.name)}</option>`)
-                  .join('')}
-              </datalist>
-              <p class="arrival-note" id="roro-arrival-note">${arrivalNoteHtml(s.arrivalPort)}</p>
-            </div>
-
-            <div class="divider"><span>Coordonnées</span></div>
-            <div class="field-grid two">
-              <div class="field"><label for="roro-name">Nom complet</label><input id="roro-name" type="text" value="${esc(contact.name || '')}" placeholder="Votre nom" /></div>
-              <div class="field"><label for="roro-phone">Téléphone / WhatsApp</label><input id="roro-phone" type="tel" value="${esc(contact.phone || '')}" placeholder="+32 4 00 00 00 00" /></div>
-            </div>
-            <div class="field"><label for="roro-email">E-mail <span class="label-optional">ou téléphone</span></label><input id="roro-email" type="email" value="${esc(contact.email || '')}" placeholder="vous@exemple.com" /></div>
-            <button class="btn btn-primary btn-block btn-lg" type="submit">${icon('check', 20)} Confirmer ma réservation</button>
-            <p class="form-hint">${icon('lock', 14)} Aucun compte requis. Un numéro de réservation vous est confirmé à l’écran.</p>
-          </form>
-        </div>
+          <div class="divider"><span>Vos coordonnées</span></div>
+          <div class="field-grid two">
+            <div class="field"><label for="roro-name">Nom complet</label><input id="roro-name" type="text" value="${esc(contact.name || '')}" placeholder="Votre nom" /></div>
+            <div class="field"><label for="roro-phone">Téléphone / WhatsApp</label><input id="roro-phone" type="tel" value="${esc(contact.phone || '')}" placeholder="+32 4 00 00 00 00" /></div>
+          </div>
+          <div class="field"><label for="roro-email">E-mail <span class="label-optional">ou téléphone</span></label><input id="roro-email" type="email" value="${esc(contact.email || '')}" placeholder="vous@exemple.com" /></div>
+          <button class="btn btn-primary btn-block btn-lg" type="submit">${icon('check', 20)} Envoyer ma demande</button>
+          <p class="form-hint">${icon('lock', 14)} Aucun compte requis. Un numéro de demande vous est confirmé à l’écran, et Travex vous répond par e-mail ou WhatsApp.</p>
+        </form>
       </div>
       `,
       { active: 'roro' }
@@ -1293,6 +1164,8 @@
     const stripEl = document.getElementById('roro-strip');
     const portsEl = document.getElementById('roro-ports');
     const estimateEl = document.getElementById('roro-estimate');
+    const pickupBlock = document.getElementById('roro-pickup');
+    const dropoffHelp = document.getElementById('roro-dropoff-help');
 
     const currentMode = () => {
       const checked = document.querySelector('input[name="roro-mode"]:checked');
@@ -1308,6 +1181,8 @@
         s.port = result.port;
         s.autoPort = result.autoPort;
         s.distance = result.distance;
+        /* Un calcul lancé avant le changement de mode ne doit rien réafficher en dépôt direct. */
+        if (currentMode() !== 'pickup') return;
         if (stripEl) {
           stripEl.innerHTML =
             result.location && result.port
@@ -1319,7 +1194,7 @@
               : '';
         }
         if (portsEl) portsEl.innerHTML = roroPortsHtml(loadingPorts(), result.port, result.autoPort);
-        if (estimateEl) estimateEl.innerHTML = roroEstimateHtml(result, currentMode());
+        if (estimateEl) estimateEl.innerHTML = roroEstimateHtml(result);
       },
     });
     state.roroWidget = widget;
@@ -1332,42 +1207,30 @@
         widget.refresh();
       });
     }
+
+    /* Le bloc « localisation » n’existe que pour l’enlèvement : en dépôt direct, le
+       formulaire se réduit aux références du véhicule. */
     const paintModes = () => {
+      const mode = currentMode();
+      const withPickup = mode === 'pickup';
       $$('.mode-choice').forEach((label) => {
         const input = label.querySelector('input');
         label.classList.toggle('is-checked', !!(input && input.checked));
       });
+      if (pickupBlock) pickupBlock.hidden = !withPickup;
+      if (dropoffHelp) dropoffHelp.hidden = withPickup;
+      if (estimateEl) estimateEl.innerHTML = withPickup ? roroEstimateHtml(widget.getState()) : '';
+      s.mode = mode;
     };
     $$('input[name="roro-mode"]').forEach((input) => {
       input.addEventListener('change', () => {
-        s.mode = currentMode();
         paintModes();
-        widget.render();
+        if (currentMode() === 'pickup') widget.render();
       });
     });
     paintModes();
-
-    const clearBtn = document.getElementById('roro-clear-departure');
-    if (clearBtn) {
-      clearBtn.addEventListener('click', () => {
-        state.roro = initRoroState({});
-        renderRoro({});
-      });
-    }
-
-    const destEl = document.getElementById('roro-destination');
-    if (destEl) {
-      const pending = () => (destEl.value || '').trim();
-      destEl.addEventListener('keydown', (event) => {
-        if (event.key !== 'Enter') return;
-        event.preventDefault();
-        resolveArrivalPort();
-      });
-      destEl.addEventListener('blur', () => {
-        if (pending().length >= 3 && !s.arrivalPort) resolveArrivalPort();
-      });
-      if (!s.arrivalPort && pending().length >= 3) resolveArrivalPort({ localOnly: true });
-    }
+    /* Le bloc s’ouvre sur son mode d’emploi ; rien n’est calculé tant que la ville manque. */
+    if (currentMode() === 'pickup') widget.refresh();
 
     const savedSelect = document.getElementById('roro-saved-vehicle');
     if (savedSelect) {
@@ -1386,6 +1249,7 @@
       event.preventDefault();
       const form = event.currentTarget;
       const button = form.querySelector('[type="submit"]');
+      const mode = currentMode();
       const vehicle = {
         type: document.getElementById('roro-type').value,
         brand: document.getElementById('roro-brand').value.trim(),
@@ -1393,73 +1257,62 @@
         vin: document.getElementById('roro-vin').value.trim().toUpperCase(),
         year: document.getElementById('roro-year').value,
       };
-      const destination = document.getElementById('roro-destination').value.trim();
-      const mode = currentMode();
-      /* La ville a pu être saisie sans valider : on lance la résolution avant de refuser. */
-      if (!s.location || !s.port) await widget.refresh();
-      if (!s.arrivalPort) await resolveArrivalPort();
-      const location = s.location;
-      const targetPort = s.port;
-      const arrivalPort = s.arrivalPort;
-      if (!location || !targetPort) {
-        toast('Indiquez la ville du véhicule : nous calculons le port de départ et la distance.', 'error');
+
+      /* La ville a pu être saisie sans appuyer sur Entrée : on tente la résolution avant de refuser. */
+      if (mode === 'pickup' && (!s.location || !s.port)) await widget.refresh();
+      const location = mode === 'pickup' ? s.location : null;
+      const targetPort = mode === 'pickup' ? s.port : null;
+      const distance = mode === 'pickup' ? s.distance : null;
+      if (mode === 'pickup' && (!location || !targetPort)) {
+        toast('Indiquez la ville du véhicule : le port le plus proche et la distance sont calculés automatiquement.', 'error');
         if (inputEl) inputEl.focus();
         return;
       }
-      if (!arrivalPort) {
-        toast('Indiquez la ville d’arrivée (ex. Douala, Lagos, Abidjan) : nous y rattachons le port de déchargement.', 'error');
-        if (destEl) destEl.focus();
-        return;
-      }
       if (!vehicle.brand && !vehicle.model && !vehicle.vin) return toast('Renseignez au moins la marque, le modèle ou le châssis.', 'error');
+
       const contact = {
         name: document.getElementById('roro-name').value.trim(),
         phone: document.getElementById('roro-phone').value.trim(),
         email: document.getElementById('roro-email').value.trim(),
-        city: location.city || (inputEl ? inputEl.value.trim() : ''),
-        country: location.country || '',
+        city: location ? location.city || (inputEl ? inputEl.value.trim() : '') : '',
+        country: location ? location.country || '' : '',
       };
       if (!contact.name) return toast('Indiquez votre nom.', 'error');
       if (!contact.phone && !contact.email) return toast('Indiquez un téléphone ou un e-mail.', 'error');
 
-      const estimate = mode === 'pickup' ? portageEstimate(s.distance) : null;
+      const estimate = portageEstimate(distance);
       setLoading(button, true, 'Envoi…');
       try {
-        const departure = state.content.departures.find((d) => d.id === s.departureId);
         const payload = {
-          departureId: s.departureId || undefined,
-          ship: departure ? departure.ship : '',
-          fromPortId: targetPort.id,
-          toPortId: arrivalPort.id,
           vehicle,
-          destination,
-          pickup: {
-            mode,
-            city: location.city || '',
-            country: location.country || '',
-            address: inputEl ? inputEl.value.trim() : '',
-            portId: targetPort.id,
-            portName: targetPort.name,
-            arrivalPortId: arrivalPort.id,
-            arrivalPortName: arrivalPort.name,
-            automatic: !s.portId || (s.autoPort && targetPort.id === s.autoPort.id),
-            distanceKm: s.distance ? Math.round(s.distance.km * 10) / 10 : null,
-            distanceMode: s.distance ? s.distance.mode : null,
-            pricePerKm: PORTAGE_PRICE_PER_KM,
-            amount: estimate ? estimate.amount : null,
-            currency: PORTAGE_CURRENCY,
-          },
+          pickup: location
+            ? {
+                mode,
+                city: location.city || '',
+                country: location.country || '',
+                address: inputEl ? inputEl.value.trim() : '',
+                portId: targetPort.id,
+                portName: targetPort.name,
+                automatic: !s.portId || !!(s.autoPort && targetPort.id === s.autoPort.id),
+                distanceKm: distance ? Math.round(distance.km * 10) / 10 : null,
+                distanceMode: distance ? distance.mode : null,
+                pricePerKm: PORTAGE_PRICE_PER_KM,
+                amount: estimate ? estimate.amount : null,
+                currency: PORTAGE_CURRENCY,
+              }
+            : { mode },
         };
-        const distance = s.distance
+        if (location) payload.fromPortId = targetPort.id;
+        const distancePayload = distance
           ? {
-              km: s.distance.km,
-              durationMin: s.distance.durationMin,
-              mode: s.distance.mode,
+              km: distance.km,
+              durationMin: distance.durationMin,
+              mode: distance.mode,
               from: { lat: location.lat, lng: location.lng, name: location.name || location.city || 'Véhicule' },
               to: { lat: targetPort.lat, lng: targetPort.lng, name: targetPort.name },
             }
           : null;
-        const data = await T.api.post('/api/quotes', { type: 'roro', contact, payload, distance });
+        const data = await T.api.post('/api/quotes', { type: 'roro', contact, payload, distance: distancePayload });
         state.lastQuote = data.quote;
         saveContact(contact);
         if (state.user) await refreshUser();
@@ -1471,7 +1324,6 @@
       }
     });
   }
-
   /* ------------------------------- Services ------------------------------ */
 
   function renderServices() {
@@ -1654,20 +1506,34 @@
     const p = quote.payload || {};
     if (quote.type === 'roro') {
       const from = port(p.fromPortId);
-      const to = port(p.toPortId);
       const v = p.vehicle || {};
+      const pk = p.pickup || {};
       const lines = [];
-      if (v.brand || v.model) lines.push(`<strong>Véhicule :</strong> ${esc([v.brand, v.model].filter(Boolean).join(' '))}${v.year ? ` (${esc(v.year)})` : ''}`);
-      if (p.ship) lines.push(`<strong>Départ :</strong> ${esc(p.ship)}${p.departureId ? '' : ''}`);
-      if (from && to) lines.push(`<strong>Trajet :</strong> ${esc(from.name)} → ${esc(to.name)}`);
-      if (p.pickup && p.pickup.city) lines.push(`<strong>Ville du véhicule :</strong> ${esc(p.pickup.city)}${p.pickup.country ? `, ${esc(p.pickup.country)}` : ''}`);
-      if (p.pickup && p.pickup.mode === 'dropoff') lines.push('<strong>Acheminement :</strong> véhicule déposé par vos soins au terminal');
-      if (p.pickup && p.pickup.mode === 'pickup' && p.pickup.amount != null) {
-        lines.push(
-          `<strong>Enlèvement estimé :</strong> ${fmtNumber(p.pickup.distanceKm || 0, 0)} km × ${fmtMoney(p.pickup.pricePerKm, p.pickup.currency)} = ${fmtMoney(p.pickup.amount, p.pickup.currency)}`
-        );
+      lines.push(`<strong>Véhicule :</strong> ${esc([v.brand, v.model].filter(Boolean).join(' ') || '—')}${v.year ? ` (${esc(v.year)})` : ''}`);
+      if (pk.mode === 'dropoff') {
+        lines.push('<strong>Acheminement :</strong> vous déposez le véhicule au terminal');
+        lines.push('<strong>Port et départ :</strong> à vous confirmer par Travex');
+      } else {
+        if (pk.city) lines.push(`<strong>Ville du véhicule :</strong> ${esc(pk.city)}${pk.country ? `, ${esc(pk.country)}` : ''}`);
+        if (from || pk.portName) {
+          lines.push(
+            `<strong>Port de départ retenu :</strong> ${esc(from ? from.name : pk.portName)}${pk.automatic === false ? '' : ' <small>(le plus proche)</small>'}`
+          );
+        }
+        if (quote.distance || pk.distanceKm != null) {
+          const km = quote.distance ? quote.distance.km : pk.distanceKm;
+          lines.push(
+            `<strong>Distance jusqu’au port :</strong> ${fmtNumber(km, 1)} km${
+              pk.amount != null
+                ? ` · <strong>enlèvement estimé :</strong> ${fmtMoney(pk.amount, pk.currency)} (${fmtNumber(pk.distanceKm || 0, 0)} km × ${fmtMoney(
+                    pk.pricePerKm,
+                    pk.currency
+                  )})`
+                : ''
+            }`
+          );
+        }
       }
-      if (quote.distance) lines.push(`<strong>Distance jusqu’au port :</strong> ${fmtNumber(quote.distance.km, 1)} km`);
       return lines;
     }
     if (quote.type === 'container') {
@@ -2186,10 +2052,12 @@
     const p = quote.payload || {};
     if (quote.type === 'roro') {
       const from = port(p.fromPortId);
-      const to = port(p.toPortId);
       const v = p.vehicle || {};
       const pk = p.pickup || {};
-      return `${[v.brand, v.model].filter(Boolean).join(' ') || 'Véhicule'} · ${from ? from.city : ''} → ${to ? to.city : 'à définir'}${quote.distance ? ` · ${fmtNumber(quote.distance.km, 0)} km` : ''}${pk.amount != null ? ` · enlèvement ${fmtMoney(pk.amount, pk.currency)}` : ''}`;
+      const origin = from ? `port de ${from.city || from.name}` : 'port à confirmer';
+      return `${[v.brand, v.model].filter(Boolean).join(' ') || 'Véhicule'} · ${origin}${
+        quote.distance ? ` · ${fmtNumber(quote.distance.km, 0)} km` : ''
+      }${pk.amount != null ? ` · enlèvement ${fmtMoney(pk.amount, pk.currency)}` : pk.mode === 'dropoff' ? ' · déposé au terminal' : ''}`;
     }
     if (quote.type === 'container') {
       return `${p.quantity || 1} × ${p.containerName || ''} · ${p.delivery ? p.delivery.city : ''}`;
@@ -2290,7 +2158,6 @@
     const p = quote.payload || {};
     if (quote.type === 'roro') {
       const from = port(p.fromPortId);
-      const to = port(p.toPortId);
       const v = p.vehicle || {};
       const pk = p.pickup || {};
       const distanceKm = pk.distanceKm != null ? pk.distanceKm : quote.distance ? quote.distance.km : null;
@@ -2301,15 +2168,16 @@
             ? `Enlèvement par Travex${pk.amount != null ? ` · ${fmtMoney(pk.amount, pk.currency)}` : ''}`
             : '—';
       return `<dl class="detail-list">
-        <div><dt>Navire</dt><dd>${esc(p.ship || '—')}</dd></div>
-        <div><dt>Port de départ</dt><dd>${esc(from ? from.name : pk.portName || '—')}${pk.automatic === true ? ' <small>(port le plus proche)</small>' : ''}</dd></div>
-        <div><dt>Port d’arrivée</dt><dd>${esc(to ? to.name : '—')}${to && p.destination ? ` <small>(${esc(p.destination)})</small>` : ''}${!to && p.destination ? ` <small>(${esc(p.destination)})</small>` : ''}</dd></div>
+        <div><dt>Port de départ</dt><dd>${esc(from ? from.name : pk.portName || 'À confirmer avec le client')}${
+          pk.automatic === true ? ' <small>(port le plus proche)</small>' : ''
+        }</dd></div>
+        ${p.ship ? `<div><dt>Navire</dt><dd>${esc(p.ship)}</dd></div>` : ''}
         <div><dt>Ville du véhicule</dt><dd>${esc([pk.city, pk.country].filter(Boolean).join(', ') || '—')}${
           pk.address && pk.address !== [pk.city, pk.country].filter(Boolean).join(', ') ? ` · ${esc(pk.address)}` : ''
         }</dd></div>
         <div><dt>Acheminement</dt><dd>${esc(carry)}</dd></div>
-        <div><dt>Distance véhicule → port</dt><dd>${fmtNumber(distanceKm, 1)} km${
-          distanceKm != null ? ` <small>(${pk.distanceMode === 'road' ? 'itinéraire routier' : 'à vol d’oiseau'})</small>` : ''
+        <div><dt>Distance véhicule → port</dt><dd>${
+          distanceKm != null ? `${fmtNumber(distanceKm, 1)} km <small>(${pk.distanceMode === 'road' ? 'itinéraire routier' : 'à vol d’oiseau'})</small>` : '—'
         }</dd></div>
         <div><dt>Véhicule</dt><dd>${esc([v.brand, v.model].filter(Boolean).join(' ') || '—')}${v.year ? ` · ${esc(v.year)}` : ''}</dd></div>
         <div><dt>Type · châssis</dt><dd>${esc(v.type || '—')} · ${esc(v.vin || '—')}</dd></div>

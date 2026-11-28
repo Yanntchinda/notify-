@@ -2,7 +2,7 @@
 
 Application web mobile-first permettant à un client de réserver et de coter :
 
-- le transport Ro-Ro de son véhicule : le **port de départ le plus proche** est retenu tout seul (Anvers, Hambourg ou Marseille), la **distance** jusqu'à ce port est calculée automatiquement et, si Travex doit enlever le véhicule, l'**estimation d'enlèvement** est calculée au tarif de 0,90 €/km ;
+- le transport Ro-Ro de son véhicule : **les références du véhicule suffisent** à établir la cotation. Si le client demande l'enlèvement, il ajoute la localisation du véhicule — le **port de départ le plus proche** (Anvers, Hambourg ou Marseille), la **distance** et le **prix du déplacement** (0,90 €/km) sont alors calculés automatiquement ;
 - un service complémentaire (dédouanement, transport routier, assurance cargo, groupage).
 
 Aucun compte n'est obligatoire : le visiteur peut envoyer une demande dans chaque onglet. Le compte client sert uniquement à conserver ses références et à suivre ses demandes. L'espace administrateur permet de piloter les départs, les ports, le slider, les services, les cotations et les utilisateurs.
@@ -45,7 +45,10 @@ La page de connexion propose aussi des boutons « Admin » et « Client » pour 
 
 - **Page de connexion** avec choix « Se connecter / Créer un compte / Mot de passe oublié » et bouton **Continuer en visiteur**.
 - **Accueil** : slider de 5 images (défilement automatique toutes les 5 s, pause au survol/toucher, flèches, indicateurs), prochains départs Ro-Ro en tête, **couloir maritime** pays de départ / pays d'arrivée (distance de route, durée de traversée, ports actifs, prochain départ) et services.
-- **Ro-Ro** : le client écrit **où se trouve le véhicule** (« Liège, Belgique »). L'application retient le **port de chargement le plus proche**, calcule la distance (itinéraire routier, sinon vol d'oiseau), propose les trois ports en chois manuel et affiche l'**estimation d'enlèvement** quand Travex doit déplacer le véhicule. Le client indique ensuite **où le véhicule doit arriver** (ville libre, avec les ports africains en suggestion) : le port de déchargement le plus proche y est rattaché. Un départ peut être réservé depuis l'accueil ; il est alors rappelé dans un bandeau au-dessus du formulaire, avec son port d'arrivée prérempli.
+- **Ro-Ro** : un seul formulaire, deux chemins.
+  - *« Je souhaite que vous déplaciez mon véhicule jusqu'au port »* → un champ **Où se trouve le véhicule ?** ; le port de chargement le plus proche est retenu tout seul (modifiable parmi les ports ouverts), la distance est calculée (itinéraire routier, sinon vol d'oiseau) et le prix de l'enlèvement s'affiche en direct : `km × 0,90 €`.
+  - *« Je vais déplacer mon véhicule moi-même jusqu'au port »* → **rien de plus à saisir** : le bloc localisation, la distance et l'estimation disparaissent, la demande ne contient que les références du véhicule et les coordonnées.
+  Ni ville d'arrivée, ni choix de navire, ni carte, ni GPS : le port d'arrivée, le navire et la date de dépôt sont confirmés par Travex dans la réponse.
 - **Autres services** : 4 services avec page de cotation dédiée.
 - **Confirmation** : numéro de demande généré (`RR-2026-0001`, `CT-2026-0001`, `SV-2026-0001`), récapitulatif, copie du numéro, lien WhatsApp de confirmation.
 - **Compte client** : historique des demandes et statuts, références véhicules réutilisables, profil, mot de passe, langue. Les demandes envoyées en visiteur avec le même e-mail ou téléphone sont rattachées automatiquement à la création du compte.
@@ -82,7 +85,7 @@ La page de connexion propose aussi des boutons « Admin » et « Client » pour 
 L'application n'affiche **aucune carte**. Les fonds de plan (tuiles OpenStreetMap, CARTO, Esri…) étaient bloqués sur le réseau de plusieurs utilisateurs — erreurs 403, iframes d'aperçu, connexions mobiles filtrées — et ils font appel à des serveurs extérieurs à chaque affichage. À la place, tout est **calculé à partir des coordonnées GPS des ports** :
 
 - **Accueil — couloir maritime** : le pays de départ et le pays d'arrivée choisis, l'application dessine le trajet en SVG (port A, arc animé, port B) et affiche la distance de route estimée, la durée de traversée à 15 nœuds, le nombre de ports actifs, le nombre de départs ouverts et la date du prochain départ.
-- **Formulaires — tracé « votre ville → port »** : même principe, en une ligne, avec les kilomètres entre la position du client et le port de chargement.
+- **Formulaire Ro-Ro — tracé « votre ville → port »** : même principe, en une ligne, avec les kilomètres entre la position du véhicule et le port de chargement. Il n'apparaît que lorsque le client demande l'enlèvement.
 - **Aucune dépendance extérieure** : ni Leaflet, ni tuiles, ni clé API. Le tracé fonctionne hors ligne, sur tous les réseaux, et pèse quelques kilo-octets dans l'APK.
 
 Seuls les services de **distance** restent externes, et ils sont facultatifs : Nominatim pour trouver une adresse, OSRM pour l'itinéraire routier. Au premier échec, l'application bascule sur le répertoire de villes embarqué et la distance à vol d'oiseau — le formulaire reste utilisable de bout en bout.
@@ -183,7 +186,7 @@ Le cahier des charges listait plusieurs points à valider avant le développemen
 | Devises | Prix saisi librement par l'administrateur (FCFA, EUR…) | Devises et règles d'affichage |
 | Tarif d'enlèvement | 0,90 **EUR** par km, constant dans `public/js/app.js` (`PORTAGE_PRICE_PER_KM`, `PORTAGE_CURRENCY`) ; l'estimation est jointe à la réservation, jamais facturée d'office | Montant, devise, seuil minimum de facturation, barème par tranche ? |
 | Port de chargement | Trois ports de chargement ouverts : **Anvers**, **Hambourg**, **Marseille** ; un seul serait retenu si vous confirmez lequel | Quel unique port de chargement pour l'Afrique ? |
-| Destination du véhicule | Champ libre (« Douala, Cameroun ») ; le port de déchargement le plus proche y est rattaché | Imposer une liste fermée de ports d'arrivée ? |
+| Port d'arrivée et navire | Plus demandés au client : choisis par l'administrateur dans la réponse (`toPortId` et `departureId` restent acceptés par l'API) | Faut-il laisser le client choisir le port d'arrivée ? |
 | Paiement | Aucun paiement en ligne : simple demande de prix | — |
 
 ### Prérequis réseau

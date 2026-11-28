@@ -2160,6 +2160,54 @@ ul {
   color: var(--muted);
 }
 
+/* Le bloc localisation disparaît quand le client amène lui-même le véhicule au terminal. */
+
+.pickup-block {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: #fbfcfe;
+}
+
+.pickup-block[hidden] {
+  display: none;
+}
+
+.pickup-block > .field:first-child {
+  margin-top: 0;
+}
+
+.pickup-block .ports-wrap:first-of-type,
+.pickup-block .strip-wrap:empty,
+.pickup-block .distance-panel:empty {
+  display: none;
+}
+
+.mode-help {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 11px 13px;
+  border-left: 3px solid var(--teal);
+  border-radius: 0 12px 12px 0;
+  background: #f2faf8;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #31504d;
+}
+
+.mode-help .icon {
+  flex: none;
+  margin-top: 1px;
+  color: var(--teal);
+}
+
+.mode-help[hidden] {
+  display: none;
+}
+
 .booking-bar {
   margin-top: -8px;
 }
