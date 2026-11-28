@@ -1168,6 +1168,93 @@ ul {
   font-weight: 800;
 }
 
+/* ------------------- Départs du formulaire Ro-Ro (slider) ---------------- */
+
+.trajet-card .card-head {
+  align-items: flex-start;
+}
+
+.scroller-nav {
+  display: flex;
+  gap: 6px;
+  flex: none;
+}
+
+.scroller-nav .icon-btn {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--navy);
+}
+
+.scroller-nav .icon-btn:hover {
+  border-color: #c4d7ea;
+  background: #f1f7fd;
+}
+
+.dep-filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.dep-filters .field {
+  margin: 0;
+}
+
+.dep-list {
+  margin-top: 6px;
+}
+
+button.departure-card,
+.dep-selectable {
+  display: block;
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  background: var(--surface);
+}
+
+.dep-selectable.is-selected {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(14, 107, 168, 0.12), var(--shadow);
+}
+
+.dep-selectable.is-selected .dep-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--blue-dark);
+}
+
+.dep-selected {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 4px 0 0;
+  padding: 11px 13px;
+  border-radius: 13px;
+  background: #f1f7fd;
+  border: 1px solid #d7e7f6;
+  font-size: 13px;
+  color: var(--navy);
+}
+
+.dep-selected .icon {
+  color: var(--blue);
+  flex: none;
+}
+
+.dep-selected .btn {
+  margin-left: auto;
+}
+
+.dep-selected .muted {
+  color: var(--muted);
+}
+
 /* ------------------------------ Status pills ---------------------------- */
 
 .status-pill {
@@ -3620,6 +3707,9 @@ ul {
   .confirm-actions .btn {
     width: 100%;
   }
+  .dep-filters {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (min-width: 640px) {
@@ -3806,6 +3896,12 @@ ul {
   }
   .departure-scroller {
     grid-template-columns: repeat(3, 1fr);
+  }
+  .roro-trajet-section .departure-scroller {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(360px, 46%);
+    grid-template-columns: none;
   }
   .service-grid {
     grid-template-columns: repeat(4, 1fr);

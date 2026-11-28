@@ -103,6 +103,23 @@ async function main() {
   assert(roro.data.quote.distance && roro.data.quote.distance.km === 247.4, 'Distance enregistrée avec la demande');
   assert(roro.data.quote.payload.pickup.amount === 92.25, 'Estimation d’enlèvement enregistrée avec la demande');
 
+  /* Un départ retenu depuis le slider de l’onglet Ro-Ro voyage avec la demande. */
+  const withDeparture = await anonymous.post('/api/quotes', {
+    type: 'roro',
+    contact: { name: 'API Test Depart', phone: '+32460000013', email: 'api.depart@example.be' },
+    payload: {
+      departureId: 'dep_atlantic',
+      fromPortId: 'port_antwerp',
+      toPortId: 'port_douala',
+      vehicle: { brand: 'Nissan', model: 'Navara', vin: 'APIDEPART0001', type: 'Pick-up' },
+      pickup: { mode: 'dropoff' },
+    },
+  });
+  assert(
+    withDeparture.status === 201 && withDeparture.data.quote.payload.ship === 'MV Atlantic Star',
+    'Départ retenu enregistré avec le navire'
+  );
+
   /* Le client qui amène lui-même son véhicule au terminal n’indique ni ville ni port. */
   const refsOnly = await anonymous.post('/api/quotes', {
     type: 'roro',

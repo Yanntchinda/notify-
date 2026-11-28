@@ -78,6 +78,35 @@ async function main() {
   vwindow.location.hash = '#/roro';
   await wait(900);
 
+  /* --- bloc « Prochains départs Ro-Ro » : slider filtré par pays --- */
+  const trajet = vdoc.querySelector('.trajet-card');
+  if (!trajet) throw new Error('Le bloc des prochains départs est absent de l’onglet Ro-Ro');
+  const cards = () => Array.from(trajet.querySelectorAll('#roro-departures [data-departure]'));
+  if (cards().length < 5) throw new Error(`Le slider de départs est vide : ${cards().length} carte(s)`);
+  const fromSel = vdoc.getElementById('roro-from-country');
+  const toSel = vdoc.getElementById('roro-to-country');
+  const fromCountries = Array.from(fromSel.options).map((o) => o.value).join(',');
+  const toCountries = Array.from(toSel.options).map((o) => o.value).join(',');
+  if (fromCountries !== ',Allemagne,Belgique,France') throw new Error(`Pays de départ inattendus : ${fromCountries}`);
+  if (toCountries.split(',').length !== 11) throw new Error(`Pays d’arrivée inattendus : ${toCountries}`);
+  console.log(`✓ Slider des départs : ${cards().length} départs, ${fromSel.options.length - 1} pays de départ, ${toSel.options.length - 1} pays d’arrivée`);
+  fromSel.value = 'Belgique';
+  fromSel.dispatchEvent(new vwindow.Event('change', { bubbles: true }));
+  toSel.value = 'Cameroun';
+  toSel.dispatchEvent(new vwindow.Event('change', { bubbles: true }));
+  await wait(600);
+  if (!cards().length) throw new Error('Le filtre Belgique → Cameroun ne laisse aucun départ');
+  if (!cards().every((c) => /Anvers/.test(c.textContent))) throw new Error('Le filtre de pays ne retient pas les bons départs');
+  const chosen = cards()[0];
+  const chosenShip = chosen.querySelector('h3').textContent.trim();
+  chosen.click();
+  await wait(900);
+  if (trajet.querySelectorAll('#roro-departures .is-selected').length !== 1) throw new Error('Le départ cliqué n’est pas marqué comme retenu');
+  if (!chosenShip || !vdoc.getElementById('roro-departure-note').textContent.includes(chosenShip)) {
+    throw new Error('Le départ retenu n’est pas rappelé sous le slider');
+  }
+  console.log(`✓ Filtre des pays et sélection d’un départ (${chosenShip}) fonctionnels`);
+
   const address = vdoc.getElementById('roro-address');
   address.value = 'Liège, Belgique';
   address.dispatchEvent(new vwindow.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
@@ -127,7 +156,8 @@ async function main() {
   if (!/102/.test(confirmText)) throw new Error('Distance absente de la confirmation');
   if (!/92,25/.test(confirmText)) throw new Error('Estimation d’enlèvement absente de la confirmation');
   if (!/Port d'Anvers/.test(confirmText)) throw new Error('Port de départ absent de la confirmation');
-  if (/Port de Douala|Trajet/.test(confirmText)) throw new Error('Le trajet est encore demandé au client');
+  if (/Votre trajet|Destination du véhicule|Port de Douala/.test(confirmText)) throw new Error('Un sélecteur de trajet est encore demandé au client');
+  if (!confirmText.includes(`Départ retenu : ${chosenShip}`)) throw new Error('Le départ retenu manque dans le récapitulatif');
   console.log('✓ Demande Ro-Ro confirmée avec distance et enlèvement :', vdoc.querySelector('.quote-ref strong').textContent.trim());
 
   /* --------- Dépôt direct : références seules, ni ville ni distance --------- */

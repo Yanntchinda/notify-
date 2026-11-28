@@ -113,6 +113,29 @@ async function main() {
     throw new Error('Demande visiteur absente de la liste admin');
   }
   log('✓ Demande visiteur visible côté admin');
+
+  // Chaque demande doit pouvoir s’ouvrir : un champ manquant ne doit pas faire exploser la modale.
+  const quoteCards = Array.from(adoc.querySelectorAll('[data-quote-id]')).slice(0, 10);
+  if (!quoteCards.length) throw new Error('Aucune cotation à ouvrir côté admin');
+  let opened = 0;
+  let residue = 0;
+  for (const card of quoteCards) {
+    card.click();
+    await wait(700);
+    const modal = adoc.querySelector('.modal, .modal-card, dialog');
+    if (!modal || !modal.querySelector('#respond-form')) throw new Error(`Modale de réponse absente (${card.textContent.trim().slice(0, 24)})`);
+    if (/undefined|NaN|\[object Object\]/.test(modal.textContent)) {
+      residue++;
+      log(`  ! résidu dans le détail : ${card.textContent.replace(/\s+/g, ' ').trim().slice(0, 40)}`);
+    }
+    const closeBtn = adoc.querySelector('.modal-close, [data-close]');
+    if (closeBtn) closeBtn.click();
+    else adoc.dispatchEvent(new awindow.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    await wait(400);
+    opened++;
+  }
+  if (residue) throw new Error(`${residue} détail(s) de demande avec des valeurs undefined/NaN`);
+  log(`✓ ${opened} demandes ouvertes côté admin sans erreur ni résidu`);
   awindow.close();
 
   if (errors.length) {

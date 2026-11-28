@@ -45,10 +45,10 @@ La page de connexion propose aussi des boutons « Admin » et « Client » pour 
 
 - **Page de connexion** avec choix « Se connecter / Créer un compte / Mot de passe oublié » et bouton **Continuer en visiteur**.
 - **Accueil** : slider de 5 images (défilement automatique toutes les 5 s, pause au survol/toucher, flèches, indicateurs), prochains départs Ro-Ro en tête, **couloir maritime** pays de départ / pays d'arrivée (distance de route, durée de traversée, ports actifs, prochain départ) et services.
-- **Ro-Ro** : un seul formulaire, deux chemins.
+- **Ro-Ro** : en tête de page, les **prochains départs en slider défilant** (un cran toutes les 5 s, pause au survol, au toucher et au focus, flèches manuelles), filtré par **pays de départ** — la liste ne propose que les pays où l'application a un port de chargement — et **pays d'arrivée** (les pays où l'application a un port de déchargement). Toucher une carte retient le départ : le navire, le port et la date de dépôt partent avec la demande. En dessous, un seul formulaire, deux chemins.
   - *« Je souhaite que vous déplaciez mon véhicule jusqu'au port »* → un champ **Où se trouve le véhicule ?** ; le port de chargement le plus proche est retenu tout seul (modifiable parmi les ports ouverts), la distance est calculée (itinéraire routier, sinon vol d'oiseau) et le prix de l'enlèvement s'affiche en direct : `km × 0,90 €`.
   - *« Je vais déplacer mon véhicule moi-même jusqu'au port »* → **rien de plus à saisir** : le bloc localisation, la distance et l'estimation disparaissent, la demande ne contient que les références du véhicule et les coordonnées.
-  Ni ville d'arrivée, ni choix de navire, ni carte, ni GPS : le port d'arrivée, le navire et la date de dépôt sont confirmés par Travex dans la réponse.
+  Ni ville d'arrivée, ni carte, ni GPS : si aucun départ n'a été retenu dans le slider, Travex choisit le navire, le port d'arrivée et la date de dépôt dans la réponse.
 - **Autres services** : 4 services avec page de cotation dédiée.
 - **Confirmation** : numéro de demande généré (`RR-2026-0001`, `CT-2026-0001`, `SV-2026-0001`), récapitulatif, copie du numéro, lien WhatsApp de confirmation.
 - **Compte client** : historique des demandes et statuts, références véhicules réutilisables, profil, mot de passe, langue. Les demandes envoyées en visiteur avec le même e-mail ou téléphone sont rattachées automatiquement à la création du compte.
@@ -186,7 +186,7 @@ Le cahier des charges listait plusieurs points à valider avant le développemen
 | Devises | Prix saisi librement par l'administrateur (FCFA, EUR…) | Devises et règles d'affichage |
 | Tarif d'enlèvement | 0,90 **EUR** par km, constant dans `public/js/app.js` (`PORTAGE_PRICE_PER_KM`, `PORTAGE_CURRENCY`) ; l'estimation est jointe à la réservation, jamais facturée d'office | Montant, devise, seuil minimum de facturation, barème par tranche ? |
 | Port de chargement | Trois ports de chargement ouverts : **Anvers**, **Hambourg**, **Marseille** ; un seul serait retenu si vous confirmez lequel | Quel unique port de chargement pour l'Afrique ? |
-| Port d'arrivée et navire | Plus demandés au client : choisis par l'administrateur dans la réponse (`toPortId` et `departureId` restent acceptés par l'API) | Faut-il laisser le client choisir le port d'arrivée ? |
+| Port d'arrivée et navire | Le client ne remplit plus rien : il peut retenir un départ dans le slider (sinon Travex le choisit dans la réponse). `toPortId` et `departureId` restent acceptés par l'API | Imposer un départ plutôt que le proposer ? |
 | Paiement | Aucun paiement en ligne : simple demande de prix | — |
 
 ### Prérequis réseau
