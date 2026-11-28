@@ -1013,5 +1013,5 @@ seedIfEmpty();
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
 app.listen(PORT, '0.0.0.0', () => {
-  console.log(`🚢 Application de transit disponible sur http://0.0.0.0:${PORT}`);
+  console.log(`🚢 Travex Global Forwarding disponible sur http://0.0.0.0:${PORT}`);
 });

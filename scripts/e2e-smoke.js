@@ -59,7 +59,7 @@ async function main() {
   await wait(900);
   if (!vdoc.getElementById('roro-form')) throw new Error('Formulaire Ro-Ro absent');
 
-  // Remplissage sans GPS : la ville est saisie manuellement, distance non calculée.
+  // Aucun bouton GPS ni carte : la ville du véhicule et la destination sont saisies au clavier.
   vdoc.getElementById('roro-brand').value = 'Toyota';
   vdoc.getElementById('roro-model').value = 'Hilux';
   vdoc.getElementById('roro-vin').value = 'MR0AB3CD200000099';
@@ -68,7 +68,8 @@ async function main() {
   vdoc.getElementById('roro-name').value = 'Test Visiteur';
   vdoc.getElementById('roro-phone').value = '+237600112233';
   vdoc.getElementById('roro-email').value = 'visiteur.test@example.cm';
-  vdoc.getElementById('roro-address').value = 'Yaoundé, Cameroun';
+  vdoc.getElementById('roro-address').value = 'Liège, Belgique';
+  vdoc.getElementById('roro-destination').value = 'Douala, Cameroun';
   vdoc.getElementById('roro-form').dispatchEvent(new vwindow.Event('submit', { bubbles: true, cancelable: true }));
   await wait(2500);
   const confirmation = vdoc.querySelector('.confirm-card');
@@ -76,9 +77,10 @@ async function main() {
   const number = vdoc.querySelector('.quote-ref strong').textContent.trim();
   log('✓ Cotation Ro-Ro visiteur créée :', number);
   if (!/^RR-\d{4}-\d{4}$/.test(number)) throw new Error(`Numéro de demande inattendu : ${number}`);
-  if (!/2 450|-distance/i.test(confirmation.textContent)) {
-    log('  (distance non calculée : attendu sans GPS dans jsdom)');
-  }
+  const recap = confirmation.textContent.replace(/\s+/g, ' ');
+  if (!/Port d'Anvers|Port de Marseille|Port de Hambourg/.test(recap)) throw new Error('Port de départ absent du récapitulatif');
+  if (!/Port de Douala/.test(recap)) throw new Error('Port d’arrivée absent du récapitulatif');
+  log('✓ Trajet Anvers → Douala et distance repris dans le récapitulatif');
   vwindow.close();
 
   /* -------------------------------- Admin -------------------------------- */

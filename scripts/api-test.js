@@ -66,7 +66,7 @@ async function main() {
   const content = await anonymous.get('/api/content');
   assert(content.status === 200 && content.data.sliders.length === 5, 'Contenu public : 5 images de slider');
   assert(content.data.departures.length >= 5, 'Contenu public : prochains départs triés');
-  assert(content.data.ports.length === 23, 'Contenu public : 23 ports');
+  assert(content.data.ports.length === 13, 'Contenu public : 13 ports');
   assert(content.data.containers.length === 3 && content.data.services.length === 4, 'Catalogue conteneurs et services');
 
   /* Cotations visiteur */
@@ -75,8 +75,8 @@ async function main() {
     contact: { name: 'API Test Roro', phone: '+237600000002', email: 'api.roro@example.cm', city: 'Yaoundé', country: 'Cameroun' },
     payload: {
       departureId: 'dep_atlantic',
-      fromPortId: 'port_douala',
-      toPortId: 'port_antwerp',
+      fromPortId: 'port_antwerp',
+      toPortId: 'port_douala',
       vehicle: { brand: 'Toyota', model: 'Hilux', vin: 'API123', type: 'Pick-up', year: 2022 },
       pickup: { city: 'Yaoundé', country: 'Cameroun', address: 'Bastos' },
     },
@@ -124,8 +124,8 @@ async function main() {
     type: 'roro',
     contact: { name: 'Futur Client', email: testEmail, city: 'Douala', country: 'Cameroun' },
     payload: {
-      fromPortId: 'port_douala',
-      toPortId: 'port_antwerp',
+      fromPortId: 'port_antwerp',
+      toPortId: 'port_douala',
       vehicle: { brand: 'Peugeot', model: '3008', vin: 'ATTACH000000001', type: 'Voiture', year: 2021 },
       pickup: { city: 'Douala', country: 'Cameroun' },
     },
@@ -200,7 +200,7 @@ async function main() {
   });
   assert(newDeparture.status === 201, 'Création d’un départ');
   const depUpdate = await admin.put(`/api/admin/departures/${newDeparture.data.departure.id}`, {
-    ship: 'MV Test 2', fromPortId: 'port_douala', toPortId: 'port_rotterdam', departureDate: '2027-03-02', depositDeadline: '2027-02-26', status: 'full', note: 'Test',
+    ship: 'MV Test 2', fromPortId: 'port_antwerp', toPortId: 'port_lagos', departureDate: '2027-03-02', depositDeadline: '2027-02-26', status: 'full', note: 'Test',
   });
   assert(depUpdate.status === 200 && depUpdate.data.departure.ship === 'MV Test 2', 'Modification d’un départ');
   const depDelete = await admin.del(`/api/admin/departures/${newDeparture.data.departure.id}`);

@@ -3,8 +3,8 @@
     {
       "id": "slide1",
       "src": "/img/slider/slide1.jpg",
-      "caption": "Votre véhicule, pris en charge jusqu’au port",
-      "sub": "Ro-Ro régulier vers l’Europe, l’Asie et les Amériques",
+      "caption": "Votre véhicule, du terminal le plus proche jusqu’à chez vous",
+      "sub": "Départs d’Anvers, Hambourg et Marseille vers l’Afrique de l’Ouest et centrale",
       "order": 1
     },
     {
@@ -24,8 +24,8 @@
     {
       "id": "slide4",
       "src": "/img/slider/slide4.jpg",
-      "caption": "De votre ville au port",
-      "sub": "Distance jusqu’au port calculée automatiquement",
+      "caption": "Le port le plus proche, automatiquement",
+      "sub": "Vous indiquez la ville du véhicule, Travex calcule la distance et l’enlèvement",
       "order": 4
     },
     {
@@ -38,21 +38,10 @@
   ],
   "departures": [
     {
-      "id": "dep_sahara",
-      "ship": "MV Sahara Wind",
-      "fromPortId": "port_dakar",
-      "toPortId": "port_newark",
-      "departureDate": "2026-11-29",
-      "depositDeadline": "2026-11-26",
-      "status": "open",
-      "note": "Véhicules particuliers et utilitaires",
-      "createdAt": "2026-11-01T09:00:00.000Z"
-    },
-    {
       "id": "dep_atlantic",
       "ship": "MV Atlantic Star",
-      "fromPortId": "port_douala",
-      "toPortId": "port_antwerp",
+      "fromPortId": "port_antwerp",
+      "toPortId": "port_douala",
       "departureDate": "2026-12-05",
       "depositDeadline": "2026-12-01",
       "status": "open",
@@ -60,32 +49,32 @@
       "createdAt": "2026-11-01T09:00:00.000Z"
     },
     {
-      "id": "dep_gulf",
-      "ship": "MV Gulf Horizon",
-      "fromPortId": "port_lagos",
-      "toPortId": "port_rotterdam",
+      "id": "dep_hansa",
+      "ship": "MV Hansa Pioneer",
+      "fromPortId": "port_hamburg",
+      "toPortId": "port_lagos",
       "departureDate": "2026-12-12",
       "depositDeadline": "2026-12-08",
       "status": "open",
-      "note": "Tous véhicules",
+      "note": "Tous véhicules, utilitaires et remorques",
       "createdAt": "2026-11-01T09:00:00.000Z"
     },
     {
-      "id": "dep_seme",
-      "ship": "MV Seme Express",
-      "fromPortId": "port_cotonou",
-      "toPortId": "port_marseille",
+      "id": "dep_provence",
+      "ship": "MV Provence Express",
+      "fromPortId": "port_marseille",
+      "toPortId": "port_abidjan",
       "departureDate": "2026-12-19",
       "depositDeadline": "2026-12-15",
       "status": "open",
-      "note": "Véhicules et machinerie",
+      "note": "Véhicules et machinerie légère",
       "createdAt": "2026-11-01T09:00:00.000Z"
     },
     {
-      "id": "dep_abidjan",
-      "ship": "MV Abidjan Bridge",
-      "fromPortId": "port_abidjan",
-      "toPortId": "port_hamburg",
+      "id": "dep_scheldt",
+      "ship": "MV Scheldt Rover",
+      "fromPortId": "port_antwerp",
+      "toPortId": "port_cotonou",
       "departureDate": "2026-12-27",
       "depositDeadline": "2026-12-22",
       "status": "full",
@@ -93,10 +82,10 @@
       "createdAt": "2026-11-01T09:00:00.000Z"
     },
     {
-      "id": "dep_kribi",
-      "ship": "MV Kribi Star",
-      "fromPortId": "port_douala",
-      "toPortId": "port_lehavre",
+      "id": "dep_elbe",
+      "ship": "MV Elbe Trader",
+      "fromPortId": "port_hamburg",
+      "toPortId": "port_lome",
       "departureDate": "2027-01-09",
       "depositDeadline": "2027-01-05",
       "status": "open",
@@ -104,47 +93,99 @@
       "createdAt": "2026-11-01T09:00:00.000Z"
     },
     {
-      "id": "dep_ocean",
-      "ship": "MV Ocean Pride",
-      "fromPortId": "port_douala",
-      "toPortId": "port_jebelali",
+      "id": "dep_thonet",
+      "ship": "MV Thonét Bay",
+      "fromPortId": "port_marseille",
+      "toPortId": "port_douala",
+      "departureDate": "2027-01-16",
+      "depositDeadline": "2027-01-12",
+      "status": "open",
+      "note": "Véhicules particuliers et 4x4",
+      "createdAt": "2026-11-01T09:00:00.000Z"
+    },
+    {
+      "id": "dep_waasland",
+      "ship": "MV Waasland Star",
+      "fromPortId": "port_antwerp",
+      "toPortId": "port_tema",
       "departureDate": "2027-01-23",
-      "depositDeadline": "2027-01-18",
+      "depositDeadline": "2027-01-19",
       "status": "open",
       "note": "Véhicules et matériel roulant",
       "createdAt": "2026-11-01T09:00:00.000Z"
     },
     {
-      "id": "dep_tema",
-      "ship": "MV Tema Glory",
-      "fromPortId": "port_tema",
-      "toPortId": "port_shanghai",
+      "id": "dep_albana",
+      "ship": "MV Albana Trader",
+      "fromPortId": "port_hamburg",
+      "toPortId": "port_dakar",
       "departureDate": "2027-02-06",
-      "depositDeadline": "2027-02-01",
+      "depositDeadline": "2027-02-02",
       "status": "open",
-      "note": "Fret et véhicules",
+      "note": "Voitures, motos et engins",
       "createdAt": "2026-11-01T09:00:00.000Z"
     },
     {
-      "id": "dep_lome",
-      "ship": "MV Lomé Mercury",
-      "fromPortId": "port_lome",
-      "toPortId": "port_rotterdam",
+      "id": "dep_rhone",
+      "ship": "MV Rhône Express",
+      "fromPortId": "port_marseille",
+      "toPortId": "port_matadi",
       "departureDate": "2027-02-20",
-      "depositDeadline": "2027-02-15",
+      "depositDeadline": "2027-02-16",
       "status": "open",
-      "note": "Véhicules et engins",
+      "note": "Véhicules et marchandises roulantes",
+      "createdAt": "2026-11-01T09:00:00.000Z"
+    },
+    {
+      "id": "dep_helvetia",
+      "ship": "MV Helvetia Bridge",
+      "fromPortId": "port_antwerp",
+      "toPortId": "port_libreville",
+      "departureDate": "2027-02-27",
+      "depositDeadline": "2027-02-23",
+      "status": "open",
+      "note": "Départ régulier Belgique → Gabon",
       "createdAt": "2026-11-01T09:00:00.000Z"
     }
   ],
   "ports": [
+    {
+      "id": "port_antwerp",
+      "name": "Port d'Anvers",
+      "city": "Anvers",
+      "country": "Belgique",
+      "countryCode": "BE",
+      "role": "loading",
+      "lat": 51.2616,
+      "lng": 4.4024
+    },
+    {
+      "id": "port_hamburg",
+      "name": "Port de Hambourg",
+      "city": "Hambourg",
+      "country": "Allemagne",
+      "countryCode": "DE",
+      "role": "loading",
+      "lat": 53.5413,
+      "lng": 9.9844
+    },
+    {
+      "id": "port_marseille",
+      "name": "Port de Marseille",
+      "city": "Marseille",
+      "country": "France",
+      "countryCode": "FR",
+      "role": "loading",
+      "lat": 43.2964,
+      "lng": 5.3698
+    },
     {
       "id": "port_douala",
       "name": "Port de Douala",
       "city": "Douala",
       "country": "Cameroun",
       "countryCode": "CM",
-      "role": "loading",
+      "role": "discharge",
       "lat": 4.0443,
       "lng": 9.7005
     },
@@ -154,7 +195,7 @@
       "city": "Lagos",
       "country": "Nigeria",
       "countryCode": "NG",
-      "role": "loading",
+      "role": "discharge",
       "lat": 6.4478,
       "lng": 3.3946
     },
@@ -164,7 +205,7 @@
       "city": "Abidjan",
       "country": "Côte d'Ivoire",
       "countryCode": "CI",
-      "role": "loading",
+      "role": "discharge",
       "lat": 5.3,
       "lng": -4.0333
     },
@@ -174,7 +215,7 @@
       "city": "Cotonou",
       "country": "Bénin",
       "countryCode": "BJ",
-      "role": "loading",
+      "role": "discharge",
       "lat": 6.3556,
       "lng": 2.4264
     },
@@ -184,7 +225,7 @@
       "city": "Lomé",
       "country": "Togo",
       "countryCode": "TG",
-      "role": "loading",
+      "role": "discharge",
       "lat": 6.1319,
       "lng": 1.2333
     },
@@ -194,7 +235,7 @@
       "city": "Dakar",
       "country": "Sénégal",
       "countryCode": "SN",
-      "role": "loading",
+      "role": "discharge",
       "lat": 14.6928,
       "lng": -17.4464
     },
@@ -204,7 +245,7 @@
       "city": "Libreville",
       "country": "Gabon",
       "countryCode": "GA",
-      "role": "loading",
+      "role": "discharge",
       "lat": 0.3939,
       "lng": 9.4526
     },
@@ -214,7 +255,7 @@
       "city": "Tema",
       "country": "Ghana",
       "countryCode": "GH",
-      "role": "loading",
+      "role": "discharge",
       "lat": 5.6294,
       "lng": 0.0094
     },
@@ -224,7 +265,7 @@
       "city": "Conakry",
       "country": "Guinée",
       "countryCode": "GN",
-      "role": "loading",
+      "role": "discharge",
       "lat": 9.515,
       "lng": -13.7122
     },
@@ -234,139 +275,9 @@
       "city": "Matadi",
       "country": "RD Congo",
       "countryCode": "CD",
-      "role": "loading",
+      "role": "discharge",
       "lat": -5.8203,
       "lng": 13.4496
-    },
-    {
-      "id": "port_antwerp",
-      "name": "Port d'Anvers",
-      "city": "Anvers",
-      "country": "Belgique",
-      "countryCode": "BE",
-      "role": "discharge",
-      "lat": 51.2616,
-      "lng": 4.4024
-    },
-    {
-      "id": "port_rotterdam",
-      "name": "Port de Rotterdam",
-      "city": "Rotterdam",
-      "country": "Pays-Bas",
-      "countryCode": "NL",
-      "role": "discharge",
-      "lat": 51.9491,
-      "lng": 4.1376
-    },
-    {
-      "id": "port_lehavre",
-      "name": "Port du Havre",
-      "city": "Le Havre",
-      "country": "France",
-      "countryCode": "FR",
-      "role": "discharge",
-      "lat": 49.4862,
-      "lng": 0.1077
-    },
-    {
-      "id": "port_marseille",
-      "name": "Port de Marseille",
-      "city": "Marseille",
-      "country": "France",
-      "countryCode": "FR",
-      "role": "discharge",
-      "lat": 43.2964,
-      "lng": 5.3698
-    },
-    {
-      "id": "port_hamburg",
-      "name": "Port de Hambourg",
-      "city": "Hambourg",
-      "country": "Allemagne",
-      "countryCode": "DE",
-      "role": "discharge",
-      "lat": 53.5413,
-      "lng": 9.9844
-    },
-    {
-      "id": "port_newark",
-      "name": "Port de Newark",
-      "city": "Newark",
-      "country": "États-Unis",
-      "countryCode": "US",
-      "role": "discharge",
-      "lat": 40.6742,
-      "lng": -74.0465
-    },
-    {
-      "id": "port_houston",
-      "name": "Port de Houston",
-      "city": "Houston",
-      "country": "États-Unis",
-      "countryCode": "US",
-      "role": "discharge",
-      "lat": 29.7384,
-      "lng": -95.0052
-    },
-    {
-      "id": "port_jebelali",
-      "name": "Port de Jebel Ali",
-      "city": "Dubaï",
-      "country": "Émirats arabes unis",
-      "countryCode": "AE",
-      "role": "discharge",
-      "lat": 25.0107,
-      "lng": 55.0627
-    },
-    {
-      "id": "port_shanghai",
-      "name": "Port de Shanghai",
-      "city": "Shanghai",
-      "country": "Chine",
-      "countryCode": "CN",
-      "role": "discharge",
-      "lat": 31.2304,
-      "lng": 121.4737
-    },
-    {
-      "id": "port_singapore",
-      "name": "Port de Singapour",
-      "city": "Singapour",
-      "country": "Singapour",
-      "countryCode": "SG",
-      "role": "discharge",
-      "lat": 1.2903,
-      "lng": 103.852
-    },
-    {
-      "id": "port_montreal",
-      "name": "Port de Montréal",
-      "city": "Montréal",
-      "country": "Canada",
-      "countryCode": "CA",
-      "role": "discharge",
-      "lat": 45.5,
-      "lng": -73.5667
-    },
-    {
-      "id": "port_istanbul",
-      "name": "Port d'Ambarli",
-      "city": "Istanbul",
-      "country": "Turquie",
-      "countryCode": "TR",
-      "role": "discharge",
-      "lat": 40.9755,
-      "lng": 28.7333
-    },
-    {
-      "id": "port_durban",
-      "name": "Port de Durban",
-      "city": "Durban",
-      "country": "Afrique du Sud",
-      "countryCode": "ZA",
-      "role": "discharge",
-      "lat": -29.8745,
-      "lng": 31.0318
     }
   ],
   "containers": [

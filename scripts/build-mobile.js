@@ -32,7 +32,7 @@ function copyDir(from, to) {
 
 const config = {
   appId: 'cm.transit.app',
-  appName: 'Transit Ro-Ro',
+  appName: 'Travex Global Forwarding',
   webDir: 'www',
   androidScheme: 'https',
 };

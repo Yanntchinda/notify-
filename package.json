@@ -2,7 +2,7 @@
   "name": "transit-app",
   "version": "1.0.0",
   "private": true,
-  "description": "Application de transit Ro-Ro — cotation en ligne, couloirs maritimes, distance jusqu’au port et espace administrateur",
+  "description": "Travex Global Forwarding — réservation Ro-Ro en ligne, port de départ le plus proche, distance et enlèvement calculés automatiquement",
   "main": "server/index.js",
   "scripts": {
     "start": "node server/index.js",

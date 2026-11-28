@@ -15,7 +15,7 @@ if (process.env.SMTP_HOST) {
   });
 }
 
-const FROM = process.env.SMTP_FROM || 'Transit <no-reply@transit.app>';
+const FROM = process.env.SMTP_FROM || 'Travex Global Forwarding <no-reply@travex.app>';
 
 function escapeHtml(value) {
   return String(value == null ? '' : value)
@@ -30,13 +30,13 @@ function layout(title, body) {
 <html lang="fr"><body style="margin:0;padding:0;background:#f4f7fb;font-family:Arial,Helvetica,sans-serif;color:#14213d">
   <div style="max-width:560px;margin:0 auto;padding:24px 16px">
     <div style="background:#0b1f3a;border-radius:16px 16px 0 0;padding:20px 24px">
-      <div style="color:#ffffff;font-size:20px;font-weight:700;letter-spacing:.04em">TRANSIT</div>
-      <div style="color:#9fb3c8;font-size:13px">Ro-Ro &amp; conteneurs</div>
+      <div style="color:#ffffff;font-size:20px;font-weight:700;letter-spacing:.04em">TRAVEX</div>
+      <div style="color:#9fb3c8;font-size:13px">Global Forwarding · Ro-Ro</div>
     </div>
     <div style="background:#ffffff;padding:28px 24px;border-radius:0 0 16px 16px;box-shadow:0 8px 24px rgba(11,31,58,.08)">
       <h1 style="margin:0 0 16px;font-size:20px;line-height:1.4">${escapeHtml(title)}</h1>
       ${body}
-      <p style="margin:24px 0 0;font-size:12px;color:#5b6b82">Cet e-mail a été envoyé par l’application de transit. Si vous n’êtes pas à l’origine de cette demande, vous pouvez l’ignorer.</p>
+      <p style="margin:24px 0 0;font-size:12px;color:#5b6b82">Cet e-mail a été envoyé par Travex Global Forwarding. Si vous n’êtes pas à l’origine de cette demande, vous pouvez l’ignorer.</p>
     </div>
   </div>
 </body></html>`;

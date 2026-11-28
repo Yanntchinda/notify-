@@ -1,7 +1,7 @@
 {
-  "name": "Transit — Ro-Ro & services",
-  "short_name": "Transit",
-  "description": "Cotation Ro-Ro, couloirs maritimes et distance jusqu’au port.",
+  "name": "Travex Global Forwarding",
+  "short_name": "Travex",
+  "description": "Réservation Ro-Ro depuis Anvers, Hambourg ou Marseille — distance et enlèvement calculés automatiquement.",
   "lang": "fr",
   "start_url": "/",
   "scope": "/",

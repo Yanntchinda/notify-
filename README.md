@@ -1,8 +1,8 @@
-# Transit — application de cotation Ro-Ro
+# Travex Global Forwarding — réservation et cotation Ro-Ro
 
-Application web mobile-first permettant à un client de demander une cotation pour :
+Application web mobile-first permettant à un client de réserver et de coter :
 
-- le transport Ro-Ro de son véhicule, depuis sa ville jusqu'au pays de destination ;
+- le transport Ro-Ro de son véhicule : le **port de départ le plus proche** est retenu tout seul (Anvers, Hambourg ou Marseille), la **distance** jusqu'à ce port est calculée automatiquement et, si Travex doit enlever le véhicule, l'**estimation d'enlèvement** est calculée au tarif de 0,90 €/km ;
 - un service complémentaire (dédouanement, transport routier, assurance cargo, groupage).
 
 Aucun compte n'est obligatoire : le visiteur peut envoyer une demande dans chaque onglet. Le compte client sert uniquement à conserver ses références et à suivre ses demandes. L'espace administrateur permet de piloter les départs, les ports, le slider, les services, les cotations et les utilisateurs.
@@ -45,7 +45,7 @@ La page de connexion propose aussi des boutons « Admin » et « Client » pour 
 
 - **Page de connexion** avec choix « Se connecter / Créer un compte / Mot de passe oublié » et bouton **Continuer en visiteur**.
 - **Accueil** : slider de 5 images (défilement automatique toutes les 5 s, pause au survol/toucher, flèches, indicateurs), prochains départs Ro-Ro en tête, **couloir maritime** pays de départ / pays d'arrivée (distance de route, durée de traversée, ports actifs, prochain départ) et services.
-- **Ro-Ro** : choix d'un départ ou d'un trajet, bouton **Me localiser**, recherche manuelle d'adresse, itinéraire routier et distance en km jusqu'au port (tracé « votre ville → port », sans carte), formulaire véhicule et coordonnées.
+- **Ro-Ro** : le client écrit **où se trouve le véhicule** (« Liège, Belgique »). L'application retient le **port de chargement le plus proche**, calcule la distance (itinéraire routier, sinon vol d'oiseau), propose les trois ports en chois manuel et affiche l'**estimation d'enlèvement** quand Travex doit déplacer le véhicule. Le client indique ensuite **où le véhicule doit arriver** (ville libre, avec les ports africains en suggestion) : le port de déchargement le plus proche y est rattaché. Un départ peut être réservé depuis l'accueil ; il est alors rappelé dans un bandeau au-dessus du formulaire, avec son port d'arrivée prérempli.
 - **Autres services** : 4 services avec page de cotation dédiée.
 - **Confirmation** : numéro de demande généré (`RR-2026-0001`, `CT-2026-0001`, `SV-2026-0001`), récapitulatif, copie du numéro, lien WhatsApp de confirmation.
 - **Compte client** : historique des demandes et statuts, références véhicules réutilisables, profil, mot de passe, langue. Les demandes envoyées en visiteur avec le même e-mail ou téléphone sont rattachées automatiquement à la création du compte.
@@ -91,9 +91,11 @@ Seuls les services de **distance** restent externes, et ils sont facultatifs : N
 
 Quand Nominatim ou OSRM ne répondent pas (réseau bloqué, connexion lente), l'application bascule sur un **répertoire local** de 4 100 villes (`public/data/gazetteer.json`, 219 Ko, données GeoNames) enrichi de 47 villes supplémentaires (`public/data/cities.json`) : « Douala », « Yaoundé », « Anvers, Belgique » sont reconnus en français. La distance est alors calculée **à vol d'oiseau** et signalée comme telle (« Itinéraire détaillé indisponible : distance estimée à vol d'oiseau »). Dès que le réseau revient, l'itinéraire routier détaillé et le temps de trajet remplacent l'estimation.
 
-### Géolocalisation bloquée
+### Pourquoi le formulaire n'utilise plus la géolocalisation
 
-Certains navigateurs intègrent l'application dans un cadre qui interdit la géolocalisation. L'application détecte ce cas **avant** de demander la permission : au lieu d'un refus, elle affiche « Saisissez votre ville » et place le curseur dans le champ de recherche. La distance se calcule ensuite exactement de la même façon.
+Le parcours Ro-Ro ne demande **aucune autorisation de localisation** et n'affiche pas de bouton « Me localiser ». La permission GPS est refusée ou impossible dans un cadre embarqué (aperçu d'iframe, WebView Android/iOS, connexion d'entreprise) et elle impose de toute façon du HTTPS ; elle ferait échouer la réservation pour des clients qui, de toute manière, doivent écrire la ville du véhicule. Le champ de saisie unique — résolu par géocodage puis par le répertoire embarqué — couvre le même besoin sans blocage ni temporisation.
+
+La géolocalisation reste utilisée à un seul endroit, côté administrateur : le bouton « Utiliser ma position » du formulaire de port, qui remplit les coordonnées GPS du terminal.
 
 ---
 
@@ -106,14 +108,14 @@ Copier `.env.example` vers `.env` puis adapter :
 | `PORT` | Port d'écoute (3000 par défaut) |
 | `APP_URL` | URL publique, utilisée dans les liens de réinitialisation |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` | Envoi d'e-mails (facultatif) |
-| `SMTP_FROM` | Expéditeur des e-mails |
+| `SMTP_FROM` | Expéditeur des e-mails (`Travex Global Forwarding <no-reply@travex.app>` par défaut) |
 | `ADMIN_EMAIL` | Alerte e-mail à chaque nouvelle demande (facultatif) |
 
 Sans configuration SMTP, les e-mails sont simulés : les confirmations restent visibles dans l'application et les notifications administrateur, et le lien de réinitialisation est affiché dans la console du serveur pour la démonstration.
 
 ### Géolocalisation
 
-L'API de géolocalisation du navigateur exige une connexion sécurisée (**HTTPS**) ou `localhost`. En cas de refus ou d'indisponibilité, la saisie manuelle de la ville/adresse prend le relais et le calcul de distance fonctionne de la même façon. Si aucun trajet routier n'est trouvé, un message invite à contacter le prestataire.
+Le parcours client ne la demande pas. Seul le formulaire administrateur de port peut l'utiliser ; elle exige alors une connexion sécurisée (**HTTPS**) ou `localhost`. Si la permission est refusée, les coordonnées GPS s'écrivent à la main.
 
 ---
 
@@ -179,6 +181,9 @@ Le cahier des charges listait plusieurs points à valider avant le développemen
 | Canal de réponse | E-mail (SMTP) + WhatsApp (lien), notifications in-app | Canal prioritaire |
 | Langues | Interface en français ; préférence anglais enregistrée mais interface non traduite | Traduction anglaise |
 | Devises | Prix saisi librement par l'administrateur (FCFA, EUR…) | Devises et règles d'affichage |
+| Tarif d'enlèvement | 0,90 **EUR** par km, constant dans `public/js/app.js` (`PORTAGE_PRICE_PER_KM`, `PORTAGE_CURRENCY`) ; l'estimation est jointe à la réservation, jamais facturée d'office | Montant, devise, seuil minimum de facturation, barème par tranche ? |
+| Port de chargement | Trois ports de chargement ouverts : **Anvers**, **Hambourg**, **Marseille** ; un seul serait retenu si vous confirmez lequel | Quel unique port de chargement pour l'Afrique ? |
+| Destination du véhicule | Champ libre (« Douala, Cameroun ») ; le port de déchargement le plus proche y est rattaché | Imposer une liste fermée de ports d'arrivée ? |
 | Paiement | Aucun paiement en ligne : simple demande de prix | — |
 
 ### Prérequis réseau
@@ -187,7 +192,7 @@ Aucun. Les tracés sont dessinés par l'application à partir des coordonnées G
 
 ### Version Android (APK)
 
-L'application est empaquetée avec **Capacitor** : l'APK ouvre l'application dans un WebView natif, plein écran, avec son icône et son écran de démarrage. La géolocalisation (« Me localiser ») est autorisée par le manifeste Android.
+L'application est empaquetée avec **Capacitor** : l'APK ouvre l'application dans un WebView natif, plein écran, avec son icône « Travex » et son écran de démarrage. Le parcours client ne demande aucune autorisation ; la permission de localisation, déclarée dans le manifeste Android, ne sert qu'au formulaire de port de l'espace administrateur.
 
 **Prérequis** : un projet Supabase configuré (voir « Hébergement » ci-dessus). L'APK contient l'interface complète et parle directement à Supabase — **aucun serveur, aucun domaine** n'est nécessaire pour l'application installée.
 
@@ -301,7 +306,7 @@ npx cap open ios        # ouvre Xcode
 ### Sécurité et déploiement
 
 - **Aucun serveur applicatif** : fichiers statiques + Supabase. Le serveur Node (`npm start`) reste disponible pour le développement local et les tests, mais n'est plus nécessaire en production.
-- HTTPS obligatoire (géolocalisation, cookies sécurisés).
+- HTTPS obligatoire (cookies sécurisés ; permission de localisation du formulaire admin).
 - Mots de passe hachés par **Supabase Auth**, sessions JWT, chaque table protégée par des politiques **RLS** ; les visiteurs ne peuvent pas lire les demandes des autres (création via la fonction `submit_quote`).
 - Sauvegardes : Supabase conserve un historique des sauvegardes quotidiennes sur l'offre payante ; en offre gratuite, exportez depuis **Database → Backups** ou l'éditeur SQL.
 - En production : remplacer la persistance JSON par une base de données, ajouter une limitation de débit, un CSP adapté et un hébergement SMTP.

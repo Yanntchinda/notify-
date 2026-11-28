@@ -1,6 +1,6 @@
 'use strict';
 
-/* Test UI complet jsdom : GPS simulé, distance, cotations, réponses admin. */
+/* Test UI complet jsdom : port le plus proche, distance, enlèvement, cotations, réponses admin. */
 const { JSDOM, VirtualConsole } = require('jsdom');
 
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:3000';
@@ -31,13 +31,19 @@ async function createDom() {
       window.fetch = async (url, options = {}) => {
         const href = new URL(url, BASE).href;
         if (href.startsWith('https://nominatim.openstreetmap.org/search')) {
+          const query = (new URL(href).searchParams.get('q') || '').toLowerCase();
+          if (query.includes('douala')) {
+            return json([
+              {
+                lat: '4.048', lon: '9.702', display_name: 'Douala, Littoral, Cameroun', name: 'Douala',
+                address: { city: 'Douala', country: 'Cameroun', country_code: 'cm' },
+              },
+            ]);
+          }
           return json([
             {
-              lat: '3.848',
-              lon: '11.502',
-              display_name: 'Yaoundé, Cameroun',
-              name: 'Yaoundé',
-              address: { city: 'Yaoundé', country: 'Cameroun', country_code: 'cm' },
+              lat: '50.6326', lon: '5.5797', display_name: 'Liège, Wallonie, Belgique', name: 'Liège',
+              address: { city: 'Liège', country: 'Belgique', country_code: 'be' },
             },
           ]);
         }
@@ -45,11 +51,7 @@ async function createDom() {
           return json({
             code: 'Ok',
             routes: [
-              {
-                distance: 247400,
-                duration: 15900,
-                geometry: { coordinates: [[11.502, 3.848], [10.6, 4.0], [9.7005, 4.0443]] },
-              },
+              { distance: 102500, duration: 5100, geometry: { coordinates: [[5.5797, 50.6326], [4.4024, 51.2616]] } },
             ],
           });
         }
@@ -66,7 +68,7 @@ async function createDom() {
 }
 
 async function main() {
-  /* ----------------------- Visiteur : Ro-Ro avec distance ----------------------- */
+  /* ----------------------- Visiteur : Ro-Ro, port le plus proche ----------------------- */
   const visitorDom = await createDom();
   const vwindow = visitorDom.window;
   const vdoc = vwindow.document;
@@ -77,12 +79,39 @@ async function main() {
   await wait(900);
 
   const address = vdoc.getElementById('roro-address');
-  address.value = 'Yaoundé, Cameroun';
-  vdoc.getElementById('roro-search').click();
+  address.value = 'Liège, Belgique';
+  address.dispatchEvent(new vwindow.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+  await wait(1400);
+  const distancePanel = vdoc.getElementById('roro-distance').textContent.replace(/\s+/g, ' ').trim();
+  if (!/102/.test(distancePanel)) throw new Error(`Distance non affichée : ${distancePanel}`);
+  console.log('✓ Port de départ et distance calculés :', distancePanel.slice(0, 110));
+
+  const chips = vdoc.querySelectorAll('.port-chip');
+  if (chips.length !== 4) throw new Error(`Chips de port inattendues : ${chips.length}`);
+  if (!/Anvers/.test(chips[0].textContent)) throw new Error('Le port le plus proche de Liège n’est pas retenu');
+  console.log('✓ Ports de départ proposés :', Array.from(chips).map((c) => c.textContent.replace(/\s+/g, ' ').trim()).join(' | '));
+
+  const estimate = vdoc.getElementById('roro-estimate').textContent.replace(/\s+/g, ' ');
+  if (!/92,25/.test(estimate)) throw new Error(`Estimation d’enlèvement absente : ${estimate}`);
+  const dropoff = vdoc.querySelector('input[name="roro-mode"][value="dropoff"]');
+  dropoff.checked = true;
+  dropoff.dispatchEvent(new vwindow.Event('change', { bubbles: true }));
+  await wait(400);
+  const afterDropoff = vdoc.getElementById('roro-estimate').textContent;
+  if (!/Non demandé/.test(afterDropoff)) throw new Error('Le retrait des frais d’enlèvement n’est pas répercuté');
+  console.log('✓ Estimation 102,5 km × 0,90 € = 92,25 €, retirée en mode dépôt');
+  const pickup = vdoc.querySelector('input[name="roro-mode"][value="pickup"]');
+  pickup.checked = true;
+  pickup.dispatchEvent(new vwindow.Event('change', { bubbles: true }));
+  await wait(400);
+
+  const destination = vdoc.getElementById('roro-destination');
+  destination.value = 'Douala, Cameroun';
+  destination.dispatchEvent(new vwindow.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
   await wait(1200);
-  const distancePanel = vdoc.getElementById('roro-distance').textContent;
-  if (!/247/.test(distancePanel)) throw new Error(`Distance non affichée : ${distancePanel}`);
-  console.log('✓ Distance GPS simulée affichée :', distancePanel.replace(/\s+/g, ' ').trim().slice(0, 100));
+  const arrivalNote = vdoc.getElementById('roro-arrival-note').textContent.replace(/\s+/g, ' ');
+  if (!/Port de Douala/.test(arrivalNote)) throw new Error(`Port d’arrivée non résolu : ${arrivalNote}`);
+  console.log('✓ Port d’arrivée déduit de la destination :', arrivalNote.trim());
 
   vdoc.getElementById('roro-brand').value = 'Toyota';
   vdoc.getElementById('roro-model').value = 'Land Cruiser';
@@ -96,8 +125,10 @@ async function main() {
   await wait(2500);
   if (!vdoc.querySelector('.confirm-card')) throw new Error('Confirmation Ro-Ro absente');
   const confirmText = vdoc.querySelector('.confirm-card').textContent.replace(/\s+/g, ' ');
-  if (!/247/.test(confirmText)) throw new Error('Distance absente de la confirmation');
-  console.log('✓ Demande Ro-Ro avec distance confirmée :', vdoc.querySelector('.quote-ref strong').textContent.trim());
+  if (!/102/.test(confirmText)) throw new Error('Distance absente de la confirmation');
+  if (!/92,25/.test(confirmText)) throw new Error('Estimation d’enlèvement absente de la confirmation');
+  if (!/Port de Douala/.test(confirmText)) throw new Error('Port d’arrivée absent de la confirmation');
+  console.log('✓ Réservation Ro-Ro confirmée avec distance et enlèvement :', vdoc.querySelector('.quote-ref strong').textContent.trim());
   vwindow.close();
 
   /* ------------------------------- Admin : réponse ------------------------------- */
@@ -127,8 +158,8 @@ async function main() {
   adoc.getElementById('add-departure').click();
   await wait(400);
   adoc.getElementById('dep-ship').value = 'MV UI Test';
-  adoc.getElementById('dep-from').value = 'port_douala';
-  adoc.getElementById('dep-to').value = 'port_antwerp';
+  adoc.getElementById('dep-from').value = 'port_antwerp';
+  adoc.getElementById('dep-to').value = 'port_douala';
   adoc.getElementById('dep-date').value = '2027-04-01';
   adoc.getElementById('dep-deposit').value = '2027-03-27';
   adoc.getElementById('dep-status').value = 'open';
