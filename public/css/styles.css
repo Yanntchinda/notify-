@@ -2036,79 +2036,6 @@ button.departure-card,
 /* Le client indique où est son véhicule : Travex retient le port le plus proche,
    calcule la distance et, si l'enlèvement est demandé, la multiplie par le prix au km. */
 
-.roro-grid {
-  align-items: start;
-}
-
-.ports-wrap {
-  margin: 4px 0 12px;
-}
-
-.port-chips {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(146px, 1fr));
-  gap: 8px;
-}
-
-.port-chip {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: #fbfcfe;
-  text-align: left;
-  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
-}
-
-.port-chip strong {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 14px;
-  font-weight: 800;
-  color: var(--navy);
-}
-
-.port-chip small {
-  font-size: 11.5px;
-  line-height: 1.35;
-  color: var(--muted);
-}
-
-.port-chip:hover {
-  border-color: #c4d7ea;
-  background: #fff;
-}
-
-.port-chip.is-active {
-  border-color: var(--blue);
-  background: #f1f7fd;
-  box-shadow: 0 0 0 3px rgba(14, 107, 168, 0.1);
-}
-
-.port-chip-auto {
-  flex-direction: row;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.port-chip-auto svg {
-  color: var(--teal);
-}
-
-.port-chip-auto strong {
-  font-size: 13px;
-}
-
-.port-chip-auto.is-active {
-  border-color: var(--teal);
-  background: #eefaf7;
-  box-shadow: 0 0 0 3px rgba(15, 157, 143, 0.12);
-}
-
 .mode-choices {
   display: grid;
   gap: 10px;
@@ -2265,7 +2192,6 @@ button.departure-card,
   margin-top: 0;
 }
 
-.pickup-block .ports-wrap:first-of-type,
 .pickup-block .strip-wrap:empty,
 .pickup-block .distance-panel:empty {
   display: none;
@@ -2293,76 +2219,6 @@ button.departure-card,
 
 .mode-help[hidden] {
   display: none;
-}
-
-.booking-bar {
-  margin-top: -8px;
-}
-
-.booking-chip {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
-  margin-bottom: 16px;
-  border-radius: 14px;
-  background: var(--navy);
-  color: #fff;
-  box-shadow: var(--shadow);
-}
-
-.booking-chip > svg {
-  flex: none;
-  color: var(--amber);
-}
-
-.booking-chip-text {
-  flex: 1;
-  min-width: 0;
-}
-
-.booking-chip-text strong {
-  display: block;
-  font-size: 14px;
-  font-weight: 800;
-}
-
-.booking-chip-text small {
-  display: block;
-  font-size: 12px;
-  line-height: 1.4;
-  color: rgba(255, 255, 255, 0.74);
-}
-
-.booking-chip .icon-btn {
-  flex: none;
-  color: #fff;
-  background: rgba(255, 255, 255, 0.14);
-}
-
-.booking-chip .icon-btn:hover {
-  background: rgba(255, 255, 255, 0.26);
-}
-
-.arrival-note {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 7px 0 0;
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: var(--muted);
-}
-
-.arrival-note .icon {
-  color: var(--teal);
-  flex: none;
-}
-
-.arrival-note strong {
-  color: var(--navy);
-  font-weight: 800;
 }
 
 /* -------------------------------- Services ------------------------------ */

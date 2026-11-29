@@ -973,36 +973,22 @@
     return { refresh: compute, render, getState: () => ({ location, port, autoPort, distance }) };
   }
 
-  function roroPortsHtml(ports, active, autoPort) {
-    return `<div class="port-chips" role="group" aria-label="Port de départ retenu">
-      ${ports
-        .map(
-          (p) => `<button class="port-chip ${active && active.id === p.id ? 'is-active' : ''}" type="button" data-port="${esc(p.id)}">
-            <strong>${flag(p.countryCode)} ${esc(p.city || p.name)}</strong>
-            <small>${esc(p.name)}${autoPort && autoPort.id === p.id ? ' · le plus proche' : ''}</small>
-          </button>`
-        )
-        .join('')}
-      <button class="port-chip port-chip-auto ${active && autoPort && active.id === autoPort.id ? '' : 'is-active'}" type="button" data-port="">
-        ${icon('navigation', 15)}<strong>Choix automatique</strong><small>Le port le plus proche du véhicule</small>
-      </button>
-    </div>`;
-  }
-
   function estimateRow(label, value, hint) {
     return `<div><dt>${esc(label)}</dt><dd>${value}${hint ? `<small>${esc(hint)}</small>` : ''}</dd></div>`;
   }
 
   function roroEstimateHtml({ port, autoPort, location, distance }) {
     if (!port) {
-      return `<div class="estimate-card estimate-idle">${icon('truck', 18)}<p>Entrez la ville du véhicule pour voir le port retenu, la distance et l’estimation de l’enlèvement.</p></div>`;
+      return `<div class="estimate-card estimate-idle">${icon('truck', 18)}<p>Entrez la ville du véhicule : le port de départ le plus proche, la distance et l’estimation de l’enlèvement s’affichent tout seuls.</p></div>`;
     }
     const rows = [];
     rows.push(
       estimateRow(
         'Port de départ',
         `<strong>${esc(port.name)}</strong>`,
-        `${port.city || ''}${port.country ? ` · ${port.country}` : ''}${autoPort && port.id === autoPort.id ? ' · le plus proche' : ' · choisi par vous'}`
+        `${port.city || ''}${port.country ? ` · ${port.country}` : ''}${
+          autoPort && port.id === autoPort.id ? ' · le plus proche du véhicule' : ' · celui du départ retenu'
+        }`
       )
     );
     rows.push(
@@ -1199,7 +1185,6 @@
 
   function initRoroState(params) {
     const s = {
-      portId: '',
       departureId: '',
       fromCountry: '',
       toCountry: '',
@@ -1315,7 +1300,6 @@
               <label for="roro-address">Où se trouve le véhicule ?</label>
               <input id="roro-address" type="text" value="${esc((s.location && s.location.displayName) || '')}" placeholder="Ex. Liège, Belgique" autocomplete="street-address" />
             </div>
-            <div id="roro-ports" class="ports-wrap"></div>
             <div id="roro-strip" class="strip-wrap"></div>
             <div id="roro-distance" class="distance-panel" aria-live="polite"></div>
             <div id="roro-estimate" class="estimate-wrap"></div>
@@ -1346,7 +1330,6 @@
     const inputEl = document.getElementById('roro-address');
     const panelEl = document.getElementById('roro-distance');
     const stripEl = document.getElementById('roro-strip');
-    const portsEl = document.getElementById('roro-ports');
     const estimateEl = document.getElementById('roro-estimate');
     const pickupBlock = document.getElementById('roro-pickup');
     const dropoffHelp = document.getElementById('roro-dropoff-help');
@@ -1409,10 +1392,10 @@
       inputEl,
       panelEl,
       /* Un départ retenu impose son port : c’est lui qui a été choisi, pas le plus proche. */
+      /* Le client ne choisit pas le port : seul le départ retenu dans le slider peut l’imposer. */
       portOverride: () => {
         const departure = selectedDeparture(s);
-        if (departure) return port(departure.fromPortId);
-        return s.portId ? port(s.portId) : null;
+        return departure ? port(departure.fromPortId) : null;
       },
       onUpdate: (result) => {
         s.location = result.location;
@@ -1431,24 +1414,11 @@
                 )
               : '';
         }
-        if (portsEl) portsEl.innerHTML = roroPortsHtml(loadingPorts(), result.port, result.autoPort);
         if (estimateEl) estimateEl.innerHTML = roroEstimateHtml(result);
       },
     });
     state.roroWidget = widget;
 
-    if (portsEl) {
-      portsEl.addEventListener('click', (event) => {
-        const chip = event.target.closest('[data-port]');
-        if (!chip) return;
-        s.portId = chip.dataset.port || '';
-        if (s.departureId) {
-          s.departureId = '';
-          scroller.repaint();
-        }
-        widget.refresh();
-      });
-    }
 
     /* Le bloc « localisation » n’existe que pour l’enlèvement : en dépôt direct, le
        formulaire se réduit aux références du véhicule. */
@@ -1535,7 +1505,7 @@
                 address: inputEl ? inputEl.value.trim() : '',
                 portId: targetPort.id,
                 portName: targetPort.name,
-                automatic: (!s.portId && !s.departureId) || !!(s.autoPort && targetPort.id === s.autoPort.id),
+                automatic: !s.departureId,
                 distanceKm: distance ? Math.round(distance.km * 10) / 10 : null,
                 distanceMode: distance ? distance.mode : null,
                 pricePerKm: PORTAGE_PRICE_PER_KM,

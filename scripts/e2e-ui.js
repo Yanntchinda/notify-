@@ -115,10 +115,10 @@ async function main() {
   if (!/102/.test(distancePanel)) throw new Error(`Distance non affichée : ${distancePanel}`);
   console.log('✓ Port de départ et distance calculés :', distancePanel.slice(0, 110));
 
-  const chips = vdoc.querySelectorAll('.port-chip');
-  if (chips.length !== 4) throw new Error(`Chips de port inattendues : ${chips.length}`);
-  if (!/Anvers/.test(chips[0].textContent)) throw new Error('Le port le plus proche de Liège n’est pas retenu');
-  console.log('✓ Ports de départ proposés :', Array.from(chips).map((c) => c.textContent.replace(/\s+/g, ' ').trim()).join(' | '));
+  if (vdoc.querySelectorAll('.port-chip, [data-port]').length) throw new Error('Le client peut encore choisir son port de départ');
+  if (vdoc.getElementById('roro-ports')) throw new Error('Le sélecteur de port est encore dans la page');
+  if (!/Anvers/.test(distancePanel)) throw new Error('Le port le plus proche de Liège n’est pas retenu');
+  console.log('✓ Aucun choix de port proposé : le port le plus proche est retenu seul');
 
   const estimate = vdoc.getElementById('roro-estimate').textContent.replace(/\s+/g, ' ');
   if (!/92,25/.test(estimate)) throw new Error(`Estimation d’enlèvement absente : ${estimate}`);
@@ -138,7 +138,9 @@ async function main() {
   pickup.dispatchEvent(new vwindow.Event('change', { bubbles: true }));
   await wait(400);
   if (pickupBlock.hidden) throw new Error('Le bloc localisation devrait réapparaître pour l’enlèvement');
-  if (!/92,25/.test(vdoc.getElementById('roro-estimate').textContent)) throw new Error('Estimation non restaurée au retour en mode enlèvement');
+  const estimateBack = vdoc.getElementById('roro-estimate').textContent;
+  if (!/92,25/.test(estimateBack)) throw new Error('Estimation non restaurée au retour en mode enlèvement');
+  if (/choisi par vous|Choix automatique/i.test(estimateBack)) throw new Error('Le vocabulaire laisse encore croire que le client choisit le port');
   console.log('✓ La localisation et l’estimation n’existent que pour l’enlèvement');
 
   vdoc.getElementById('roro-brand').value = 'Toyota';

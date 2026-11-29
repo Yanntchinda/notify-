@@ -46,7 +46,7 @@ La page de connexion propose aussi des boutons « Admin » et « Client » pour 
 - **Page de connexion** avec choix « Se connecter / Créer un compte / Mot de passe oublié » et bouton **Continuer en visiteur**.
 - **Accueil** : slider de 5 images (défilement automatique toutes les 5 s, pause au survol/toucher, flèches, indicateurs), prochains départs Ro-Ro en tête, **couloir maritime** pays de départ / pays d'arrivée (distance de route, durée de traversée, ports actifs, prochain départ) et services.
 - **Ro-Ro** : en tête de page, les **prochains départs en slider défilant** (un cran toutes les 5 s, pause au survol, au toucher et au focus, flèches manuelles), filtré par **pays de départ** — la liste ne propose que les pays où l'application a un port de chargement — et **pays d'arrivée** (les pays où l'application a un port de déchargement). Toucher une carte retient le départ : le navire, le port et la date de dépôt partent avec la demande. En dessous, un seul formulaire, deux chemins.
-  - *« Je souhaite que vous déplaciez mon véhicule jusqu'au port »* → un champ **Où se trouve le véhicule ?** ; le port de chargement le plus proche est retenu tout seul (modifiable parmi les ports ouverts), la distance est calculée (itinéraire routier, sinon vol d'oiseau) et le prix de l'enlèvement s'affiche en direct : `km × 0,90 €`.
+  - *« Je souhaite que vous déplaciez mon véhicule jusqu'au port »* → un champ **Où se trouve le véhicule ?** ; **le client ne choisit pas le port** : le port de chargement le plus proche est retenu seul (ou celui du départ retenu dans le slider), la distance est calculée (itinéraire routier, sinon vol d'oiseau) et le prix de l'enlèvement s'affiche en direct : `km × 0,90 €`.
   - *« Je vais déplacer mon véhicule moi-même jusqu'au port »* → **rien de plus à saisir** : le bloc localisation, la distance et l'estimation disparaissent, la demande ne contient que les références du véhicule et les coordonnées.
   Ni ville d'arrivée, ni carte, ni GPS : si aucun départ n'a été retenu dans le slider, Travex choisit le navire, le port d'arrivée et la date de dépôt dans la réponse.
 - **Autres services** : 4 services avec page de cotation dédiée.
@@ -58,7 +58,7 @@ La page de connexion propose aussi des boutons « Admin » et « Client » pour 
 - **Tableau de bord** : demandes totales, à traiter, départs à venir, clients, demandes récentes.
 - **Cotations** : filtres par onglet, statut, recherche (numéro, nom, e-mail, téléphone) et dates ; détail complet ; réponse avec prix et message ; changement de statut.
 - **Départs Ro-Ro** : création, modification, suppression, statuts ouvert / complet / parti.
-- **Ports** : nom, pays, rôle (chargement / déchargement / les deux), coordonnées GPS exactes.
+- **Ports** : nom, pays, rôle (chargement / déchargement / les deux), coordonnées GPS exactes. Le rôle « chargement » définit à lui seul les ports que l'onglet Ro-Ro retient pour un client : le client, lui, ne voit aucun sélecteur de port.
 - **Slider** : ajouter, remplacer, réordonner, supprimer (contrainte de 5 à 6 images).
 - **Services** : gestion des services complémentaires.
 - **Utilisateurs** : consultation, activation/désactivation, changement de rôle, suppression des comptes clients.
