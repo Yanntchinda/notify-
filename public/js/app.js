@@ -746,10 +746,11 @@
   }
 
   /* ------------------------------ Route strip ---------------------------- */
-  /* Le petit tracé « votre ville → port » qui remplace la carte dans les formulaires. */
+  /* Le petit tracé « votre ville → port » qui remplace la carte dans les formulaires.
+     Il nomme les deux points de passage, il n’affiche jamais de kilométrage :
+     la distance sert au calcul, le client ne lit que le montant. */
 
-  function routeStripHtml(from, to, km) {
-    const measured = Number.isFinite(km) && km > 0;
+  function routeStripHtml(from, to) {
     const start = from || { label: 'Votre position', sub: 'Position non renseignée', tone: 'idle' };
     const end = to || { label: 'Port de chargement', sub: 'Sélectionnez un trajet', tone: 'idle' };
     return `<div class="route-strip">
@@ -757,9 +758,8 @@
         <span class="strip-dot"></span>
         <div><strong>${esc(start.label)}</strong><small>${esc(start.sub)}</small></div>
       </div>
-      <div class="strip-line${measured ? '' : ' strip-line-idle'}">
+      <div class="strip-line">
         <span class="strip-line-fill"></span>
-        ${measured ? `<span class="strip-km">${fmtNumber(km, 0)} km</span>` : ''}
       </div>
       <div class="strip-end strip-${end.tone || 'port'} strip-end-right">
         <span class="strip-dot"></span>
@@ -856,7 +856,7 @@
 
     const idle = () =>
       setPanel(
-        `<div class="distance-idle">${icon('pin', 24)}<div><strong>Port de départ et distance</strong><p>Écrivez la ville du véhicule : le port le plus proche est retenu et les kilomètres calculés tout seuls.</p></div></div>`
+        `<div class="distance-idle">${icon('pin', 24)}<div><strong>Port de départ et estimation</strong><p>Écrivez la ville du véhicule : le port le plus proche et le prix de l’enlèvement sont calculés tout seuls.</p></div></div>`
       );
 
     const searching = (label, text) =>
@@ -910,7 +910,7 @@
       autoPort = T.geo.nearestPort(location.lat, location.lng, pool);
       port = autoPort;
       distance = null;
-      searching('Calcul de la distance…', 'Itinéraire routier, puis distance à vol d’oiseau en secours.');
+      searching('Calcul de l’estimation…', 'Le port de départ est retenu, le prix est calculé.');
       let measured = null;
       try {
         measured = await T.geo.route(location, port);
@@ -921,15 +921,14 @@
       distance = measured
         ? { km: measured.km, durationMin: measured.durationMin, mode: 'road' }
         : { km: T.geo.haversine(location, port), durationMin: null, mode: 'straight' };
-      const hours = distance.durationMin ? Math.floor(distance.durationMin / 60) : 0;
-      const mins = distance.durationMin ? Math.round(distance.durationMin % 60) : 0;
+      const estimate = portageEstimate(distance);
       setPanel(
         `<div class="distance-result">
-          <div class="distance-main"><span class="distance-km">${fmtNumber(distance.km, 1)}</span><span class="distance-unit">km</span></div>
-          <div class="distance-meta">${esc(port.name)} · ${distance.mode === 'road' ? 'itinéraire routier' : 'distance à vol d’oiseau'}${
-          distance.durationMin ? ` · ≈ ${hours} h ${String(mins).padStart(2, '0')}` : ''
-        }</div>
-          <p class="distance-note">${icon('check', 15)} Port de départ et distance joints à votre réservation</p>
+          <div class="distance-main"><span class="distance-amount">${
+            estimate ? esc(fmtMoney(estimate.amount, estimate.currency)) : '—'
+          }</span></div>
+          <div class="distance-meta">${esc(port.name)} · enlèvement du véhicule jusqu’au port</div>
+          <p class="distance-note">${icon('check', 15)} Port de départ et estimation joints à votre réservation</p>
         </div>`
       );
       render();
@@ -965,9 +964,9 @@
     return `<div><dt>${esc(label)}</dt><dd>${value}${hint ? `<small>${esc(hint)}</small>` : ''}</dd></div>`;
   }
 
-  function roroEstimateHtml({ port, autoPort, location, distance }) {
+  function roroEstimateHtml({ port, location, distance }) {
     if (!port) {
-      return `<div class="estimate-card estimate-idle">${icon('truck', 18)}<p>Entrez la ville du véhicule : le port de départ le plus proche, la distance et l’estimation de l’enlèvement s’affichent tout seuls.</p></div>`;
+      return `<div class="estimate-card estimate-idle">${icon('truck', 18)}<p>Entrez la ville du véhicule : le port de départ le plus proche et le prix de l’enlèvement s’affichent tout seuls.</p></div>`;
     }
     const rows = [];
     rows.push(
@@ -977,26 +976,11 @@
         `${port.city || ''}${port.country ? ` · ${port.country}` : ''} · le plus proche du véhicule`
       )
     );
-    rows.push(
-      distance
-        ? estimateRow(
-            'Distance véhicule → port',
-            `<strong>${fmtNumber(distance.km, 0)} km</strong>`,
-            distance.mode === 'road'
-              ? 'itinéraire routier'
-              : 'à vol d’oiseau, sans réseau de navigation'
-          )
-        : estimateRow('Distance véhicule → port', '<strong>—</strong>', 'calcul en cours')
-    );
     const estimate = portageEstimate(distance);
     rows.push(
       estimate
-        ? estimateRow(
-            'Enlèvement par Travex',
-            `<strong class="estimate-amount">${fmtMoney(estimate.amount)}</strong>`,
-            `${fmtNumber(estimate.km, 0)} km × ${fmtMoney(estimate.pricePerKm)} / km`
-          )
-        : estimateRow('Enlèvement par Travex', '<strong>—</strong>', `prix de ${fmtMoney(PORTAGE_PRICE_PER_KM)} par km`)
+        ? estimateRow('Enlèvement par Travex', `<strong class="estimate-amount">${fmtMoney(estimate.amount, estimate.currency)}</strong>`)
+        : estimateRow('Enlèvement par Travex', '<strong>—</strong>', 'calcul en cours')
     );
     return `<div class="estimate-card">
       <p class="estimate-label">${icon('truck', 16)} Estimation jointe à votre réservation${location && location.city ? ` · ${esc(location.city)}` : ''}</p>
@@ -1033,9 +1017,7 @@
         <input type="radio" name="roro-mode" value="pickup" ${mode === 'pickup' ? 'checked' : ''} />
         <span class="mode-body">
           <span class="mode-title">${icon('truck', 18)} Je souhaite que vous déplaciez mon véhicule jusqu’au port</span>
-          <span class="mode-note">Vous indiquez où se trouve le véhicule : le port le plus proche, les kilomètres et le prix du déplacement (${fmtMoney(
-            PORTAGE_PRICE_PER_KM
-          )} par km) sont calculés automatiquement.</span>
+          <span class="mode-note">Vous indiquez où se trouve le véhicule : le port le plus proche et le prix de l’enlèvement sont calculés automatiquement, et joints à votre demande.</span>
         </span>
       </label>
       <label class="mode-choice">
@@ -1168,8 +1150,7 @@
             result.location && result.port
               ? routeStripHtml(
                   { label: result.location.city || result.location.name || 'Véhicule', sub: 'Localisation du véhicule', tone: 'me' },
-                  { label: result.port.city || result.port.name, sub: result.port.name, tone: 'port' },
-                  result.distance ? result.distance.km : NaN
+                  { label: result.port.city || result.port.name, sub: result.port.name, tone: 'port' }
                 )
               : '';
         }
@@ -1499,18 +1480,8 @@
             `<strong>Port de départ retenu :</strong> ${esc(from ? from.name : pk.portName)}${pk.automatic === false ? '' : ' <small>(le plus proche)</small>'}`
           );
         }
-        if (quote.distance || pk.distanceKm != null) {
-          const km = quote.distance ? quote.distance.km : pk.distanceKm;
-          lines.push(
-            `<strong>Distance jusqu’au port :</strong> ${fmtNumber(km, 1)} km${
-              pk.amount != null
-                ? ` · <strong>enlèvement estimé :</strong> ${fmtMoney(pk.amount, pk.currency)} (${fmtNumber(pk.distanceKm || 0, 0)} km × ${fmtMoney(
-                    pk.pricePerKm,
-                    pk.currency
-                  )})`
-                : ''
-            }`
-          );
+        if (pk.amount != null) {
+          lines.push(`<strong>Enlèvement estimé :</strong> ${fmtMoney(pk.amount, pk.currency)}`);
         }
       }
       return lines;

@@ -1738,10 +1738,6 @@ ul {
   background: repeating-linear-gradient(90deg, var(--blue) 0 8px, rgba(14, 107, 168, 0.15) 8px 16px);
 }
 
-.strip-line-idle::before {
-  background: repeating-linear-gradient(90deg, rgba(91, 107, 130, 0.5) 0 6px, transparent 6px 14px);
-}
-
 .strip-line-fill {
   position: absolute;
   top: 50%;
@@ -1761,19 +1757,6 @@ ul {
   to {
     left: calc(100% - 9px);
   }
-}
-
-.strip-km {
-  position: relative;
-  z-index: 1;
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: #fff;
-  border: 1px solid var(--line);
-  font-size: 12.5px;
-  font-weight: 800;
-  color: var(--navy);
-  box-shadow: 0 2px 8px rgba(11, 31, 58, 0.08);
 }
 
 @media (min-width: 620px) {
@@ -1887,18 +1870,12 @@ ul {
   gap: 6px;
 }
 
-.distance-km {
+.distance-amount {
   font-size: 34px;
   font-weight: 900;
   letter-spacing: -0.04em;
   color: var(--navy);
   line-height: 1;
-}
-
-.distance-unit {
-  font-size: 15px;
-  font-weight: 800;
-  color: var(--blue);
 }
 
 .distance-meta {

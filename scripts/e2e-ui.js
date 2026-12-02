@@ -89,9 +89,14 @@ async function main() {
   address.value = 'Liège, Belgique';
   address.dispatchEvent(new vwindow.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
   await wait(1400);
+  const noKm = (text, where) => {
+    if (/\d\s?km\b/i.test(text)) throw new Error(`Kilométrage encore affiché ${where} : ${text}`);
+  };
   const distancePanel = vdoc.getElementById('roro-distance').textContent.replace(/\s+/g, ' ').trim();
-  if (!/102/.test(distancePanel)) throw new Error(`Distance non affichée : ${distancePanel}`);
-  console.log('✓ Port de départ et distance calculés :', distancePanel.slice(0, 110));
+  if (!/92,25/.test(distancePanel)) throw new Error(`Montant de l’enlèvement non affiché : ${distancePanel}`);
+  noKm(distancePanel, 'dans le bloc localisation');
+  noKm(vdoc.getElementById('roro-strip').textContent, 'sur le tracé du trajet');
+  console.log('✓ Port de départ et montant seuls affichés :', distancePanel.slice(0, 110));
 
   if (vdoc.querySelectorAll('.port-chip, [data-port]').length) throw new Error('Le client peut encore choisir son port de départ');
   if (vdoc.getElementById('roro-ports')) throw new Error('Le sélecteur de port est encore dans la page');
@@ -100,6 +105,8 @@ async function main() {
 
   const estimate = vdoc.getElementById('roro-estimate').textContent.replace(/\s+/g, ' ');
   if (!/92,25/.test(estimate)) throw new Error(`Estimation d’enlèvement absente : ${estimate}`);
+  if (/Distance véhicule/.test(estimate)) throw new Error('La ligne de distance est encore affichée au client');
+  noKm(estimate, 'dans la carte d’estimation');
   console.log('✓ Estimation de l’enlèvement calculée :', estimate.trim().slice(0, 120));
 
   // Le client qui amène son véhicule au terminal ne doit plus rien saisir du tout.
@@ -133,11 +140,11 @@ async function main() {
   await wait(2500);
   if (!vdoc.querySelector('.confirm-card')) throw new Error('Confirmation Ro-Ro absente');
   const confirmText = vdoc.querySelector('.confirm-card').textContent.replace(/\s+/g, ' ');
-  if (!/102/.test(confirmText)) throw new Error('Distance absente de la confirmation');
-  if (!/92,25/.test(confirmText)) throw new Error('Estimation d’enlèvement absente de la confirmation');
+  noKm(confirmText, 'sur la page de confirmation');
+  if (!/Enlèvement estimé : 92,25/.test(confirmText)) throw new Error('Estimation d’enlèvement absente de la confirmation');
   if (!/Port d'Anvers/.test(confirmText)) throw new Error('Port de départ absent de la confirmation');
   if (/Votre trajet|Destination du véhicule|Port de Douala/.test(confirmText)) throw new Error('Un sélecteur de trajet est encore demandé au client');
-  console.log('✓ Demande Ro-Ro confirmée avec distance et enlèvement :', vdoc.querySelector('.quote-ref strong').textContent.trim());
+  console.log('✓ Demande Ro-Ro confirmée avec le montant de l’enlèvement seul :', vdoc.querySelector('.quote-ref strong').textContent.trim());
 
   /* --------- Dépôt direct : références seules, ni ville ni distance --------- */
   vwindow.location.hash = '#/home';
