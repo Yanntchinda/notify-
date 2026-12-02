@@ -574,22 +574,10 @@
     </section>`;
   }
 
-  function departureCard(departure, options = {}) {
+  function departureCard(departure) {
     const from = port(departure.fromPortId);
     const to = port(departure.toPortId);
-    const selectable = !!options.selectable;
-    const open = selectable
-      ? `<button class="departure-card dep-selectable ${options.selected ? 'is-selected' : ''}" type="button" data-departure="${esc(
-          departure.id
-        )}" aria-pressed="${options.selected ? 'true' : 'false'}">`
-      : `<a class="departure-card" href="#/roro">`;
-    const close = selectable ? '</button>' : '</a>';
-    const cta = selectable
-      ? options.selected
-        ? `${icon('check', 14).replace('<svg', '<svg aria-hidden="true"')} Départ retenu`
-        : 'Choisir ce départ'
-      : `Faire coter mon véhicule ${icon('arrow-right', 14)}`;
-    return `${open}
+    return `<a class="departure-card" href="#/roro">
       <div class="dep-head">
         ${departurePill(departure.status)}
         <span class="dep-date">${icon('calendar', 15)} ${fmtDate(departure.departureDate)}</span>
@@ -608,9 +596,9 @@
       </div>
       <div class="dep-foot">
         <span>${icon('clock', 15)} Dépôt avant le ${fmtDate(departure.depositDeadline, false)}</span>
-        <span class="dep-cta">${cta}</span>
+        <span class="dep-cta">Faire coter mon véhicule ${icon('arrow-right', 14)}</span>
       </div>
-    ${close}`;
+    </a>`;
   }
 
   /* --------------------------- Couloir maritime -------------------------- */
@@ -920,7 +908,7 @@
         location = { ...found, requested };
       }
       autoPort = T.geo.nearestPort(location.lat, location.lng, pool);
-      port = cfg.portOverride() || autoPort;
+      port = autoPort;
       distance = null;
       searching('Calcul de la distance…', 'Itinéraire routier, puis distance à vol d’oiseau en secours.');
       let measured = null;
@@ -986,9 +974,7 @@
       estimateRow(
         'Port de départ',
         `<strong>${esc(port.name)}</strong>`,
-        `${port.city || ''}${port.country ? ` · ${port.country}` : ''}${
-          autoPort && port.id === autoPort.id ? ' · le plus proche du véhicule' : ' · celui du départ retenu'
-        }`
+        `${port.city || ''}${port.country ? ` · ${port.country}` : ''} · le plus proche du véhicule`
       )
     );
     rows.push(
@@ -1019,164 +1005,6 @@
     </div>`;
   }
 
-  /* --------------------- Rangée de départs qui défile -------------------- */
-  /* Reprise du slider de l’accueil : un cran toutes les 5 secondes, pause au
-     survol, au toucher et au focus clavier ; la boucle repart du premier départ.
-     Le bloc est filtré par pays de départ et pays d’arrivée, et se recompose
-     sans re-render de la page pour ne pas perdre la saisie du formulaire. */
-
-  function roroDepartures(s) {
-    return (state.content.departures || [])
-      .filter((d) => {
-        if (s.fromCountry) {
-          const from = port(d.fromPortId);
-          if (!from || from.country !== s.fromCountry) return false;
-        }
-        if (s.toCountry) {
-          const to = port(d.toPortId);
-          if (!to || to.country !== s.toCountry) return false;
-        }
-        return true;
-      })
-      .sort((a, b) => new Date(a.departureDate) - new Date(b.departureDate));
-  }
-
-  function selectedDeparture(s) {
-    return (state.content.departures || []).find((d) => d.id === s.departureId) || null;
-  }
-
-  function departureNoteHtml(s) {
-    const departure = selectedDeparture(s);
-    if (!departure) {
-      return `<span class="muted">Sans départ retenu, c’est Travex qui choisit le navire et la date après votre demande.</span>`;
-    }
-    const from = port(departure.fromPortId);
-    const to = port(departure.toPortId);
-    return `${icon('check', 15)} <strong>${esc(departure.ship)}</strong> · ${fmtDate(departure.departureDate, false)} · ${esc(
-      from ? from.city || from.name : '—'
-    )} → ${esc(to ? to.city || to.name : '—')} · dépôt avant le ${fmtDate(departure.depositDeadline, false)}
-      <button class="btn btn-ghost btn-xs" type="button" data-dep-clear>Retirer</button>`;
-  }
-
-  function roroDepartureListHtml(s) {
-    const departures = roroDepartures(s);
-    if (!departures.length) {
-      return emptyState(
-        'calendar',
-        'Aucun départ ouvert sur ce corridor',
-        'Envoyez déjà votre demande : Travex vous propose la prochaine date disponible.',
-        '<button class="btn btn-ghost btn-sm" type="button" data-dep-reset>Tous les départs</button>'
-      );
-    }
-    return `<div class="departure-scroller" id="roro-departures">${departures
-      .map((d) => departureCard(d, { selectable: true, selected: s.departureId === d.id }))
-      .join('')}</div>`;
-  }
-
-  function roroDeparturesHtml(s) {
-    return `<section class="section roro-trajet-section">
-      <div class="container">
-        <div class="card trajet-card">
-          <div class="card-head">
-            <div>
-              <h2>${icon('ship', 20)} Prochains départs Ro-Ro</h2>
-              <p>Choisissez le départ qui vous arrange : navire, port et date de dépôt sont joints à votre demande.</p>
-            </div>
-            <div class="scroller-nav">
-              <button class="icon-btn" type="button" id="roro-dep-prev" aria-label="Départ précédent">${icon('chevron-left', 18)}</button>
-              <button class="icon-btn" type="button" id="roro-dep-next" aria-label="Départ suivant">${icon('chevron-right', 18)}</button>
-            </div>
-          </div>
-          <div class="dep-filters">
-            <div class="field">
-              <label for="roro-from-country">Pays de départ</label>
-              <select id="roro-from-country">
-                <option value="">Tous les pays desservis</option>
-                ${countryOptions(countriesForRole('loading'), s.fromCountry)}
-              </select>
-            </div>
-            <div class="field">
-              <label for="roro-to-country">Pays d’arrivée</label>
-              <select id="roro-to-country">
-                <option value="">Tous les pays desservis</option>
-                ${countryOptions(countriesForRole('discharge'), s.toCountry)}
-              </select>
-            </div>
-          </div>
-          <div class="dep-list" id="roro-dep-list">${roroDepartureListHtml(s)}</div>
-          <p class="dep-selected" id="roro-departure-note" aria-live="polite">${departureNoteHtml(s)}</p>
-        </div>
-      </div>
-    </section>`;
-  }
-
-  function createDepartureScroller(s) {
-    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let paused = false;
-    let resumeTimer = null;
-
-    const scroller = () => document.getElementById('roro-departures');
-    const metrics = (el) => {
-      const card = el.querySelector('.departure-card');
-      return { width: card ? card.getBoundingClientRect().width + 14 : 260, max: Math.max(0, el.scrollWidth - el.clientWidth) };
-    };
-    const step = (dir) => {
-      const el = scroller();
-      if (!el) return;
-      const { width, max } = metrics(el);
-      if (max <= 8) return;
-      const wanted = el.scrollLeft + dir * width;
-      const left = wanted > max - 2 ? 0 : wanted < 0 ? max : wanted;
-      if (typeof el.scrollTo === 'function') el.scrollTo({ left, behavior: 'smooth' });
-      else el.scrollLeft = left;
-    };
-    /* Le rail est reconstruit quand le filtre change ; une simple sélection se
-       contente de marquer les cartes, pour ne pas perdre la position de défilement. */
-    const markSelection = () => {
-      document.querySelectorAll('#roro-departures [data-departure]').forEach((el) => {
-        const on = el.dataset.departure === s.departureId;
-        el.classList.toggle('is-selected', on);
-        el.setAttribute('aria-pressed', on ? 'true' : 'false');
-        const cta = el.querySelector('.dep-cta');
-        if (cta) cta.innerHTML = on ? `${icon('check', 14)} Départ retenu` : 'Choisir ce départ';
-      });
-      const note = document.getElementById('roro-departure-note');
-      if (note) note.innerHTML = departureNoteHtml(s);
-    };
-    const repaint = () => {
-      const list = document.getElementById('roro-dep-list');
-      if (list) list.innerHTML = roroDepartureListHtml(s);
-      markSelection();
-    };
-
-    const hold = () => {
-      paused = true;
-      clearTimeout(resumeTimer);
-    };
-    const release = (delay) => {
-      clearTimeout(resumeTimer);
-      resumeTimer = setTimeout(() => (paused = false), delay || 0);
-    };
-    const card = document.querySelector('.trajet-card');
-    if (card) {
-      card.addEventListener('mouseenter', hold);
-      card.addEventListener('mouseleave', () => release());
-      card.addEventListener('focusin', hold);
-      card.addEventListener('focusout', () => release());
-      card.addEventListener('touchstart', hold, { passive: true });
-      card.addEventListener('touchend', () => release(4000), { passive: true });
-      const list = document.getElementById('roro-dep-list');
-      if (list) list.addEventListener('scroll', () => release(4000), { passive: true, capture: true });
-    }
-    if (!reduced) {
-      setInterval(() => {
-        if (paused || document.visibilityState === 'hidden') return;
-        step(1);
-      }, 5000);
-    }
-    return { repaint, step, markSelection };
-  }
-
   /* -------------------------------- Ro-Ro -------------------------------- */
   /* Une demande de cotation = les références du véhicule, et rien d’autre.
      La localisation n’est demandée que si Travex doit enlever le véhicule :
@@ -1185,9 +1013,6 @@
 
   function initRoroState(params) {
     const s = {
-      departureId: '',
-      fromCountry: '',
-      toCountry: '',
       location: null,
       port: null,
       autoPort: null,
@@ -1195,16 +1020,6 @@
       vehicle: null,
       mode: params && params.mode === 'dropoff' ? 'dropoff' : 'pickup',
     };
-    if (params && params.departure) {
-      const chosen = (state.content.departures || []).find((d) => d.id === params.departure);
-      if (chosen) {
-        s.departureId = chosen.id;
-        const from = port(chosen.fromPortId);
-        const to = port(chosen.toPortId);
-        s.fromCountry = from ? from.country : '';
-        s.toCountry = to ? to.country : '';
-      }
-    }
     if (state.prefillVehicle) {
       s.vehicle = state.prefillVehicle;
       state.prefillVehicle = null;
@@ -1250,7 +1065,6 @@
         </div>
       </section>
 
-      ${roroDeparturesHtml(s)}
       <div class="container narrow">
         <form class="card form-card" id="roro-form" novalidate>
           <div class="card-head">
@@ -1339,64 +1153,9 @@
       return checked ? checked.value : 'pickup';
     };
 
-    const scroller = createDepartureScroller(s);
-
-    const fromSelect = document.getElementById('roro-from-country');
-    const toSelect = document.getElementById('roro-to-country');
-    const applyFilters = () => {
-      if (fromSelect) s.fromCountry = fromSelect.value;
-      if (toSelect) s.toCountry = toSelect.value;
-      /* un départ retenu hors du corridor filtré n’a plus de sens */
-      if (s.departureId && !roroDepartures(s).some((d) => d.id === s.departureId)) s.departureId = '';
-      scroller.repaint();
-      widget.refresh();
-    };
-    if (fromSelect) fromSelect.addEventListener('change', applyFilters);
-    if (toSelect) toSelect.addEventListener('change', applyFilters);
-
-    const depList = document.getElementById('roro-dep-list');
-    if (depList) {
-      depList.addEventListener('click', (event) => {
-        if (event.target.closest('[data-dep-reset]')) {
-          s.fromCountry = '';
-          s.toCountry = '';
-          if (fromSelect) fromSelect.value = '';
-          if (toSelect) toSelect.value = '';
-          scroller.repaint();
-          widget.refresh();
-          return;
-        }
-        const card = event.target.closest('[data-departure]');
-        if (!card) return;
-        const id = card.dataset.departure;
-        s.departureId = s.departureId === id ? '' : id;
-        scroller.markSelection();
-        widget.refresh();
-      });
-    }
-    const noteEl = document.getElementById('roro-departure-note');
-    if (noteEl) {
-      noteEl.addEventListener('click', (event) => {
-        if (!event.target.closest('[data-dep-clear]')) return;
-        s.departureId = '';
-        scroller.repaint();
-        widget.refresh();
-      });
-    }
-    const prevBtn = document.getElementById('roro-dep-prev');
-    const nextBtn = document.getElementById('roro-dep-next');
-    if (prevBtn) prevBtn.addEventListener('click', () => scroller.step(-1));
-    if (nextBtn) nextBtn.addEventListener('click', () => scroller.step(1));
-
     const widget = createPickupWidget({
       inputEl,
       panelEl,
-      /* Un départ retenu impose son port : c’est lui qui a été choisi, pas le plus proche. */
-      /* Le client ne choisit pas le port : seul le départ retenu dans le slider peut l’imposer. */
-      portOverride: () => {
-        const departure = selectedDeparture(s);
-        return departure ? port(departure.fromPortId) : null;
-      },
       onUpdate: (result) => {
         s.location = result.location;
         s.port = result.port;
@@ -1505,7 +1264,7 @@
                 address: inputEl ? inputEl.value.trim() : '',
                 portId: targetPort.id,
                 portName: targetPort.name,
-                automatic: !s.departureId,
+                automatic: true,
                 distanceKm: distance ? Math.round(distance.km * 10) / 10 : null,
                 distanceMode: distance ? distance.mode : null,
                 pricePerKm: PORTAGE_PRICE_PER_KM,
@@ -1514,15 +1273,6 @@
               }
             : { mode },
         };
-        const departure = selectedDeparture(s);
-        if (departure) {
-          payload.departureId = departure.id;
-          payload.ship = departure.ship;
-          payload.departureDate = departure.departureDate;
-          payload.depositDeadline = departure.depositDeadline;
-          if (departure.toPortId) payload.toPortId = departure.toPortId;
-          if (departure.fromPortId) payload.fromPortId = departure.fromPortId;
-        }
         if (location) payload.fromPortId = targetPort.id;
         const distancePayload = distance
           ? {
