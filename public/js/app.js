@@ -840,18 +840,11 @@
         <div class="container">
           <p class="eyebrow">Travex Global Forwarding</p>
           <h1>Votre véhicule, vos références<br />et c’est tout</h1>
-          <p class="lead">Marque, modèle et châssis suffisent pour établir la cotation. Le port de départ, le navire et la date de dépôt vous sont confirmés par Travex — sauf si vous nous demandez de déplacer le véhicule, auquel cas la distance et le prix sont calculés avec vous, tout de suite.</p>
         </div>
       </section>
 
       <div class="container narrow">
         <form class="card form-card" id="roro-form" novalidate>
-          <div class="card-head">
-            <div>
-              <h2>${icon('ship', 20)} Votre véhicule</h2>
-              <p>Les références du véhicule à expédier.</p>
-            </div>
-          </div>
           ${
             state.user && state.user.vehicles && state.user.vehicles.length
               ? `<div class="field"><label for="roro-saved-vehicle">Référence enregistrée</label>
