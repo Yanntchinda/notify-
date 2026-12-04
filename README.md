@@ -37,18 +37,21 @@ npm run seed
 
 La page de connexion propose aussi des boutons « Admin » et « Client » pour entrer en un clic.
 
-### Palette de l'application
+### Identité visuelle — « Ivory & Signal »
 
-| Rôle | Couleur | Usage |
+| Rôle | Valeur | Usage |
 |---|---|---|
-| Bleu logo `#0E4C9D` | `--logo` | identité (logo, boutons principaux, liens) |
-| Bleu marine profond `#002040` | `--deep` | bandeaux, sections et fonds (héros, CTA, toasts) |
-| Or / doré `#CBA84D` | `--gold` | lignes décoratives et accents (navigation active, ornements) |
-| Gris bleu foncé `#1B2431` | `--nav` | barre supérieure et navigation |
-| Bleu des titres `#12416E` | `--heading` | titres et textes importants |
-| Blanc `#FFFFFF` | `--bg` / `--surface` | fond principal du site |
+| Encre ardoise `#14181C` | `--deep` / `--nav` | chrome (barre supérieure, navigation), bandeaux, texte courant, titres |
+| Encre éclaircie `#1E262E` | `--deep-700` | dégradés et points de tracé |
+| Ivoire `#F4F1EA` | `--paper` / `--bg` | fond du site |
+| Surface `#FFFDF8` | `--surface` | cartes, formulaires |
+| Corail Signal `#E94F2E` | `--gold` | l’unique accent : bouton primaire, onglet actif, filet de barre, focus |
+| Corail assombri `#C2391D` | `--logo` / `--gold-dark` | accents lisibles sur ivoire (liens, icônes), bordures de sélection |
+| Corail éclairci `#FF7A54` | `--gold-300` | survols et halo |
+| Hairline `#E3DFD0` | `--paper-2` | filets et séparateurs |
+| Gris chaud `#5E6259` | `--muted` | textes secondaires |
 
-Dérivés tolérés (variantes de la palette, aucune autre teinte) : `--logo-dark` `#0B3C7D`, `--deep-700` `#123C63`, `--gold-dark` `#8A6D1F`, `--gold-300` `#E3C878`, `--gold-bg` `#FBF6E9`, `--gold-line` `#E3D194`, `--paper` `#EEF4FB`, `--paper-2` `#DCE5EF`. Les couleurs fonctionnelles (vert de succès, rouge d'erreur) sont conservées hors identité. Les icônes d'application, le splash Android/iOS et les écrans splash sont déclinés à partir des mêmes valeurs.
+Conventions : boutons en forme de **tampon** (bordure d’encre, ombre dure offset), cartes à **liseré corail au sommet**, hiérarchie en trois niveaux d’encre (titres → courant → secondaire), sélection en corail, focus au corail, `prefers-reduced-motion` respecté. La précédente charte navy & or (v15) est conservée dans l’historique Git si un retour est demandé ; tout le thème est piloté par les variables `:root`.
 
 ---
 
