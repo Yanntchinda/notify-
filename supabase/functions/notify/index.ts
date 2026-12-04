@@ -83,19 +83,19 @@ serve(async (req) => {
     const link = `${APP_URL.replace(/\/$/, '')}/#/admin/quotes`;
 
     const html = `
-      <div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;color:#1c2b3a">
-        <h2 style="color:#0b2b4f">Nouvelle demande ${esc(quote.number)}</h2>
+      <div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;color:#002040">
+        <h2 style="color:#12416e">Nouvelle demande ${esc(quote.number)}</h2>
         <p><strong>Type :</strong> ${esc(label)}</p>
         <p><strong>Client :</strong> ${esc(contact.name)}<br/>
            <strong>E-mail :</strong> ${esc(contact.email || '—')}<br/>
            <strong>Téléphone :</strong> ${esc(contact.phone || '—')}</p>
         <ul style="line-height:1.6">${summary(quote)}</ul>
         <p style="margin-top:24px">
-          <a href="${esc(link)}" style="background:#0e6ba8;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none">
+          <a href="${esc(link)}" style="background:#0e4c9d;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none">
             Ouvrir la demande
           </a>
         </p>
-        <p style="color:#6b7a8c;font-size:12px">Répondez directement à ce message pour écrire au client.</p>
+        <p style="color:#55637a;font-size:12px">Répondez directement à ce message pour écrire au client.</p>
       </div>`;
 
     const text = `Nouvelle demande ${quote.number} (${label})\nClient : ${contact.name}\nE-mail : ${contact.email}\nTéléphone : ${contact.phone}\nLien : ${link}`;
