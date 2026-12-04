@@ -276,18 +276,10 @@ async function main() {
   const visitorButton = window.document.getElementById('btn-visitor');
   if (visitorButton) visitorButton.click();
   await new Promise((resolve) => setTimeout(resolve, 1500));
-  check('contenu Supabase affiché (port)', /Douala|Marseille/.test(app.innerHTML));
-  /* Le corridor doit réutiliser les départs lus dans Supabase : en retenant la
-     paire Douala → Marseille, le navire retenu par d1 devient le prochain départ. */
-  const fromSelect = window.document.getElementById('home-from');
-  const toSelect = window.document.getElementById('home-to');
-  fromSelect.value = 'Cameroun';
-  toSelect.value = 'France';
-  fromSelect.dispatchEvent(new window.Event('change', { bubbles: true }));
-  toSelect.dispatchEvent(new window.Event('change', { bubbles: true }));
-  await new Promise((resolve) => setTimeout(resolve, 300));
-  const corridor = window.document.getElementById('home-corridor');
-  check('contenu Supabase affiché (navire du prochain départ)', /MV Transit/.test(corridor ? corridor.innerHTML : ''));
+  /* Aucun contenu de port ni de départ ne doit plus apparaître côté client :
+     le corridor est supprimé, les départs relèvent uniquement de l’administration. */
+  check('aucun départ/port affiché sur l’accueil', !/MV Transit|Choisissez votre corridor/.test(app.innerHTML));
+  check('services Supabase affichés', /Dédouanement/.test(app.innerHTML));
 
   const api = window.T.api;
   console.log('\n— Contenu public —');

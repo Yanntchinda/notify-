@@ -57,17 +57,6 @@
     return state.content ? state.content.ports.find((p) => p.id === id) : null;
   }
 
-  function countriesForRole(role) {
-    if (!state.content) return [];
-    const set = new Set();
-    for (const p of state.content.ports) {
-      if (role === 'loading' && p.role === 'discharge') continue;
-      if (role === 'discharge' && p.role === 'loading') continue;
-      if (p.country) set.add(p.country);
-    }
-    return Array.from(set).sort((a, b) => a.localeCompare(b, 'fr'));
-  }
-
   function allCountries() {
     if (!state.content) return [];
     const set = new Set(state.content.ports.map((p) => p.country).filter(Boolean));
@@ -446,14 +435,12 @@
       `
       <h1 class="sr-only">Travex Global Forwarding — transport maritime Ro-Ro</h1>
       ${sliders.length ? sliderHtml(sliders) : heroFallback()}
-      ${corridorSection()}
       ${servicesTeaser(services)}
       ${ctaBand()}
       `,
       { active: 'home' }
     );
     if (sliders.length) initSlider();
-    initHomeCorridor();
   }
 
   function heroFallback() {
@@ -553,150 +540,6 @@
     root.addEventListener('focusin', () => (paused = true));
     root.addEventListener('focusout', () => (paused = false));
     start();
-  }
-
-  /* --------------------------- Couloir maritime -------------------------- */
-  /* À la place de la carte : un couloir de route dessiné en SVG à partir des
-     ports de l’application. Distance, durée de traversée et prochain départ
-     sont calculés localement — aucune tuile ni service extérieur. */
-
-  const SHIP_SPEED_KN = 15; /* vitesse commerciale moyenne, en nœuds */
-  const SEA_ROUTE_FACTOR = 1.12; /* la route réelle est plus longue que la ligne droite */
-
-  function corridorPorts(country, role) {
-    if (!state.content) return [];
-    return state.content.ports.filter((p) =>
-      role === 'loading' ? p.role !== 'discharge' && p.country === country : p.role !== 'loading' && p.country === country
-    );
-  }
-
-  function corridorDepartures(portsA, portsB) {
-    const idsA = new Set(portsA.map((p) => p.id));
-    const idsB = new Set(portsB.map((p) => p.id));
-    const today = new Date().toISOString().slice(0, 10);
-    return (state.content.departures || [])
-      .filter((d) => idsA.has(d.fromPortId) && idsB.has(d.toPortId) && d.departureDate >= today && d.status !== 'departed')
-      .sort((a, b) => String(a.departureDate).localeCompare(String(b.departureDate)));
-  }
-
-  function corridorPortHtml(portItem, role) {
-    return `<div class="corridor-port ${role === 'discharge' ? 'corridor-port-end' : ''}">
-      <span class="corridor-flag">${flag(portItem.countryCode)}</span>
-      <div class="corridor-port-text">
-        <span class="corridor-role">${role === 'loading' ? 'Chargement' : 'Déchargement'}</span>
-        <strong>${esc(portItem.city || portItem.name)}</strong>
-        <small>${esc(portItem.name)}</small>
-      </div>
-    </div>`;
-  }
-
-  function corridorPortChips(portsA, portsB) {
-    const chips = [...portsA, ...portsB]
-      .slice(0, 8)
-      .map((p) => `<span class="corridor-chip">${flag(p.countryCode)} ${esc(p.city || p.name)}</span>`)
-      .join('');
-    if (!chips) return '';
-    return `<div class="corridor-chips"><span class="corridor-chips-label">Ports du corridor</span>${chips}</div>`;
-  }
-
-  function corridorSvg() {
-    const path = 'M46 104 C 180 22 420 22 554 104';
-    return `<div class="corridor-arc">
-      <svg viewBox="0 0 600 130" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-        <path class="arc-track" d="${path}"></path>
-        <path class="arc-line" d="${path}"></path>
-        <circle class="arc-node" cx="46" cy="104" r="7"></circle>
-        <circle class="arc-node arc-node-end" cx="554" cy="104" r="7"></circle>
-        <g class="arc-ship">
-          <path d="M-14 -1 L14 -1 L9 8 L-9 8 Z"></path>
-          <path d="M-7 -1 L-7 -9 L7 -1 Z"></path>
-          <animateMotion path="${path}" dur="9s" rotate="auto" repeatCount="indefinite"></animateMotion>
-        </g>
-      </svg>
-    </div>`;
-  }
-
-  function corridorSection() {
-    const loadingCountries = countriesForRole('loading');
-    const dischargeCountries = countriesForRole('discharge');
-    const from = loadingCountries.includes('Belgique') ? 'Belgique' : loadingCountries[0] || '';
-    const to = dischargeCountries.includes('Cameroun') ? 'Cameroun' : dischargeCountries[0] || '';
-    return `<section class="section corridor-section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Couloirs maritimes</p>
-            <h2>Choisissez votre corridor</h2>
-            <p class="muted">Distance de route, durée de traversée, ports actifs et prochain départ pour le corridor retenu.</p>
-          </div>
-        </div>
-        <div class="corridor-card">
-          <div class="corridor-form">
-            <div class="field">
-              <label for="home-from">Pays de départ</label>
-              <select id="home-from">${countryOptions(loadingCountries, from)}</select>
-            </div>
-            <div class="field">
-              <label for="home-to">Pays d’arrivée</label>
-              <select id="home-to">${countryOptions(dischargeCountries, to)}</select>
-            </div>
-            <a id="home-quote-link" class="btn btn-primary btn-block" href="#/roro">
-              Demander une cotation Ro-Ro ${icon('arrow-right', 18)}
-            </a>
-          </div>
-          <div class="corridor-body" id="home-corridor" aria-live="polite"></div>
-        </div>
-      </div>
-    </section>`;
-  }
-
-  function corridorHtml(fromCountry, toCountry) {
-    const portsA = corridorPorts(fromCountry, 'loading');
-    const portsB = corridorPorts(toCountry, 'discharge');
-    const from = portsA[0];
-    const to = portsB[0];
-    if (!from || !to) {
-      return emptyState(
-        'route',
-        'Aucun couloir pour ce choix',
-        'Sélectionnez un autre pays de départ ou d’arrivée : les trajets disponibles dépendent des ports ouverts.'
-      );
-    }
-    const km = T.geo.haversine(from, to) * SEA_ROUTE_FACTOR;
-    const days = Math.max(1, Math.round(km / (SHIP_SPEED_KN * 1.852) / 24));
-    const departures = corridorDepartures(portsA, portsB);
-    const next = departures[0];
-    return `<div class="corridor-route">
-        ${corridorPortHtml(from, 'loading')}
-        ${corridorSvg()}
-        ${corridorPortHtml(to, 'discharge')}
-      </div>
-      <p class="corridor-badge">${icon('ship', 16)} ≈ ${fmtNumber(km, 0)} km de route · ${days} jours de mer à ${SHIP_SPEED_KN} nœuds</p>
-      <ul class="corridor-stats">
-        <li><span>Distance</span><strong>${fmtNumber(km, 0)} km</strong></li>
-        <li><span>Traversée</span><strong>≈ ${days} j</strong></li>
-        <li><span>Ports actifs</span><strong>${portsA.length + portsB.length}</strong></li>
-        <li><span>Départs ouverts</span><strong>${departures.length}</strong></li>
-        <li><span>Prochain départ</span><strong>${next ? fmtDate(next.departureDate, false) : '—'}</strong>${
-          next ? `<small>${esc(next.ship)}</small>` : '<small>Sur demande</small>'
-        }</li>
-      </ul>
-      ${corridorPortChips(portsA, portsB)}`;
-  }
-
-  function initHomeCorridor() {
-    const root = document.getElementById('home-corridor');
-    const fromSelect = document.getElementById('home-from');
-    const toSelect = document.getElementById('home-to');
-    if (!root || !fromSelect || !toSelect) return;
-
-    const update = () => {
-      root.innerHTML = corridorHtml(fromSelect.value, toSelect.value);
-    };
-
-    fromSelect.addEventListener('change', update);
-    if (toSelect) toSelect.addEventListener('change', update);
-    update();
   }
 
   /* ------------------------------ Route strip ---------------------------- */

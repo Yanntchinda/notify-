@@ -2,7 +2,7 @@
 
 /* Géolocalisation de l'application : recherche d'adresse, position inverse,
    distance jusqu'au port. Aucun fond de carte n'est chargé — l'interface
-   n'affiche plus de carte, seulement des distances et des couloirs maritimes.
+   n'affiche plus de carte, seulement un tracé « ville → port » et des montants.
    Les services distants (Nominatim, OSRM) sont optionnels : au premier échec
    réseau, tout bascule sur le répertoire embarqué /data/gazetteer.json. */
 

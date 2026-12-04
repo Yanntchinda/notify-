@@ -53,7 +53,8 @@ async function main() {
   await go('#/roro', 'Ro-Ro');
   console.log('Roro form:', !!window.document.getElementById('roro-form'), 'strip:', !!window.document.getElementById('roro-strip'));
   await go('#/containers', 'Conteneurs (supprimés -> accueil)');
-  console.log('Carte absente:', !window.document.getElementById('roro-map'), '| couloir sur l’accueil:', !!window.document.getElementById('home-corridor'));
+  if (/Choisissez votre corridor|home-corridor|corridor-card/.test(app().innerHTML)) throw new Error('Le corridor est encore présent sur l’accueil');
+  console.log('Corridor absent de l’accueil : OK');
   await go('#/services', 'Services');
   await go('#/service/svc_dedouanement', 'Service quote');
   await go('#/account', 'Account');

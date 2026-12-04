@@ -44,8 +44,8 @@ La page de connexion propose aussi des boutons « Admin » et « Client » pour 
 ### Parcours visiteur
 
 - **Page de connexion** avec choix « Se connecter / Créer un compte / Mot de passe oublié » et bouton **Continuer en visiteur**.
-- **Accueil** : slider de 5 images (défilement automatique toutes les 5 s, pause au survol/toucher, flèches, indicateurs), prochains départs Ro-Ro en tête, **couloir maritime** pays de départ / pays d'arrivée (distance de route, durée de traversée, ports actifs, prochain départ) et services.
-- **Ro-Ro** : le client ne choisit **rien** qui ressemble à un trajet — ni départ, ni port, ni pays, ni ville d'arrivée. La page ne contient que la demande de cotation (les départs, eux, restent visibles sur la page d'accueil). Deux chemins selon l'option d'acheminement :
+- **Accueil** : slider de 5 images (défilement automatique toutes les 5 s, pause au survol/toucher, flèches, indicateurs), puis les services et un bandeau d'appel. Aucun départ, port ni trajet n'est visible sur l'accueil ni dans l'onglet Ro-Ro.
+- **Ro-Ro** : le client ne choisit **rien** qui ressemble à un trajet — ni départ, ni port, ni pays, ni ville d'arrivée. La page ne contient que la demande de cotation. Deux chemins selon l'option d'acheminement :
   - *« Je souhaite que vous déplaciez mon véhicule jusqu'au port »* → un champ **Où se trouve le véhicule ?** ; **le port de départ n'est pas un choix du client** : c'est le port de chargement le plus proche de la ville saisie, retenu tout seul. La distance est calculée en silence (itinéraire routier, sinon vol d'oiseau) pour produire `km × 0,90 €`, mais **le client ne voit que le montant** : aucun kilométrage n'affiché dans le formulaire, sur le tracé, dans la carte d'estimation ni sur la page de confirmation. Le kilométrage part dans la demande et reste lisible côté administration.
   - *« Je vais déplacer mon véhicule moi-même jusqu'au port »* → **rien de plus à saisir** : le bloc localisation, la distance et l'estimation disparaissent, la demande ne contient que les références du véhicule et les coordonnées.
   Ni carte, ni GPS, ni sélecteur de port : Travex attribue le navire, le port d'arrivée et la date de dépôt dans la réponse — le client n'a jamais à les choisir.
@@ -74,7 +74,7 @@ La page de connexion propose aussi des boutons « Admin » et « Client » pour 
 | Persistance | **Supabase (PostgreSQL)** — base, authentification et stockage managés, sans serveur. En local, un fichier JSON (`data/db.json`) reste disponible pour le développement. |
 | Authentification | Supabase Auth (sessions JWT, mots de passe hachés par le service) |
 | Frontend | HTML/CSS/JavaScript vanilla, SPA par hash routing |
-| Trajet | Couloirs maritimes dessinés en SVG à partir des coordonnées GPS des ports — aucune carte, aucune tuile, aucun fond de plan à charger |
+| Trajet | Tracé « votre ville → port » en SVG dans le formulaire (uniquement en enlèvement) — aucune carte, aucune tuile, aucun fond de plan à charger |
 | Géocodage | Nominatim (OpenStreetMap) |
 | Itinéraire | OSRM Public Demo Server (`router.project-osrm.org`) |
 | E-mails | Nodemailer (facultatif, via SMTP) |
@@ -82,10 +82,9 @@ La page de connexion propose aussi des boutons « Admin » et « Client » pour 
 
 ### Pourquoi plus aucune carte ?
 
-L'application n'affiche **aucune carte**. Les fonds de plan (tuiles OpenStreetMap, CARTO, Esri…) étaient bloqués sur le réseau de plusieurs utilisateurs — erreurs 403, iframes d'aperçu, connexions mobiles filtrées — et ils font appel à des serveurs extérieurs à chaque affichage. À la place, tout est **calculé à partir des coordonnées GPS des ports** :
+L'application n'affiche **aucune carte**. Les fonds de plan (tuiles OpenStreetMap, CARTO, Esri…) étaient bloqués sur le réseau de plusieurs utilisateurs — erreurs 403, iframes d'aperçu, connexions mobiles filtrées — et ils font appel à des serveurs extérieurs à chaque affichage. À la place, tout est **tracé ou calculé localement** :
 
-- **Accueil — couloir maritime** : le pays de départ et le pays d'arrivée choisis, l'application dessine le trajet en SVG (port A, arc animé, port B) et affiche la distance de route estimée, la durée de traversée à 15 nœuds, le nombre de ports actifs, le nombre de départs ouverts et la date du prochain départ.
-- **Formulaire Ro-Ro — tracé « votre ville → port »** : même principe, en une ligne, avec les kilomètres entre la position du véhicule et le port de chargement. Il n'apparaît que lorsque le client demande l'enlèvement.
+- **Formulaire Ro-Ro — tracé « votre ville → port »** : le véhicule et le port sont placés sur une ligne, le kilométrage sert au calcul de l'enlèvement (le client ne lit que le montant). Il n'apparaît que lorsque le client demande l'enlèvement.
 - **Aucune dépendance extérieure** : ni Leaflet, ni tuiles, ni clé API. Le tracé fonctionne hors ligne, sur tous les réseaux, et pèse quelques kilo-octets dans l'APK.
 
 Seuls les services de **distance** restent externes, et ils sont facultatifs : Nominatim pour trouver une adresse, OSRM pour l'itinéraire routier. Au premier échec, l'application bascule sur le répertoire de villes embarqué et la distance à vol d'oiseau — le formulaire reste utilisable de bout en bout.
@@ -180,7 +179,7 @@ Le cahier des charges listait plusieurs points à valider avant le développemen
 |---|---|---|
 | « Références » | Véhicules : marque, modèle, châssis (VIN), type, année. | Ajouter d'autres champs (cylindrée, couleur, numéro de plaque…) ? |
 | Onglets supplémentaires | 4 services : Dédouanement & transit, Transport routier, Assurance cargo, Groupage & consolidation | Noms et contenu exacts |
-| Carte | Aucune carte : couloirs maritimes en SVG + distance Nominatim/OSRM | Réintroduire une carte si un fournisseur fiable avec SLA est choisi |
+| Carte | Aucune carte : tracé en SVG + distance Nominatim/OSRM | Réintroduire une carte si un fournisseur fiable avec SLA est choisi |
 | Canal de réponse | E-mail (SMTP) + WhatsApp (lien), notifications in-app | Canal prioritaire |
 | Langues | Interface en français ; préférence anglais enregistrée mais interface non traduite | Traduction anglaise |
 | Devises | Prix saisi librement par l'administrateur (FCFA, EUR…) | Devises et règles d'affichage |
