@@ -1046,128 +1046,6 @@ ul {
   flex: none;
 }
 
-/* ------------------------------- Departures ----------------------------- */
-
-.departures-section {
-  padding-top: 26px;
-}
-
-.departure-scroller {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 84%;
-  gap: 14px;
-  overflow-x: auto;
-  padding: 2px 2px 14px;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-}
-
-.departure-card {
-  background: var(--surface);
-  border-radius: 16px;
-  box-shadow: var(--shadow);
-  padding: 16px;
-  scroll-snap-align: start;
-  color: var(--text);
-  border: 1px solid transparent;
-  transition: border-color 0.15s ease, transform 0.15s ease;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.departure-card:hover {
-  border-color: #cfe1f1;
-  transform: translateY(-2px);
-}
-
-.dep-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.dep-date {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--muted);
-}
-
-.departure-card h3 {
-  font-size: 16px;
-  font-weight: 800;
-}
-
-.dep-route {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.dep-port {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
-
-.port-flag {
-  font-size: 22px;
-  line-height: 1;
-}
-
-.dep-port div {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.dep-port strong {
-  font-size: 13.5px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.dep-port small {
-  font-size: 11px;
-  color: var(--muted);
-}
-
-.dep-arrow {
-  color: var(--blue);
-  flex: none;
-}
-
-.dep-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding-top: 11px;
-  border-top: 1px dashed var(--line);
-  font-size: 11.5px;
-  color: var(--muted);
-  flex-wrap: wrap;
-}
-
-.dep-foot span {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.dep-cta {
-  color: var(--blue);
-  font-weight: 800;
-}
-
 /* ------------------------------ Status pills ---------------------------- */
 
 .status-pill {
@@ -3470,9 +3348,6 @@ ul {
   .field-grid.two {
     grid-template-columns: 1fr 1fr;
   }
-  .departure-scroller {
-    grid-auto-columns: 48%;
-  }
   .service-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -3532,12 +3407,6 @@ ul {
   }
   .slide-title {
     max-width: 760px;
-  }
-  .departure-scroller {
-    grid-auto-flow: row;
-    grid-template-columns: repeat(3, 1fr);
-    grid-auto-columns: initial;
-    overflow: visible;
   }
   .service-grid {
     grid-template-columns: repeat(4, 1fr);
@@ -3636,9 +3505,6 @@ ul {
     max-width: 470px;
     padding: 30px 28px;
     border-radius: 24px;
-  }
-  .departure-scroller {
-    grid-template-columns: repeat(3, 1fr);
   }
   .service-grid {
     grid-template-columns: repeat(4, 1fr);

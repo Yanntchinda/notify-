@@ -441,13 +441,11 @@
 
   function renderHome() {
     const sliders = state.content.sliders || [];
-    const departures = state.content.departures || [];
     const services = state.content.services.slice(0, 4);
     shell(
       `
       <h1 class="sr-only">Travex Global Forwarding — transport maritime Ro-Ro</h1>
       ${sliders.length ? sliderHtml(sliders) : heroFallback()}
-      ${departures.length ? departuresSection(departures) : ''}
       ${corridorSection()}
       ${servicesTeaser(services)}
       ${ctaBand()}
@@ -555,50 +553,6 @@
     root.addEventListener('focusin', () => (paused = true));
     root.addEventListener('focusout', () => (paused = false));
     start();
-  }
-
-  function departuresSection(departures) {
-    return `<section class="section departures-section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Ro-Ro</p>
-            <h2>Prochains départs</h2>
-          </div>
-          <a href="#/roro" class="link-arrow">Faire coter mon véhicule ${icon('arrow-right', 16)}</a>
-        </div>
-        <div class="departure-scroller">
-          ${departures.map(departureCard).join('')}
-        </div>
-      </div>
-    </section>`;
-  }
-
-  function departureCard(departure) {
-    const from = port(departure.fromPortId);
-    const to = port(departure.toPortId);
-    return `<a class="departure-card" href="#/roro">
-      <div class="dep-head">
-        ${departurePill(departure.status)}
-        <span class="dep-date">${icon('calendar', 15)} ${fmtDate(departure.departureDate)}</span>
-      </div>
-      <h3>${esc(departure.ship)}</h3>
-      <div class="dep-route">
-        <div class="dep-port">
-          <span class="port-flag">${flag(from ? from.countryCode : '')}</span>
-          <div><strong>${esc(from ? from.city || from.name : '—')}</strong><small>${esc(from ? from.country : '')}</small></div>
-        </div>
-        <span class="dep-arrow">${icon('arrow-right', 18)}</span>
-        <div class="dep-port">
-          <span class="port-flag">${flag(to ? to.countryCode : '')}</span>
-          <div><strong>${esc(to ? to.city || to.name : '—')}</strong><small>${esc(to ? to.country : '')}</small></div>
-        </div>
-      </div>
-      <div class="dep-foot">
-        <span>${icon('clock', 15)} Dépôt avant le ${fmtDate(departure.depositDeadline, false)}</span>
-        <span class="dep-cta">Faire coter mon véhicule ${icon('arrow-right', 14)}</span>
-      </div>
-    </a>`;
   }
 
   /* --------------------------- Couloir maritime -------------------------- */
