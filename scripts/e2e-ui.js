@@ -95,19 +95,18 @@ async function main() {
   const distancePanel = vdoc.getElementById('roro-distance').textContent.replace(/\s+/g, ' ').trim();
   if (!/92,25/.test(distancePanel)) throw new Error(`Montant de l’enlèvement non affiché : ${distancePanel}`);
   noKm(distancePanel, 'dans le bloc localisation');
+  if (/[A-Za-zÀ-ÖØ-öø-ÿ]/.test(distancePanel.replace(/92,25|€|—/g, ''))) throw new Error(`Le bloc affiche autre chose que le montant : ${distancePanel}`);
   noKm(vdoc.getElementById('roro-strip').textContent, 'sur le tracé du trajet');
-  console.log('✓ Port de départ et montant seuls affichés :', distancePanel.slice(0, 110));
+  console.log('✓ Montant seul affiché :', distancePanel);
 
   if (vdoc.querySelectorAll('.port-chip, [data-port]').length) throw new Error('Le client peut encore choisir son port de départ');
   if (vdoc.getElementById('roro-ports')) throw new Error('Le sélecteur de port est encore dans la page');
-  if (!/Anvers/.test(distancePanel)) throw new Error('Le port le plus proche de Liège n’est pas retenu');
+  if (!/Anvers/.test(vdoc.getElementById('roro-strip').textContent)) throw new Error('Le port le plus proche de Liège n’est pas retenu');
   console.log('✓ Aucun choix de port proposé : le port le plus proche est retenu seul');
 
   const estimate = vdoc.getElementById('roro-estimate').textContent.replace(/\s+/g, ' ');
-  if (!/92,25/.test(estimate)) throw new Error(`Estimation d’enlèvement absente : ${estimate}`);
-  if (/Distance véhicule/.test(estimate)) throw new Error('La ligne de distance est encore affichée au client');
-  noKm(estimate, 'dans la carte d’estimation');
-  console.log('✓ Estimation de l’enlèvement calculée :', estimate.trim().slice(0, 120));
+  if (estimate.trim()) throw new Error(`Le détail de l’estimation est encore affiché : ${estimate}`);
+  console.log('✓ Plus aucun détail d’estimation affiché : tout passe par le montant seul');
 
   // Le client qui amène son véhicule au terminal ne doit plus rien saisir du tout.
   const pickupBlock = vdoc.getElementById('roro-pickup');
@@ -124,7 +123,7 @@ async function main() {
   await wait(400);
   if (pickupBlock.hidden) throw new Error('Le bloc localisation devrait réapparaître pour l’enlèvement');
   const estimateBack = vdoc.getElementById('roro-estimate').textContent;
-  if (!/92,25/.test(estimateBack)) throw new Error('Estimation non restaurée au retour en mode enlèvement');
+  if (estimateBack.trim()) throw new Error('Le détail de l’estimation est revenu au retour en mode enlèvement');
   if (/choisi par vous|Choix automatique/i.test(estimateBack)) throw new Error('Le vocabulaire laisse encore croire que le client choisit le port');
   console.log('✓ La localisation et l’estimation n’existent que pour l’enlèvement');
 

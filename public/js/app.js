@@ -724,8 +724,6 @@
           <div class="distance-main"><span class="distance-amount">${
             estimate ? esc(fmtMoney(estimate.amount, estimate.currency)) : '—'
           }</span></div>
-          <div class="distance-meta">${esc(port.name)} · enlèvement du véhicule jusqu’au port</div>
-          <p class="distance-note">${icon('check', 15)} Port de départ et estimation joints à votre réservation</p>
         </div>`
       );
       render();
@@ -757,33 +755,11 @@
     return { refresh: compute, render, getState: () => ({ location, port, autoPort, distance }) };
   }
 
-  function estimateRow(label, value, hint) {
-    return `<div><dt>${esc(label)}</dt><dd>${value}${hint ? `<small>${esc(hint)}</small>` : ''}</dd></div>`;
-  }
-
-  function roroEstimateHtml({ port, location, distance }) {
-    if (!port) {
-      return `<div class="estimate-card estimate-idle">${icon('truck', 18)}<p>Entrez la ville du véhicule : le port de départ le plus proche et le prix de l’enlèvement s’affichent tout seuls.</p></div>`;
-    }
-    const rows = [];
-    rows.push(
-      estimateRow(
-        'Port de départ',
-        `<strong>${esc(port.name)}</strong>`,
-        `${port.city || ''}${port.country ? ` · ${port.country}` : ''} · le plus proche du véhicule`
-      )
-    );
-    const estimate = portageEstimate(distance);
-    rows.push(
-      estimate
-        ? estimateRow('Enlèvement par Travex', `<strong class="estimate-amount">${fmtMoney(estimate.amount, estimate.currency)}</strong>`)
-        : estimateRow('Enlèvement par Travex', '<strong>—</strong>', 'calcul en cours')
-    );
-    return `<div class="estimate-card">
-      <p class="estimate-label">${icon('truck', 16)} Estimation jointe à votre réservation${location && location.city ? ` · ${esc(location.city)}` : ''}</p>
-      <dl class="estimate-list">${rows.join('')}</dl>
-      <p class="estimate-note">Estimation de l’enlèvement seulement : la cotation maritime et le prix du voyage vous sont confirmés par Travex Global Forwarding.</p>
-    </div>`;
+  function roroEstimateHtml({ port }) {
+    /* Avant la ville : un mode d’emploi. Après le calcul : rien — le montant
+       s’affiche déjà dans le bloc localisation. */
+    if (port) return '';
+    return `<div class="estimate-card estimate-idle">${icon('truck', 18)}<p>Entrez la ville du véhicule : le prix de l’enlèvement s’affiche tout seul.</p></div>`;
   }
 
   /* -------------------------------- Ro-Ro -------------------------------- */
