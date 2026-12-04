@@ -37,21 +37,23 @@ npm run seed
 
 La page de connexion propose aussi des boutons « Admin » et « Client » pour entrer en un clic.
 
-### Identité visuelle — « Ivory & Signal »
+### Identité visuelle — « Terracotta & Sable »
 
 | Rôle | Valeur | Usage |
 |---|---|---|
-| Encre ardoise `#14181C` | `--deep` / `--nav` | chrome (barre supérieure, navigation), bandeaux, texte courant, titres |
-| Encre éclaircie `#1E262E` | `--deep-700` | dégradés et points de tracé |
-| Ivoire `#F4F1EA` | `--paper` / `--bg` | fond du site |
-| Surface `#FFFDF8` | `--surface` | cartes, formulaires |
-| Corail Signal `#E94F2E` | `--gold` | l’unique accent : bouton primaire, onglet actif, filet de barre, focus |
-| Corail assombri `#C2391D` | `--logo` / `--gold-dark` | accents lisibles sur ivoire (liens, icônes), bordures de sélection |
-| Corail éclairci `#FF7A54` | `--gold-300` | survols et halo |
-| Hairline `#E3DFD0` | `--paper-2` | filets et séparateurs |
-| Gris chaud `#5E6259` | `--muted` | textes secondaires |
+| Sable `#EDE3D2` | `--paper` / `--bg` | fond du site |
+| Surface `#FBF7EE` | `--surface` | cartes et formulaires (ivoire chaud) |
+| Encre brou de noix `#2B211B` | `--deep` / `--nav` | chrome sombre (masthead, bandeau CTA, admin‑topbar), texte courant, titres |
+| Encre éclaircie `#3B2F27` | `--deep-700` | dégradés et tracés |
+| Terracotta `#C0562F` | `--gold` | l'accent chaud unique : bouton primaire, onglet actif, liserés, focus |
+| Terracotta foncé `#A34A28` | `--logo` / `--gold-dark` | accents lisibles sur sable (liens, icônes), état sélectionné |
+| Terracotta éclairci `#D98A5F` | `--gold-300` | survols, liserés doux |
+| Terracotta très foncé `#84401F` | `--logo-dark` | hover, texte fort sur blush |
+| Hairline `#DCD0BE` | `--paper-2` / `--line` | filets, séparateurs |
+| Gris chaud `#6E6257` | `--muted` | textes secondaires |
 
-Conventions : boutons en forme de **tampon** (bordure d’encre, ombre dure offset), cartes à **liseré corail au sommet**, hiérarchie en trois niveaux d’encre (titres → courant → secondaire), sélection en corail, focus au corail, `prefers-reduced-motion` respecté. La précédente charte navy & or (v15) est conservée dans l’historique Git si un retour est demandé ; tout le thème est piloté par les variables `:root`.
+Conventions : serif éditoriale **Georgia** pour le display (wordmark, titres, montants, boutons), **sans** microscopique en capitales largement trackées pour les eyebrows/labels ; anses très arrondies (26 px) ; boutons en pilules imprimées (dégradé terracotta, ombre de couleur chaude) ; cartes flottantes sur filets 1 px ; navigation active en pilule blush ; masthead et bandeau CTA en brou de noix avec halo terracotta. La charte Navy/Or (v15) et Ivory & Signal (v17) restent dans l’historique Git si un retour est demandé ; tout le thème est piloté par les variables `:root`.
+
 
 ---
 
