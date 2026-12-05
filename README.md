@@ -37,22 +37,21 @@ npm run seed
 
 La page de connexion propose aussi des boutons « Admin » et « Client » pour entrer en un clic.
 
-### Identité visuelle — « Terracotta & Sable »
+### Identité visuelle — « Bleu & Jaune belge »
 
 | Rôle | Valeur | Usage |
 |---|---|---|
-| Sable `#EDE3D2` | `--paper` / `--bg` | fond du site |
-| Surface `#FBF7EE` | `--surface` | cartes et formulaires (ivoire chaud) |
-| Encre brou de noix `#2B211B` | `--deep` / `--nav` | chrome sombre (masthead, bandeau CTA, admin‑topbar), texte courant, titres |
-| Encre éclaircie `#3B2F27` | `--deep-700` | dégradés et tracés |
-| Terracotta `#C0562F` | `--gold` | l'accent chaud unique : bouton primaire, onglet actif, liserés, focus |
-| Terracotta foncé `#A34A28` | `--logo` / `--gold-dark` | accents lisibles sur sable (liens, icônes), état sélectionné |
-| Terracotta éclairci `#D98A5F` | `--gold-300` | survols, liserés doux |
-| Terracotta très foncé `#84401F` | `--logo-dark` | hover, texte fort sur blush |
-| Hairline `#DCD0BE` | `--paper-2` / `--line` | filets, séparateurs |
-| Gris chaud `#6E6257` | `--muted` | textes secondaires |
+| Blanc `#FFFFFF` | `--paper` / `--bg` / `--surface` | fond du site — la page reste blanche |
+| Bleu nuit `#0E2A47` | `--deep` / `--nav` | chrome sombre (masthead, bandeau CTA, barre admin), texte courant, titres |
+| Bleu éclairci `#1B3A5C` | `--deep-700` | tracés, ronds d'extrémité |
+| Bleu consultable `#113A5F` | `--logo` | liens et icônes textes sur blanc |
+| Jaune belge `#FFD500` | `--gold` | **l’accent unique** : boutons primaires, barre de sélection, onglet actif, liserés, focus |
+| Jaune pâle `#FFF6B3` | `--gold-bg` | fonds de notice, cartes sélectionnées, onglet actif admin |
+| Hairline `#E4E7EC` | `--paper-2` / `--line` | filets bleutés (1 px) |
+| Gris bleuté `#4B5563` | `--muted` | textes secondaires |
+| Rouge belge `#CE1126` | `--danger` | erreurs uniquement |
 
-Conventions : serif éditoriale **Georgia** pour le display (wordmark, titres, montants, boutons), **sans** microscopique en capitales largement trackées pour les eyebrows/labels ; anses très arrondies (26 px) ; boutons en pilules imprimées (dégradé terracotta, ombre de couleur chaude) ; cartes flottantes sur filets 1 px ; navigation active en pilule blush ; masthead et bandeau CTA en brou de noix avec halo terracotta. La charte Navy/Or (v15) et Ivory & Signal (v17) restent dans l’historique Git si un retour est demandé ; tout le thème est piloté par les variables `:root`.
+Conventions **à-plat intégral — aucune ombre portée nulle part** (cartes, boutons, bandeaux) ; les séparations se font par filets 1 px et ruptures de fond (blanc / bleu nuit / jaune plein). Typographie **ultra-bold uppercase** très trackée (eyebrows, CTA) ; boutons en blocs à 10–14 px de rayon, `2 px` de filet bleu nuit, jaune belge toujours posé sur bleu. Slider **pleine largeur** (`margin: 0`, rayon 0, liseré 6 px jaune en bas), **hauteur réduite** (240 → 360 px). Navigateur actif = bloc jaune plein. `prefers-reduced-motion` respecté. Navy & Or (v15), Ivory & Signal (v17) et Terracotta & Sable (v18) restent dans l'historique Git ; tout le thème est piloté par les variables `:root`.
 
 
 ---
