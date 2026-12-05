@@ -806,6 +806,7 @@
 
       <div class="container narrow">
         <form class="card form-card" id="roro-form" novalidate>
+          <div class="divider"><span>Véhicule</span></div>
           ${
             state.user && state.user.vehicles && state.user.vehicles.length
               ? `<div class="field"><label for="roro-saved-vehicle">Référence enregistrée</label>
