@@ -653,7 +653,7 @@
 
     const idle = () =>
       setPanel(
-        `<div class="distance-idle">${icon('pin', 24)}<div><strong>Port de départ et estimation</strong><p>Écrivez la ville du véhicule : le port le plus proche et le prix de l’enlèvement sont calculés tout seuls.</p></div></div>`
+        `<div class="distance-idle">${icon('pin', 24)}<div><strong>Port de départ et estimation</strong></div></div>`
       );
 
     const searching = (label, text) =>
@@ -755,13 +755,6 @@
     return { refresh: compute, render, getState: () => ({ location, port, autoPort, distance }) };
   }
 
-  function roroEstimateHtml({ port }) {
-    /* Avant la ville : un mode d’emploi. Après le calcul : rien — le montant
-       s’affiche déjà dans le bloc localisation. */
-    if (port) return '';
-    return `<div class="estimate-card estimate-idle">${icon('truck', 18)}<p>Entrez la ville du véhicule : le prix de l’enlèvement s’affiche tout seul.</p></div>`;
-  }
-
   /* -------------------------------- Ro-Ro -------------------------------- */
   /* Une demande de cotation = les références du véhicule, et rien d’autre.
      La localisation n’est demandée que si Travex doit enlever le véhicule :
@@ -790,14 +783,12 @@
         <input type="radio" name="roro-mode" value="pickup" ${mode === 'pickup' ? 'checked' : ''} />
         <span class="mode-body">
           <span class="mode-title">${icon('truck', 18)} Je souhaite que vous déplaciez mon véhicule jusqu’au port</span>
-          <span class="mode-note">Vous indiquez où se trouve le véhicule : le port le plus proche et le prix de l’enlèvement sont calculés automatiquement, et joints à votre demande.</span>
         </span>
       </label>
       <label class="mode-choice">
         <input type="radio" name="roro-mode" value="dropoff" ${mode === 'dropoff' ? 'checked' : ''} />
         <span class="mode-body">
           <span class="mode-title">${icon('navigation', 18)} Je vais déplacer mon véhicule moi-même jusqu’au port</span>
-          <span class="mode-note">Aucune localisation à saisir, aucun frais d’enlèvement : vous remisez le véhicule au terminal.</span>
         </span>
       </label>
     </div>`;
@@ -864,7 +855,6 @@
             </div>
             <div id="roro-strip" class="strip-wrap"></div>
             <div id="roro-distance" class="distance-panel" aria-live="polite"></div>
-            <div id="roro-estimate" class="estimate-wrap"></div>
           </div>
           <p class="mode-help" id="roro-dropoff-help"${withPickup ? ' hidden' : ''}>${icon(
             'info',
@@ -892,7 +882,6 @@
     const inputEl = document.getElementById('roro-address');
     const panelEl = document.getElementById('roro-distance');
     const stripEl = document.getElementById('roro-strip');
-    const estimateEl = document.getElementById('roro-estimate');
     const pickupBlock = document.getElementById('roro-pickup');
     const dropoffHelp = document.getElementById('roro-dropoff-help');
 
@@ -920,7 +909,6 @@
                 )
               : '';
         }
-        if (estimateEl) estimateEl.innerHTML = roroEstimateHtml(result);
       },
     });
     state.roroWidget = widget;
@@ -937,7 +925,6 @@
       });
       if (pickupBlock) pickupBlock.hidden = !withPickup;
       if (dropoffHelp) dropoffHelp.hidden = withPickup;
-      if (estimateEl) estimateEl.innerHTML = withPickup ? roroEstimateHtml(widget.getState()) : '';
       s.mode = mode;
     };
     $$('input[name="roro-mode"]').forEach((input) => {
@@ -982,7 +969,7 @@
       const targetPort = mode === 'pickup' ? s.port : null;
       const distance = mode === 'pickup' ? s.distance : null;
       if (mode === 'pickup' && (!location || !targetPort)) {
-        toast('Indiquez la ville du véhicule : le port le plus proche et la distance sont calculés automatiquement.', 'error');
+        toast('Indiquez la ville du véhicule.', 'error');
         if (inputEl) inputEl.focus();
         return;
       }

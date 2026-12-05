@@ -104,9 +104,8 @@ async function main() {
   if (!/Anvers/.test(vdoc.getElementById('roro-strip').textContent)) throw new Error('Le port le plus proche de Liège n’est pas retenu');
   console.log('✓ Aucun choix de port proposé : le port le plus proche est retenu seul');
 
-  const estimate = vdoc.getElementById('roro-estimate').textContent.replace(/\s+/g, ' ');
-  if (estimate.trim()) throw new Error(`Le détail de l’estimation est encore affiché : ${estimate}`);
-  console.log('✓ Plus aucun détail d’estimation affiché : tout passe par le montant seul');
+  if (vdoc.getElementById('roro-estimate')) throw new Error('Le conteneur de détail de l’estimation est encore présent');
+  console.log('✓ Plus aucun détail d’estimation affiché : le bloc a été supprimé de la page');
 
   // Le client qui amène son véhicule au terminal ne doit plus rien saisir du tout.
   const pickupBlock = vdoc.getElementById('roro-pickup');
@@ -115,16 +114,14 @@ async function main() {
   dropoff.dispatchEvent(new vwindow.Event('change', { bubbles: true }));
   await wait(400);
   if (!pickupBlock.hidden) throw new Error('Le bloc localisation devrait être masqué en dépôt direct');
-  if (vdoc.getElementById('roro-estimate').textContent.trim()) throw new Error('Une estimation est encore affichée en dépôt direct');
+  if (vdoc.querySelector('.estimate-idle, .estimate-card, .estimate-wrap')) throw new Error('Une estimation est encore affichée en dépôt direct');
   if (vdoc.getElementById('roro-dropoff-help').hidden) throw new Error('Le message d’aide du dépôt direct est absent');
   const pickup = vdoc.querySelector('input[name="roro-mode"][value="pickup"]');
   pickup.checked = true;
   pickup.dispatchEvent(new vwindow.Event('change', { bubbles: true }));
   await wait(400);
   if (pickupBlock.hidden) throw new Error('Le bloc localisation devrait réapparaître pour l’enlèvement');
-  const estimateBack = vdoc.getElementById('roro-estimate').textContent;
-  if (estimateBack.trim()) throw new Error('Le détail de l’estimation est revenu au retour en mode enlèvement');
-  if (/choisi par vous|Choix automatique/i.test(estimateBack)) throw new Error('Le vocabulaire laisse encore croire que le client choisit le port');
+  if (vdoc.querySelector('.estimate-idle, .estimate-card, .estimate-wrap')) throw new Error('Le détail de l’estimation est revenu au retour en mode enlèvement');
   console.log('✓ La localisation et l’estimation n’existent que pour l’enlèvement');
 
   vdoc.getElementById('roro-brand').value = 'Toyota';

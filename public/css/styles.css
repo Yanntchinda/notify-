@@ -1641,40 +1641,11 @@ ul {
   color: var(--navy);
 }
 
-.mode-note {
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: var(--muted);
-}
-
 .mode-choice.is-checked,
 .mode-choice:has(input:checked) {
   border-color: var(--blue);
   background: var(--paper);
   box-shadow: 0 0 0 3px rgba(18, 64, 107, 0.08);
-}
-
-.estimate-wrap {
-  margin-top: 14px;
-}
-
-.estimate-card {
-  padding: 12px 14px;
-  border: 1px dashed var(--paper-2);
-  border-radius: 14px;
-  background: linear-gradient(180deg, var(--paper), var(--paper));
-}
-
-.estimate-idle {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.estimate-idle p {
-  margin: 0;
 }
 
 /* Le bloc localisation disparaît quand le client amène lui-même le véhicule au terminal. */
@@ -1696,8 +1667,7 @@ ul {
 }
 
 .pickup-block .strip-wrap:empty,
-.pickup-block .distance-panel:empty,
-.pickup-block .estimate-wrap:empty {
+.pickup-block .distance-panel:empty {
   display: none;
 }
 
