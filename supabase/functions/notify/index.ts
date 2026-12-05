@@ -91,7 +91,7 @@ serve(async (req) => {
            <strong>Téléphone :</strong> ${esc(contact.phone || '—')}</p>
         <ul style="line-height:1.6">${summary(quote)}</ul>
         <p style="margin-top:24px">
-          <a href="${esc(link)}" style="background:#0e2a47;color:#ffd500;padding:12px 20px;border-radius:6px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none">
+          <a href="${esc(link)}" style="background:#0e2a47;color:#e8d149;padding:12px 20px;border-radius:6px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none">
             Ouvrir la demande
           </a>
         </p>

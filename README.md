@@ -45,13 +45,13 @@ La page de connexion propose aussi des boutons « Admin » et « Client » pour 
 | Bleu nuit `#0E2A47` | `--deep` / `--nav` | chrome sombre (masthead, bandeau CTA, barre admin), texte courant, titres |
 | Bleu éclairci `#1B3A5C` | `--deep-700` | tracés, ronds d'extrémité |
 | Bleu consultable `#113A5F` | `--logo` | liens et icônes textes sur blanc |
-| Jaune belge `#FFD500` | `--gold` | **l’accent unique** : boutons primaires, barre de sélection, onglet actif, liserés, focus |
-| Jaune pâle `#FFF6B3` | `--gold-bg` | fonds de notice, cartes sélectionnées, onglet actif admin |
+| Jaune belge adouci `#E8D149` | `--gold` | **l’accent unique** (moins lumineux que #FFD500) : boutons primaires, barre de sélection, onglet actif, liserés, focus |
+| Jaune pâle `#F7F1CD` | `--gold-bg` | fonds de notice, cartes sélectionnées, onglet actif admin |
 | Hairline `#E4E7EC` | `--paper-2` / `--line` | filets bleutés (1 px) |
 | Gris bleuté `#4B5563` | `--muted` | textes secondaires |
 | Rouge belge `#CE1126` | `--danger` | erreurs uniquement |
 
-Conventions **à-plat intégral — aucune ombre portée nulle part** (cartes, boutons, bandeaux) ; les séparations se font par filets 1 px et ruptures de fond (blanc / bleu nuit / jaune plein). Typographie **ultra-bold uppercase** très trackée (eyebrows, CTA) ; boutons en blocs à 10–14 px de rayon, `2 px` de filet bleu nuit, jaune belge toujours posé sur bleu. Slider **pleine largeur** (`margin: 0`, rayon 0, liseré 6 px jaune en bas), **hauteur réduite** (240 → 360 px). Navigateur actif = bloc jaune plein. `prefers-reduced-motion` respecté. Navy & Or (v15), Ivory & Signal (v17) et Terracotta & Sable (v18) restent dans l'historique Git ; tout le thème est piloté par les variables `:root`.
+Conventions **à-plat intégral — aucune ombre portée nulle part** (cartes, boutons, bandeaux) ; les séparations se font par filets 1 px et ruptures de fond (blanc / bleu nuit / jaune plein). Typographie **ultra-bold uppercase** très trackée (eyebrows, CTA) ; boutons en blocs à 10–14 px de rayon, `2 px` de filet bleu nuit, jaune belge toujours posé sur bleu. Slider **pleine largeur** (`margin: 0`, rayon 0, liseré 6 px jaune en bas), **détaché du contenu** (26–44 px sous le bloc), **hauteur réduite** (240 → 360 px). Navigateur actif = bloc jaune plein. `prefers-reduced-motion` respecté. Navy & Or (v15), Ivory & Signal (v17), Terracotta & Sable (v18) et Bleu & Jaune belge vif (v19–v20) restent dans l'historique Git ; tout le thème est piloté par les variables `:root`.
 
 
 ---
