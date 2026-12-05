@@ -3654,6 +3654,7 @@ html {
   border-bottom: none;
   position: relative;
   color: #ffffff;
+  margin-bottom: 7cm; /* l'espace demandé sous le masthead avant le formulaire */
 }
 .page-hero::before {
   content: none;
