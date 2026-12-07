@@ -14,6 +14,8 @@ window.T = window.T || {};
   const ICONS = {
     home: '<path d="M3 10.7 12 3l9 7.7"/><path d="M5 9.6V21h14V9.6"/><path d="M9.5 21v-6h5v6"/>',
     ship: '<path d="M3 17c1.6 0 1.6 1 3.2 1s1.6-1 3.2-1 1.6 1 3.2 1 1.6-1 3.2-1 1.6 1 3.2 1"/><path d="M4.5 17 6 9.5h12L19.5 17"/><path d="M9 9.5V5h6l1.5 4.5"/><path d="M12 5V3"/>',
+    'file-check': '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 2h6v4H9z"/><path d="m9 13.5 2 2 4-4"/>',
+    chat: '<path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 6 8.4 8.4 0 0 1-3.8-.9L3 21l1.6-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 6-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8Z"/>',
     container: '<rect x="3" y="7" width="18" height="13" rx="1.2"/><path d="M3 11h18M9 7v13M15 7v13"/><path d="M6.5 4v3M17.5 4v3"/>',
     grid: '<rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/>',
     user: '<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-3.6 3.9-5.5 7.5-5.5s6.7 1.9 7.5 5.5"/>',

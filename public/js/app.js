@@ -159,15 +159,21 @@
   function bottomNavHtml(active) {
     const items = [
       { id: 'home', label: 'Accueil', href: '#/home', icon: 'home' },
-      { id: 'roro', label: 'Ro-Ro', href: '#/roro', icon: 'ship' },
-      { id: 'services', label: 'Services', href: '#/services', icon: 'grid' },
+      { id: 'roro', label: 'Ro-Ro', href: '#/roro', icon: 'truck' },
+      { id: 'cotation', label: 'Cotation', href: '#/roro', icon: 'plus', center: true },
+      { id: 'contact', label: 'Contact', href: 'mailto:contact@travex.app', icon: 'chat' },
     ];
     return `<nav class="bottomnav" aria-label="Navigation principale">
       ${items
-        .map(
-          (item) => `<a class="nav-item ${active === item.id ? 'active' : ''}" href="${item.href}" ${active === item.id ? 'aria-current="page"' : ''}>
-            ${icon(item.icon, 22)}<span>${item.label}</span>
-          </a>`
+        .map((item) =>
+          item.center
+            ? `<a class="nav-item nav-item-center" href="${item.href}" aria-label="Demander une cotation">
+                <span class="fab">${icon(item.icon, 26)}</span>
+                <span>${item.label}</span>
+              </a>`
+            : `<a class="nav-item ${active === item.id ? 'active' : ''}" href="${item.href}" ${active === item.id ? 'aria-current="page"' : ''}>
+                ${icon(item.icon, 24)}<span>${item.label}</span>
+              </a>`
         )
         .join('')}
     </nav>`;
@@ -429,12 +435,22 @@
       `
       <h1 class="sr-only">Travex Global Forwarding — transport maritime Ro-Ro</h1>
       ${sliders.length ? sliderHtml(sliders) : heroFallback()}
-      ${servicesTeaser(services)}
-      ${ctaBand()}
+      ${homeStepsHtml()}
+      ${homePortCardHtml()}
+      ${homeServicesHtml(services)}
+      ${homeDeparturesHtml()}
+      ${homeContactFooterHtml()}
       `,
-      { active: 'home' }
+      { active: 'home', topbar: false }
     );
     if (sliders.length) initSlider();
+    /* Échelle cliquée : réponse visuelle brève, rien d’autre (navigation intentionnelle). */
+    $$('.step').forEach((step) => {
+      step.addEventListener('click', () => {
+        step.classList.add('tapped');
+        window.setTimeout(() => step.classList.remove('tapped'), 350);
+      });
+    });
   }
 
   function heroFallback() {
@@ -449,6 +465,7 @@
   }
 
   function sliderHtml(sliders) {
+    const accountHref = state.user ? '#/account' : '#/login';
     return `<section class="hero-slider" id="hero-slider" aria-roledescription="carousel" aria-label="Actualités">
       <div class="slides">
         ${sliders
@@ -457,31 +474,244 @@
           <div class="slide ${index === 0 ? 'active' : ''}" data-index="${index}">
             <img src="${esc(slider.src)}" alt="${esc(slider.caption)}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
             <div class="slide-overlay"></div>
-            <div class="slide-content container">
-              <p class="slide-eyebrow">Travex · Ro-Ro &amp; logistique</p>
+            <div class="slide-head">
+              <span class="slide-brand">TRAVEX<small>Global Forwarding</small></span>
+              <a class="gear-btn" href="${accountHref}" aria-label="Mon compte">${icon('settings', 20)}</a>
+            </div>
+            <div class="slide-content">
               <h2 class="slide-title">${esc(slider.caption)}</h2>
               <p class="slide-sub">${esc(slider.sub)}</p>
               <div class="slide-actions">
-                <a class="btn btn-primary" href="#/roro">Demander une cotation</a>
-                <a class="btn btn-glass" href="#/services">Nos services</a>
+                <a class="btn btn-primary btn-block" href="#/roro">Demander une cotation ${icon('arrow-right', 16)}</a>
               </div>
             </div>
           </div>`
           )
           .join('')}
       </div>
-      <button class="slider-arrow prev" type="button" data-slide-prev aria-label="Image précédente">${icon('chevron-left', 24)}</button>
-      <button class="slider-arrow next" type="button" data-slide-next aria-label="Image suivante">${icon('chevron-right', 24)}</button>
-      <div class="slider-dots">
-        ${sliders
-          .map(
-            (_, index) =>
-              `<button class="dot ${index === 0 ? 'active' : ''}" type="button" data-dot="${index}" aria-label="Aller à l’image ${index + 1}"></button>`
-          )
-          .join('')}
+      <div class="slider-controls">
+        <div class="slider-dots">
+          ${sliders
+            .map(
+              (_, index) =>
+                `<button class="dot ${index === 0 ? 'active' : ''}" type="button" data-dot="${index}" aria-label="Aller à l’image ${index + 1}"></button>`
+            )
+            .join('')}
+        </div>
+        <div class="slider-arrows">
+          <button class="slider-arrow prev" type="button" data-slide-prev aria-label="Image précédente">${icon('chevron-left', 18)}</button>
+          <button class="slider-arrow next" type="button" data-slide-next aria-label="Image suivante">${icon('chevron-right', 18)}</button>
+        </div>
       </div>
-      <span class="slide-counter" data-slide-count>1 / ${sliders.length}</span>
     </section>`;
+  }
+
+  /* ------------------------------ Sections accueil ----------------------- */
+
+  function homeStepsHtml() {
+    const steps = [
+      ['1', 'Votre ville'],
+      ['2', 'Enlèvement'],
+      ['3', 'Traversée'],
+      ['4', 'Douane'],
+      ['5', 'Chez vous'],
+    ];
+    return `<section class="section home-section">
+      <div class="container">
+        <h2 class="section-title">Suivez le chemin de votre voiture</h2>
+        <p class="section-subtitle">Touchez une échelle pour voir ce que Travex prend en charge.</p>
+        <div class="steps-scroll">
+          ${steps
+            .map(
+              ([number, title]) => `<button class="step" type="button">
+                <span class="step-number">Escale ${number}</span>
+                <span class="step-title">${title}</span>
+              </button>`
+            )
+            .join('')}
+        </div>
+      </div>
+    </section>`;
+  }
+
+  const PORT_SCENE_SVG = `<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration du port de départ">
+    <defs>
+      <linearGradient id="skyGradient" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#87CEEB"/><stop offset="60%" stop-color="#B0E0E6"/><stop offset="100%" stop-color="#E0F0F5"/>
+      </linearGradient>
+      <linearGradient id="waterGradient" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#4A90C2"/><stop offset="100%" stop-color="#2E6B9E"/>
+      </linearGradient>
+      <linearGradient id="shipGradient" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#E8EEF2"/>
+      </linearGradient>
+    </defs>
+    <rect x="0" y="0" width="400" height="200" fill="url(#skyGradient)"/>
+    <circle cx="320" cy="40" r="20" fill="#FFD700" opacity="0.8"/>
+    <circle cx="320" cy="40" r="28" fill="#FFD700" opacity="0.2"/>
+    <ellipse cx="80" cy="30" rx="30" ry="12" fill="#FFFFFF" opacity="0.8"/>
+    <ellipse cx="100" cy="25" rx="20" ry="10" fill="#FFFFFF" opacity="0.8"/>
+    <ellipse cx="220" cy="45" rx="25" ry="10" fill="#FFFFFF" opacity="0.6"/>
+    <rect x="0" y="130" width="400" height="70" fill="url(#waterGradient)"/>
+    <path d="M0 140 Q 20 135, 40 140 T 80 140 T 120 140 T 160 140 T 200 140 T 240 140 T 280 140 T 320 140 T 360 140 T 400 140 L 400 145 L 0 145 Z" fill="#5BA3D0" opacity="0.5"/>
+    <path d="M0 155 Q 25 150, 50 155 T 100 155 T 150 155 T 200 155 T 250 155 T 300 155 T 350 155 T 400 155 L 400 160 L 0 160 Z" fill="#5BA3D0" opacity="0.3"/>
+    <rect x="0" y="120" width="120" height="15" fill="#8B7355"/>
+    <rect x="0" y="118" width="120" height="3" fill="#A0896B"/>
+    <rect x="10" y="105" width="22" height="13" fill="#F26A21"/>
+    <rect x="10" y="92" width="22" height="13" fill="#0B1F3A"/>
+    <rect x="35" y="105" width="22" height="13" fill="#0B1F3A"/>
+    <rect x="35" y="92" width="22" height="13" fill="#F26A21"/>
+    <rect x="60" y="92" width="22" height="13" fill="#0B1F3A"/>
+    <rect x="60" y="105" width="22" height="13" fill="#F26A21"/>
+    <rect x="95" y="50" width="6" height="70" fill="#F26A21"/>
+    <rect x="95" y="50" width="60" height="6" fill="#F26A21"/>
+    <rect x="150" y="50" width="3" height="30" fill="#F26A21"/>
+    <rect x="140" y="78" width="20" height="3" fill="#F26A21"/>
+    <g transform="translate(180, 90)">
+      <path d="M0 30 L15 45 L130 45 L145 30 Z" fill="#0B1F3A"/>
+      <rect x="15" y="20" width="115" height="10" fill="#F26A21"/>
+      <rect x="105" y="0" width="25" height="20" fill="url(#shipGradient)"/>
+      <rect x="108" y="5" width="4" height="4" fill="#0B1F3A"/>
+      <rect x="115" y="5" width="4" height="4" fill="#0B1F3A"/>
+      <rect x="122" y="5" width="4" height="4" fill="#0B1F3A"/>
+      <rect x="20" y="10" width="18" height="10" fill="#F26A21"/>
+      <rect x="40" y="10" width="18" height="10" fill="#0B1F3A"/>
+      <rect x="60" y="10" width="18" height="10" fill="#F26A21"/>
+      <rect x="80" y="10" width="18" height="10" fill="#0B1F3A"/>
+      <rect x="20" y="0" width="18" height="10" fill="#0B1F3A"/>
+      <rect x="40" y="0" width="18" height="10" fill="#F26A21"/>
+      <rect x="60" y="0" width="18" height="10" fill="#0B1F3A"/>
+    </g>
+    <g transform="translate(200, 60)">
+      <circle cx="0" cy="0" r="18" fill="#F26A21" opacity="0.2"/>
+      <circle cx="0" cy="0" r="12" fill="#F26A21" opacity="0.4"/>
+      <path d="M0 -12 C -8 -12, -12 -6, -12 0 C -12 8, 0 16, 0 16 C 0 16, 12 8, 12 0 C 12 -6, 8 -12, 0 -12 Z" fill="#F26A21"/>
+      <circle cx="0" cy="0" r="4" fill="#FFFFFF"/>
+    </g>
+    <line x1="200" y1="60" x2="140" y2="35" stroke="#F26A21" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.6"/>
+    <line x1="200" y1="60" x2="260" y2="40" stroke="#F26A21" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.6"/>
+    <circle cx="140" cy="35" r="4" fill="#FFFFFF"/>
+    <circle cx="260" cy="40" r="4" fill="#FFFFFF"/>
+  </svg>`;
+
+  function homePortCardHtml() {
+    return `<section class="section home-section pt-0">
+      <div class="container">
+        <div class="auto-port-card">
+          <div>
+            <h2>Le port le plus proche, automatiquement</h2>
+            <p>Vous indiquez la ville du véhicule, Travex calcule la distance et l’enlèvement.</p>
+          </div>
+          <div class="auto-port-image">${PORT_SCENE_SVG}</div>
+          <a class="btn btn-primary btn-block btn-lg" href="#/roro">Demander une cotation</a>
+        </div>
+      </div>
+    </section>`;
+  }
+
+  function homeServiceCardClass(id) {
+    if (id === 'svc_dedouanement') return 'h-service-dark';
+    if (id === 'svc_assurance') return 'h-service-light';
+    return '';
+  }
+
+  function homeServiceIcon(id) {
+    if (id === 'svc_dedouanement') return 'file-check';
+    if (id === 'svc_routier') return 'truck';
+    if (id === 'svc_assurance') return 'shield';
+    if (id === 'svc_groupage') return 'box';
+    return 'box';
+  }
+
+  function homeServicesHtml(services) {
+    return `<section class="section home-section pt-0">
+      <div class="container">
+        <h2 class="section-title" style="margin-bottom: 14px;">Un accompagnement complet</h2>
+        <div class="h-services">
+          <div class="h-service h-service-orange">
+            ${icon('ship', 36)}
+            <h3>Transport maritime Ro-Ro</h3>
+            <p>Voitures, 4x4, utilitaires et engins roulent à bord de navires réguliers et voyagent à l’abri dans les ponts.</p>
+            <a class="h-service-btn" href="#/roro">Réserver une place</a>
+          </div>
+          ${services
+            .map(
+              (service) => `<a class="h-service h-service-link-card ${homeServiceCardClass(service.id)}" href="#/service/${encodeURIComponent(service.id)}">
+                ${icon(homeServiceIcon(service.id), 36)}
+                <h3>${esc(service.name)}</h3>
+                <p>${esc(service.description)}</p>
+                <span class="h-service-link">Demander une cotation ${icon('arrow-right', 14)}</span>
+              </a>`
+            )
+            .join('')}
+        </div>
+        <p class="home-more"><a class="link-arrow" href="#/services">Tous les services ${icon('arrow-right', 16)}</a></p>
+      </div>
+    </section>`;
+  }
+
+  function nextLoadingDepartures() {
+    const deps = (state.content && state.content.departures) || [];
+    const isoToday = new Date().toISOString().slice(0, 10);
+    const upcoming = deps
+      .filter((d) => d.departureDate && d.departureDate >= isoToday && d.status !== 'departed')
+      .sort((a, b) => String(a.departureDate).localeCompare(String(b.departureDate)));
+    const picked = [];
+    const used = new Set();
+    for (const loadingId of ['port_antwerp', 'port_hamburg', 'port_marseille']) {
+      const found = upcoming.find((d) => d.fromPortId === loadingId);
+      if (found) {
+        picked.push(found);
+        used.add(found.id);
+      }
+    }
+    for (const d of upcoming) {
+      if (picked.length >= 3) break;
+      if (!used.has(d.id)) {
+        picked.push(d);
+        used.add(d.id);
+      }
+    }
+    return picked.slice(0, 3);
+  }
+
+  function homeDeparturesHtml() {
+    const picked = nextLoadingDepartures();
+    const items = picked
+      .map((d) => {
+        const from = port(d.fromPortId);
+        const to = port(d.toPortId);
+        const badge =
+          d.status === 'full'
+            ? '<span class="badge-full">Complet</span>'
+            : '<span class="badge-dispo">Disponible</span>';
+        return `<article class="h-departure">
+          <div class="h-departure-header"><strong>${esc(((from && from.city) || '').toUpperCase())}</strong>${badge}</div>
+          <div class="h-departure-details"><span>Destination</span><strong>${esc(to ? to.city : '—')}${to && to.country ? ` (${esc(to.country)})` : ''}</strong></div>
+          <a class="h-departure-btn" href="#/roro">Réserver</a>
+        </article>`;
+      })
+      .join('');
+    return `<section class="section home-section pt-0">
+      <div class="container">
+        <h2 class="section-title">Prochaines traversées</h2>
+        <p class="section-subtitle">Indiquez la ville du véhicule : Travex trouve le port le plus proche et calcule la distance d’enlèvement.</p>
+        ${
+          items
+            ? `<div class="departure-list">${items}</div>`
+            : `<p class="home-empty">Aucune traversée à venir pour le moment. <a class="link-arrow" href="mailto:contact@travex.app">Écrivez-nous ${icon('arrow-right', 14)}</a> — on vous rappelle.</p>`
+        }
+      </div>
+    </section>`;
+  }
+
+  function homeContactFooterHtml() {
+    return `<footer class="contact-footer">
+      <h2>Un projet de transport ?</h2>
+      <p>Notre équipe vous répond sous 24 h ouvrées, du lundi au samedi. Compte non obligatoire.</p>
+      <a class="footer-btn" href="#/roro">Demander une cotation Ro-Ro</a>
+      <a class="footer-email" href="mailto:contact@travex.app">${icon('mail', 14)} contact@travex.app</a>
+    </footer>`;
   }
 
   function initSlider() {
@@ -496,8 +726,6 @@
       index = (next + slides.length) % slides.length;
       slides.forEach((slide, i) => slide.classList.toggle('active', i === index));
       dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
-      const counter = $('[data-slide-count]', root);
-      if (counter) counter.textContent = `${index + 1} / ${slides.length}`;
     };
     const start = () => {
       stop();
@@ -557,47 +785,6 @@
         <div><strong>${esc(end.label)}</strong><small>${esc(end.sub)}</small></div>
       </div>
     </div>`;
-  }
-
-  function servicesTeaser(services) {
-    return `<section class="section services-section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Autres services</p>
-            <h2>Un accompagnement complet</h2>
-          </div>
-          <a href="#/services" class="link-arrow">Tous les services ${icon('arrow-right', 16)}</a>
-        </div>
-        <div class="service-grid">
-          ${services
-            .map(
-              (service) => `<a class="service-card" href="#/service/${encodeURIComponent(service.id)}">
-                <span class="service-icon">${esc(service.icon || '🚚')}</span>
-                <h3>${esc(service.name)}</h3>
-                <p>${esc(service.description)}</p>
-                <span class="link-arrow">Demander une cotation ${icon('arrow-right', 14)}</span>
-              </a>`
-            )
-            .join('')}
-        </div>
-      </div>
-    </section>`;
-  }
-
-  function ctaBand() {
-    return `<section class="cta-band">
-      <div class="container cta-inner">
-        <div>
-          <h2>Un projet de transport ?</h2>
-          <p>Notre équipe vous répond sous 24 h ouvrées, du lundi au samedi.</p>
-        </div>
-        <div class="cta-actions">
-          <a class="btn btn-amber" href="#/roro">Demander une cotation Ro-Ro</a>
-          <a class="btn btn-glass" href="mailto:contact@travex.app">${icon('mail', 18)} contact@travex.app</a>
-        </div>
-      </div>
-    </section>`;
   }
 
   /* -------------------------- Enlèvement du véhicule ----------------------- */
@@ -1267,6 +1454,7 @@
           <p class="eyebrow">Espace client</p>
           <h1>Bonjour, ${esc(user.name.split(' ')[0])}</h1>
           <p class="lead">Retrouvez vos références enregistrées et l’historique de vos demandes.</p>
+          ${user.role === 'admin' ? `<p class="account-admin-link"><a class="btn btn-ghost btn-sm" href="#/admin">${icon('dashboard', 16)}<span>Administration</span></a></p>` : ''}
         </div>
       </section>
       <div class="container">

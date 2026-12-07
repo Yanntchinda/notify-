@@ -276,6 +276,8 @@ async function main() {
   assert(tooFew.status === 400, 'Minimum de 5 images respecté');
   const reorder = await admin.post('/api/admin/sliders/reorder', { ids: slidersAfter.data.sliders.map((s) => s.id).reverse() });
   assert(reorder.status === 200 && reorder.data.sliders[0].id === slidersAfter.data.sliders[4].id, 'Réordonnancement du slider');
+  /* Le test réordonnancé laisse la base locale dans le désordre : on remet l’ordre d’origine. */
+  await admin.post('/api/admin/sliders/reorder', { ids: reorder.data.sliders.map((s) => s.id).reverse() });
 
   /* Services CRUD */
   const newService = await admin.post('/api/admin/services', { name: 'Service Test', icon: '🧪', description: 'Test' });

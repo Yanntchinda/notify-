@@ -276,9 +276,13 @@ async function main() {
   const visitorButton = window.document.getElementById('btn-visitor');
   if (visitorButton) visitorButton.click();
   await new Promise((resolve) => setTimeout(resolve, 1500));
-  /* Aucun contenu de port ni de départ ne doit plus apparaître côté client :
-     le corridor est supprimé, les départs relèvent uniquement de l’administration. */
-  check('aucun départ/port affiché sur l’accueil', !/MV Transit|Choisissez votre corridor/.test(app.innerHTML));
+  /* Design Accueil actuel : la section « Prochaines traversées » affiche les
+     prochains départs (port de départ, destination, Réserver) — décision produit
+     validée. Restent interdits sur l’accueil : le corridor supprimé et les
+     données internes (identité des navires, notes). */
+  check('traversées affichées sur l’accueil (nouveau design)', /Prochaines traversées/.test(app.innerHTML) && /Destination/.test(app.innerHTML));
+  check('aucun nom de navire sur l’accueil', !/MV Transit/.test(app.innerHTML));
+  check('corridor supprimé toujours absent de l’accueil', !/Choisissez votre corridor/.test(app.innerHTML));
   check('services Supabase affichés', /Dédouanement/.test(app.innerHTML));
 
   const api = window.T.api;
