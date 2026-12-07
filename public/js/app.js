@@ -160,7 +160,7 @@
     const items = [
       { id: 'home', label: 'Accueil', href: '#/home', icon: 'home' },
       { id: 'roro', label: 'Ro-Ro', href: '#/roro', icon: 'truck' },
-      { id: 'contact', label: 'Contact', href: 'mailto:contact@travex.app', icon: 'chat' },
+      { id: 'contact', label: 'Contact', href: '#/contact', icon: 'chat' },
     ];
     return `<nav class="bottomnav" aria-label="Navigation principale">
       ${items
@@ -1377,6 +1377,181 @@
         setLoading(button, false);
       }
     });
+  }
+
+  /* -------------------------------- Contact ------------------------------- */
+
+  const CONTACT_SUBJECTS = ['Cotation Ro-Ro', 'Suivi de véhicule', 'Assurance cargo', 'Autre demande'];
+
+  function renderContact() {
+    const contact = state.user ? { name: state.user.name, email: state.user.email, phone: state.user.phone } : loadContact();
+    const prefillReply = contact.email || contact.phone || '';
+    shell(
+      `
+      <section class="contact-intro">
+        <div class="container">
+          <h1>Parlons de votre projet</h1>
+          <p>Notre équipe vous répond sous 24 h ouvrées, du lundi au samedi.</p>
+        </div>
+      </section>
+
+      <div class="container quick-contact">
+        <a class="quick-card" href="https://wa.me/32400000000" target="_blank" rel="noopener">
+          <span class="quick-icon quick-icon-wa">${icon('whatsapp', 24)}</span>
+          <span class="quick-title">WhatsApp</span>
+          <span class="quick-sub">Réponse rapide</span>
+        </a>
+        <a class="quick-card" href="mailto:contact@travex.app">
+          <span class="quick-icon quick-icon-mail">${icon('mail', 24)}</span>
+          <span class="quick-title">E-mail</span>
+          <span class="quick-sub">contact@travex.app</span>
+        </a>
+      </div>
+
+      <section class="container contact-section">
+        <form class="card form-card contact-card" id="contact-form" novalidate>
+          <h2 class="contact-card-title">Envoyez-nous un message</h2>
+
+          <fieldset class="form-group contact-subjects-fieldset">
+            <legend class="contact-label" id="contact-subject-label">Sujet de votre demande <span class="required">*</span></legend>
+            <div class="subject-options" id="contact-subjects" role="radiogroup" aria-labelledby="contact-subject-label">
+              ${CONTACT_SUBJECTS.map(
+                (subject, index) => `<button type="button" class="subject-chip${index === 0 ? ' is-selected' : ''}" data-subject="${esc(subject)}" role="radio" aria-checked="${index === 0 ? 'true' : 'false'}">${esc(subject)}</button>`
+              ).join('')}
+            </div>
+          </fieldset>
+
+          <div class="form-group">
+            <label class="contact-label" for="contact-name">Nom complet <span class="required">*</span></label>
+            <input class="contact-input" id="contact-name" type="text" value="${esc(contact.name || '')}" placeholder="Votre nom" autocomplete="name" />
+          </div>
+          <div class="form-group">
+            <label class="contact-label" for="contact-reply">E-mail ou téléphone <span class="required">*</span></label>
+            <input class="contact-input" id="contact-reply" type="text" value="${esc(prefillReply)}" placeholder="vous@exemple.com ou +32…" autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label class="contact-label" for="contact-message">Votre message <span class="required">*</span></label>
+            <textarea class="contact-input contact-textarea" id="contact-message" placeholder="Décrivez votre projet, votre véhicule, vos dates…"></textarea>
+          </div>
+
+          <button class="btn btn-primary btn-block btn-lg contact-submit" id="contact-submit" type="submit" disabled>Envoyer mon message ${icon('send', 18)}</button>
+          <p class="form-hint contact-note">${icon('lock', 14)} Aucun compte requis. Nous vous répondons sous 24 h ouvrées.</p>
+        </form>
+      </section>
+
+      <section class="container contact-info">
+        <div class="card info-card">
+          <div class="info-row">
+            <span class="info-icon">${icon('pin', 20)}</span>
+            <span class="info-text"><span class="info-label">Siège social</span><span class="info-value">Anvers, Belgique</span></span>
+          </div>
+          <div class="info-row">
+            <span class="info-icon">${icon('phone', 20)}</span>
+            <span class="info-text"><span class="info-label">Téléphone / WhatsApp</span><a class="info-value" href="tel:+32400000000">+32 4 00 00 00 00</a></span>
+          </div>
+        </div>
+        <div class="hours-card">
+          <h3>${icon('clock', 18)} Horaires de réponse</h3>
+          <div class="hours-row"><span class="day">Lundi – Vendredi</span><span class="time">08:00 – 18:00</span></div>
+          <div class="hours-row"><span class="day">Samedi</span><span class="time">09:00 – 13:00</span></div>
+          <div class="hours-row"><span class="day">Dimanche</span><span class="time">Fermé</span></div>
+          <span class="response-badge">${icon('check', 12)} Réponse sous 24 h ouvrées</span>
+        </div>
+      </section>
+
+      <a class="chat-float" href="https://wa.me/32400000000" target="_blank" rel="noopener" aria-label="Discuter sur WhatsApp">${icon('whatsapp', 26)}</a>
+
+      <div class="contact-success" id="contact-success" role="alertdialog" aria-modal="true" aria-labelledby="contact-success-title">
+        <div class="contact-success-icon">${icon('check', 40)}</div>
+        <h2 id="contact-success-title">Message envoyé !</h2>
+        <p>Merci pour votre message. Notre équipe vous répondra sous 24 h ouvrées par e-mail ou WhatsApp.</p>
+        <button type="button" class="contact-success-close" id="contact-success-close">Fermer</button>
+      </div>
+      `,
+      { active: 'contact' }
+    );
+    bindContact();
+  }
+
+  function bindContact() {
+    const form = document.getElementById('contact-form');
+    if (!form) return;
+    const nameInput = document.getElementById('contact-name');
+    const replyInput = document.getElementById('contact-reply');
+    const messageInput = document.getElementById('contact-message');
+    const submit = document.getElementById('contact-submit');
+    const subjectsWrap = document.getElementById('contact-subjects');
+    const overlay = document.getElementById('contact-success');
+    const closeButton = document.getElementById('contact-success-close');
+
+    const validate = () => {
+      const ok = !!(nameInput.value.trim() && replyInput.value.trim() && messageInput.value.trim());
+      submit.disabled = !ok;
+    };
+    [nameInput, replyInput, messageInput].forEach((el) => el.addEventListener('input', validate));
+
+    const subjectButtons = Array.from(subjectsWrap.querySelectorAll('.subject-chip'));
+    const currentSubject = () => {
+      const selected = subjectsWrap.querySelector('.subject-chip.is-selected');
+      return selected ? selected.dataset.subject : 'Autre demande';
+    };
+    subjectButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        subjectButtons.forEach((item) => {
+          const active = item === button;
+          item.classList.toggle('is-selected', active);
+          item.setAttribute('aria-checked', active ? 'true' : 'false');
+        });
+      });
+    });
+
+    const hideOverlay = () => {
+      overlay.classList.remove('is-visible');
+      overlay.setAttribute('aria-hidden', 'true');
+    };
+    if (closeButton) {
+      closeButton.addEventListener('click', () => {
+        hideOverlay();
+        form.reset();
+        /* form.reset() ramène le 1er sujet sélectionné au rendu initial */
+        subjectButtons.forEach((item, index) => {
+          item.classList.toggle('is-selected', index === 0);
+          item.setAttribute('aria-checked', index === 0 ? 'true' : 'false');
+        });
+        validate();
+        nameInput.focus();
+      });
+    }
+    const onContactKeydown = (event) => {
+      if (!overlay.isConnected) {
+        document.removeEventListener('keydown', onContactKeydown);
+        return;
+      }
+      if (event.key === 'Escape' && overlay.classList.contains('is-visible')) hideOverlay();
+    };
+    document.addEventListener('keydown', onContactKeydown);
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = submit;
+      setLoading(button, true, 'Envoi…');
+      try {
+        await T.api.post('/api/contact', {
+          name: nameInput.value.trim(),
+          contact: replyInput.value.trim(),
+          subject: currentSubject(),
+          message: messageInput.value.trim(),
+        });
+        overlay.classList.add('is-visible');
+        overlay.setAttribute('aria-hidden', 'false');
+      } catch (err) {
+        toast(err.message, 'error');
+      } finally {
+        setLoading(button, false);
+      }
+    });
+    overlay.setAttribute('aria-hidden', 'true');
+    validate();
   }
 
   /* ------------------------------- Services ------------------------------ */
@@ -3021,6 +3196,7 @@
     if (path === 'home' || path === '') return renderHome();
     if (path === 'roro') return renderRoro(params);
     if (path === 'services') return renderServices();
+    if (path === 'contact') return renderContact();
     if (path.startsWith('service/')) return renderServiceQuote(path.split('/')[1]);
     if (path === 'account') return renderAccount();
     if (path === 'confirmation') return renderConfirmation();

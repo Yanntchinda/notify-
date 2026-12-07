@@ -16,6 +16,7 @@ const COLLECTIONS = [
   'services',
   'quotes',
   'notifications',
+  'contactMessages',
 ];
 
 let cache = null;

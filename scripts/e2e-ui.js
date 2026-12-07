@@ -177,6 +177,42 @@ async function main() {
   console.log('✓ Dépôt direct : cotation sur les seules références —', vdoc.querySelector('.quote-ref strong').textContent.trim());
   vwindow.close();
 
+  /* ---------------------------------- Contact --------------------------------- */
+  const contactDom = await createDom();
+  const cwindow = contactDom.window;
+  const cdoc = cwindow.document;
+  await wait(1800);
+  cdoc.getElementById('btn-visitor').click();
+  await wait(500);
+  cwindow.location.hash = '#/contact';
+  await wait(900);
+  if (!cdoc.getElementById('contact-form')) throw new Error('Page Contact absente');
+  const contactSubmit = cdoc.getElementById('contact-submit');
+  if (!contactSubmit.disabled) throw new Error('Le bouton d’envoi devrait être désactivé à vide');
+  const trackingChip = Array.from(cdoc.querySelectorAll('.subject-chip')).find((chip) => /Suivi de véhicule/.test(chip.textContent));
+  if (!trackingChip) throw new Error('Sujet « Suivi de véhicule » absent');
+  trackingChip.click();
+  await wait(100);
+  if (!trackingChip.classList.contains('is-selected')) throw new Error('Le sujet n’est pas sélectionné');
+  cdoc.getElementById('contact-name').value = 'Test Contact UI';
+  cdoc.getElementById('contact-reply').value = 'contact-ui@example.cm';
+  cdoc.getElementById('contact-message').value = 'Bonjour, je souhaite suivre un véhicule déjà embarqué.';
+  ['contact-name', 'contact-reply', 'contact-message'].forEach((id) =>
+    cdoc.getElementById(id).dispatchEvent(new cwindow.Event('input', { bubbles: true }))
+  );
+  await wait(150);
+  if (contactSubmit.disabled) throw new Error('Le bouton d’envoi devrait être actif une fois le formulaire rempli');
+  cdoc.getElementById('contact-form').dispatchEvent(new cwindow.Event('submit', { bubbles: true, cancelable: true }));
+  await wait(1500);
+  const overlay = cdoc.getElementById('contact-success');
+  if (!overlay.classList.contains('is-visible')) throw new Error('Overlay « Message envoyé ! » absent');
+  console.log('✓ Page Contact : message envoyé, overlay affiché');
+  cdoc.getElementById('contact-success-close').click();
+  await wait(300);
+  if (overlay.classList.contains('is-visible')) throw new Error('Overlay non refermé');
+  if (!contactSubmit.disabled) throw new Error('Formulaire non réinitialisé après fermeture');
+  cwindow.close();
+
   /* ------------------------------- Admin : réponse ------------------------------- */
   const adminDom = await createDom();
   const awindow = adminDom.window;

@@ -431,6 +431,46 @@ function saveRefsFromQuote(user, type, payload) {
   }
 }
 
+/* Contact public (sans compte) : message libre + sujet rapide.
+   Enregistré dans la base, notifié à l'admin (cloche) et par e-mail si SMTP est configuré. */
+const CONTACT_SUBJECTS = ['Cotation Ro-Ro', 'Suivi de véhicule', 'Assurance cargo', 'Autre demande'];
+
+app.post('/api/contact', (req, res) => {
+  const body = req.body || {};
+  const name = str(body.name, 80);
+  const rawContact = str(body.contact, 120);
+  const subject = CONTACT_SUBJECTS.includes(str(body.subject, 80)) ? str(body.subject, 80) : 'Autre demande';
+  const message = str(body.message, 2000);
+  if (!name) return bad(res, 'Le nom est obligatoire');
+  if (!rawContact) return bad(res, 'Indiquez un e-mail ou un téléphone');
+  if (!message || message.length < 3) return bad(res, 'Votre message est un peu court');
+  let email = '';
+  let phone = '';
+  if (rawContact.includes('@')) {
+    email = db.normalizeEmail(rawContact);
+    if (!isEmail(email)) return bad(res, 'Adresse e-mail invalide');
+  } else {
+    phone = db.normalizePhone(rawContact);
+    if (!phone || phone.replace(/\D/g, '').length < 6) return bad(res, 'Numéro de téléphone invalide');
+  }
+  const data = db.load();
+  const entry = {
+    id: db.uid('msg'),
+    name,
+    email,
+    phone,
+    subject,
+    message,
+    createdAt: now(),
+  };
+  data.contactMessages.unshift(entry);
+  if (data.contactMessages.length > 500) data.contactMessages.length = 500;
+  pushNotification(null, 'new_message', `Message de ${name}`, `${subject} — ${message.slice(0, 140)}`, null);
+  db.save();
+  mailer.sendNewContactAlert(entry).catch(() => {});
+  res.status(201).json({ ok: true });
+});
+
 app.post('/api/quotes', (req, res) => {
   const data = db.load();
   const type = str(req.body.type, 20);

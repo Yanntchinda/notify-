@@ -128,4 +128,24 @@ async function sendNewQuoteAlert(quote) {
   );
 }
 
-module.exports = { sendMail, sendQuoteConfirmation, sendQuoteResponse, sendPasswordReset, sendNewQuoteAlert };
+async function sendNewContactAlert(message) {
+  if (!process.env.ADMIN_EMAIL) return false;
+  return sendMail(
+    process.env.ADMIN_EMAIL,
+    `Nouveau message de contact — ${message.subject}`,
+    layout(
+      'Nouveau message de contact',
+      `<p style="margin:0 0 12px;font-size:15px;line-height:1.6"><strong>${escapeHtml(
+        message.name
+      )}</strong> a envoyé un message via la page Contact (${escapeHtml(message.subject)}).</p>
+       <div style="background:#f4f7fb;border-left:4px solid #f5a524;border-radius:8px;padding:14px 16px;margin:18px 0;font-size:14px;line-height:1.6">
+         Téléphone : ${escapeHtml(message.phone || '—')}<br>
+         E-mail : ${escapeHtml(message.email || '—')}<br>
+         Message : ${escapeHtml(message.message)}
+       </div>
+       <p style="margin:0;font-size:13px;color:#5b6b82">Répondez directement au client : ses coordonnées sont ci-dessus.</p>`
+    )
+  );
+}
+
+module.exports = { sendMail, sendQuoteConfirmation, sendQuoteResponse, sendPasswordReset, sendNewQuoteAlert, sendNewContactAlert };
