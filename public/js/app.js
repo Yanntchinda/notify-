@@ -1052,20 +1052,8 @@
             </div>
             <p class="roro-detection" id="roro-detection" aria-live="polite">${icon('info', 14)}<span>Choisissez une catégorie ou renseignez les dimensions (détection automatique).</span></p>
             <div class="field-grid two">
-              <div class="field"><label for="roro-brand">Marque <span class="label-optional">obligatoire</span></label><input id="roro-brand" type="text" value="${esc(vehicle.brand || '')}" placeholder="Toyota" /></div>
               <div class="field"><label for="roro-model">Modèle <span class="label-optional">obligatoire</span></label><input id="roro-model" type="text" value="${esc(vehicle.model || '')}" placeholder="Hilux" /></div>
-            </div>
-            <div class="field-grid two">
-              <div class="field"><label for="roro-type">Type de véhicule</label>
-                <select id="roro-type">
-                  ${['Voiture', '4x4', 'Pick-up', 'Utilitaire', 'Engin', 'Moto', 'Autre'].map((type) => option(type, type, vehicle.type)).join('')}
-                </select>
-              </div>
               <div class="field"><label for="roro-year">Année <span class="label-optional">facultatif</span></label><input id="roro-year" type="number" min="1950" max="2030" value="${esc(vehicle.year || '')}" placeholder="2020" /></div>
-            </div>
-            <div class="field">
-              <label for="roro-vin">Châssis (VIN) <span class="label-optional">recommandé</span></label>
-              <input id="roro-vin" type="text" value="${esc(vehicle.vin || '')}" placeholder="JTEAB3CD300000001" />
             </div>
             <div class="field roro-photo-field">
               <label id="roro-photo-label">Photo du véhicule <span class="label-optional">obligatoire</span></label>
@@ -1356,11 +1344,12 @@
       savedSelect.addEventListener('change', () => {
         const vehicle = (state.user.vehicles || []).find((v) => v.id === savedSelect.value);
         if (!vehicle) return;
-        document.getElementById('roro-brand').value = vehicle.brand || '';
-        document.getElementById('roro-model').value = vehicle.model || '';
-        document.getElementById('roro-vin').value = vehicle.vin || '';
-        document.getElementById('roro-year').value = vehicle.year || '';
-        if (vehicle.type) document.getElementById('roro-type').value = vehicle.type;
+        const set = (id, val) => {
+          const el = document.getElementById(id);
+          if (el) el.value = val || '';
+        };
+        set('roro-model', vehicle.model);
+        set('roro-year', vehicle.year);
       });
     }
 
@@ -1370,10 +1359,7 @@
       const button = form.querySelector('[type="submit"]');
       const mode = currentMode();
       const vehicle = {
-        type: document.getElementById('roro-type').value,
-        brand: document.getElementById('roro-brand').value.trim(),
         model: document.getElementById('roro-model').value.trim(),
-        vin: document.getElementById('roro-vin').value.trim().toUpperCase(),
         year: document.getElementById('roro-year').value,
         dimensions: { ...s.dimensions },
       };
@@ -1388,7 +1374,7 @@
         if (inputEl) inputEl.focus();
         return;
       }
-      if (!vehicle.brand && !vehicle.model && !vehicle.vin) return toast('Renseignez au moins la marque, le modèle ou le châssis.', 'error');
+      if (!vehicle.model) return toast('Indiquez le modèle du véhicule.', 'error');
       if (!s.photoUrl) {
         toast('Ajoutez une photo du véhicule.', 'error');
         if (photoEmpty) photoEmpty.focus();
@@ -2332,7 +2318,7 @@
           distanceKm != null ? `${fmtNumber(distanceKm, 1)} km <small>(${pk.distanceMode === 'road' ? 'itinéraire routier' : 'à vol d’oiseau'})</small>` : '—'
         }</dd></div>
         <div><dt>Véhicule</dt><dd>${esc([v.brand, v.model].filter(Boolean).join(' ') || '—')}${v.year ? ` · ${esc(v.year)}` : ''}</dd></div>
-        <div><dt>Type · châssis</dt><dd>${esc(v.type || '—')} · ${esc(v.vin || '—')}</dd></div>
+        ${(v.type || v.vin) ? `<div><dt>Type · châssis</dt><dd>${esc(v.type || '—')} · ${esc(v.vin || '—')}</dd></div>` : ''}
         ${(() => {
           const adminCat = p.category && RORO_CATEGORIES[p.category] ? RORO_CATEGORIES[p.category].label : p.category || null;
           const dims = (v && v.dimensions) || {};

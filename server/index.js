@@ -462,7 +462,7 @@ app.post('/api/quotes', (req, res) => {
       !payload.vehicle ||
       (!str(payload.vehicle.brand, 60) && !str(payload.vehicle.model, 60) && !str(payload.vehicle.vin, 40))
     ) {
-      return bad(res, 'Renseignez au moins la marque, le modèle ou le châssis du véhicule');
+      return bad(res, 'Indiquez le modèle du véhicule');
     }
     /* La photo jointe doit pointer vers notre dépôt public de photos véhicule —
        toute autre URL est écartée pour éviter les contenus externes arbitraires. */

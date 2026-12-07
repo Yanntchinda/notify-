@@ -137,10 +137,7 @@ async function main() {
   if (vdoc.querySelector('.estimate-idle, .estimate-card, .estimate-wrap')) throw new Error('Le détail de l’estimation est revenu au retour en mode enlèvement');
   console.log('✓ La localisation et l’estimation n’existent que pour l’enlèvement');
 
-  vdoc.getElementById('roro-brand').value = 'Toyota';
   vdoc.getElementById('roro-model').value = 'Land Cruiser';
-  vdoc.getElementById('roro-vin').value = 'UITEST0000000001';
-  vdoc.getElementById('roro-type').value = '4x4';
   vdoc.getElementById('roro-year').value = '2020';
   vdoc.getElementById('roro-name').value = 'Utilisateur UI';
   vdoc.getElementById('roro-phone').value = '+237699000111';
@@ -165,9 +162,7 @@ async function main() {
   vdoc.querySelector('input[name="roro-mode"][value="dropoff"]').dispatchEvent(new vwindow.Event('change', { bubbles: true }));
   await wait(400);
   if (!vdoc.getElementById('roro-pickup').hidden) throw new Error('Le formulaire de dépôt direct est incomplet');
-  vdoc.getElementById('roro-brand').value = 'Mercedes';
   vdoc.getElementById('roro-model').value = 'Sprinter';
-  vdoc.getElementById('roro-type').value = 'Utilitaire';
   vdoc.getElementById('roro-name').value = 'Dépôt Direct UI';
   vdoc.getElementById('roro-phone').value = '+32460000099';
   await attachPhoto(vwindow, vdoc, wait);

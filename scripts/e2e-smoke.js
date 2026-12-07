@@ -60,10 +60,7 @@ async function main() {
   if (!vdoc.getElementById('roro-form')) throw new Error('Formulaire Ro-Ro absent');
 
   // Aucun bouton GPS ni carte : la ville du véhicule et la destination sont saisies au clavier.
-  vdoc.getElementById('roro-brand').value = 'Toyota';
   vdoc.getElementById('roro-model').value = 'Hilux';
-  vdoc.getElementById('roro-vin').value = 'MR0AB3CD200000099';
-  vdoc.getElementById('roro-type').value = 'Pick-up';
   vdoc.getElementById('roro-year').value = '2022';
   vdoc.getElementById('roro-name').value = 'Test Visiteur';
   vdoc.getElementById('roro-phone').value = '+237600112233';

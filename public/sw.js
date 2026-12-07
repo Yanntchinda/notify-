@@ -1,7 +1,7 @@
 'use strict';
 
 /* Service worker minimal : coquille hors ligne, API toujours en réseau. */
-const CACHE = 'travex-shell-v29';
+const CACHE = 'travex-shell-v30';
 const SHELL = [
   '/',
   '/index.html',
