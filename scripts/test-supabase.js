@@ -277,10 +277,10 @@ async function main() {
   if (visitorButton) visitorButton.click();
   await new Promise((resolve) => setTimeout(resolve, 1500));
   /* Design Accueil actuel : la section « Prochaines traversées » affiche les
-     prochains départs (port de départ, destination, Réserver) — décision produit
+     prochains départs (port de départ, date, Réserver) — décision produit
      validée. Restent interdits sur l’accueil : le corridor supprimé et les
      données internes (identité des navires, notes). */
-  check('traversées affichées sur l’accueil (nouveau design)', /Prochaines traversées/.test(app.innerHTML) && /Destination/.test(app.innerHTML));
+  check('traversées affichées sur l’accueil (nouveau design)', /Prochaines traversées/.test(app.innerHTML) && /Date de départ/.test(app.innerHTML));
   check('aucun nom de navire sur l’accueil', !/MV Transit/.test(app.innerHTML));
   check('corridor supprimé toujours absent de l’accueil', !/Choisissez votre corridor/.test(app.innerHTML));
   check('services Supabase affichés', /Dédouanement/.test(app.innerHTML));

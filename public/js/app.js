@@ -680,14 +680,13 @@
     const items = picked
       .map((d) => {
         const from = port(d.fromPortId);
-        const to = port(d.toPortId);
         const badge =
           d.status === 'full'
             ? '<span class="badge-full">Complet</span>'
             : '<span class="badge-dispo">Disponible</span>';
         return `<article class="h-departure">
           <div class="h-departure-header"><strong>${esc(((from && from.city) || '').toUpperCase())}</strong>${badge}</div>
-          <div class="h-departure-details"><span>Destination</span><strong>${esc(to ? to.city : '—')}${to && to.country ? ` (${esc(to.country)})` : ''}</strong></div>
+          <div class="h-departure-details"><span>Date de départ</span><strong>${esc(new Date(`${d.departureDate}T12:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }))}</strong></div>
           <a class="h-departure-btn" href="#/roro">Réserver</a>
         </article>`;
       })
