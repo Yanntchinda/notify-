@@ -464,6 +464,24 @@ app.post('/api/quotes', (req, res) => {
     ) {
       return bad(res, 'Renseignez au moins la marque, le modèle ou le châssis du véhicule');
     }
+    /* La photo jointe doit pointer vers notre dépôt public de photos véhicule —
+       toute autre URL est écartée pour éviter les contenus externes arbitraires. */
+    if (payload.photo != null && !/^\/uploads\/vehicle-\d+-[a-f0-9]{10}\.(jpe?g|png|webp|heic)$/.test(String(payload.photo))) {
+      delete payload.photo;
+    }
+    if (payload.vehicle && typeof payload.vehicle === 'object') {
+      const dims = payload.vehicle.dimensions;
+      if (dims && typeof dims === 'object') {
+        for (const key of ['length', 'width', 'height']) {
+          const raw = dims[key];
+          const value = raw === null || raw === undefined || raw === '' ? NaN : Number(raw);
+          dims[key] = Number.isFinite(value) && value >= 0 && value <= 30 ? Math.round(value * 10) / 10 : null;
+        }
+      }
+      const price = Number(payload.basePrice);
+      payload.basePrice = Number.isFinite(price) && price >= 0 && price <= 100000 ? Math.round(price) : null;
+      if (!['car', 'van', 'bigvan'].includes(payload.category)) payload.category = null;
+    }
   }
   if (type === 'container') {
     const container = data.containers.find((c) => c.id === payload.containerId);
@@ -979,6 +997,27 @@ app.post('/api/admin/notifications/read-all', requireAdmin, (req, res) => {
 });
 
 /* Uploads (admin) */
+/* Upload public d'une photo véhicule (sans compte) : rejointe à la demande.
+   Taille bornée (5 Mo d'octets binaires), type vérifié par octets magiques —
+   JPEG, PNG ou HEIC/HEIF (boîte « ftyp »). */
+app.post('/api/public/vehicle-photo', (req, res) => {
+  const dataUrl = String(req.body && req.body.dataUrl ? req.body.dataUrl : '');
+  const match = /^data:image\/(png|jpeg|jpg|heic|heif|webp);base64,([A-Za-z0-9+/=\s]+)$/.exec(dataUrl);
+  if (!match) return bad(res, 'Image invalide (JPG, PNG ou HEIC)');
+  const buffer = Buffer.from(match[2].replace(/\s/g, ''), 'base64');
+  if (buffer.length > 5 * 1024 * 1024) return bad(res, 'Photo trop lourde (5 Mo maximum)');
+  const isJpeg = buffer.length > 2 && buffer[0] === 0xff && buffer[1] === 0xd8;
+  const isPng = buffer.length > 8 && buffer[0] === 0x89 && buffer[1] === 0x50 && buffer[2] === 0x4e && buffer[3] === 0x47;
+  const isWebp = buffer.length > 12 && buffer.slice(0, 4).toString('ascii') === 'RIFF' && buffer.slice(8, 12).toString('ascii') === 'WEBP';
+  const isFtyp = buffer.length > 12 && buffer.slice(4, 8).toString('ascii') === 'ftyp';
+  if (!isJpeg && !isPng && !isWebp && !isFtyp) return bad(res, 'Format non accepté');
+  const ext = isPng ? 'png' : isWebp ? 'webp' : isFtyp ? 'heic' : 'jpg';
+  fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+  const filename = `vehicle-${Date.now()}-${crypto.randomBytes(5).toString('hex')}.${ext}`;
+  fs.writeFileSync(path.join(UPLOAD_DIR, filename), buffer);
+  res.status(201).json({ ok: true, url: `/uploads/${filename}` });
+});
+
 app.post('/api/admin/upload', requireAdmin, (req, res) => {
   const dataUrl = String(req.body.dataUrl || '');
   const match = /^data:(image\/(png|jpeg|jpg|webp));base64,([A-Za-z0-9+/=]+)$/.exec(dataUrl);

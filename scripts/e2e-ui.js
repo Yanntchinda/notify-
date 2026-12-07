@@ -67,6 +67,19 @@ async function createDom() {
   return dom;
 }
 
+
+/* Photo obligatoire : on injecte un PNG minimal (signature PNG) dans le fichier du formulaire. */
+async function attachPhoto(vwindow, vdoc, wait) {
+  const bytes = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0x0d, 0x49, 0x48, 0x44, 0x52]);
+  const file = new vwindow.File([bytes], 'vehicule.png', { type: 'image/png' });
+  const input = vdoc.getElementById('roro-photo-input');
+  Object.defineProperty(input, 'files', { value: [file], configurable: true });
+  input.dispatchEvent(new vwindow.Event('change', { bubbles: true }));
+  await wait(1600);
+  const preview = vdoc.getElementById('roro-photo-preview');
+  if (!preview || preview.hidden) throw new Error('La photo du véhicule n’a pas été prise en compte');
+}
+
 async function main() {
   /* ----------------------- Visiteur : Ro-Ro, port le plus proche ----------------------- */
   const visitorDom = await createDom();
@@ -132,6 +145,7 @@ async function main() {
   vdoc.getElementById('roro-name').value = 'Utilisateur UI';
   vdoc.getElementById('roro-phone').value = '+237699000111';
   vdoc.getElementById('roro-email').value = 'ui.test@example.cm';
+  await attachPhoto(vwindow, vdoc, wait);
   vdoc.getElementById('roro-form').dispatchEvent(new vwindow.Event('submit', { bubbles: true, cancelable: true }));
   await wait(2500);
   if (!vdoc.querySelector('.confirm-card')) throw new Error('Confirmation Ro-Ro absente');
@@ -156,6 +170,7 @@ async function main() {
   vdoc.getElementById('roro-type').value = 'Utilitaire';
   vdoc.getElementById('roro-name').value = 'Dépôt Direct UI';
   vdoc.getElementById('roro-phone').value = '+32460000099';
+  await attachPhoto(vwindow, vdoc, wait);
   vdoc.getElementById('roro-form').dispatchEvent(new vwindow.Event('submit', { bubbles: true, cancelable: true }));
   await wait(2200);
   const dropoffConfirm = vdoc.querySelector('.confirm-card');

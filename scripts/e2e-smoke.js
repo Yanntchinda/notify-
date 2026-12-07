@@ -69,6 +69,18 @@ async function main() {
   vdoc.getElementById('roro-phone').value = '+237600112233';
   vdoc.getElementById('roro-email').value = 'visiteur.test@example.cm';
   vdoc.getElementById('roro-address').value = 'Liège, Belgique';
+
+  // Photo obligatoire : on injecte un PNG minimal (signature PNG) via un setter natif.
+  const photoBytes = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0x0d, 0x49, 0x48, 0x44, 0x52]);
+  const photoFile = new vwindow.File([photoBytes], 'vehicule.png', { type: 'image/png' });
+  const photoInput = vdoc.getElementById('roro-photo-input');
+  Object.defineProperty(photoInput, 'files', { value: [photoFile], configurable: true });
+  photoInput.dispatchEvent(new vwindow.Event('change', { bubbles: true }));
+  await wait(1600);
+  const photoPreview = vdoc.getElementById('roro-photo-preview');
+  if (!photoPreview || photoPreview.hidden) throw new Error('La photo du véhicule n’a pas été prise en compte');
+  log('✓ Photo du véhicule envoyée');
+
   vdoc.getElementById('roro-form').dispatchEvent(new vwindow.Event('submit', { bubbles: true, cancelable: true }));
   await wait(2500);
   const confirmation = vdoc.querySelector('.confirm-card');
@@ -76,6 +88,9 @@ async function main() {
   const number = vdoc.querySelector('.quote-ref strong').textContent.trim();
   log('✓ Cotation Ro-Ro visiteur créée :', number);
   if (!/^RR-\d{4}-\d{4}$/.test(number)) throw new Error(`Numéro de demande inattendu : ${number}`);
+  const photoInRecap = confirmation.querySelector('img.quote-photo');
+  if (!photoInRecap) throw new Error('Photo du véhicule absente du récapitulatif');
+  log('✓ Photo reprise dans le récapitulatif');
   const recap = confirmation.textContent.replace(/\s+/g, ' ');
   if (!/Port d'Anvers|Port de Marseille|Port de Hambourg/.test(recap)) throw new Error('Port de départ absent du récapitulatif');
   if (/Votre trajet|Destination du véhicule/.test(recap)) throw new Error('Le trajet est encore demandé au client');

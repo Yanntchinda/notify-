@@ -3154,6 +3154,9 @@ ul {
   .confirm-actions .btn {
     width: 100%;
   }
+  .field-grid.three {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (min-width: 640px) {
@@ -4485,5 +4488,294 @@ html {
 @media (min-width: 720px) {
   .auto-port-image {
     height: 220px;
+  }
+}
+
+/* ============================== Page Ro-Ro ============================== */
+/* Catégories de véhicule en cartes, détection par dimensions, photo obligatoire
+   et devis temps réel — le tarif définitif reste confirmé par Travex. */
+
+.roro-form {
+  display: grid;
+  gap: 16px;
+  padding-bottom: 12px;
+}
+.roro-card .divider:first-child {
+  margin-top: 16px;
+}
+.field-grid.three {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, 1fr);
+}
+.roro-dims {
+  margin: 12px 0 4px;
+}
+
+/* ----- Cartes catégorie ----- */
+.roro-categories {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 10px;
+  margin-top: 2px;
+}
+.roro-category {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 14px 8px 12px;
+  border: 1.5px solid var(--paper-2);
+  border-radius: var(--radius);
+  background: #ffffff;
+  color: var(--deep);
+  cursor: pointer;
+  font-family: var(--font);
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+.roro-category:hover {
+  border-color: var(--deep);
+}
+.roro-category.is-active {
+  border-color: var(--deep);
+  border-width: 2.5px;
+  background: var(--gold-bg);
+  box-shadow: none;
+}
+.roro-category:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+.roro-category-icon svg {
+  width: clamp(44px, 12vw, 62px);
+  height: auto;
+  color: var(--deep);
+}
+.roro-category.is-active .roro-category-icon svg {
+  color: var(--gold-dark);
+}
+.roro-category-name {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--deep);
+}
+.roro-category-price {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--deep);
+}
+.roro-category-price small {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* ----- Détection automatique ----- */
+.roro-detection {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 10px 0 0;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: #eef3f7;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.roro-detection .icon {
+  flex: none;
+  margin-top: 1px;
+}
+.roro-detection.is-success {
+  background: var(--gold-bg);
+  color: var(--gold-dark);
+}
+.roro-detection.is-warn {
+  background: #fdf3e3;
+  color: #8a5a00;
+}
+
+/* ----- Photo obligatoire ----- */
+.roro-photo-field {
+  margin-top: 12px;
+}
+.roro-photo-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 22px 16px;
+  border: 1.5px dashed var(--paper-2);
+  border-radius: var(--radius);
+  background: #f7f9fb;
+  color: var(--deep);
+  cursor: pointer;
+  font-family: var(--font);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.roro-photo-drop:hover,
+.roro-photo-drop:focus-visible {
+  border-color: var(--deep);
+  background: #eef3f7;
+  outline: none;
+}
+.roro-photo-drop .icon {
+  color: var(--gold-dark);
+}
+.roro-photo-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--deep);
+}
+.roro-photo-hint {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.roro-photo-preview {
+  position: relative;
+  margin: 0;
+  border: 1px solid var(--paper-2);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #0b1f3a;
+}
+.roro-photo-preview[hidden] {
+  display: none;
+}
+.roro-photo-preview img {
+  display: block;
+  width: 100%;
+  max-height: 240px;
+  object-fit: cover;
+}
+.roro-photo-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(11, 31, 58, 0.82);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+.roro-photo-actions {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  gap: 8px;
+}
+.roro-photo-actions .btn {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(2px);
+  border-color: transparent;
+  color: var(--deep);
+  padding: 7px 11px;
+  font-size: 12px;
+}
+.roro-photo-actions .btn:hover {
+  background: #ffffff;
+}
+.roro-photo-actions .btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* ----- Estimation temps réel ----- */
+.roro-quote {
+  margin-top: 16px;
+  display: grid;
+  gap: 12px;
+  padding: 16px 16px 14px;
+  border: 1px solid var(--deep);
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, #10294a 0%, var(--deep) 55%, #060f1f 100%);
+  color: #eaf0f7;
+  box-shadow: 0 0 0 1px rgba(242, 106, 33, 0.35), 0 12px 32px rgba(11, 31, 58, 0.28);
+}
+.roro-quote-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9fb4cd;
+}
+.roro-quote-price {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font);
+  font-size: clamp(30px, 8vw, 38px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+.roro-quote-price small {
+  font-size: 13px;
+  font-weight: 700;
+  color: #f2662c;
+  letter-spacing: 0.05em;
+}
+.roro-quote-note {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  color: #9fb4cd;
+}
+.roro-quote-lines {
+  list-style: none;
+  margin: 0;
+  padding: 12px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  display: grid;
+  gap: 7px;
+}
+.roro-quote-lines li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: #b9c8da;
+}
+.roro-quote-lines strong {
+  color: #ffffff;
+  font-weight: 700;
+  text-align: right;
+}
+
+/* Photo dans les récapitulatifs (confirmation, compte, admin) */
+.quote-photo {
+  display: block;
+  max-width: 100%;
+  max-height: 160px;
+  width: auto;
+  border-radius: 10px;
+  border: 1px solid var(--paper-2);
+  margin-top: 6px;
+  object-fit: cover;
+}
+
+@media (max-width: 420px) {
+  .roro-categories {
+    grid-auto-flow: row;
+    grid-template-columns: 1fr;
+  }
+  .roro-category {
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 10px 14px;
+    gap: 12px;
+  }
+  .roro-category-icon svg {
+    width: 44px;
   }
 }
