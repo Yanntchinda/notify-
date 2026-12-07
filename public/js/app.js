@@ -160,18 +160,13 @@
     const items = [
       { id: 'home', label: 'Accueil', href: '#/home', icon: 'home' },
       { id: 'roro', label: 'Ro-Ro', href: '#/roro', icon: 'truck' },
-      { id: 'cotation', label: 'Cotation', href: '#/roro', icon: 'plus', center: true },
       { id: 'contact', label: 'Contact', href: 'mailto:contact@travex.app', icon: 'chat' },
     ];
     return `<nav class="bottomnav" aria-label="Navigation principale">
       ${items
-        .map((item) =>
-          item.center
-            ? `<a class="nav-item nav-item-center" href="${item.href}" aria-label="Demander une cotation">
-                <span class="fab">${icon(item.icon, 26)}</span>
-                <span>${item.label}</span>
-              </a>`
-            : `<a class="nav-item ${active === item.id ? 'active' : ''}" href="${item.href}" ${active === item.id ? 'aria-current="page"' : ''}>
+        .map(
+          (item) =>
+            `<a class="nav-item ${active === item.id ? 'active' : ''}" href="${item.href}" ${active === item.id ? 'aria-current="page"' : ''}>
                 ${icon(item.icon, 24)}<span>${item.label}</span>
               </a>`
         )
@@ -979,10 +974,9 @@
       .map((key) => {
         const cat = RORO_CATEGORIES[key];
         const active = key === activeKey;
-        return `<button type="button" class="roro-category${active ? ' is-active' : ''}" data-category="${key}" data-price="${cat.price}" role="radio" aria-checked="${active ? 'true' : 'false'}">
+        return `<button type="button" class="roro-category${active ? ' is-active' : ''}" data-category="${key}" role="radio" aria-checked="${active ? 'true' : 'false'}">
           <span class="roro-category-icon">${RORO_CATEGORY_SVG[key]}</span>
           <span class="roro-category-name">${esc(cat.label)}</span>
-          <span class="roro-category-price">${cat.price}&nbsp;€ <small>TTC</small></span>
         </button>`;
       })
       .join('');
@@ -1204,8 +1198,8 @@
       if (!RORO_CATEGORIES[key]) return;
       s.category = key;
       const cat = RORO_CATEGORIES[key];
-      if (origin === 'auto') setDetection('success', `Détecté automatiquement : ${cat.label} · ${cat.price} € TTC. Vous pouvez ajuster.`);
-      else setDetection('info', `Catégorie sélectionnée : ${cat.label} · ${cat.price} € TTC`);
+      if (origin === 'auto') setDetection('success', `Détecté automatiquement : ${cat.label}. Vous pouvez ajuster.`);
+      else setDetection('info', `Catégorie sélectionnée : ${cat.label}`);
       refreshQuoteBox();
     };
 

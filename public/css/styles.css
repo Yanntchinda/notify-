@@ -622,39 +622,6 @@ ul {
   border-radius: 0 0 3px 3px;
 }
 
-.nav-item-center {
-  position: relative;
-}
-
-.nav-item-center .fab {
-  position: absolute;
-  top: -22px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 55px;
-  height: 55px;
-  border-radius: 50%;
-  background: var(--gold);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 5px 15px rgba(242, 106, 33, 0.4);
-  transition: transform 0.2s ease;
-}
-
-.nav-item-center .fab .icon {
-  width: 26px;
-  height: 26px;
-  stroke: #fff;
-}
-
-.nav-item-center .fab:active {
-  transform: translateX(-50%) scale(0.9);
-}
-
-.nav-item-center span {
-  margin-top: 26px;
-}
 
 /* -------------------------------- Login -------------------------------- */
 
@@ -4562,17 +4529,6 @@ html {
   text-transform: uppercase;
   color: var(--deep);
 }
-.roro-category-price {
-  font-size: 14px;
-  font-weight: 800;
-  color: var(--deep);
-}
-.roro-category-price small {
-  font-size: 10px;
-  font-weight: 700;
-  color: var(--muted);
-}
-
 /* ----- Détection automatique ----- */
 .roro-detection {
   display: flex;
