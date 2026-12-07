@@ -5017,26 +5017,7 @@ a.info-value:hover {
   position: relative;
 }
 
-/* --- Chat flottant + overlay succès --- */
-.chat-float {
-  position: fixed;
-  right: max(18px, calc((100vw - 480px) / 2 + 18px));
-  bottom: calc(84px + env(safe-area-inset-bottom));
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: var(--gold);
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 6px 20px rgba(242, 106, 33, 0.45);
-  z-index: 65;
-  transition: transform 0.2s ease;
-}
-.chat-float:active {
-  transform: scale(0.9);
-}
+/* --- Overlay succès --- */
 .success-overlay {
   position: fixed;
   inset: 0;
@@ -5103,12 +5084,6 @@ a.info-value:hover {
     font-size: 22px;
   }
 }
-@media (min-width: 900px) {
-  .chat-float {
-    bottom: 24px;
-  }
-}
-
 /* ----- Acheminement : options de livraison (mockup) ----- */
 .delivery-options {
   display: flex;

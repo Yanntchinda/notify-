@@ -1092,11 +1092,13 @@
             </div>
 
             <div class="roro-quote" id="roro-quote" aria-live="polite">
-              <span class="roro-quote-label">Estimation de votre devis Ro-Ro</span>
+              <span class="roro-quote-label" id="roro-quote-label">Estimation de votre devis Ro-Ro</span>
               <strong class="roro-quote-price" id="roro-quote-price">—&nbsp;€ <small>TTC</small></strong>
               <ul class="roro-quote-lines">
                 <li><span>Catégorie</span><strong id="roro-quote-category">Car</strong></li>
                 <li><span>Destination</span><strong id="roro-quote-destination">—</strong></li>
+                <li><span>Transport Ro-Ro</span><strong id="roro-quote-transport">—</strong></li>
+                <li id="roro-quote-pickup-row" hidden><span>Enlèvement du véhicule</span><strong id="roro-quote-pickup">—</strong></li>
                 <li><span>Dimensions</span><strong id="roro-quote-dimensions">—</strong></li>
                 <li><span>Photo</span><strong id="roro-quote-photo">Non ajoutée</strong></li>
               </ul>
@@ -1162,6 +1164,8 @@
     const categoryWrap = document.getElementById('roro-categories');
 
     const fmtDim = (value) => (value == null || !Number.isFinite(value) ? null : String(Math.round(value * 10) / 10));
+    /* Montant complet : « 752,25 » ou « 660 » selon les centimes, français. */
+    const fmtEuroParts = (n) => Number(n).toLocaleString('fr-FR', { minimumFractionDigits: Number.isInteger(Number(n)) ? 0 : 2, maximumFractionDigits: 2 });
     const validate = () => {
       const dims = s.dimensions;
       const mode = currentMode();
@@ -1179,19 +1183,40 @@
       if (submitBtn) submitBtn.disabled = !ok;
     };
     const refreshQuoteBox = () => {
-      s.price = currentRate();
-      const cat = RORO_CATEGORIES[s.category] || RORO_CATEGORIES.car;
-      if (priceEl) {
-        priceEl.innerHTML = s.price != null ? `${String(s.price).toLocaleString('fr-FR')}&nbsp;€ <small>TTC</small>` : '—&nbsp;€ <small>TTC</small>';
-      }
+      const rate = currentRate();
+      s.price = rate;
+      const mode = currentMode();
+      /* Enlèvement : le prix du trajet jusqu'au port est additionné au transit — un seul prix. */
+      const pickup = mode === 'pickup' ? portageEstimate(s.distance) : null;
       const dest = currentDestination();
+      const quoteLabelEl = document.getElementById('roro-quote-label');
+      let priceHtml = '—&nbsp;€ <small>TTC</small>';
+      let quoteLabel = 'Estimation de votre devis Ro-Ro';
+      if (rate != null && pickup) {
+        priceHtml = `${fmtEuroParts(rate + pickup.amount)}&nbsp;€ <small>TTC</small>`;
+        quoteLabel = 'Estimation ro-ro + enlèvement';
+      } else if (rate != null) {
+        priceHtml = `${fmtEuroParts(rate)}&nbsp;€ <small>TTC</small>`;
+      } else if (pickup) {
+        priceHtml = `${fmtEuroParts(pickup.amount)}&nbsp;€`;
+        quoteLabel = 'Enlèvement estimé — choisissez la destination';
+      }
+      if (priceEl) priceEl.innerHTML = priceHtml;
+      if (quoteLabelEl) quoteLabelEl.textContent = quoteLabel;
+      const cat = RORO_CATEGORIES[s.category] || RORO_CATEGORIES.car;
       if (categoryEl) categoryEl.textContent = cat.label;
       if (destinationEl) destinationEl.textContent = dest ? dest.label : '—';
+      const transportEl = document.getElementById('roro-quote-transport');
+      const pickupRow = document.getElementById('roro-quote-pickup-row');
+      const pickupEl = document.getElementById('roro-quote-pickup');
+      if (transportEl) transportEl.textContent = rate != null ? `${fmtEuroParts(rate)} € TTC` : '—';
+      if (pickupRow) pickupRow.hidden = mode !== 'pickup';
+      if (pickupEl) pickupEl.textContent = pickup ? `${fmtEuroParts(pickup.amount)} €` : 'Après localisation';
       const dims = [fmtDim(s.dimensions.length), fmtDim(s.dimensions.width), fmtDim(s.dimensions.height)];
       if (dimensionsEl) dimensionsEl.textContent = dims.every((value) => value != null) ? `${dims.join(' × ')} m` : '—';
       if (photoEl) photoEl.textContent = s.photoUrl ? 'Ajoutée' : 'Non ajoutée';
       if (portEstimationEl) portEstimationEl.textContent = s.port ? `${s.port.city || s.port.name}${s.port.country ? `, ${s.port.country}` : ''}` : '—';
-      if (portDistanceEl) portDistanceEl.textContent = s.distance && Number.isFinite(s.distance.km) ? `Distance estimée : ${Math.round(s.distance.km)} km` : 'Saisissez la ville du véhicule';
+      if (portDistanceEl) portDistanceEl.textContent = s.distance && Number.isFinite(s.distance.km) ? 'Port le plus proche retenu' : 'Saisissez la ville du véhicule';
       if (categoryWrap) {
         categoryWrap.querySelectorAll('.roro-category').forEach((button) => {
           const active = button.dataset.category === s.category;
@@ -1558,8 +1583,6 @@
         </div>
       </section>
 
-      <a class="chat-float" href="https://wa.me/32400000000" target="_blank" rel="noopener" aria-label="Discuter sur WhatsApp">${icon('whatsapp', 26)}</a>
-
       <div class="success-overlay" id="contact-success" role="alertdialog" aria-modal="true" aria-labelledby="contact-success-title">
         <div class="success-icon">${icon('check', 40)}</div>
         <h2 id="contact-success-title">Message envoyé !</h2>
@@ -1849,7 +1872,11 @@
         lines.push(`<strong>Catégorie :</strong> ${esc(catLabel || '—')}${hasDims ? ` · ${esc(dimText)} m` : ''}`);
       }
       if (p.destinationName) lines.push(`<strong>Destination :</strong> ${esc(p.destinationName)}`);
-      if (p.roroRate != null) lines.push(`<strong>Devis estimé :</strong> ${esc(String(Number(p.roroRate)).toLocaleString('fr-FR'))} € TTC <small>(à confirmer par Travex)</small>`);
+      if (p.roroRate != null) lines.push(`<strong>Devis estimé :</strong> ${esc(Number(p.roroRate).toLocaleString('fr-FR'))} € TTC <small>(à confirmer par Travex)</small>`);
+      if (p.roroRate != null && pk.mode !== 'dropoff' && pk.amount != null) {
+        const total = Math.round((Number(p.roroRate) + Number(pk.amount)) * 100) / 100;
+        lines.push(`<strong>Devis estimé total (ro-ro + enlèvement) :</strong> ${esc(total.toLocaleString('fr-FR', { maximumFractionDigits: 2 }))} € TTC <small>(à confirmer par Travex)</small>`);
+      }
       if (p.photo) {
         lines.push(`<strong>Photo :</strong> <a class="inline-link" href="${esc(p.photo)}" target="_blank" rel="noopener">voir la photo en grand</a><img class="quote-photo" src="${esc(p.photo)}" alt="Photo du véhicule" loading="lazy" />`);
       }
@@ -2539,7 +2566,11 @@
           const rows = [];
           rows.push(`<div><dt>Catégorie</dt><dd>${esc(adminCat || '—')}${hasDims ? ` · ${esc(dimText)} m` : ''}</dd></div>`);
           if (p.destinationName) rows.push(`<div><dt>Destination</dt><dd>${esc(p.destinationName)}</dd></div>`);
-          if (p.roroRate != null) rows.push(`<div><dt>Devis estimé client</dt><dd>${esc(String(Number(p.roroRate)).toLocaleString('fr-FR'))} € TTC</dd></div>`);
+          if (p.roroRate != null) rows.push(`<div><dt>Devis estimé client</dt><dd>${esc(Number(p.roroRate).toLocaleString('fr-FR'))} € TTC</dd></div>`);
+          if (p.roroRate != null && pk.mode !== 'dropoff' && pk.amount != null) {
+            const total = Math.round((Number(p.roroRate) + Number(pk.amount)) * 100) / 100;
+            rows.push(`<div><dt>Devis estimé total (ro-ro + enlèvement)</dt><dd>${esc(total.toLocaleString('fr-FR', { maximumFractionDigits: 2 }))} € TTC</dd></div>`);
+          }
           if (p.photo) rows.push(`<div><dt>Photo</dt><dd><a href="${esc(p.photo)}" target="_blank" rel="noopener"><img class="quote-photo" src="${esc(p.photo)}" alt="Photo du véhicule" loading="lazy" /></a></dd></div>`);
           return rows.join('');
         })()}

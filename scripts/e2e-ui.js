@@ -127,20 +127,24 @@ async function main() {
   console.log('✓ Plus aucun détail d’estimation affiché : le bloc a été supprimé de la page');
 
   const quotePrice = vdoc.getElementById('roro-quote-price');
-  if (!/—/.test(quotePrice.textContent)) throw new Error(`Le devis devrait être à — avant toute destination : ${quotePrice.textContent}`);
+  if (!/92,25/.test(quotePrice.textContent)) throw new Error(`Avant destination, seul l’enlèvement est connu (92,25 €) : ${quotePrice.textContent}`);
   destinationSel.value = 'port_cotonou';
   destinationSel.dispatchEvent(new vwindow.Event('change', { bubbles: true }));
   await wait(150);
-  if (!/660/.test(quotePrice.textContent)) throw new Error(`Le devis Cotonou/Car devrait afficher 660 € TTC : ${quotePrice.textContent}`);
+  if (!/752,25/.test(quotePrice.textContent)) throw new Error(`Enlèvement (92,25 €) + transit Cotonou/Car (660 € TTC) devraient donner 752,25 € TTC : ${quotePrice.textContent}`);
+  const transportLine = vdoc.getElementById('roro-quote-transport');
+  if (!/660/.test(transportLine.textContent)) throw new Error(`La ligne Transport Ro-Ro devrait afficher 660 € : ${transportLine.textContent}`);
+  const pickupLine = vdoc.getElementById('roro-quote-pickup');
+  if (!/92,25/.test(pickupLine.textContent)) throw new Error(`La ligne Enlèvement devrait afficher 92,25 € : ${pickupLine.textContent}`);
   const smallVanBtn = Array.from(vdoc.querySelectorAll('.roro-category')).find((button) => button.dataset.category === 'van');
   smallVanBtn.click();
   await wait(150);
-  if (!/740/.test(quotePrice.textContent)) throw new Error(`Le devis Cotonou/Small Van devrait afficher 740 € TTC : ${quotePrice.textContent}`);
+  if (!/832,25/.test(quotePrice.textContent)) throw new Error(`Cotonou/Small Van + enlèvement devraient afficher 832,25 € TTC : ${quotePrice.textContent}`);
   const carBtn = Array.from(vdoc.querySelectorAll('.roro-category')).find((button) => button.dataset.category === 'car');
   carBtn.click();
   await wait(150);
-  if (!/660/.test(quotePrice.textContent)) throw new Error(`Le retour à Car devrait réafficher 660 € TTC : ${quotePrice.textContent}`);
-  console.log('✓ Devis temps réel : 660 € (Car) et 740 € (Small Van) pour Cotonou, grille Travex');
+  if (!/752,25/.test(quotePrice.textContent)) throw new Error(`Le retour à Car devrait réafficher 752,25 € TTC : ${quotePrice.textContent}`);
+  console.log('✓ Un seul prix : enlèvement (92,25 €) + transit (660 € / 740 € Car–Small Van, Cotonou)');
 
   /* Détection automatique : 4,9 × 1,8 × 1,6 m → Car */
   const setDim = (id, value) => {
@@ -191,6 +195,7 @@ async function main() {
   if (!/Port d'Anvers/.test(confirmText)) throw new Error('Port de départ absent de la confirmation');
   if (!/Destination : Cotonou \(Bénin\)/.test(confirmText)) throw new Error('Destination absente de la confirmation');
   if (!/Devis estimé : 660/.test(confirmText)) throw new Error('Devis estimé absent de la confirmation');
+  if (!/Devis estimé total \(ro-ro \+ enlèvement\) : 752,25/.test(confirmText)) throw new Error(`Total ro-ro + enlèvement absent de la confirmation : ${confirmText}`);
   if (/Votre trajet|Destination du véhicule|Port de Douala/.test(confirmText)) throw new Error('Un sélecteur de trajet est encore demandé au client');
   console.log('✓ Demande Ro-Ro confirmée avec le montant de l’enlèvement seul :', vdoc.querySelector('.quote-ref strong').textContent.trim());
 
@@ -221,6 +226,7 @@ async function main() {
   if (!/Port et départ : à vous confirmer/.test(dropoffText)) throw new Error('Le récapitulatif ne dit pas que le départ reste à confirmer');
   if (!/Destination : Douala \(Cameroun\)/.test(dropoffText)) throw new Error('Destination absente du récapitulatif de dépôt direct');
   if (!/Devis estimé : 670/.test(dropoffText)) throw new Error('Devis estimé Douala/Car absent du récapitulatif de dépôt direct');
+  if (/Devis estimé total/.test(dropoffText)) throw new Error('Le total ro-ro + enlèvement ne devrait pas apparaître en dépôt direct');
   console.log('✓ Dépôt direct : cotation sur les seules références —', vdoc.querySelector('.quote-ref strong').textContent.trim());
   vwindow.close();
 
