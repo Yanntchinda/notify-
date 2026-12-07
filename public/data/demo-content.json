@@ -38,17 +38,6 @@
   ],
   "departures": [
     {
-      "id": "dep_atlantic",
-      "ship": "MV Atlantic Star",
-      "fromPortId": "port_antwerp",
-      "toPortId": "port_douala",
-      "departureDate": "2026-12-05",
-      "depositDeadline": "2026-12-01",
-      "status": "open",
-      "note": "Voitures, 4x4 et engins",
-      "createdAt": "2026-11-01T09:00:00.000Z"
-    },
-    {
       "id": "dep_hansa",
       "ship": "MV Hansa Pioneer",
       "fromPortId": "port_hamburg",
