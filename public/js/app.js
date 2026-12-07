@@ -797,7 +797,7 @@
 
     shell(
       `
-      <section class="page-hero">
+      <section class="page-hero page-hero-roro">
         <div class="container">
           <p class="eyebrow">Travex Global Forwarding</p>
           <h1>Votre véhicule, vos références<br />et c’est tout</h1>
@@ -1030,7 +1030,7 @@
     const services = state.content.services;
     shell(
       `
-      <section class="page-hero">
+      <section class="page-hero page-hero-services">
         <div class="container">
           <p class="eyebrow">Autres services</p>
           <h1>Un accompagnement<br />de bout en bout</h1>

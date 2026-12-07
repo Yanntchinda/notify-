@@ -4023,3 +4023,13 @@ html {
     scroll-behavior: auto;
   }
 }
+
+/* ---------- Photos des mastheads Ro-Ro & Services -------------------------- */
+.page-hero-roro {
+  background: linear-gradient(102deg, rgba(8, 28, 51, 0.96) 0%, rgba(8, 28, 51, 0.82) 42%, rgba(8, 28, 51, 0.36) 100%),
+              url('/img/interfaces/roro.jpg') center 42% / cover no-repeat;
+}
+.page-hero-services {
+  background: linear-gradient(102deg, rgba(8, 28, 51, 0.96) 0%, rgba(8, 28, 51, 0.82) 42%, rgba(8, 28, 51, 0.34) 100%),
+              url('/img/interfaces/services.jpg') center 45% / cover no-repeat;
+}
