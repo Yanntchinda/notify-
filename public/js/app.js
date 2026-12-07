@@ -885,7 +885,7 @@
       vehicle: null,
       mode: params && params.mode === 'dropoff' ? 'dropoff' : 'pickup',
       category: 'car',
-      price: 450,
+      price: null,
       dimensions: { length: null, width: null, height: null },
       photoFile: null,
       photoUrl: null,
@@ -897,10 +897,33 @@
     return s;
   }
 
+  const CONTACT_SUBJECTS = ['Cotation Ro-Ro', 'Suivi de véhicule', 'Assurance cargo', 'Autre demande'];
+
   const RORO_CATEGORIES = {
-    car: { label: 'Voiture', price: 450 },
-    van: { label: 'Van', price: 750 },
-    bigvan: { label: 'Big Van', price: 1400 },
+    car: { label: 'Car', desc: 'Max 23 cbm' },
+    van: { label: 'Small Van', desc: 'Max 20 cbm' },
+    bigvan: { label: 'Big Van', desc: 'Max 30 cbm' },
+  };
+
+  /* Grille tarifaire Ro-Ro par destination (€ TTC) — carte fournie par Travex.
+     L’estimation est indicative ; le tarif définitif est confirmé par Travex. */
+  const RORO_DESTINATIONS = [
+    { id: 'port_cotonou', label: 'Cotonou (Bénin)' },
+    { id: 'port_lome', label: 'Lomé (Togo)' },
+    { id: 'port_conakry', label: 'Conakry (Guinée)' },
+    { id: 'port_dakar', label: 'Dakar (Sénégal)' },
+    { id: 'port_lagos', label: 'Lagos (Nigeria)' },
+    { id: 'port_douala', label: 'Douala (Cameroun)' },
+    { id: 'port_pointe_noire', label: 'Pointe-Noire (Congo)' },
+  ];
+  const RORO_RATES = {
+    port_cotonou: { car: 660, van: 740, bigvan: 1475 },
+    port_lome: { car: 670, van: 775, bigvan: 1435 },
+    port_conakry: { car: 680, van: 840, bigvan: 1560 },
+    port_dakar: { car: 660, van: 780, bigvan: 1260 },
+    port_lagos: { car: 775, van: 890, bigvan: 1540 },
+    port_douala: { car: 670, van: 790, bigvan: 1550 },
+    port_pointe_noire: { car: 685, van: 875, bigvan: 1765 },
   };
 
   const RORO_CATEGORY_SVG = {
@@ -917,6 +940,7 @@
         return `<button type="button" class="roro-category${active ? ' is-active' : ''}" data-category="${key}" role="radio" aria-checked="${active ? 'true' : 'false'}">
           <span class="roro-category-icon">${RORO_CATEGORY_SVG[key]}</span>
           <span class="roro-category-name">${esc(cat.label)}</span>
+          <span class="roro-category-desc">${esc(cat.desc)}</span>
         </button>`;
       })
       .join('');
@@ -926,18 +950,23 @@
     return { length: null, width: null, height: null };
   }
 
-  /* Catégorie déduite d'après L / l / H (en mètres) : au-delà des limites d’une
-     voiture on bascule sur le van, au-delà des limites du van sur le big van. */
+  /* Détection automatique (mockup) : il faut les 3 dimensions.
+     > 7 m / > 2,3 m / > 3 m → Big Van ; L 5–7, l 1,9–2,3, H 2–3 → Small Van ;
+     ≤ 5 / ≤ 2 / ≤ 1,8 → Car ; sinon dimensions ambiguës. */
   function roroDetectCategory(dim) {
     const { length, width, height } = dim;
-    const has = [length, width, height].some((value) => value != null && Number.isFinite(value));
-    if (!has) return null;
-    const L = length || 0;
-    const W = width || 0;
-    const H = height || 0;
-    if (L > 7 || W > 2.4 || H > 3) return 'bigvan';
-    if (L > 5 || W > 2 || H > 1.9) return 'van';
-    return 'car';
+    if (length == null || width == null || height == null) return { status: 'incomplete' };
+    if (length > 7 || width > 2.3 || height > 3) {
+      const reason = length > 7 ? 'L > 7 m' : width > 2.3 ? 'l > 2,3 m' : 'H > 3 m';
+      return { status: 'detected', category: 'bigvan', name: 'Big Van', reason };
+    }
+    if (length >= 5 && length <= 7 && width >= 1.9 && width <= 2.3 && height >= 2 && height <= 3) {
+      return { status: 'detected', category: 'van', name: 'Small Van', reason: 'L 5–7 m, l 1,9–2,3 m, H 2–3 m' };
+    }
+    if (length <= 5 && width <= 2 && height <= 1.8) {
+      return { status: 'detected', category: 'car', name: 'Car', reason: 'L ≤ 5 m, l ≤ 2 m, H ≤ 1,8 m' };
+    }
+    return { status: 'ambiguous' };
   }
 
   function renderRoro(params) {
@@ -945,26 +974,26 @@
     const s = state.roro;
     const vehicle = s.vehicle || {};
     const contact = state.user ? { name: state.user.name, email: state.user.email, phone: state.user.phone } : loadContact();
-    const withPickup = s.mode !== 'dropoff';
+    const withPickupBool = s.mode !== 'dropoff';
 
     shell(
       `
-      <section class="page-hero page-hero-roro">
+      <section class="contact-intro">
         <div class="container">
-          <p class="eyebrow">Travex Global Forwarding</p>
           <h1>Votre véhicule, vos références<br />et c’est tout</h1>
+          <p>Remplissez le formulaire ci-dessous pour obtenir une cotation Ro-Ro personnalisée.</p>
         </div>
       </section>
 
-      <div class="container narrow">
-        <form class="roro-form" id="roro-form" novalidate>
+      <div class="container contact-section form-section">
+        <form id="roro-form" class="roro-form" novalidate>
 
-          <section class="card form-card roro-card" aria-labelledby="roro-step-vehicle">
-            <div class="divider"><span id="roro-step-vehicle">Véhicule</span></div>
+          <section class="card form-card" aria-labelledby="roro-step-vehicle">
+            <h2 class="card-title" id="roro-step-vehicle">Véhicule</h2>
             ${
               state.user && state.user.vehicles && state.user.vehicles.length
-                ? `<div class="field"><label for="roro-saved-vehicle">Référence enregistrée</label>
-                    <select id="roro-saved-vehicle">
+                ? `<div class="form-group"><label class="contact-label" for="roro-saved-vehicle">Référence enregistrée</label>
+                    <select class="contact-input destination-select" id="roro-saved-vehicle">
                       <option value="">— Choisir un véhicule enregistré —</option>
                       ${state.user.vehicles
                         .map((v) => `<option value="${esc(v.id)}">${esc(v.brand)} ${esc(v.model)}${v.vin ? ` · ${esc(v.vin)}` : ''}</option>`)
@@ -973,35 +1002,31 @@
                   </div>`
                 : ''
             }
-            <div class="roro-categories" id="roro-categories" role="radiogroup" aria-label="Catégorie de véhicule">
-              ${roroCategoryButtons(s.category)}
-            </div>
-            <div class="field-grid three roro-dims">
-              <div class="field">
-                <label for="roro-length">Longueur <span class="label-optional">m</span></label>
-                <input id="roro-length" type="number" min="0" max="30" step="0.1" inputmode="decimal" placeholder="4.6" />
-              </div>
-              <div class="field">
-                <label for="roro-width">Largeur <span class="label-optional">m</span></label>
-                <input id="roro-width" type="number" min="0" max="10" step="0.1" inputmode="decimal" placeholder="1.8" />
-              </div>
-              <div class="field">
-                <label for="roro-height">Hauteur <span class="label-optional">m</span></label>
-                <input id="roro-height" type="number" min="0" max="10" step="0.1" inputmode="decimal" placeholder="1.5" />
+
+            <div class="form-group">
+              <span class="contact-label" id="roro-category-label">Catégorie de véhicule <span class="required">*</span></span>
+              <div class="roro-categories" id="roro-categories" role="radiogroup" aria-labelledby="roro-category-label">
+                ${roroCategoryButtons(s.category)}
               </div>
             </div>
-            <p class="roro-detection" id="roro-detection" aria-live="polite">${icon('info', 14)}<span>Choisissez une catégorie ou renseignez les dimensions (détection automatique).</span></p>
-            <div class="field-grid two">
-              <div class="field"><label for="roro-model">Modèle <span class="label-optional">obligatoire</span></label><input id="roro-model" type="text" value="${esc(vehicle.model || '')}" placeholder="Hilux" /></div>
-              <div class="field"><label for="roro-year">Année <span class="label-optional">facultatif</span></label><input id="roro-year" type="number" min="1950" max="2030" value="${esc(vehicle.year || '')}" placeholder="2020" /></div>
+
+            <div class="form-group">
+              <span class="contact-label">Dimensions du véhicule <span class="required">*</span></span>
+              <div class="roro-dims">
+                <input class="contact-input" id="roro-length" type="number" min="0" max="30" step="0.1" inputmode="decimal" placeholder="Long. (m)" aria-label="Longueur en mètres" />
+                <input class="contact-input" id="roro-width" type="number" min="0" max="10" step="0.1" inputmode="decimal" placeholder="Larg. (m)" aria-label="Largeur en mètres" />
+                <input class="contact-input" id="roro-height" type="number" min="0" max="10" step="0.1" inputmode="decimal" placeholder="Haut. (m)" aria-label="Hauteur en mètres" />
+              </div>
+              <p class="roro-detection" id="roro-detection" aria-live="polite">${icon('info', 14)}<span>Remplissez les 3 dimensions pour une détection automatique</span></p>
             </div>
-            <div class="field roro-photo-field">
-              <label id="roro-photo-label">Photo du véhicule <span class="label-optional">obligatoire</span></label>
-              <input id="roro-photo-input" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" hidden aria-labelledby="roro-photo-label" />
+
+            <div class="form-group">
+              <label class="contact-label" for="roro-photo-input">Photo du véhicule <span class="required">*</span></label>
+              <input id="roro-photo-input" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" hidden />
               <button type="button" class="roro-photo-drop" id="roro-photo-empty">
                 ${icon('camera', 26)}
-                <span class="roro-photo-title">Ajouter une photo</span>
-                <span class="roro-photo-hint">JPG, PNG ou HEIC · 5 Mo maximum</span>
+                <span class="roro-photo-title">Importer une photo</span>
+                <span class="roro-photo-hint">JPG, PNG ou HEIC – max 5 Mo</span>
               </button>
               <figure class="roro-photo-preview" id="roro-photo-preview" hidden>
                 <img id="roro-photo-img" alt="Aperçu du véhicule" />
@@ -1012,64 +1037,84 @@
                 </div>
               </figure>
             </div>
+
+            <div class="form-group">
+              <label class="contact-label" for="roro-brand">Marque <span class="required">*</span></label>
+              <input class="contact-input" id="roro-brand" type="text" value="${esc(vehicle.brand || '')}" placeholder="Ex. Toyota" autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <label class="contact-label" for="roro-model">Modèle <span class="required">*</span></label>
+              <input class="contact-input" id="roro-model" type="text" value="${esc(vehicle.model || '')}" placeholder="Ex. Land Cruiser" autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <label class="contact-label" for="roro-year">Année <span class="required">*</span></label>
+              <input class="contact-input" id="roro-year" type="number" min="1950" max="2030" value="${esc(vehicle.year || '')}" placeholder="Ex. 2020" />
+            </div>
           </section>
 
-          <section class="card form-card roro-card" aria-labelledby="roro-step-route">
-            <div class="divider"><span id="roro-step-route">Acheminement jusqu’au port</span></div>
-            <div class="mode-choices" role="radiogroup" aria-label="Acheminement jusqu’au port">
-              <label class="mode-choice">
+          <section class="card form-card" aria-labelledby="roro-step-route">
+            <h2 class="card-title" id="roro-step-route">Acheminement &amp; destination</h2>
+
+            <div class="delivery-options" role="radiogroup" aria-label="Acheminement jusqu’au port">
+              <label class="delivery-option${s.mode === 'pickup' ? ' is-selected' : ''}">
                 <input type="radio" name="roro-mode" value="pickup" ${s.mode === 'pickup' ? 'checked' : ''} />
-                <span class="mode-body">
-                  <span class="mode-title">${icon('truck', 18)} Je souhaite que vous déplaciez mon véhicule jusqu’au port</span>
-                </span>
+                <span class="delivery-radio"></span>
+                <span class="delivery-text">Je souhaite que vous déplaciez mon véhicule jusqu’au port</span>
               </label>
-              <label class="mode-choice">
+              <label class="delivery-option${s.mode === 'dropoff' ? ' is-selected' : ''}">
                 <input type="radio" name="roro-mode" value="dropoff" ${s.mode === 'dropoff' ? 'checked' : ''} />
-                <span class="mode-body">
-                  <span class="mode-title">${icon('navigation', 18)} Je vais déplacer mon véhicule moi-même jusqu’au port</span>
-                </span>
+                <span class="delivery-radio"></span>
+                <span class="delivery-text">Je vais déplacer mon véhicule moi-même jusqu’au port</span>
               </label>
             </div>
-            <div class="pickup-block" id="roro-pickup"${withPickup ? '' : ' hidden'}>
-              <div class="field">
-                <label for="roro-address">Où se trouve le véhicule ?</label>
-                <input id="roro-address" type="text" value="${esc((s.location && s.location.displayName) || '')}" placeholder="Ex. Liège, Belgique" autocomplete="street-address" />
+
+            <div class="pickup-block" id="roro-pickup"${withPickupBool ? '' : ' hidden'}>
+              <div class="form-group" style="margin: 14px 0 0;">
+                <label class="contact-label" for="roro-address">Où se trouve le véhicule ? <span class="required">*</span></label>
+                <input class="contact-input" id="roro-address" type="text" value="${esc((s.location && s.location.displayName) || '')}" placeholder="Ex. Liège, Belgique" autocomplete="street-address" />
               </div>
               <div id="roro-strip" class="strip-wrap"></div>
               <div id="roro-distance" class="distance-panel" aria-live="polite"></div>
             </div>
-            <p class="mode-help" id="roro-dropoff-help"${withPickup ? ' hidden' : ''}>${icon(
-              'info',
-              16
-            )} Vous amenez le véhicule vous-même au terminal : rien à calculer ici. Le port de départ, le navire et la date de dépôt vous seront confirmés.</p>
+            <p class="mode-help" id="roro-dropoff-help"${withPickupBool ? ' hidden' : ''}>${icon('info', 16)} Vous amenez le véhicule vous-même au terminal : rien à calculer ici. Le port de départ, le navire et la date de dépôt vous seront confirmés.</p>
+
+            <div class="form-group" style="margin-top: 14px;">
+              <label class="contact-label" for="roro-destination">Destination du véhicule <span class="required">*</span></label>
+              <select class="contact-input destination-select" id="roro-destination">
+                <option value="">Sélectionnez une destination</option>
+                ${RORO_DESTINATIONS.map((destination) => `<option value="${destination.id}">${esc(destination.label)}</option>`).join('')}
+              </select>
+            </div>
+
+            <div class="port-estimation" id="roro-port-box"${withPickupBool ? '' : ' hidden'}>
+              <div class="port-estimation-label">Port de départ estimé</div>
+              <div class="port-estimation-value"><span id="roro-port-estimation">—</span><small id="roro-port-distance">Saisissez la ville du véhicule</small></div>
+            </div>
 
             <div class="roro-quote" id="roro-quote" aria-live="polite">
-              <div class="roro-quote-main">
-                <span class="roro-quote-label">Estimation Ro-Ro</span>
-                <strong class="roro-quote-price" id="roro-quote-price">450&nbsp;€ <small>TTC</small></strong>
-                <span class="roro-quote-note">à partir de · le tarif définitif est confirmé par Travex</span>
-              </div>
+              <span class="roro-quote-label">Estimation de votre devis Ro-Ro</span>
+              <strong class="roro-quote-price" id="roro-quote-price">—&nbsp;€ <small>TTC</small></strong>
               <ul class="roro-quote-lines">
-                <li><span>Catégorie</span><strong id="roro-quote-category">Voiture</strong></li>
+                <li><span>Catégorie</span><strong id="roro-quote-category">Car</strong></li>
+                <li><span>Destination</span><strong id="roro-quote-destination">—</strong></li>
                 <li><span>Dimensions</span><strong id="roro-quote-dimensions">—</strong></li>
-                <li><span>Photo</span><strong id="roro-quote-photo">non ajoutée</strong></li>
-                <li><span>Port de départ</span><strong id="roro-quote-port">—</strong></li>
+                <li><span>Photo</span><strong id="roro-quote-photo">Non ajoutée</strong></li>
               </ul>
             </div>
           </section>
 
-          <section class="card form-card roro-card" aria-labelledby="roro-step-contact">
-            <div class="divider"><span id="roro-step-contact">Vos coordonnées</span></div>
-            <div class="field-grid two">
-              <div class="field"><label for="roro-name">Nom complet</label><input id="roro-name" type="text" value="${esc(contact.name || '')}" placeholder="Votre nom" /></div>
-              <div class="field"><label for="roro-phone">Téléphone / WhatsApp <span class="label-optional">ou e-mail</span></label><input id="roro-phone" type="tel" value="${esc(contact.phone || '')}" placeholder="+32 4 00 00 00 00" /></div>
-            </div>
-            <div class="field"><label for="roro-email">E-mail <span class="label-optional">ou téléphone</span></label><input id="roro-email" type="email" value="${esc(contact.email || '')}" placeholder="vous@exemple.com" /></div>
-            <button class="btn btn-primary btn-block btn-lg" type="submit">${icon('check', 20)} Envoyer ma demande</button>
-            <p class="form-hint">${icon('lock', 14)} Aucun compte requis. Un numéro de demande vous est confirmé à l’écran, et Travex vous répond par e-mail ou WhatsApp.</p>
+          <section class="card form-card" aria-labelledby="roro-step-contact">
+            <h2 class="card-title" id="roro-step-contact">Vos coordonnées</h2>
+            <div class="form-group"><label class="contact-label" for="roro-name">Nom complet <span class="required">*</span></label><input class="contact-input" id="roro-name" type="text" value="${esc(contact.name || '')}" placeholder="Votre nom" autocomplete="name" /></div>
+            <div class="form-group"><label class="contact-label" for="roro-phone">Téléphone / WhatsApp <span class="required">*</span></label><input class="contact-input" id="roro-phone" type="tel" value="${esc(contact.phone || '')}" placeholder="+32 4 00 00 00 00" autocomplete="tel" /></div>
+            <div class="form-group"><label class="contact-label" for="roro-email">E-mail ou téléphone <span class="required">*</span></label><input class="contact-input" id="roro-email" type="email" value="${esc(contact.email || '')}" placeholder="vous@exemple.com" autocomplete="email" /></div>
           </section>
+
+          <button class="btn btn-primary btn-block btn-lg" id="roro-submit" type="submit" disabled>Envoyer ma demande ${icon('send', 18)}</button>
+          <p class="form-hint contact-note">${icon('lock', 14)} Aucun compte requis. Un numéro de demande vous est confirmé à l’écran, et Travex vous répond par e-mail ou WhatsApp.</p>
         </form>
       </div>
+
       `,
       { active: 'roro' }
     );
@@ -1083,31 +1128,70 @@
     const stripEl = document.getElementById('roro-strip');
     const pickupBlock = document.getElementById('roro-pickup');
     const dropoffHelp = document.getElementById('roro-dropoff-help');
+    const portBox = document.getElementById('roro-port-box');
+    const portEstimationEl = document.getElementById('roro-port-estimation');
+    const portDistanceEl = document.getElementById('roro-port-distance');
+    const destinationSel = document.getElementById('roro-destination');
+    const submitBtn = document.getElementById('roro-submit');
 
     const currentMode = () => {
       const checked = document.querySelector('input[name="roro-mode"]:checked');
       return checked ? checked.value : 'pickup';
     };
 
-    /* ------------------------- Catégorie & devis live ------------------------ */
+    const brandInput = () => document.getElementById('roro-brand');
+    const modelInput = () => document.getElementById('roro-model');
+    const yearInput = () => document.getElementById('roro-year');
+    const nameInput = () => document.getElementById('roro-name');
+    const phoneInput = () => document.getElementById('roro-phone');
+    const emailInput = () => document.getElementById('roro-email');
+
+    const currentRate = () => {
+      const dest = destinationSel ? destinationSel.value : '';
+      const grid = RORO_RATES[dest];
+      return grid ? grid[s.category] : null;
+    };
+    const currentDestination = () => RORO_DESTINATIONS.find((destination) => destination.id === (destinationSel ? destinationSel.value : '')) || null;
+
     const priceEl = document.getElementById('roro-quote-price');
     const categoryEl = document.getElementById('roro-quote-category');
+    const destinationEl = document.getElementById('roro-quote-destination');
     const dimensionsEl = document.getElementById('roro-quote-dimensions');
     const photoEl = document.getElementById('roro-quote-photo');
-    const portEl = document.getElementById('roro-quote-port');
     const detectionEl = document.getElementById('roro-detection');
     const categoryWrap = document.getElementById('roro-categories');
 
     const fmtDim = (value) => (value == null || !Number.isFinite(value) ? null : String(Math.round(value * 10) / 10));
+    const validate = () => {
+      const dims = s.dimensions;
+      const mode = currentMode();
+      const ok =
+        dims.length > 0 && dims.width > 0 && dims.height > 0 &&
+        !!s.photoUrl &&
+        !!(brandInput() && brandInput().value.trim()) &&
+        !!(modelInput() && modelInput().value.trim()) &&
+        !!(yearInput() && yearInput().value.trim()) &&
+        (mode === 'dropoff' || !!(inputEl && inputEl.value.trim())) &&
+        !!(destinationSel && destinationSel.value) &&
+        !!(nameInput() && nameInput().value.trim()) &&
+        !!(phoneInput() && phoneInput().value.trim()) &&
+        !!(emailInput() && emailInput().value.trim());
+      if (submitBtn) submitBtn.disabled = !ok;
+    };
     const refreshQuoteBox = () => {
+      s.price = currentRate();
       const cat = RORO_CATEGORIES[s.category] || RORO_CATEGORIES.car;
-      s.price = cat.price;
-      if (priceEl) priceEl.innerHTML = `${cat.price}&nbsp;€ <small>TTC</small>`;
+      if (priceEl) {
+        priceEl.innerHTML = s.price != null ? `${String(s.price).toLocaleString('fr-FR')}&nbsp;€ <small>TTC</small>` : '—&nbsp;€ <small>TTC</small>';
+      }
+      const dest = currentDestination();
       if (categoryEl) categoryEl.textContent = cat.label;
+      if (destinationEl) destinationEl.textContent = dest ? dest.label : '—';
       const dims = [fmtDim(s.dimensions.length), fmtDim(s.dimensions.width), fmtDim(s.dimensions.height)];
-      if (dimensionsEl) dimensionsEl.textContent = dims.every((d) => d != null) ? `${dims.join(' × ')} m` : '—';
-      if (photoEl) photoEl.textContent = s.photoUrl ? 'ajoutée' : 'non ajoutée';
-      if (portEl) portEl.textContent = s.port ? s.port.city || s.port.name : '—';
+      if (dimensionsEl) dimensionsEl.textContent = dims.every((value) => value != null) ? `${dims.join(' × ')} m` : '—';
+      if (photoEl) photoEl.textContent = s.photoUrl ? 'Ajoutée' : 'Non ajoutée';
+      if (portEstimationEl) portEstimationEl.textContent = s.port ? `${s.port.city || s.port.name}${s.port.country ? `, ${s.port.country}` : ''}` : '—';
+      if (portDistanceEl) portDistanceEl.textContent = s.distance && Number.isFinite(s.distance.km) ? `Distance estimée : ${Math.round(s.distance.km)} km` : 'Saisissez la ville du véhicule';
       if (categoryWrap) {
         categoryWrap.querySelectorAll('.roro-category').forEach((button) => {
           const active = button.dataset.category === s.category;
@@ -1115,19 +1199,17 @@
           button.setAttribute('aria-checked', active ? 'true' : 'false');
         });
       }
+      validate();
     };
-    const setDetection = (kind, message) => {
+    const setDetection = (kind, messageHtml) => {
       if (!detectionEl) return;
       detectionEl.classList.remove('is-info', 'is-success', 'is-warn');
       detectionEl.classList.add(kind === 'success' ? 'is-success' : kind === 'warn' ? 'is-warn' : 'is-info');
-      detectionEl.innerHTML = `${icon(kind === 'success' ? 'check' : kind === 'warn' ? 'alert' : 'info', 14)}<span>${esc(message)}</span>`;
+      detectionEl.innerHTML = `${icon(kind === 'success' ? 'check' : kind === 'warn' ? 'alert' : 'info', 14)}<span>${messageHtml}</span>`;
     };
-    const paintCategory = (key, origin) => {
+    const paintCategory = (key) => {
       if (!RORO_CATEGORIES[key]) return;
       s.category = key;
-      const cat = RORO_CATEGORIES[key];
-      if (origin === 'auto') setDetection('success', `Détecté automatiquement : ${cat.label}. Vous pouvez ajuster.`);
-      else setDetection('info', `Catégorie sélectionnée : ${cat.label}`);
       refreshQuoteBox();
     };
 
@@ -1135,7 +1217,7 @@
       categoryWrap.addEventListener('click', (event) => {
         const button = event.target.closest('.roro-category');
         if (!button || !categoryWrap.contains(button)) return;
-        paintCategory(button.dataset.category, 'manual');
+        paintCategory(button.dataset.category);
       });
     }
     const dimInputs = [
@@ -1158,13 +1240,18 @@
       input.addEventListener('input', () => {
         s.dimensions = readDimensions();
         const detected = roroDetectCategory(s.dimensions);
-        if (detected) paintCategory(detected, 'auto');
-        else {
-          setDetection('info', 'Choisissez une catégorie ou renseignez les dimensions (détection automatique).');
-          refreshQuoteBox();
+        if (detected.status === 'incomplete') {
+          setDetection('info', 'Remplissez les 3 dimensions pour une détection automatique');
+        } else if (detected.status === 'ambiguous') {
+          setDetection('warn', 'Dimensions ambiguës — choisissez manuellement la catégorie');
+        } else {
+          setDetection('success', `Votre véhicule correspond à un <strong>${esc(detected.name)}</strong> (${esc(detected.reason)})`);
+          if (s.category !== detected.category) s.category = detected.category;
         }
+        refreshQuoteBox();
       });
     });
+    if (destinationSel) destinationSel.addEventListener('change', refreshQuoteBox);
 
     /* ------------------------------- Photo véhicule ------------------------------ */
     const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
@@ -1230,6 +1317,12 @@
     if (photoReplace && photoInput) photoReplace.addEventListener('click', () => photoInput.click());
     if (photoRemove) photoRemove.addEventListener('click', clearPhoto);
 
+    ['roro-brand', 'roro-model', 'roro-year', 'roro-name', 'roro-phone', 'roro-email'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('input', validate);
+    });
+    if (inputEl) inputEl.addEventListener('input', validate);
+
     /* --------------------- Acheminement & calcul du port -------------------- */
     const widget = createPickupWidget({
       inputEl,
@@ -1260,13 +1353,15 @@
     const paintModes = () => {
       const mode = currentMode();
       const withPickup = mode === 'pickup';
-      $$('.mode-choice').forEach((label) => {
+      $$('.delivery-option').forEach((label) => {
         const input = label.querySelector('input');
-        label.classList.toggle('is-checked', !!(input && input.checked));
+        label.classList.toggle('is-selected', !!(input && input.checked));
       });
       if (pickupBlock) pickupBlock.hidden = !withPickup;
+      if (portBox) portBox.hidden = !withPickup;
       if (dropoffHelp) dropoffHelp.hidden = withPickup;
       s.mode = mode;
+      validate();
     };
     $$('input[name="roro-mode"]').forEach((input) => {
       input.addEventListener('change', () => {
@@ -1288,19 +1383,22 @@
           const el = document.getElementById(id);
           if (el) el.value = val || '';
         };
+        set('roro-brand', vehicle.brand);
         set('roro-model', vehicle.model);
         set('roro-year', vehicle.year);
+        validate();
       });
     }
 
     document.getElementById('roro-form').addEventListener('submit', async (event) => {
       event.preventDefault();
       const form = event.currentTarget;
-      const button = form.querySelector('[type="submit"]');
+      const button = submitBtn || form.querySelector('[type="submit"]');
       const mode = currentMode();
       const vehicle = {
-        model: document.getElementById('roro-model').value.trim(),
-        year: document.getElementById('roro-year').value,
+        brand: brandInput().value.trim(),
+        model: modelInput().value.trim(),
+        year: yearInput().value,
         dimensions: { ...s.dimensions },
       };
 
@@ -1314,17 +1412,19 @@
         if (inputEl) inputEl.focus();
         return;
       }
-      if (!vehicle.model) return toast('Indiquez le modèle du véhicule.', 'error');
+      if (!vehicle.brand && !vehicle.model) return toast('Indiquez la marque et le modèle du véhicule.', 'error');
       if (!s.photoUrl) {
         toast('Ajoutez une photo du véhicule.', 'error');
         if (photoEmpty) photoEmpty.focus();
         return;
       }
+      const destination = currentDestination();
+      if (!destination) return toast('Sélectionnez une destination.', 'error');
 
       const contact = {
-        name: document.getElementById('roro-name').value.trim(),
-        phone: document.getElementById('roro-phone').value.trim(),
-        email: document.getElementById('roro-email').value.trim(),
+        name: nameInput().value.trim(),
+        phone: phoneInput().value.trim(),
+        email: emailInput().value.trim(),
         city: location ? location.city || (inputEl ? inputEl.value.trim() : '') : '',
         country: location ? location.country || '' : '',
       };
@@ -1332,13 +1432,16 @@
       if (!contact.phone && !contact.email) return toast('Indiquez un téléphone ou un e-mail.', 'error');
 
       const estimate = portageEstimate(distance);
+      const rate = currentRate();
       setLoading(button, true, 'Envoi…');
       try {
         const payload = {
           vehicle,
           category: s.category,
-          basePrice: s.price,
+          roroRate: rate,
+          destinationName: destination.label,
           photo: s.photoUrl,
+          toPortId: destination.id,
           pickup: location
             ? {
                 mode,
@@ -1379,10 +1482,6 @@
     });
   }
 
-  /* -------------------------------- Contact ------------------------------- */
-
-  const CONTACT_SUBJECTS = ['Cotation Ro-Ro', 'Suivi de véhicule', 'Assurance cargo', 'Autre demande'];
-
   function renderContact() {
     const contact = state.user ? { name: state.user.name, email: state.user.email, phone: state.user.phone } : loadContact();
     const prefillReply = contact.email || contact.phone || '';
@@ -1410,7 +1509,7 @@
 
       <section class="container contact-section">
         <form class="card form-card contact-card" id="contact-form" novalidate>
-          <h2 class="contact-card-title">Envoyez-nous un message</h2>
+          <h2 class="card-title">Envoyez-nous un message</h2>
 
           <fieldset class="form-group contact-subjects-fieldset">
             <legend class="contact-label" id="contact-subject-label">Sujet de votre demande <span class="required">*</span></legend>
@@ -1461,11 +1560,11 @@
 
       <a class="chat-float" href="https://wa.me/32400000000" target="_blank" rel="noopener" aria-label="Discuter sur WhatsApp">${icon('whatsapp', 26)}</a>
 
-      <div class="contact-success" id="contact-success" role="alertdialog" aria-modal="true" aria-labelledby="contact-success-title">
-        <div class="contact-success-icon">${icon('check', 40)}</div>
+      <div class="success-overlay" id="contact-success" role="alertdialog" aria-modal="true" aria-labelledby="contact-success-title">
+        <div class="success-icon">${icon('check', 40)}</div>
         <h2 id="contact-success-title">Message envoyé !</h2>
         <p>Merci pour votre message. Notre équipe vous répondra sous 24 h ouvrées par e-mail ou WhatsApp.</p>
-        <button type="button" class="contact-success-close" id="contact-success-close">Fermer</button>
+        <button type="button" class="success-close" id="contact-success-close">Fermer</button>
       </div>
       `,
       { active: 'contact' }
@@ -1746,13 +1845,11 @@
       const dimValues = [dims.length, dims.width, dims.height];
       const hasDims = dimValues.some((d) => d != null);
       const dimText = dimValues.map((d) => (d != null ? `${d}` : '—')).join(' × ');
-      if (catLabel || hasDims || p.basePrice != null) {
-        lines.push(
-          `<strong>Catégorie :</strong> ${esc(catLabel || '—')}${hasDims ? ` · ${esc(dimText)} m` : ''}${
-            p.basePrice != null ? ` · à partir de ${esc(String(p.basePrice))} € TTC` : ''
-          }`
-        );
+      if (catLabel || hasDims) {
+        lines.push(`<strong>Catégorie :</strong> ${esc(catLabel || '—')}${hasDims ? ` · ${esc(dimText)} m` : ''}`);
       }
+      if (p.destinationName) lines.push(`<strong>Destination :</strong> ${esc(p.destinationName)}`);
+      if (p.roroRate != null) lines.push(`<strong>Devis estimé :</strong> ${esc(String(Number(p.roroRate)).toLocaleString('fr-FR'))} € TTC <small>(à confirmer par Travex)</small>`);
       if (p.photo) {
         lines.push(`<strong>Photo :</strong> <a class="inline-link" href="${esc(p.photo)}" target="_blank" rel="noopener">voir la photo en grand</a><img class="quote-photo" src="${esc(p.photo)}" alt="Photo du véhicule" loading="lazy" />`);
       }
@@ -2440,9 +2537,9 @@
           const hasDims = [dims.length, dims.width, dims.height].some((d) => d != null);
           const dimText = [dims.length, dims.width, dims.height].map((d) => (d != null ? `${d}` : '—')).join(' × ');
           const rows = [];
-          rows.push(`<div><dt>Catégorie</dt><dd>${esc(adminCat || '—')}${hasDims ? ` · ${esc(dimText)} m` : ''}${
-            p.basePrice != null ? ` · à partir de ${esc(String(p.basePrice))} € TTC` : ''
-          }</dd></div>`);
+          rows.push(`<div><dt>Catégorie</dt><dd>${esc(adminCat || '—')}${hasDims ? ` · ${esc(dimText)} m` : ''}</dd></div>`);
+          if (p.destinationName) rows.push(`<div><dt>Destination</dt><dd>${esc(p.destinationName)}</dd></div>`);
+          if (p.roroRate != null) rows.push(`<div><dt>Devis estimé client</dt><dd>${esc(String(Number(p.roroRate)).toLocaleString('fr-FR'))} € TTC</dd></div>`);
           if (p.photo) rows.push(`<div><dt>Photo</dt><dd><a href="${esc(p.photo)}" target="_blank" rel="noopener"><img class="quote-photo" src="${esc(p.photo)}" alt="Photo du véhicule" loading="lazy" /></a></dd></div>`);
           return rows.join('');
         })()}

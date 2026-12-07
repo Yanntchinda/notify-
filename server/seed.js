@@ -22,6 +22,7 @@ function buildSeed() {
     { id: 'port_libreville', name: 'Port de Libreville', city: 'Libreville', country: 'Gabon', countryCode: 'GA', role: 'discharge', lat: 0.3939, lng: 9.4526 },
     { id: 'port_tema', name: 'Port de Tema', city: 'Tema', country: 'Ghana', countryCode: 'GH', role: 'discharge', lat: 5.6294, lng: 0.0094 },
     { id: 'port_conakry', name: 'Port de Conakry', city: 'Conakry', country: 'Guinée', countryCode: 'GN', role: 'discharge', lat: 9.515, lng: -13.7122 },
+    { id: 'port_pointe_noire', name: 'Port de Pointe-Noire', city: 'Pointe-Noire', country: 'Congo', countryCode: 'CG', role: 'discharge', lat: -4.797, lng: 11.863 },
     { id: 'port_matadi', name: 'Port de Matadi', city: 'Matadi', country: 'RD Congo', countryCode: 'CD', role: 'discharge', lat: -5.8203, lng: 13.4496 },
   ];
   const departures = [

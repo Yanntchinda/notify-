@@ -66,7 +66,7 @@ async function main() {
   const content = await anonymous.get('/api/content');
   assert(content.status === 200 && content.data.sliders.length === 5, 'Contenu public : 5 images de slider');
   assert(content.data.departures.length >= 5, 'Contenu public : prochains départs triés');
-  assert(content.data.ports.length === 13, 'Contenu public : 13 ports');
+  assert(content.data.ports.length === 14, 'Contenu public : 14 ports');
   assert(content.data.containers.length === 3 && content.data.services.length === 4, 'Catalogue conteneurs et services');
 
   /* Cotations visiteur */
@@ -130,6 +130,24 @@ async function main() {
     },
   });
   assert(refsOnly.status === 201 && /^RR-\d{4}-\d{4}$/.test(refsOnly.data.number), 'Cotation Ro-Ro sans port ni distance acceptée');
+
+  /* Le devis estimé de la grille Ro-Ro voyage avec la demande. */
+  const withRate = await anonymous.post('/api/quotes', {
+    type: 'roro',
+    contact: { name: 'API Test Tarif', phone: '+32460000018', email: 'api.tarif@example.be' },
+    payload: {
+      vehicle: { brand: 'Renault', model: 'Clio', year: 2023 },
+      category: 'car',
+      roroRate: 660,
+      destinationName: 'Cotonou (Bénin)',
+      toPortId: 'port_cotonou',
+      pickup: { mode: 'dropoff' },
+    },
+  });
+  assert(
+    withRate.status === 201 && withRate.data.quote.payload.roroRate === 660 && withRate.data.quote.payload.destinationName === 'Cotonou (Bénin)',
+    'Devis estimé Ro-Ro (660 € TTC Cotonou) enregistré avec la demande'
+  );
   const unknownPort = await anonymous.post('/api/quotes', {
     type: 'roro',
     contact: { name: 'API Test Port Inconnu', phone: '+32460000012' },

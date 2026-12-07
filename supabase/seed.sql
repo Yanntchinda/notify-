@@ -18,6 +18,7 @@ insert into public.ports (id, name, city, country, country_code, role, lat, lng)
 insert into public.ports (id, name, city, country, country_code, role, lat, lng) values ('port_libreville', 'Port de Libreville', 'Libreville', 'Gabon', 'GA', 'discharge', 0.3939, 9.4526);
 insert into public.ports (id, name, city, country, country_code, role, lat, lng) values ('port_tema', 'Port de Tema', 'Tema', 'Ghana', 'GH', 'discharge', 5.6294, 0.0094);
 insert into public.ports (id, name, city, country, country_code, role, lat, lng) values ('port_conakry', 'Port de Conakry', 'Conakry', 'Guinée', 'GN', 'discharge', 9.515, -13.7122);
+insert into public.ports (id, name, city, country, country_code, role, lat, lng) values ('port_pointe_noire', 'Port de Pointe-Noire', 'Pointe-Noire', 'Congo', 'CG', 'discharge', -4.797, 11.863);
 insert into public.ports (id, name, city, country, country_code, role, lat, lng) values ('port_matadi', 'Port de Matadi', 'Matadi', 'RD Congo', 'CD', 'discharge', -5.8203, 13.4496);
 
 insert into public.departures (id, ship, from_port_id, to_port_id, departure_date, deposit_deadline, status, note, created_at) values ('dep_atlantic', 'MV Atlantic Star', 'port_antwerp', 'port_douala', '2026-12-05', '2026-12-01', 'open', 'Voitures, 4x4 et engins', now());

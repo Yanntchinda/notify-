@@ -91,11 +91,17 @@ async function main() {
   vwindow.location.hash = '#/roro';
   await wait(900);
 
-  /* L’onglet ne présente plus ni départ, ni port, ni trajet à choisir. */
-  if (vdoc.querySelector('.trajet-card, #roro-departures, #roro-from-country, #roro-to-country, #roro-destination')) {
-    throw new Error('Un sélecteur de départ, de pays ou de destination est encore présent dans l’onglet Ro-Ro');
+  /* L’onglet ne propose plus ni départ, ni port, ni trajet à choisir : seul le port le plus proche est retenu. */
+  if (vdoc.querySelector('.trajet-card, #roro-departures, #roro-from-country, #roro-to-country')) {
+    throw new Error('Un sélecteur de départ, de pays ou de port est encore présent dans l’onglet Ro-Ro');
   }
-  if (vdoc.querySelectorAll('#roro-form .field').length < 4) throw new Error('Le formulaire Ro-Ro a perdu ses champs de références');
+  for (const id of ['roro-brand', 'roro-model', 'roro-year']) {
+    if (!vdoc.getElementById(id)) throw new Error(`Le champ ${id} est absent du formulaire Ro-Ro`);
+  }
+  if (vdoc.querySelectorAll('.roro-category').length !== 3) throw new Error('Les trois cartes de catégorie ne sont pas affichées');
+  const destinationSel = vdoc.getElementById('roro-destination');
+  if (!destinationSel) throw new Error('Le sélecteur de destination est absent');
+  if (destinationSel.querySelectorAll('option').length !== 8) throw new Error('La destination et ses 7 choix ne sont pas affichés');
   console.log('✓ Onglet Ro-Ro sans choix de départ, de port ni de destination');
 
   const address = vdoc.getElementById('roro-address');
@@ -120,6 +126,38 @@ async function main() {
   if (vdoc.getElementById('roro-estimate')) throw new Error('Le conteneur de détail de l’estimation est encore présent');
   console.log('✓ Plus aucun détail d’estimation affiché : le bloc a été supprimé de la page');
 
+  const quotePrice = vdoc.getElementById('roro-quote-price');
+  if (!/—/.test(quotePrice.textContent)) throw new Error(`Le devis devrait être à — avant toute destination : ${quotePrice.textContent}`);
+  destinationSel.value = 'port_cotonou';
+  destinationSel.dispatchEvent(new vwindow.Event('change', { bubbles: true }));
+  await wait(150);
+  if (!/660/.test(quotePrice.textContent)) throw new Error(`Le devis Cotonou/Car devrait afficher 660 € TTC : ${quotePrice.textContent}`);
+  const smallVanBtn = Array.from(vdoc.querySelectorAll('.roro-category')).find((button) => button.dataset.category === 'van');
+  smallVanBtn.click();
+  await wait(150);
+  if (!/740/.test(quotePrice.textContent)) throw new Error(`Le devis Cotonou/Small Van devrait afficher 740 € TTC : ${quotePrice.textContent}`);
+  const carBtn = Array.from(vdoc.querySelectorAll('.roro-category')).find((button) => button.dataset.category === 'car');
+  carBtn.click();
+  await wait(150);
+  if (!/660/.test(quotePrice.textContent)) throw new Error(`Le retour à Car devrait réafficher 660 € TTC : ${quotePrice.textContent}`);
+  console.log('✓ Devis temps réel : 660 € (Car) et 740 € (Small Van) pour Cotonou, grille Travex');
+
+  /* Détection automatique : 4,9 × 1,8 × 1,6 m → Car */
+  const setDim = (id, value) => {
+    const el = vdoc.getElementById(id);
+    el.value = value;
+    el.dispatchEvent(new vwindow.Event('input', { bubbles: true }));
+  };
+  setDim('roro-length', '4.9');
+  setDim('roro-width', '1.8');
+  setDim('roro-height', '1.6');
+  await wait(150);
+  const detection = vdoc.getElementById('roro-detection');
+  if (!detection.classList.contains('is-success') || !/Car/.test(detection.textContent)) {
+    throw new Error(`La détection devrait annoncer une Car : ${detection.textContent}`);
+  }
+  console.log('✓ Détection automatique des dimensions : Car (4,9 × 1,8 × 1,6 m)');
+
   // Le client qui amène son véhicule au terminal ne doit plus rien saisir du tout.
   const pickupBlock = vdoc.getElementById('roro-pickup');
   const dropoff = vdoc.querySelector('input[name="roro-mode"][value="dropoff"]');
@@ -137,6 +175,7 @@ async function main() {
   if (vdoc.querySelector('.estimate-idle, .estimate-card, .estimate-wrap')) throw new Error('Le détail de l’estimation est revenu au retour en mode enlèvement');
   console.log('✓ La localisation et l’estimation n’existent que pour l’enlèvement');
 
+  vdoc.getElementById('roro-brand').value = 'Toyota';
   vdoc.getElementById('roro-model').value = 'Land Cruiser';
   vdoc.getElementById('roro-year').value = '2020';
   vdoc.getElementById('roro-name').value = 'Utilisateur UI';
@@ -150,6 +189,8 @@ async function main() {
   noKm(confirmText, 'sur la page de confirmation');
   if (!/Enlèvement estimé : 92,25/.test(confirmText)) throw new Error('Estimation d’enlèvement absente de la confirmation');
   if (!/Port d'Anvers/.test(confirmText)) throw new Error('Port de départ absent de la confirmation');
+  if (!/Destination : Cotonou \(Bénin\)/.test(confirmText)) throw new Error('Destination absente de la confirmation');
+  if (!/Devis estimé : 660/.test(confirmText)) throw new Error('Devis estimé absent de la confirmation');
   if (/Votre trajet|Destination du véhicule|Port de Douala/.test(confirmText)) throw new Error('Un sélecteur de trajet est encore demandé au client');
   console.log('✓ Demande Ro-Ro confirmée avec le montant de l’enlèvement seul :', vdoc.querySelector('.quote-ref strong').textContent.trim());
 
@@ -162,7 +203,11 @@ async function main() {
   vdoc.querySelector('input[name="roro-mode"][value="dropoff"]').dispatchEvent(new vwindow.Event('change', { bubbles: true }));
   await wait(400);
   if (!vdoc.getElementById('roro-pickup').hidden) throw new Error('Le formulaire de dépôt direct est incomplet');
+  vdoc.getElementById('roro-brand').value = 'Mercedes';
   vdoc.getElementById('roro-model').value = 'Sprinter';
+  const dropoffDestination = vdoc.getElementById('roro-destination');
+  dropoffDestination.value = 'port_douala';
+  dropoffDestination.dispatchEvent(new vwindow.Event('change', { bubbles: true }));
   vdoc.getElementById('roro-name').value = 'Dépôt Direct UI';
   vdoc.getElementById('roro-phone').value = '+32460000099';
   await attachPhoto(vwindow, vdoc, wait);
@@ -174,6 +219,8 @@ async function main() {
   if (!/vous déposez le véhicule au terminal/.test(dropoffText)) throw new Error(`Récapitulatif de dépôt inattendu : ${dropoffText}`);
   if (/Enlèvement|Distance/.test(dropoffText)) throw new Error('Une distance ou un frais apparaît en dépôt direct');
   if (!/Port et départ : à vous confirmer/.test(dropoffText)) throw new Error('Le récapitulatif ne dit pas que le départ reste à confirmer');
+  if (!/Destination : Douala \(Cameroun\)/.test(dropoffText)) throw new Error('Destination absente du récapitulatif de dépôt direct');
+  if (!/Devis estimé : 670/.test(dropoffText)) throw new Error('Devis estimé Douala/Car absent du récapitulatif de dépôt direct');
   console.log('✓ Dépôt direct : cotation sur les seules références —', vdoc.querySelector('.quote-ref strong').textContent.trim());
   vwindow.close();
 

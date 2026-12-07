@@ -60,12 +60,17 @@ async function main() {
   if (!vdoc.getElementById('roro-form')) throw new Error('Formulaire Ro-Ro absent');
 
   // Aucun bouton GPS ni carte : la ville du véhicule et la destination sont saisies au clavier.
+  vdoc.getElementById('roro-brand').value = 'Toyota';
   vdoc.getElementById('roro-model').value = 'Hilux';
   vdoc.getElementById('roro-year').value = '2022';
   vdoc.getElementById('roro-name').value = 'Test Visiteur';
   vdoc.getElementById('roro-phone').value = '+237600112233';
   vdoc.getElementById('roro-email').value = 'visiteur.test@example.cm';
   vdoc.getElementById('roro-address').value = 'Liège, Belgique';
+
+  const destSel = vdoc.getElementById('roro-destination');
+  destSel.value = 'port_cotonou';
+  destSel.dispatchEvent(new vwindow.Event('change', { bubbles: true }));
 
   // Photo obligatoire : on injecte un PNG minimal (signature PNG) via un setter natif.
   const photoBytes = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0x0d, 0x49, 0x48, 0x44, 0x52]);
@@ -90,7 +95,8 @@ async function main() {
   log('✓ Photo reprise dans le récapitulatif');
   const recap = confirmation.textContent.replace(/\s+/g, ' ');
   if (!/Port d'Anvers|Port de Marseille|Port de Hambourg/.test(recap)) throw new Error('Port de départ absent du récapitulatif');
-  if (/Votre trajet|Destination du véhicule/.test(recap)) throw new Error('Le trajet est encore demandé au client');
+  if (!/Destination : Cotonou \(Bénin\)/.test(recap)) throw new Error(`Destination absente du récapitulatif : ${recap}`);
+  if (!/Devis estimé : 660/.test(recap)) throw new Error(`Devis estimé Cotonou/Car absent : ${recap}`);
   log('✓ Port de départ le plus proche et distance repris dans le récapitulatif');
   vwindow.close();
 
