@@ -112,11 +112,11 @@ async function main() {
     if (/\d\s?km\b/i.test(text)) throw new Error(`Kilométrage encore affiché ${where} : ${text}`);
   };
   const distancePanel = vdoc.getElementById('roro-distance').textContent.replace(/\s+/g, ' ').trim();
-  if (!/92,25/.test(distancePanel)) throw new Error(`Montant de l’enlèvement non affiché : ${distancePanel}`);
-  noKm(distancePanel, 'dans le bloc localisation');
-  if (/[A-Za-zÀ-ÖØ-öø-ÿ]/.test(distancePanel.replace(/92,25|€|—/g, ''))) throw new Error(`Le bloc affiche autre chose que le montant : ${distancePanel}`);
+  if (/€|\d/.test(distancePanel)) throw new Error(`Le montant de l’enlèvement ne doit plus apparaître près de la localisation : ${distancePanel}`);
+  const quotePort = vdoc.getElementById('roro-quote-port');
+  if (!quotePort || !/Anvers/.test(quotePort.textContent)) throw new Error(`Le port retenu devrait apparaître dans le devis : ${quotePort ? quotePort.textContent : 'absent'}`);
   noKm(vdoc.getElementById('roro-strip').textContent, 'sur le tracé du trajet');
-  console.log('✓ Montant seul affiché :', distancePanel);
+  console.log('✓ Aucun montant près de la localisation : la lecture se fait dans le devis (port :', quotePort.textContent.trim() + ')');
 
   if (vdoc.querySelectorAll('.port-chip, [data-port]').length) throw new Error('Le client peut encore choisir son port de départ');
   if (vdoc.getElementById('roro-ports')) throw new Error('Le sélecteur de port est encore dans la page');

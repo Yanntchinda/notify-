@@ -768,7 +768,7 @@
 
     const idle = () =>
       setPanel(
-        `<div class="distance-idle">${icon('pin', 24)}<div><strong>Port de départ et estimation</strong></div></div>`
+        `<div class="distance-idle">${icon('pin', 24)}<div><strong>Port le plus proche retenu automatiquement</strong><p>Indiquez la ville du véhicule : Travex choisit le port de départ adapté.</p></div></div>`
       );
 
     const searching = (label, text) =>
@@ -833,14 +833,7 @@
       distance = measured
         ? { km: measured.km, durationMin: measured.durationMin, mode: 'road' }
         : { km: T.geo.haversine(location, port), durationMin: null, mode: 'straight' };
-      const estimate = portageEstimate(distance);
-      setPanel(
-        `<div class="distance-result">
-          <div class="distance-main"><span class="distance-amount">${
-            estimate ? esc(fmtMoney(estimate.amount, estimate.currency)) : '—'
-          }</span></div>
-        </div>`
-      );
+      setPanel('');
       render();
     }
 
@@ -1086,10 +1079,6 @@
               </select>
             </div>
 
-            <div class="port-estimation" id="roro-port-box"${withPickupBool ? '' : ' hidden'}>
-              <div class="port-estimation-label">Port de départ estimé</div>
-              <div class="port-estimation-value"><span id="roro-port-estimation">—</span><small id="roro-port-distance">Saisissez la ville du véhicule</small></div>
-            </div>
 
             <div class="roro-quote" id="roro-quote" aria-live="polite">
               <span class="roro-quote-label" id="roro-quote-label">Estimation de votre devis Ro-Ro</span>
@@ -1097,6 +1086,7 @@
               <ul class="roro-quote-lines">
                 <li><span>Catégorie</span><strong id="roro-quote-category">Car</strong></li>
                 <li><span>Destination</span><strong id="roro-quote-destination">—</strong></li>
+                <li><span>Port de départ</span><strong id="roro-quote-port">—</strong></li>
                 <li><span>Transport Ro-Ro</span><strong id="roro-quote-transport">—</strong></li>
                 <li id="roro-quote-pickup-row" hidden><span>Enlèvement du véhicule</span><strong id="roro-quote-pickup">—</strong></li>
                 <li><span>Dimensions</span><strong id="roro-quote-dimensions">—</strong></li>
@@ -1130,9 +1120,6 @@
     const stripEl = document.getElementById('roro-strip');
     const pickupBlock = document.getElementById('roro-pickup');
     const dropoffHelp = document.getElementById('roro-dropoff-help');
-    const portBox = document.getElementById('roro-port-box');
-    const portEstimationEl = document.getElementById('roro-port-estimation');
-    const portDistanceEl = document.getElementById('roro-port-distance');
     const destinationSel = document.getElementById('roro-destination');
     const submitBtn = document.getElementById('roro-submit');
 
@@ -1215,8 +1202,12 @@
       const dims = [fmtDim(s.dimensions.length), fmtDim(s.dimensions.width), fmtDim(s.dimensions.height)];
       if (dimensionsEl) dimensionsEl.textContent = dims.every((value) => value != null) ? `${dims.join(' × ')} m` : '—';
       if (photoEl) photoEl.textContent = s.photoUrl ? 'Ajoutée' : 'Non ajoutée';
-      if (portEstimationEl) portEstimationEl.textContent = s.port ? `${s.port.city || s.port.name}${s.port.country ? `, ${s.port.country}` : ''}` : '—';
-      if (portDistanceEl) portDistanceEl.textContent = s.distance && Number.isFinite(s.distance.km) ? 'Port le plus proche retenu' : 'Saisissez la ville du véhicule';
+      const portEl = document.getElementById('roro-quote-port');
+      if (portEl) {
+        if (mode !== 'pickup') portEl.textContent = 'À confirmer par Travex';
+        else if (s.port) portEl.textContent = `${s.port.city || s.port.name}${s.port.country ? `, ${s.port.country}` : ''} (le plus proche)`;
+        else portEl.textContent = 'Après localisation';
+      }
       if (categoryWrap) {
         categoryWrap.querySelectorAll('.roro-category').forEach((button) => {
           const active = button.dataset.category === s.category;
@@ -1383,7 +1374,6 @@
         label.classList.toggle('is-selected', !!(input && input.checked));
       });
       if (pickupBlock) pickupBlock.hidden = !withPickup;
-      if (portBox) portBox.hidden = !withPickup;
       if (dropoffHelp) dropoffHelp.hidden = withPickup;
       s.mode = mode;
       validate();
