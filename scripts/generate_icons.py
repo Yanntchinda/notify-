@@ -16,8 +16,8 @@ S = SIZE / 512
 def gradient(size: int) -> Image.Image:
     img = Image.new("RGB", (size, size))
     px = img.load()
-    top = (11, 31, 58)
-    bottom = (14, 107, 168)
+    top = (10, 37, 64)   # #0A2540
+    bottom = (26, 58, 95)  # #1A3A5F
     for y in range(size):
         for x in range(size):
             t = min(1.0, max(0.0, (x * 0.65 + y * 0.35) / size))
@@ -39,7 +39,7 @@ def main() -> None:
 
     draw = ImageDraw.Draw(icon)
     white = (255, 255, 255, 255)
-    amber = (245, 165, 36, 255)
+    amber = (0, 180, 216, 255)  # #00B4D8
     width = int(22 * S)
 
     def pt(x: float, y: float) -> tuple[float, float]:
