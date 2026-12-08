@@ -32,7 +32,9 @@ const QUOTE_STATUS_LABELS = {
 app.set('trust proxy', 1);
 app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  /* Pas de X-Frame-Options : l'app doit rester intégrable dans la prévisualisation
+     (iframe). frame-ancestors restreint l'embarquement à HTTPS. */
+  res.setHeader('Content-Security-Policy', "frame-ancestors 'self' https:");
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   next();
 });
