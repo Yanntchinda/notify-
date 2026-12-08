@@ -3770,14 +3770,6 @@ html {
   border: 1px solid var(--paper-2);
   border-radius: var(--radius);
   box-shadow: none;
-  padding-top: 0;
-  overflow: hidden;
-}
-.form-card::before {
-  content: "";
-  display: block;
-  height: 5px;
-  background: var(--gold);
 }
 .divider::before,
 .divider::after {
