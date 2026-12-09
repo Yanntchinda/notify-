@@ -30,7 +30,7 @@ const db = {
     { id: 'p-marseille', name: 'Port de Marseille', city: 'Marseille', country: 'France', country_code: 'FR', role: 'both', lat: 43.3, lng: 5.36 },
   ],
   departures: [
-    { id: 'd1', ship: 'MV Transit', from_port_id: 'p-douala', to_port_id: 'p-marseille', departure_date: '2099-01-15', deposit_deadline: '2098-12-20', status: 'open', note: '', created_at: '2026-01-01T00:00:00Z' },
+    { id: 'd1', ship: 'MV Transit', from_port_id: 'p-douala', to_port_id: 'p-marseille', status: 'open', note: '', created_at: '2026-01-01T00:00:00Z' },
   ],
   containers: [
     { id: 'c20', name: 'Conteneur 20 pieds', short_name: '20 ft', description: 'Standard', dimensions: '6,06 × 2,44 × 2,59 m', volume: '33 m³', image: '', active: true },
@@ -336,7 +336,7 @@ async function main() {
 
   const updated = await api.put('/api/admin/departures/d1', {
     ship: 'MV Transit II', fromPortId: 'p-douala', toPortId: 'p-marseille',
-    departureDate: '2099-02-01', depositDeadline: '2099-01-20', status: 'open', note: '',
+    status: 'open', note: '',
   });
   check('départ modifié', updated.departure.ship === 'MV Transit II');
 

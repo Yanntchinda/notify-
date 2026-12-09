@@ -2478,12 +2478,6 @@ ul {
   color: var(--muted);
 }
 
-.mini-date {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--muted);
-  white-space: nowrap;
-}
 
 .mini-quote {
   display: flex;
@@ -4182,8 +4176,8 @@ html {
   display: block;
 }
 
-.h-service-link-card:active {
-  transform: scale(0.98);
+.h-service-static {
+  cursor: default;
 }
 
 .h-service .icon {
@@ -4207,17 +4201,7 @@ html {
 
 .h-service-orange {
   background: var(--gold);
-  color: #fff;
-}
-
-.h-service-dark {
-  background: var(--deep);
-  color: #fff;
-}
-
-.h-service-light {
-  background: var(--light-blue);
-  color: var(--heading);
+  color: var(--deep);
 }
 
 .h-service-btn {
@@ -4232,27 +4216,6 @@ html {
   text-decoration: none;
 }
 
-.h-service-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--logo);
-}
-
-.h-service-dark .h-service-link {
-  color: var(--light-blue);
-}
-
-.h-service-light .h-service-link {
-  color: var(--heading);
-}
-
-.home-more {
-  margin: 14px 0 0;
-  text-align: right;
-}
 
 @media (min-width: 900px) {
   .h-services {
@@ -4306,34 +4269,6 @@ html {
   letter-spacing: 0.04em;
 }
 
-.badge-dispo {
-  font-size: 11px;
-  background: #f0f7fb;
-  padding: 4px 10px;
-  border-radius: 10px;
-  color: var(--muted);
-  font-weight: 600;
-}
-
-.badge-full {
-  font-size: 11px;
-  background: #fdecea;
-  padding: 4px 10px;
-  border-radius: 10px;
-  color: var(--danger);
-  font-weight: 700;
-}
-
-.h-departure-details {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.h-departure-details strong {
-  color: var(--text);
-  font-size: 13px;
-  display: block;
-}
 
 .h-departure-btn {
   background: var(--deep);

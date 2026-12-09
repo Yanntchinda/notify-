@@ -34,8 +34,8 @@ out.push('');
 
 for (const dep of data.departures) {
   out.push(
-    `insert into public.departures (id, ship, from_port_id, to_port_id, departure_date, deposit_deadline, status, note, created_at) values ` +
-      `(${q(dep.id)}, ${q(dep.ship)}, ${q(dep.fromPortId)}, ${q(dep.toPortId)}, ${q(dep.departureDate)}, ${q(dep.depositDeadline)}, ${q(dep.status)}, ${q(dep.note)}, now());`
+    `insert into public.departures (id, ship, from_port_id, to_port_id, status, note, created_at) values ` +
+      `(${q(dep.id)}, ${q(dep.ship)}, ${q(dep.fromPortId)}, ${q(dep.toPortId)}, ${q(dep.status)}, ${q(dep.note)}, now());`
   );
 }
 out.push('');

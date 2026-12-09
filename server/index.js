@@ -358,10 +358,7 @@ app.get('/api/health', (req, res) => {
 
 app.get('/api/content', (req, res) => {
   const data = db.load();
-  const today = new Date().toISOString().slice(0, 10);
-  const departures = data.departures
-    .filter((d) => d.departureDate >= today && d.status !== 'departed')
-    .sort((a, b) => new Date(a.departureDate) - new Date(b.departureDate));
+  const departures = data.departures.filter((d) => d.status !== 'departed');
   res.json({
     sliders: data.sliders.slice().sort((a, b) => (a.order || 0) - (b.order || 0)),
     departures,
@@ -373,10 +370,7 @@ app.get('/api/content', (req, res) => {
 
 app.get('/api/departures', (req, res) => {
   const data = db.load();
-  const today = new Date().toISOString().slice(0, 10);
-  const departures = data.departures
-    .filter((d) => d.departureDate >= today && d.status !== 'departed')
-    .sort((a, b) => new Date(a.departureDate) - new Date(b.departureDate));
+  const departures = data.departures.filter((d) => d.status !== 'departed');
   res.json({ departures });
 });
 
@@ -645,7 +639,7 @@ app.patch('/api/quotes/:id/status', requireAdmin, (req, res) => {
 /* ------------------------------- Admin data ------------------------------- */
 
 app.get('/api/admin/departures', requireAdmin, (req, res) => {
-  const departures = db.load().departures.slice().sort((a, b) => new Date(b.departureDate) - new Date(a.departureDate));
+  const departures = db.load().departures.slice().sort((a, b) => String(a.ship).localeCompare(String(b.ship)));
   res.json({ departures });
 });
 
@@ -681,7 +675,7 @@ app.get('/api/admin/stats', requireAdmin, (req, res) => {
         byType,
       },
       departures: {
-        upcoming: data.departures.filter((d) => d.departureDate >= today && d.status !== 'departed').length,
+        upcoming: data.departures.filter((d) => d.status !== 'departed').length,
         total: data.departures.length,
       },
       users: {
@@ -692,10 +686,7 @@ app.get('/api/admin/stats', requireAdmin, (req, res) => {
       unreadNotifications: data.notifications.filter((n) => !n.userId && !n.read).length,
     },
     recentQuotes: quotes.slice(0, 6),
-    upcomingDepartures: data.departures
-      .filter((d) => d.departureDate >= today && d.status !== 'departed')
-      .sort((a, b) => new Date(a.departureDate) - new Date(b.departureDate))
-      .slice(0, 5),
+    upcomingDepartures: data.departures.filter((d) => d.status !== 'departed').slice(0, 5),
   });
 });
 
@@ -731,21 +722,16 @@ app.post('/api/admin/departures', requireAdmin, (req, res) => {
   const ship = str(req.body.ship, 80);
   const fromPortId = str(req.body.fromPortId, 60);
   const toPortId = str(req.body.toPortId, 60);
-  const departureDate = str(req.body.departureDate, 10);
-  const depositDeadline = str(req.body.depositDeadline, 10);
   const status = VALID_DEPARTURE_STATUSES.includes(req.body.status) ? req.body.status : 'open';
   if (!ship) return bad(res, 'Le nom du navire est obligatoire');
   if (!data.ports.some((p) => p.id === fromPortId) || !data.ports.some((p) => p.id === toPortId)) {
     return bad(res, 'Ports de départ et d’arrivée requis');
   }
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(departureDate)) return bad(res, 'Date de départ invalide');
   const departure = {
     id: db.uid('dep'),
     ship,
     fromPortId,
     toPortId,
-    departureDate,
-    depositDeadline,
     status,
     note: str(req.body.note, 300),
     createdAt: now(),
@@ -770,8 +756,6 @@ app.put('/api/admin/departures/:id', requireAdmin, (req, res) => {
     ship,
     fromPortId,
     toPortId,
-    departureDate: str(req.body.departureDate, 10),
-    depositDeadline: str(req.body.depositDeadline, 10),
     status: VALID_DEPARTURE_STATUSES.includes(req.body.status) ? req.body.status : departure.status,
     note: str(req.body.note, 300),
   });

@@ -16,14 +16,9 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const data = require(path.join(ROOT, 'server', 'db')).load();
 
-const today = new Date().toISOString().slice(0, 10);
-const sortDate = (a, b) => new Date(a.departureDate) - new Date(b.departureDate);
-
 const content = {
   sliders: data.sliders.slice().sort((a, b) => (a.order || 0) - (b.order || 0)),
-  departures: data.departures
-    .filter((d) => d.departureDate >= today && d.status !== 'departed')
-    .sort(sortDate),
+  departures: data.departures.filter((d) => d.status !== 'departed'),
   ports: data.ports,
   containers: data.containers.filter((c) => c.active !== false),
   services: data.services.filter((s) => s.active !== false),

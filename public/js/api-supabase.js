@@ -66,12 +66,10 @@ window.T = window.T || {};
 
   const toDeparture = (r) => ({
     id: r.id, ship: r.ship, fromPortId: r.from_port_id, toPortId: r.to_port_id,
-    departureDate: r.departure_date, depositDeadline: r.deposit_deadline,
     status: r.status, note: r.note, createdAt: r.created_at,
   });
   const departureRow = (d) => ({
     id: d.id, ship: d.ship, from_port_id: d.fromPortId, to_port_id: d.toPortId,
-    departure_date: d.departureDate, deposit_deadline: d.depositDeadline,
     status: d.status, note: d.note,
   });
 
@@ -170,11 +168,7 @@ window.T = window.T || {};
       sb().from('containers').select('*'),
       sb().from('services').select('*'),
     ]);
-    const date = today();
-    const upcoming = unwrap(departures)
-      .map(toDeparture)
-      .filter((d) => d.departureDate >= date && d.status !== 'departed')
-      .sort((a, b) => new Date(a.departureDate) - new Date(b.departureDate));
+    const upcoming = unwrap(departures).map(toDeparture).filter((d) => d.status !== 'departed');
     return {
       sliders: unwrap(sliders).map(toSlider),
       departures: upcoming,
@@ -347,8 +341,7 @@ window.T = window.T || {};
     if (method === 'GET' && path === '/api/content') return content();
     if (method === 'GET' && path === '/api/departures') {
       const rows = unwrap(await sb().from('departures').select('*')).map(toDeparture);
-      const date = today();
-      return { departures: rows.filter((d) => d.departureDate >= date && d.status !== 'departed').sort((a, b) => new Date(a.departureDate) - new Date(b.departureDate)) };
+      return { departures: rows.filter((d) => d.status !== 'departed') };
     }
     if (method === 'GET' && path === '/api/ports') return { ports: unwrap(await sb().from('ports').select('*')).map(toPort) };
     if (method === 'GET' && path === '/api/containers') {
@@ -596,7 +589,7 @@ window.T = window.T || {};
             byType,
           },
           departures: {
-            upcoming: depRows.filter((d) => d.departureDate >= date && d.status !== 'departed').length,
+            upcoming: depRows.filter((d) => d.status !== 'departed').length,
             total: depRows.length,
           },
           users: {
@@ -607,10 +600,7 @@ window.T = window.T || {};
           unreadNotifications: unwrap(notifications).filter((n) => !n.read).length,
         },
         recentQuotes: unwrap(await sb().from('quotes').select('*').order('created_at', { ascending: false }).limit(6)).map(toQuote),
-        upcomingDepartures: depRows
-          .filter((d) => d.departureDate >= date && d.status !== 'departed')
-          .sort((a, b) => new Date(a.departureDate) - new Date(b.departureDate))
-          .slice(0, 5),
+        upcomingDepartures: depRows.filter((d) => d.status !== 'departed').slice(0, 5),
       };
     }
 

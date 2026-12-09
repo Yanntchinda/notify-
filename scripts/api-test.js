@@ -259,11 +259,11 @@ async function main() {
 
   /* Départs CRUD */
   const newDeparture = await admin.post('/api/admin/departures', {
-    ship: 'MV Test', fromPortId: 'port_douala', toPortId: 'port_antwerp', departureDate: '2027-03-01', depositDeadline: '2027-02-25', status: 'open', note: 'Test',
+    ship: 'MV Test', fromPortId: 'port_douala', toPortId: 'port_antwerp', status: 'open', note: 'Test',
   });
   assert(newDeparture.status === 201, 'Création d’un départ');
   const depUpdate = await admin.put(`/api/admin/departures/${newDeparture.data.departure.id}`, {
-    ship: 'MV Test 2', fromPortId: 'port_antwerp', toPortId: 'port_lagos', departureDate: '2027-03-02', depositDeadline: '2027-02-26', status: 'full', note: 'Test',
+    ship: 'MV Test 2', fromPortId: 'port_antwerp', toPortId: 'port_lagos', status: 'full', note: 'Test',
   });
   assert(depUpdate.status === 200 && depUpdate.data.departure.ship === 'MV Test 2', 'Modification d’un départ');
   const depDelete = await admin.del(`/api/admin/departures/${newDeparture.data.departure.id}`);

@@ -425,14 +425,13 @@
 
   function renderHome() {
     const sliders = state.content.sliders || [];
-    const services = state.content.services.slice(0, 4);
     shell(
       `
       <h1 class="sr-only">Travex Global Forwarding — transport maritime Ro-Ro</h1>
       ${sliders.length ? sliderHtml(sliders) : heroFallback()}
       ${homeStepsHtml()}
       ${homePortCardHtml()}
-      ${homeServicesHtml(services)}
+      ${homePortsAfricaHtml()}
       ${homeDeparturesHtml()}
       ${homeContactFooterHtml()}
       `,
@@ -544,24 +543,24 @@
     </section>`;
   }
 
-  function homeServiceCardClass(id) {
-    if (id === 'svc_dedouanement') return 'h-service-dark';
-    if (id === 'svc_assurance') return 'h-service-light';
-    return '';
-  }
+  const AFRICA_PORTS = [
+    { id: 'port_douala', name: 'Douala', country: 'Cameroun' },
+    { id: 'port_lome', name: 'Lomé', country: 'Togo' },
+    { id: 'port_cotonou', name: 'Cotonou', country: 'Bénin' },
+    { id: 'port_conakry', name: 'Conakry', country: 'Guinée' },
+    { id: 'port_dakar', name: 'Dakar', country: 'Sénégal' },
+    { id: 'port_lagos', name: 'Lagos', country: 'Nigeria' },
+    { id: 'port_pointe_noire', name: 'Pointe-Noire', country: 'Congo' },
+  ];
 
-  function homeServiceIcon(id) {
-    if (id === 'svc_dedouanement') return 'file-check';
-    if (id === 'svc_routier') return 'truck';
-    if (id === 'svc_assurance') return 'shield';
-    if (id === 'svc_groupage') return 'box';
-    return 'box';
-  }
-
-  function homeServicesHtml(services) {
+  /* Accueil : pas de catalogue services — seulement l'enlèvement et le transit
+     jusqu'à nos ports d'Afrique. Cadres identiques aux cadres service, sans image
+     et sans bouton. */
+  function homePortsAfricaHtml() {
     return `<section class="section home-section pt-0">
       <div class="container">
-        <h2 class="section-title" style="margin-bottom: 14px;">Un accompagnement complet</h2>
+        <h2 class="section-title" style="margin-bottom: 4px;">Enlèvement &amp; transit vers nos ports d’Afrique</h2>
+        <p class="section-subtitle" style="margin-bottom: 14px;">Enlèvement à votre ville, transit Ro-Ro jusqu’au port africain de votre choix.</p>
         <div class="h-services">
           <div class="h-service h-service-orange">
             ${icon('ship', 36)}
@@ -569,38 +568,30 @@
             <p>Voitures, 4x4, utilitaires et engins roulent à bord de navires réguliers et voyagent à l’abri dans les ponts.</p>
             <a class="h-service-btn" href="#/roro">Réserver une place</a>
           </div>
-          ${services
-            .map(
-              (service) => `<a class="h-service h-service-link-card ${homeServiceCardClass(service.id)}" href="#/service/${encodeURIComponent(service.id)}">
-                ${icon(homeServiceIcon(service.id), 36)}
-                <h3>${esc(service.name)}</h3>
-                <p>${esc(service.description)}</p>
-                <span class="h-service-link">Demander une cotation ${icon('arrow-right', 14)}</span>
-              </a>`
-            )
-            .join('')}
+          ${AFRICA_PORTS.map(
+            (afric) => `<div class="h-service h-service-static">
+              ${icon('ship', 32)}
+              <h3>${esc(afric.name)}</h3>
+              <p>${esc(afric.country)} · transit Ro-Ro</p>
+            </div>`
+          ).join('')}
         </div>
-        <p class="home-more"><a class="link-arrow" href="#/services">Tous les services ${icon('arrow-right', 16)}</a></p>
       </div>
     </section>`;
   }
 
   function nextLoadingDepartures() {
-    const deps = (state.content && state.content.departures) || [];
-    const isoToday = new Date().toISOString().slice(0, 10);
-    const upcoming = deps
-      .filter((d) => d.departureDate && d.departureDate >= isoToday && d.status !== 'departed')
-      .sort((a, b) => String(a.departureDate).localeCompare(String(b.departureDate)));
+    const deps = ((state.content && state.content.departures) || []).filter((d) => d.status !== 'departed');
     const picked = [];
     const used = new Set();
     for (const loadingId of ['port_antwerp', 'port_hamburg', 'port_marseille']) {
-      const found = upcoming.find((d) => d.fromPortId === loadingId);
+      const found = deps.find((d) => d.fromPortId === loadingId);
       if (found) {
         picked.push(found);
         used.add(found.id);
       }
     }
-    for (const d of upcoming) {
+    for (const d of deps) {
       if (picked.length >= 3) break;
       if (!used.has(d.id)) {
         picked.push(d);
@@ -615,13 +606,8 @@
     const items = picked
       .map((d) => {
         const from = port(d.fromPortId);
-        const badge =
-          d.status === 'full'
-            ? '<span class="badge-full">Complet</span>'
-            : '<span class="badge-dispo">Disponible</span>';
         return `<article class="h-departure">
-          <div class="h-departure-header"><strong>${esc(((from && from.city) || '').toUpperCase())}</strong>${badge}</div>
-          <div class="h-departure-details"><span>Date de départ</span><strong>${esc(new Date(`${d.departureDate}T12:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }))}</strong></div>
+          <div class="h-departure-header"><strong>${esc(((from && from.city) || '').toUpperCase())}</strong></div>
           <a class="h-departure-btn" href="#/roro">Réserver</a>
         </article>`;
       })
@@ -1872,7 +1858,7 @@
       }
       if (p.ship) {
         lines.push(
-          `<strong>Départ retenu :</strong> ${esc(p.ship)} · ${fmtDate(p.departureDate, false)}${
+          `<strong>Départ retenu :</strong> ${esc(p.ship)}${
             from && to ? ` · ${esc(from.city || from.name)} → ${esc(to.city || to.name)}` : ''
           }`
         );
@@ -2360,7 +2346,7 @@
         </div>
         <div class="stat-card">
           <span class="stat-icon stat-teal">${icon('ship', 22)}</span>
-          <div><strong>${stats.departures.upcoming}</strong><span>Départs à venir</span></div>
+          <div><strong>${stats.departures.upcoming}</strong><span>Départs actifs</span></div>
           <small>${stats.departures.total} au total</small>
         </div>
         <div class="stat-card">
@@ -2378,12 +2364,12 @@
           ${recentQuotes.length ? `<div class="mini-quote-list">${recentQuotes.map(adminMiniQuote).join('')}</div>` : emptyState('inbox', 'Aucune demande', 'Les nouvelles demandes apparaîtront ici.')}
         </section>
         <section class="panel">
-          <div class="panel-head"><h3>${icon('ship', 18)} Départs à venir</h3><a class="link-arrow" href="#/admin/departures">Gérer ${icon('arrow-right', 14)}</a></div>
+          <div class="panel-head"><h3>${icon('ship', 18)} Départs actifs</h3><a class="link-arrow" href="#/admin/departures">Gérer ${icon('arrow-right', 14)}</a></div>
           ${
             upcomingDepartures.length
               ? `<div class="mini-list">${upcomingDepartures
                   .map(
-                    (d) => `<div class="mini-row"><div><strong>${esc(d.ship)}</strong><p>${esc(port(d.fromPortId) ? port(d.fromPortId).city : '')} → ${esc(port(d.toPortId) ? port(d.toPortId).city : '')}</p></div><span class="mini-date">${fmtDate(d.departureDate)}</span></div>`
+                    (d) => `<div class="mini-row"><div><strong>${esc(d.ship)}</strong><p>${esc(port(d.fromPortId) ? port(d.fromPortId).city : '')} → ${esc(port(d.toPortId) ? port(d.toPortId).city : '')}</p></div></div>`
                   )
                   .join('')}</div>`
               : emptyState('ship', 'Aucun départ', 'Créez un départ Ro-Ro.', '<a class="btn btn-primary btn-sm" href="#/admin/departures">Ajouter</a>')
@@ -2533,8 +2519,8 @@
         }</dd></div>
         ${
           p.ship
-            ? `<div><dt>Départ retenu</dt><dd>${esc(p.ship)} · ${fmtDate(p.departureDate, false)}${
-                p.depositDeadline ? ` <small>dépôt avant le ${fmtDate(p.depositDeadline, false)}</small>` : ''
+            ? `<div><dt>Départ retenu</dt><dd>${esc(p.ship)}${
+                p.fromPortId && port(p.fromPortId) ? ` · ${esc(port(p.fromPortId).city || port(p.fromPortId).name)}` : ''
               }</dd></div>`
             : ''
         }
@@ -2674,15 +2660,13 @@
       ${
         departures.length
           ? `<div class="table-wrap"><table class="data-table">
-              <thead><tr><th>Navire</th><th>Trajet</th><th>Départ</th><th>Dépôt</th><th>Statut</th><th></th></tr></thead>
+              <thead><tr><th>Navire</th><th>Trajet</th><th>Statut</th><th></th></tr></thead>
               <tbody>
                 ${departures
                   .map(
                     (d) => `<tr>
                       <td><strong>${esc(d.ship)}</strong>${d.note ? `<small>${esc(d.note)}</small>` : ''}</td>
                       <td>${esc(port(d.fromPortId) ? port(d.fromPortId).city : '—')} → ${esc(port(d.toPortId) ? port(d.toPortId).city : '—')}</td>
-                      <td>${fmtDate(d.departureDate)}</td>
-                      <td>${fmtDate(d.depositDeadline)}</td>
                       <td>${departurePill(d.status)}</td>
                       <td><div class="row-actions">
                         <button class="icon-btn" data-edit-departure="${esc(d.id)}" aria-label="Modifier">${icon('edit', 16)}</button>
@@ -2745,10 +2729,6 @@
         </div>
       </div>
       <div class="field-grid two">
-        <div class="field"><label for="dep-date">Date de départ</label><input id="dep-date" type="date" required value="${esc(departure ? departure.departureDate : '')}" /></div>
-        <div class="field"><label for="dep-deposit">Date limite de dépôt</label><input id="dep-deposit" type="date" required value="${esc(departure ? departure.depositDeadline : '')}" /></div>
-      </div>
-      <div class="field-grid two">
         <div class="field"><label for="dep-status">Statut</label>
           <select id="dep-status">${Object.entries(DEPARTURE_STATUS).map(([value, meta]) => option(value, meta.label, departure ? departure.status : 'open')).join('')}</select>
         </div>
@@ -2766,8 +2746,6 @@
             ship: document.getElementById('dep-ship').value.trim(),
             fromPortId: document.getElementById('dep-from').value,
             toPortId: document.getElementById('dep-to').value,
-            departureDate: document.getElementById('dep-date').value,
-            depositDeadline: document.getElementById('dep-deposit').value,
             status: document.getElementById('dep-status').value,
             note: document.getElementById('dep-note').value.trim(),
           };

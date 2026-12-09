@@ -199,6 +199,21 @@ async function main() {
   if (/Votre trajet|Destination du véhicule|Port de Douala/.test(confirmText)) throw new Error('Un sélecteur de trajet est encore demandé au client');
   console.log('✓ Demande Ro-Ro confirmée avec le montant de l’enlèvement seul :', vdoc.querySelector('.quote-ref strong').textContent.trim());
 
+  /* --------- Accueil : ports d’Afrique, sans dates ni badges --------- */
+  vwindow.location.hash = '#/home';
+  await wait(700);
+  const homeHtml = vdoc.getElementById('app') ? vdoc.getElementById('app').innerHTML : vdoc.body.innerHTML;
+  if (!/Enlèvement &amp; transit vers nos ports d’Afrique|Enlèvement & transit vers nos ports d’Afrique/.test(homeHtml)) throw new Error('Section ports d’Afrique absente de l’accueil');
+  for (const port of ['Douala', 'Lomé', 'Cotonou', 'Conakry', 'Dakar', 'Lagos', 'Pointe-Noire']) {
+    if (!homeHtml.includes(port)) throw new Error(`Port d’Afrique absent de l’accueil : ${port}`);
+  }
+  if (/Dédouanement|Transport 4x4|Assurance cargo|Groupage/.test(homeHtml)) throw new Error('Un autre service est encore affiché sur l’accueil');
+  if (/Tous les services|Un accompagnement complet/.test(homeHtml)) throw new Error('Lien « Tous les services » encore visible sur l’accueil');
+  if (/<strong>\s*Disponible\s*<|<strong>\s*Complet\s*<|badge-dispo|badge-full/.test(homeHtml)) throw new Error('Un badge Disponible/Complet est encore visible sur l’accueil');
+  if (/Date de départ|dépôt avant/.test(homeHtml)) throw new Error('Une date de départ est encore affichée sur l’accueil');
+  if (!/Réserver/.test(homeHtml)) throw new Error('Le bouton Réserver a disparu de l’accueil');
+  console.log('✓ Accueil : ports d’Afrique, sans dates ni badges, réservation conservée');
+
   /* --------- Dépôt direct : références seules, ni ville ni distance --------- */
   vwindow.location.hash = '#/home';
   await wait(600);
@@ -295,8 +310,6 @@ async function main() {
   adoc.getElementById('dep-ship').value = 'MV UI Test';
   adoc.getElementById('dep-from').value = 'port_antwerp';
   adoc.getElementById('dep-to').value = 'port_douala';
-  adoc.getElementById('dep-date').value = '2027-04-01';
-  adoc.getElementById('dep-deposit').value = '2027-03-27';
   adoc.getElementById('dep-status').value = 'open';
   adoc.querySelector('[data-save]').click();
   await wait(1400);

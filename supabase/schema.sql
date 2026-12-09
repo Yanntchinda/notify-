@@ -73,8 +73,6 @@ create table if not exists public.departures (
   ship text not null default '',
   from_port_id text not null default '' references public.ports(id) on delete cascade,
   to_port_id text not null default '' references public.ports(id) on delete cascade,
-  departure_date date not null default current_date,
-  deposit_deadline date not null default current_date,
   status text not null default 'open' check (status in ('open', 'full', 'departed')),
   note text not null default '',
   created_at timestamptz not null default now()

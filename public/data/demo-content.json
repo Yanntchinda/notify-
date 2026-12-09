@@ -32,18 +32,25 @@
       "id": "slide5",
       "src": "/img/slider/slide5.jpg",
       "caption": "Un accompagnement de bout en bout",
-      "sub": "Dédouanement, transport routier et assurance cargo",
+      "sub": "Enlèvement à votre ville et transit Ro-Ro jusqu’aux ports d’Afrique",
       "order": 5
     }
   ],
   "departures": [
     {
+      "id": "dep_atlantic",
+      "ship": "MV Atlantic Star",
+      "fromPortId": "port_antwerp",
+      "toPortId": "port_douala",
+      "status": "open",
+      "note": "Voitures, 4x4 et engins",
+      "createdAt": "2026-11-01T09:00:00.000Z"
+    },
+    {
       "id": "dep_hansa",
       "ship": "MV Hansa Pioneer",
       "fromPortId": "port_hamburg",
       "toPortId": "port_lagos",
-      "departureDate": "2026-12-12",
-      "depositDeadline": "2026-12-08",
       "status": "open",
       "note": "Tous véhicules, utilitaires et remorques",
       "createdAt": "2026-11-01T09:00:00.000Z"
@@ -53,8 +60,6 @@
       "ship": "MV Provence Express",
       "fromPortId": "port_marseille",
       "toPortId": "port_abidjan",
-      "departureDate": "2026-12-19",
-      "depositDeadline": "2026-12-15",
       "status": "open",
       "note": "Véhicules et machinerie légère",
       "createdAt": "2026-11-01T09:00:00.000Z"
@@ -64,8 +69,6 @@
       "ship": "MV Scheldt Rover",
       "fromPortId": "port_antwerp",
       "toPortId": "port_cotonou",
-      "departureDate": "2026-12-27",
-      "depositDeadline": "2026-12-22",
       "status": "full",
       "note": "Complet — liste d’attente",
       "createdAt": "2026-11-01T09:00:00.000Z"
@@ -75,8 +78,6 @@
       "ship": "MV Elbe Trader",
       "fromPortId": "port_hamburg",
       "toPortId": "port_lome",
-      "departureDate": "2027-01-09",
-      "depositDeadline": "2027-01-05",
       "status": "open",
       "note": "Ro-Ro classique",
       "createdAt": "2026-11-01T09:00:00.000Z"
@@ -86,8 +87,6 @@
       "ship": "MV Thonét Bay",
       "fromPortId": "port_marseille",
       "toPortId": "port_douala",
-      "departureDate": "2027-01-16",
-      "depositDeadline": "2027-01-12",
       "status": "open",
       "note": "Véhicules particuliers et 4x4",
       "createdAt": "2026-11-01T09:00:00.000Z"
@@ -97,8 +96,6 @@
       "ship": "MV Waasland Star",
       "fromPortId": "port_antwerp",
       "toPortId": "port_tema",
-      "departureDate": "2027-01-23",
-      "depositDeadline": "2027-01-19",
       "status": "open",
       "note": "Véhicules et matériel roulant",
       "createdAt": "2026-11-01T09:00:00.000Z"
@@ -108,8 +105,6 @@
       "ship": "MV Albana Trader",
       "fromPortId": "port_hamburg",
       "toPortId": "port_dakar",
-      "departureDate": "2027-02-06",
-      "depositDeadline": "2027-02-02",
       "status": "open",
       "note": "Voitures, motos et engins",
       "createdAt": "2026-11-01T09:00:00.000Z"
@@ -119,8 +114,6 @@
       "ship": "MV Rhône Express",
       "fromPortId": "port_marseille",
       "toPortId": "port_matadi",
-      "departureDate": "2027-02-20",
-      "depositDeadline": "2027-02-16",
       "status": "open",
       "note": "Véhicules et marchandises roulantes",
       "createdAt": "2026-11-01T09:00:00.000Z"
@@ -130,8 +123,6 @@
       "ship": "MV Helvetia Bridge",
       "fromPortId": "port_antwerp",
       "toPortId": "port_libreville",
-      "departureDate": "2027-02-27",
-      "depositDeadline": "2027-02-23",
       "status": "open",
       "note": "Départ régulier Belgique → Gabon",
       "createdAt": "2026-11-01T09:00:00.000Z"
@@ -257,6 +248,16 @@
       "role": "discharge",
       "lat": 9.515,
       "lng": -13.7122
+    },
+    {
+      "id": "port_pointe_noire",
+      "name": "Port de Pointe-Noire",
+      "city": "Pointe-Noire",
+      "country": "Congo",
+      "countryCode": "CG",
+      "role": "discharge",
+      "lat": -4.797,
+      "lng": 11.863
     },
     {
       "id": "port_matadi",

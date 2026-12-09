@@ -26,17 +26,17 @@ function buildSeed() {
     { id: 'port_matadi', name: 'Port de Matadi', city: 'Matadi', country: 'RD Congo', countryCode: 'CD', role: 'discharge', lat: -5.8203, lng: 13.4496 },
   ];
   const departures = [
-    { id: 'dep_atlantic', ship: 'MV Atlantic Star', fromPortId: 'port_antwerp', toPortId: 'port_douala', departureDate: '2026-12-05', depositDeadline: '2026-12-01', status: 'open', note: 'Voitures, 4x4 et engins' },
-    { id: 'dep_hansa', ship: 'MV Hansa Pioneer', fromPortId: 'port_hamburg', toPortId: 'port_lagos', departureDate: '2026-12-12', depositDeadline: '2026-12-08', status: 'open', note: 'Tous véhicules, utilitaires et remorques' },
-    { id: 'dep_provence', ship: 'MV Provence Express', fromPortId: 'port_marseille', toPortId: 'port_abidjan', departureDate: '2026-12-19', depositDeadline: '2026-12-15', status: 'open', note: 'Véhicules et machinerie légère' },
-    { id: 'dep_scheldt', ship: 'MV Scheldt Rover', fromPortId: 'port_antwerp', toPortId: 'port_cotonou', departureDate: '2026-12-27', depositDeadline: '2026-12-22', status: 'full', note: 'Complet — liste d’attente' },
-    { id: 'dep_elbe', ship: 'MV Elbe Trader', fromPortId: 'port_hamburg', toPortId: 'port_lome', departureDate: '2027-01-09', depositDeadline: '2027-01-05', status: 'open', note: 'Ro-Ro classique' },
-    { id: 'dep_thonet', ship: 'MV Thonét Bay', fromPortId: 'port_marseille', toPortId: 'port_douala', departureDate: '2027-01-16', depositDeadline: '2027-01-12', status: 'open', note: 'Véhicules particuliers et 4x4' },
-    { id: 'dep_waasland', ship: 'MV Waasland Star', fromPortId: 'port_antwerp', toPortId: 'port_tema', departureDate: '2027-01-23', depositDeadline: '2027-01-19', status: 'open', note: 'Véhicules et matériel roulant' },
-    { id: 'dep_albana', ship: 'MV Albana Trader', fromPortId: 'port_hamburg', toPortId: 'port_dakar', departureDate: '2027-02-06', depositDeadline: '2027-02-02', status: 'open', note: 'Voitures, motos et engins' },
-    { id: 'dep_rhone', ship: 'MV Rhône Express', fromPortId: 'port_marseille', toPortId: 'port_matadi', departureDate: '2027-02-20', depositDeadline: '2027-02-16', status: 'open', note: 'Véhicules et marchandises roulantes' },
-    { id: 'dep_helvetia', ship: 'MV Helvetia Bridge', fromPortId: 'port_antwerp', toPortId: 'port_libreville', departureDate: '2027-02-27', depositDeadline: '2027-02-23', status: 'open', note: 'Départ régulier Belgique → Gabon' },
-    { id: 'dep_kongo', ship: 'MV Kongo Star', fromPortId: 'port_antwerp', toPortId: 'port_matadi', departureDate: '2026-11-18', depositDeadline: '2026-11-14', status: 'departed', note: 'Départ effectué' },
+    { id: 'dep_atlantic', ship: 'MV Atlantic Star', fromPortId: 'port_antwerp', toPortId: 'port_douala', status: 'open', note: 'Voitures, 4x4 et engins' },
+    { id: 'dep_hansa', ship: 'MV Hansa Pioneer', fromPortId: 'port_hamburg', toPortId: 'port_lagos', status: 'open', note: 'Tous véhicules, utilitaires et remorques' },
+    { id: 'dep_provence', ship: 'MV Provence Express', fromPortId: 'port_marseille', toPortId: 'port_abidjan', status: 'open', note: 'Véhicules et machinerie légère' },
+    { id: 'dep_scheldt', ship: 'MV Scheldt Rover', fromPortId: 'port_antwerp', toPortId: 'port_cotonou', status: 'full', note: 'Complet — liste d’attente' },
+    { id: 'dep_elbe', ship: 'MV Elbe Trader', fromPortId: 'port_hamburg', toPortId: 'port_lome', status: 'open', note: 'Ro-Ro classique' },
+    { id: 'dep_thonet', ship: 'MV Thonét Bay', fromPortId: 'port_marseille', toPortId: 'port_douala', status: 'open', note: 'Véhicules particuliers et 4x4' },
+    { id: 'dep_waasland', ship: 'MV Waasland Star', fromPortId: 'port_antwerp', toPortId: 'port_tema', status: 'open', note: 'Véhicules et matériel roulant' },
+    { id: 'dep_albana', ship: 'MV Albana Trader', fromPortId: 'port_hamburg', toPortId: 'port_dakar', status: 'open', note: 'Voitures, motos et engins' },
+    { id: 'dep_rhone', ship: 'MV Rhône Express', fromPortId: 'port_marseille', toPortId: 'port_matadi', status: 'open', note: 'Véhicules et marchandises roulantes' },
+    { id: 'dep_helvetia', ship: 'MV Helvetia Bridge', fromPortId: 'port_antwerp', toPortId: 'port_libreville', status: 'open', note: 'Départ régulier Belgique → Gabon' },
+    { id: 'dep_kongo', ship: 'MV Kongo Star', fromPortId: 'port_antwerp', toPortId: 'port_matadi', status: 'departed', note: 'Départ effectué' },
   ].map((d) => ({ ...d, createdAt: iso('2026-11-01') }));
   const containers = [
     {
@@ -83,7 +83,7 @@ function buildSeed() {
     { id: 'slide2', src: '/img/interfaces/roro.jpg', caption: 'Vos véhicules chargés au port', sub: 'Voitures, 4x4, utilitaires et engins — navires Ro-Ro réguliers', order: 2 },
     { id: 'slide3', src: '/img/interfaces/services.jpg', caption: 'Des départs réguliers', sub: 'Consultez les prochaines traversées et réservez votre place', order: 3 },
     { id: 'slide4', src: '/img/slider/slide4.jpg', caption: 'Le port le plus proche, automatiquement', sub: 'Vous indiquez la ville du véhicule, Travex calcule la distance et l’enlèvement', order: 4 },
-    { id: 'slide5', src: '/img/slider/slide5.jpg', caption: 'Un accompagnement de bout en bout', sub: 'Dédouanement, transport routier et assurance cargo', order: 5 },
+    { id: 'slide5', src: '/img/slider/slide5.jpg', caption: 'Un accompagnement de bout en bout', sub: 'Enlèvement à votre ville et transit Ro-Ro jusqu’aux ports d’Afrique', order: 5 },
   ];
 
   const users = [
