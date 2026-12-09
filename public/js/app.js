@@ -199,13 +199,7 @@
               <span class="brand-mark">${icon('ship', 24)}</span>
               <span class="brand-name">TRAVEX<small>Global Forwarding</small></span>
             </div>
-            <h1>Votre véhicule,<br />du porte-à-porte<br />au port.</h1>
-            <p class="login-hero-text">Cotation Ro-Ro, distance jusqu’au port et suivi de vos départs — sans création de compte obligatoire.</p>
-            <ul class="hero-points">
-              <li>${icon('check', 16)} Départs réguliers depuis l’Afrique</li>
-              <li>${icon('check', 16)} Distance GPS jusqu’au port</li>
-              <li>${icon('check', 16)} Réponse par e-mail ou WhatsApp</li>
-            </ul>
+            <h1>Enlèvement vendeur<br />– Acheminement<br />au port de destination</h1>
           </div>
         </section>
         <section class="login-panel">
@@ -451,8 +445,7 @@
     return `<section class="hero-fallback">
       <div class="container">
         <p class="eyebrow">Travex Global Forwarding</p>
-        <h1>Votre véhicule, du porte-à-porte au port.</h1>
-        <p>Cotation Ro-Ro, départs réguliers et distance jusqu’au port, sans création de compte.</p>
+        <h1>Enlèvement vendeur – Acheminement au port de destination.</h1>
         <div class="slide-actions"><a class="btn btn-primary" href="#/roro">Demander une cotation</a></div>
       </div>
     </section>`;

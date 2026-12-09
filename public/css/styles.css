@@ -670,31 +670,6 @@ ul {
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.25);
 }
 
-.login-hero-text {
-  color: rgba(255, 255, 255, 0.82);
-  font-size: 15.5px;
-  max-width: 460px;
-}
-
-.hero-points {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 20px;
-}
-
-.hero-points li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.88);
-  font-weight: 600;
-}
-
-.hero-points .icon {
-  color: var(--amber);
-}
 
 .login-panel {
   position: relative;
