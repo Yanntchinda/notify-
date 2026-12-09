@@ -548,26 +548,32 @@
 
   /* Accueil : pas de catalogue services — seulement l'enlèvement et le transit
      jusqu'à nos ports d'Afrique. Cadres identiques aux cadres service, sans image
-     et sans bouton. */
+     et sans bouton ; les ports défilent automatiquement en boucle. */
+  function portCardHtml(afric) {
+    return `<div class="h-service h-service-static port-card">
+      ${icon('ship', 32)}
+      <h3>${esc(afric.name)}</h3>
+      <p>${esc(afric.country)} · transit Ro-Ro</p>
+    </div>`;
+  }
+
   function homePortsAfricaHtml() {
+    const cards = AFRICA_PORTS.map(portCardHtml).join('');
     return `<section class="section home-section pt-0">
       <div class="container">
         <h2 class="section-title" style="margin-bottom: 4px;">Enlèvement &amp; transit vers nos ports d’Afrique</h2>
         <p class="section-subtitle" style="margin-bottom: 14px;">Enlèvement à votre ville, transit Ro-Ro jusqu’au port africain de votre choix.</p>
-        <div class="h-services">
-          <div class="h-service h-service-orange">
-            ${icon('ship', 36)}
-            <h3>Transport maritime Ro-Ro</h3>
-            <p>Voitures, 4x4, utilitaires et engins roulent à bord de navires réguliers et voyagent à l’abri dans les ponts.</p>
-            <a class="h-service-btn" href="#/roro">Réserver une place</a>
+        <div class="h-service h-service-orange" style="margin-bottom: 14px;">
+          ${icon('ship', 36)}
+          <h3>Transport maritime Ro-Ro</h3>
+          <p>Voitures, 4x4, utilitaires et engins roulent à bord de navires réguliers et voyagent à l’abri dans les ponts.</p>
+          <a class="h-service-btn" href="#/roro">Réserver une place</a>
+        </div>
+        <div class="ports-marquee" aria-label="Ports d’Afrique desservis">
+          <div class="ports-track">
+            <div class="ports-set">${cards}</div>
+            <div class="ports-set" aria-hidden="true">${cards}</div>
           </div>
-          ${AFRICA_PORTS.map(
-            (afric) => `<div class="h-service h-service-static">
-              ${icon('ship', 32)}
-              <h3>${esc(afric.name)}</h3>
-              <p>${esc(afric.country)} · transit Ro-Ro</p>
-            </div>`
-          ).join('')}
         </div>
       </div>
     </section>`;
