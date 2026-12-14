@@ -40,7 +40,7 @@ insert into public.containers (id, name, short_name, description, dimensions, vo
 insert into public.sliders (id, src, caption, sub, "order", active) values ('slide1', '/img/interfaces/accueil.jpg', 'Votre véhicule, du terminal le plus proche jusqu’à chez vous', 'Départs d’Anvers, Hambourg et Marseille vers l’Afrique de l’Ouest et centrale', 1, true);
 insert into public.sliders (id, src, caption, sub, "order", active) values ('slide2', '/img/interfaces/roro.jpg', 'Vos véhicules chargés au port', 'Voitures, 4x4, utilitaires et engins — navires Ro-Ro réguliers', 2, true);
 insert into public.sliders (id, src, caption, sub, "order", active) values ('slide3', '/img/interfaces/services.jpg', 'Des départs réguliers', 'Consultez les prochaines traversées et réservez votre place', 3, true);
-insert into public.sliders (id, src, caption, sub, "order", active) values ('slide4', '/img/slider/slide4.jpg', 'Le port le plus proche, automatiquement', 'Vous indiquez la ville du véhicule, Travex calcule la distance et l’enlèvement', 4, true);
+insert into public.sliders (id, src, caption, sub, "order", active) values ('slide4', '/img/slider/slide4.jpg', 'Enlèvement vendeur – Acheminement au port', 'Cotation Ro-Ro vers nos ports d’Afrique en moins de 24 h', 4, true);
 insert into public.sliders (id, src, caption, sub, "order", active) values ('slide5', '/img/slider/slide5.jpg', 'Un accompagnement de bout en bout', 'Enlèvement à votre ville et transit Ro-Ro jusqu’aux ports d’Afrique', 5, true);
 
 insert into public.services (id, name, icon, description, "order", active) values ('svc_dedouanement', 'Dédouanement & transit', '🛃', 'Prise en charge des formalités douanières à l’import comme à l’export : documents, déclarations, suivi.', null, true);

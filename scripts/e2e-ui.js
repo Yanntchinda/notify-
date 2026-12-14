@@ -211,6 +211,9 @@ async function main() {
   if (/<strong>\s*Disponible\s*<|<strong>\s*Complet\s*<|badge-dispo|badge-full/.test(homeHtml)) throw new Error('Un badge Disponible/Complet est encore visible sur l’accueil');
   if (/Date de départ|dépôt avant/.test(homeHtml)) throw new Error('Une date de départ est encore affichée sur l’accueil');
   if (!/Réserver/.test(homeHtml)) throw new Error('Le bouton Réserver a disparu de l’accueil');
+  if (!/Comment ça marche/.test(homeHtml)) throw new Error('Section « Comment ça marche » absente de l’accueil');
+  if (!/Questions fréquentes/.test(homeHtml)) throw new Error('FAQ absente de l’accueil');
+  if (/Suivez le chemin|Escale \d|Le port le plus proche, automatiquement/.test(homeHtml)) throw new Error('Une ancienne section est encore visible sur l’accueil');
   if (!/Nos partenaires/.test(homeHtml)) throw new Error('Section « Nos partenaires » absente de l’accueil');
   for (const logo of ['africa-express-line.jpg', 'sallaum-lines.webp', 'grimaldi-lines.png']) {
     if (!homeHtml.includes(logo)) throw new Error(`Logo partenaire absent de l’accueil : ${logo}`);

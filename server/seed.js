@@ -82,7 +82,7 @@ function buildSeed() {
     { id: 'slide1', src: '/img/interfaces/accueil.jpg', caption: 'Votre véhicule, du terminal le plus proche jusqu’à chez vous', sub: 'Départs d’Anvers, Hambourg et Marseille vers l’Afrique de l’Ouest et centrale', order: 1 },
     { id: 'slide2', src: '/img/interfaces/roro.jpg', caption: 'Vos véhicules chargés au port', sub: 'Voitures, 4x4, utilitaires et engins — navires Ro-Ro réguliers', order: 2 },
     { id: 'slide3', src: '/img/interfaces/services.jpg', caption: 'Des départs réguliers', sub: 'Consultez les prochaines traversées et réservez votre place', order: 3 },
-    { id: 'slide4', src: '/img/slider/slide4.jpg', caption: 'Le port le plus proche, automatiquement', sub: 'Vous indiquez la ville du véhicule, Travex calcule la distance et l’enlèvement', order: 4 },
+    { id: 'slide4', src: '/img/slider/slide4.jpg', caption: 'Enlèvement vendeur – Acheminement au port', sub: 'Cotation Ro-Ro vers nos ports d’Afrique en moins de 24 h', order: 4 },
     { id: 'slide5', src: '/img/slider/slide5.jpg', caption: 'Un accompagnement de bout en bout', sub: 'Enlèvement à votre ville et transit Ro-Ro jusqu’aux ports d’Afrique', order: 5 },
   ];
 

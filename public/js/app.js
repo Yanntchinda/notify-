@@ -423,23 +423,16 @@
       `
       <h1 class="sr-only">Travex Global Forwarding — transport maritime Ro-Ro</h1>
       ${sliders.length ? sliderHtml(sliders) : heroFallback()}
-      ${homeStepsHtml()}
-      ${homePortCardHtml()}
+      ${homeHowHtml()}
       ${homePortsAfricaHtml()}
       ${homeDeparturesHtml()}
       ${homePartnersHtml()}
+      ${homeFaqHtml()}
       ${homeContactFooterHtml()}
       `,
       { active: 'home', topbar: false }
     );
     if (sliders.length) initSlider();
-    /* Échelle cliquée : réponse visuelle brève, rien d’autre (navigation intentionnelle). */
-    $$('.step').forEach((step) => {
-      step.addEventListener('click', () => {
-        step.classList.add('tapped');
-        window.setTimeout(() => step.classList.remove('tapped'), 350);
-      });
-    });
   }
 
   function heroFallback() {
@@ -496,46 +489,36 @@
 
   /* ------------------------------ Sections accueil ----------------------- */
 
-  function homeStepsHtml() {
+  function homeHowHtml() {
     const steps = [
-      ['1', 'Votre ville'],
-      ['2', 'Enlèvement'],
-      ['3', 'Traversée'],
-      ['4', 'Douane'],
-      ['5', 'Chez vous'],
+      ['1', 'Votre demande', 'Indiquez le véhicule, sa destination et si Travex doit l’enlever.'],
+      ['2', 'Le calcul', 'Travex retient le port le plus proche et calcule le prix Ro-Ro + enlèvement.'],
+      ['3', 'Votre cotation', 'Vous recevez une offre sous 24 h par e-mail ou WhatsApp.'],
     ];
     return `<section class="section home-section">
       <div class="container">
-        <h2 class="section-title">Suivez le chemin de votre voiture</h2>
-        <p class="section-subtitle">Touchez une échelle pour voir ce que Travex prend en charge.</p>
-        <div class="steps-scroll">
+        <h2 class="section-title">Comment ça marche</h2>
+        <p class="section-subtitle">Trois étapes, aucun engagement.</p>
+        <ol class="how-grid">
           ${steps
             .map(
-              ([number, title]) => `<button class="step" type="button">
-                <span class="step-number">Escale ${number}</span>
-                <span class="step-title">${title}</span>
-              </button>`
+              ([number, title, text]) => `<li class="how-item">
+                <span class="how-number">${number}</span>
+                <strong>${title}</strong>
+                <p>${text}</p>
+              </li>`
             )
             .join('')}
-        </div>
+        </ol>
+        <ul class="trust-row">
+          <li>${icon('check', 16)} Réponse humaine sous 24 h</li>
+          <li>${icon('check', 16)} Compte facultatif</li>
+          <li>${icon('check', 16)} Enlèvement partout en Europe, transit vers l’Afrique</li>
+        </ul>
       </div>
     </section>`;
   }
 
-  function homePortCardHtml() {
-    return `<section class="section home-section pt-0">
-      <div class="container">
-        <div class="auto-port-card">
-          <div>
-            <h2>Le port le plus proche, automatiquement</h2>
-            <p>Vous indiquez la ville du véhicule, Travex calcule la distance et l’enlèvement.</p>
-          </div>
-          <div class="auto-port-image"><img src="/img/interfaces/port-proche.jpg?v=31" alt="Port Ro-Ro au crépuscule : voitures à l’embarquement vers le navire" loading="lazy" /></div>
-          <a class="btn btn-primary btn-block btn-lg" href="#/roro">Demander une cotation</a>
-        </div>
-      </div>
-    </section>`;
-  }
 
   const AFRICA_PORTS = [
     { id: 'port_douala', name: 'Douala', country: 'Cameroun' },
@@ -642,6 +625,29 @@
               <img src="${partner.logo}" alt="${esc(partner.name)}" loading="lazy" />
               <span>${esc(partner.name)}</span>
             </div>`
+          ).join('')}
+        </div>
+      </div>
+    </section>`;
+  }
+
+  const HOME_FAQ = [
+    ['Quels véhicules Travex accepte ?', 'Voitures, 4x4, utilitaires, motos et engins roulants — roulants, en bon état de marche, avec leurs documents.'],
+    ['Quels sont les ports desservis ?', 'Au départ : Anvers, Hambourg et Marseille. À l’arrivée : Douala, Lomé, Cotonou, Conakry, Dakar, Lagos et Pointe-Noire.'],
+    ['Combien coûte l’enlèvement ?', '1,20 € par kilomètre entre la ville du véhicule et le port de départ, calculé automatiquement. Le fret Ro-Ro et les frais sont confirmés dans la cotation.'],
+    ['Faut-il créer un compte ?', 'Non. Le compte sert seulement à conserver vos références et à suivre vos demandes ; la demande se fait aussi en visiteur.'],
+  ];
+
+  function homeFaqHtml() {
+    return `<section class="section home-section pt-0">
+      <div class="container">
+        <h2 class="section-title">Questions fréquentes</h2>
+        <div class="faq-list">
+          ${HOME_FAQ.map(
+            ([question, answer]) => `<details class="faq-item">
+              <summary>${esc(question)}<span class="faq-chevron">${icon('chevron-down', 18)}</span></summary>
+              <p>${esc(answer)}</p>
+            </details>`
           ).join('')}
         </div>
       </div>
