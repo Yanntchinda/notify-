@@ -217,14 +217,14 @@ L'application est empaquetée avec **Capacitor** : l'APK ouvre l'application dan
 
 #### Construire l'APK automatiquement (GitHub Actions)
 
-1. Ouvrir `.github/workflows/android.yml` et renseigner les trois variables (Project Settings → API pour les deux premières) :
-   ```yaml
-   env:
-     SUPABASE_URL: https://votre-projet.supabase.co
-     SUPABASE_ANON_KEY: eyJhbGciOi...
-     PUBLIC_APP_URL: https://votre-site.com   # liens de réinitialisation du mot de passe
-   ```
-   La clé `anon` est **publique par conception** : elle ne donne que les droits définis par les politiques RLS.
+1. Donner à GitHub les trois valeurs (Project Settings → API pour les deux premières) — **GitHub → Settings → Secrets and variables → Actions → Secrets** :
+   | Secret | Valeur |
+   |---|---|
+   | `SUPABASE_URL` | `https://votre-projet.supabase.co` |
+   | `SUPABASE_ANON_KEY` | clé `anon public` (commence par `eyJ...` ou `sb_publishable_...`) |
+   | `PUBLIC_APP_URL` | URL publique de l'application (liens de réinitialisation) |
+
+   Alternative : ouvrir `.github/workflows/android.yml` et remplacer `${{ secrets.* }}` par vos valeurs. La clé `anon` est **publique par conception** : elle ne donne que les droits définis par les politiques RLS.
 2. Pousser le code : `git push`. Aller dans l'onglet **Actions** du dépôt GitHub.
 3. Choisir **Android APK** → **Run workflow** (ou pousser un tag `v1.0.0`).
 4. À la fin du travail, télécharger l'artefact **transit-apk** (≈ 10 Mo) :
@@ -233,7 +233,7 @@ L'application est empaquetée avec **Capacitor** : l'APK ouvre l'application dan
 
    Lien direct : onglet **Actions** → dernière exécution **Android APK** → **Artifacts** → `transit-apk`.
 
-> ⚠️ Tant que `SUPABASE_URL` et `SUPABASE_ANON_KEY` ne sont pas renseignées, l'application installée affiche « Base de données non configurée ». Modifiez les variables, poussez, puis téléchargez le nouvel artefact.
+> ⚠️ Tant que les secrets `SUPABASE_URL` et `SUPABASE_ANON_KEY` ne sont pas renseignés, l'application installée affiche « Base de données non configurée » et **les demandes de devis ne peuvent pas être enregistrées**. Ajoutez les secrets, relancez « Android APK » (onglet Actions → Run workflow, ou poussez un commit), puis téléchargez le nouvel APK.
 
 #### Construire l'APK sur sa machine
 

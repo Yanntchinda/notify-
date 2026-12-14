@@ -427,6 +427,7 @@
       ${homePortCardHtml()}
       ${homePortsAfricaHtml()}
       ${homeDeparturesHtml()}
+      ${homePartnersHtml()}
       ${homeContactFooterHtml()}
       `,
       { active: 'home', topbar: false }
@@ -624,6 +625,29 @@
     </section>`;
   }
 
+  const HOME_PARTNERS = [
+    { name: 'Africa Express Line', logo: '/img/partners/africa-express-line.jpg' },
+    { name: 'Sallaum Lines', logo: '/img/partners/sallaum-lines.webp' },
+    { name: 'Grimaldi Lines', logo: '/img/partners/grimaldi-lines.png' },
+  ];
+
+  function homePartnersHtml() {
+    return `<section class="section home-section pt-0">
+      <div class="container">
+        <h2 class="section-title" style="margin-bottom: 4px;">Nos partenaires</h2>
+        <p class="section-subtitle" style="margin-bottom: 14px;">Les compagnies maritimes de confiance qui acheminent vos véhicules vers nos ports d’Afrique.</p>
+        <div class="partners-logos">
+          ${HOME_PARTNERS.map(
+            (partner) => `<div class="partner-logo">
+              <img src="${partner.logo}" alt="${esc(partner.name)}" loading="lazy" />
+              <span>${esc(partner.name)}</span>
+            </div>`
+          ).join('')}
+        </div>
+      </div>
+    </section>`;
+  }
+
   function homeContactFooterHtml() {
     return `<footer class="contact-footer">
       <h2>Un projet de transport ?</h2>
@@ -681,29 +705,6 @@
     root.addEventListener('focusin', () => (paused = true));
     root.addEventListener('focusout', () => (paused = false));
     start();
-  }
-
-  /* ------------------------------ Route strip ---------------------------- */
-  /* Le petit tracé « votre ville → port » qui remplace la carte dans les formulaires.
-     Il nomme les deux points de passage, il n’affiche jamais de kilométrage :
-     la distance sert au calcul, le client ne lit que le montant. */
-
-  function routeStripHtml(from, to) {
-    const start = from || { label: 'Votre position', sub: 'Position non renseignée', tone: 'idle' };
-    const end = to || { label: 'Port de chargement', sub: 'Sélectionnez un trajet', tone: 'idle' };
-    return `<div class="route-strip">
-      <div class="strip-end strip-${start.tone || 'ok'}">
-        <span class="strip-dot"></span>
-        <div><strong>${esc(start.label)}</strong><small>${esc(start.sub)}</small></div>
-      </div>
-      <div class="strip-line">
-        <span class="strip-line-fill"></span>
-      </div>
-      <div class="strip-end strip-${end.tone || 'port'} strip-end-right">
-        <span class="strip-dot"></span>
-        <div><strong>${esc(end.label)}</strong><small>${esc(end.sub)}</small></div>
-      </div>
-    </div>`;
   }
 
   /* -------------------------- Enlèvement du véhicule ----------------------- */
@@ -1051,7 +1052,6 @@
                 <label class="contact-label" for="roro-address">Où se trouve le véhicule ? <span class="required">*</span></label>
                 <input class="contact-input" id="roro-address" type="text" value="${esc((s.location && s.location.displayName) || '')}" placeholder="Ex. Liège, Belgique" autocomplete="street-address" />
               </div>
-              <div id="roro-strip" class="strip-wrap"></div>
               <div id="roro-distance" class="distance-panel" aria-live="polite"></div>
             </div>
             <p class="mode-help" id="roro-dropoff-help"${withPickupBool ? ' hidden' : ''}>${icon('info', 16)} Vous amenez le véhicule vous-même au terminal : rien à calculer ici. Le port de départ, le navire et la date de dépôt vous seront confirmés.</p>
@@ -1070,8 +1070,6 @@
               <strong class="roro-quote-price" id="roro-quote-price">—&nbsp;€ <small>TTC</small></strong>
               <ul class="roro-quote-lines">
                 <li><span>Catégorie</span><strong id="roro-quote-category">Car</strong></li>
-                <li><span>Destination</span><strong id="roro-quote-destination">—</strong></li>
-                <li><span>Port de départ</span><strong id="roro-quote-port">—</strong></li>
                 <li><span>Transport Ro-Ro</span><strong id="roro-quote-transport">—</strong></li>
                 <li id="roro-quote-pickup-row" hidden><span>Enlèvement du véhicule</span><strong id="roro-quote-pickup">—</strong></li>
                 <li><span>Dimensions</span><strong id="roro-quote-dimensions">—</strong></li>
@@ -1102,7 +1100,6 @@
     const s = state.roro;
     const inputEl = document.getElementById('roro-address');
     const panelEl = document.getElementById('roro-distance');
-    const stripEl = document.getElementById('roro-strip');
     const pickupBlock = document.getElementById('roro-pickup');
     const dropoffHelp = document.getElementById('roro-dropoff-help');
     const destinationSel = document.getElementById('roro-destination');
@@ -1129,7 +1126,6 @@
 
     const priceEl = document.getElementById('roro-quote-price');
     const categoryEl = document.getElementById('roro-quote-category');
-    const destinationEl = document.getElementById('roro-quote-destination');
     const dimensionsEl = document.getElementById('roro-quote-dimensions');
     const photoEl = document.getElementById('roro-quote-photo');
     const detectionEl = document.getElementById('roro-detection');
@@ -1160,7 +1156,6 @@
       const mode = currentMode();
       /* Enlèvement : le prix du trajet jusqu'au port est additionné au transit — un seul prix. */
       const pickup = mode === 'pickup' ? portageEstimate(s.distance) : null;
-      const dest = currentDestination();
       const quoteLabelEl = document.getElementById('roro-quote-label');
       let priceHtml = '—&nbsp;€ <small>TTC</small>';
       let quoteLabel = 'Estimation de votre devis Ro-Ro';
@@ -1177,7 +1172,6 @@
       if (quoteLabelEl) quoteLabelEl.textContent = quoteLabel;
       const cat = RORO_CATEGORIES[s.category] || RORO_CATEGORIES.car;
       if (categoryEl) categoryEl.textContent = cat.label;
-      if (destinationEl) destinationEl.textContent = dest ? dest.label : '—';
       const transportEl = document.getElementById('roro-quote-transport');
       const pickupRow = document.getElementById('roro-quote-pickup-row');
       const pickupEl = document.getElementById('roro-quote-pickup');
@@ -1187,12 +1181,6 @@
       const dims = [fmtDim(s.dimensions.length), fmtDim(s.dimensions.width), fmtDim(s.dimensions.height)];
       if (dimensionsEl) dimensionsEl.textContent = dims.every((value) => value != null) ? `${dims.join(' × ')} m` : '—';
       if (photoEl) photoEl.textContent = s.photoUrl ? 'Ajoutée' : 'Non ajoutée';
-      const portEl = document.getElementById('roro-quote-port');
-      if (portEl) {
-        if (mode !== 'pickup') portEl.textContent = 'À confirmer par Travex';
-        else if (s.port) portEl.textContent = `${s.port.city || s.port.name}${s.port.country ? `, ${s.port.country}` : ''} (le plus proche)`;
-        else portEl.textContent = 'Après localisation';
-      }
       if (categoryWrap) {
         categoryWrap.querySelectorAll('.roro-category').forEach((button) => {
           const active = button.dataset.category === s.category;
@@ -1336,15 +1324,6 @@
         refreshQuoteBox();
         /* Un calcul lancé avant le changement de mode ne doit rien réafficher en dépôt direct. */
         if (currentMode() !== 'pickup') return;
-        if (stripEl) {
-          stripEl.innerHTML =
-            result.location && result.port
-              ? routeStripHtml(
-                  { label: result.location.city || result.location.name || 'Véhicule', sub: 'Localisation du véhicule', tone: 'me' },
-                  { label: result.port.city || result.port.name, sub: result.port.name, tone: 'port' }
-                )
-              : '';
-        }
       },
     });
     state.roroWidget = widget;

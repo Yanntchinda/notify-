@@ -10,12 +10,16 @@ on:
 
 env:
   # ── Base Supabase (Project Settings → API) ──────────────────────────────
-  # Laissez vide pour compiler en mode démonstration (contenu embarqué,
-  # aucune donnée enregistrée). Renseignez-les pour la version réelle.
-  SUPABASE_URL: ''
-  SUPABASE_ANON_KEY: ''
+  # Ajoutez ces secrets dans GitHub → Settings → Secrets and variables →
+  # Actions → « Secrets » : SUPABASE_URL, SUPABASE_ANON_KEY, PUBLIC_APP_URL.
+  # Sans secrets, l'APK est compilée en mode démonstration (contenu embarqué,
+  # aucune donnée enregistrée — message « Base de données non configurée »).
+  # Alternative : remplacer ${{ secrets.* }} par vos valeurs directement ici
+  # (la clé anon est publique par conception).
+  SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+  SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
   # Adresse publique de l'application (liens de réinitialisation du mot de passe)
-  PUBLIC_APP_URL: https://votre-domaine.example
+  PUBLIC_APP_URL: ${{ secrets.PUBLIC_APP_URL }}
 
 jobs:
   apk:

@@ -1412,129 +1412,6 @@ ul {
   box-shadow: 0 2px 8px rgba(6, 30, 51, 0.1);
 }
 
-/* ------------------------------ Tracé de route --------------------------- */
-/* « Votre position → port » dans les formulaires, à la place de la carte. */
-
-.strip-wrap {
-  margin-bottom: 14px;
-}
-
-.route-strip {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 8px;
-  align-items: center;
-  padding: 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--line);
-  background: linear-gradient(180deg, var(--paper), var(--paper));
-}
-
-.route-strip .strip-end div {
-  min-width: 0;
-}
-
-.route-strip .strip-end strong {
-  display: block;
-  font-size: 14px;
-  font-weight: 800;
-  color: var(--navy);
-}
-
-.route-strip .strip-end small {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.strip-end {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
-
-.strip-end-right {
-  flex-direction: row-reverse;
-  text-align: right;
-}
-
-.strip-dot {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  flex: none;
-  background: var(--muted);
-  box-shadow: 0 0 0 4px rgba(75, 85, 99, 0.14);
-}
-
-.strip-me .strip-dot {
-  background: var(--amber);
-  box-shadow: 0 0 0 4px rgba(0, 180, 216, 0.22);
-}
-
-.strip-port .strip-dot {
-  background: var(--logo);
-  box-shadow: 0 0 0 4px rgba(26, 58, 95, 0.18);
-}
-
-.strip-idle .strip-dot {
-  background: #fff;
-  border: 2px solid var(--muted);
-  box-shadow: none;
-}
-
-.strip-line {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 28px;
-}
-
-.strip-line::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 2px;
-  transform: translateY(-50%);
-  background: repeating-linear-gradient(90deg, var(--blue) 0 8px, rgba(26, 58, 95, 0.15) 8px 16px);
-}
-
-.strip-line-fill {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 9px;
-  height: 9px;
-  margin-top: -4.5px;
-  border-radius: 50%;
-  background: var(--deep-700);
-  animation: strip-run 4s ease-in-out infinite alternate;
-}
-
-@keyframes strip-run {
-  from {
-    left: 0;
-  }
-  to {
-    left: calc(100% - 9px);
-  }
-}
-
-@media (min-width: 620px) {
-  .route-strip {
-    grid-template-columns: 1fr 1.5fr 1fr;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .strip-line-fill {
-    animation: none;
-  }
-}
-
 /* ------------------------------ Distance box ---------------------------- */
 
 .distance-panel {
@@ -1689,7 +1566,6 @@ ul {
   margin-top: 0;
 }
 
-.pickup-block .strip-wrap:empty,
 .pickup-block .distance-panel:empty {
   display: none;
 }
@@ -3797,21 +3673,6 @@ html {
   color: var(--deep);
 }
 
-.route-strip .strip-line-fill {
-  background: linear-gradient(90deg, var(--deep-700) 0%, var(--deep) 60%, var(--gold) 100%);
-}
-.strip-me .strip-dot {
-  background: var(--gold);
-  border: 3px solid var(--deep);
-  box-shadow: none;
-}
-.strip-port .strip-dot {
-  background: var(--deep);
-}
-.strip-end strong {
-  font-family: var(--font);
-  color: var(--deep);
-}
 
 /* ---------- Navigation inférieure : blanc + onglet jaune pâle --------------- */
 .nav-item:active .icon {
@@ -4237,6 +4098,42 @@ html {
 }
 
 
+
+/* --- Partenaires --- */
+.partners-logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.partner-logo {
+  flex: 1 1 96px;
+  max-width: 220px;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.partner-logo img {
+  max-width: 100%;
+  height: 56px;
+  object-fit: contain;
+}
+
+.partner-logo span {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  text-align: center;
+}
 
 /* --- Prochaines traversées --- */
 .departure-list {

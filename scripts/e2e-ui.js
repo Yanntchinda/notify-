@@ -113,15 +113,14 @@ async function main() {
   };
   const distancePanel = vdoc.getElementById('roro-distance').textContent.replace(/\s+/g, ' ').trim();
   if (/€|\d/.test(distancePanel)) throw new Error(`Le montant de l’enlèvement ne doit plus apparaître près de la localisation : ${distancePanel}`);
-  const quotePort = vdoc.getElementById('roro-quote-port');
-  if (!quotePort || !/Anvers/.test(quotePort.textContent)) throw new Error(`Le port retenu devrait apparaître dans le devis : ${quotePort ? quotePort.textContent : 'absent'}`);
-  noKm(vdoc.getElementById('roro-strip').textContent, 'sur le tracé du trajet');
-  console.log('✓ Aucun montant près de la localisation : la lecture se fait dans le devis (port :', quotePort.textContent.trim() + ')');
+  if (vdoc.getElementById('roro-strip')) throw new Error('Les pastilles « Localisation du véhicule / Port d’Anvers » ne doivent plus apparaître');
+  if (vdoc.getElementById('roro-quote-port')) throw new Error('La ligne « Port de départ » ne doit plus apparaître dans le devis');
+  if (vdoc.getElementById('roro-quote-destination')) throw new Error('La ligne « Destination » ne doit plus apparaître dans le devis');
+  console.log('✓ Ni pastille, ni destination, ni port affichés : seuls les prix et la catégorie restent');
 
   if (vdoc.querySelectorAll('.port-chip, [data-port]').length) throw new Error('Le client peut encore choisir son port de départ');
   if (vdoc.getElementById('roro-ports')) throw new Error('Le sélecteur de port est encore dans la page');
-  if (!/Anvers/.test(vdoc.getElementById('roro-strip').textContent)) throw new Error('Le port le plus proche de Liège n’est pas retenu');
-  console.log('✓ Aucun choix de port proposé : le port le plus proche est retenu seul');
+  console.log('✓ Aucun choix de port proposé : le port le plus proche est retenu seul (calcul interne)');
 
   if (vdoc.getElementById('roro-estimate')) throw new Error('Le conteneur de détail de l’estimation est encore présent');
   console.log('✓ Plus aucun détail d’estimation affiché : le bloc a été supprimé de la page');
@@ -212,7 +211,11 @@ async function main() {
   if (/<strong>\s*Disponible\s*<|<strong>\s*Complet\s*<|badge-dispo|badge-full/.test(homeHtml)) throw new Error('Un badge Disponible/Complet est encore visible sur l’accueil');
   if (/Date de départ|dépôt avant/.test(homeHtml)) throw new Error('Une date de départ est encore affichée sur l’accueil');
   if (!/Réserver/.test(homeHtml)) throw new Error('Le bouton Réserver a disparu de l’accueil');
-  console.log('✓ Accueil : ports d’Afrique, sans dates ni badges, réservation conservée');
+  if (!/Nos partenaires/.test(homeHtml)) throw new Error('Section « Nos partenaires » absente de l’accueil');
+  for (const logo of ['africa-express-line.jpg', 'sallaum-lines.webp', 'grimaldi-lines.png']) {
+    if (!homeHtml.includes(logo)) throw new Error(`Logo partenaire absent de l’accueil : ${logo}`);
+  }
+  console.log('✓ Accueil : ports d’Afrique, partenaires, sans dates ni badges, réservation conservée');
 
   /* --------- Dépôt direct : références seules, ni ville ni distance --------- */
   vwindow.location.hash = '#/home';
