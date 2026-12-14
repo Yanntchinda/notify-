@@ -713,7 +713,7 @@
      Marseille), calcule la distance et, si Travex doit déplacer le véhicule,
      la multiplie par le prix au kilomètre. Ni GPS, ni carte, ni sélecteur de pays. */
 
-  const PORTAGE_PRICE_PER_KM = 0.9; /* prix au kilomètre de l'enlèvement */
+  const PORTAGE_PRICE_PER_KM = 1.2; /* prix au kilomètre de l'enlèvement */
   const PORTAGE_CURRENCY = 'EUR';
 
   function loadingPorts() {
@@ -1132,7 +1132,7 @@
     const categoryWrap = document.getElementById('roro-categories');
 
     const fmtDim = (value) => (value == null || !Number.isFinite(value) ? null : String(Math.round(value * 10) / 10));
-    /* Montant complet : « 752,25 » ou « 660 » selon les centimes, français. */
+    /* Montant complet : « 783,00 » ou « 660 » selon les centimes, français. */
     const fmtEuroParts = (n) => Number(n).toLocaleString('fr-FR', { minimumFractionDigits: Number.isInteger(Number(n)) ? 0 : 2, maximumFractionDigits: 2 });
     const validate = () => {
       const dims = s.dimensions;

@@ -126,24 +126,24 @@ async function main() {
   console.log('✓ Plus aucun détail d’estimation affiché : le bloc a été supprimé de la page');
 
   const quotePrice = vdoc.getElementById('roro-quote-price');
-  if (!/92,25/.test(quotePrice.textContent)) throw new Error(`Avant destination, seul l’enlèvement est connu (92,25 €) : ${quotePrice.textContent}`);
+  if (!/123/.test(quotePrice.textContent)) throw new Error(`Avant destination, seul l’enlèvement est connu (123,00 €) : ${quotePrice.textContent}`);
   destinationSel.value = 'port_cotonou';
   destinationSel.dispatchEvent(new vwindow.Event('change', { bubbles: true }));
   await wait(150);
-  if (!/752,25/.test(quotePrice.textContent)) throw new Error(`Enlèvement (92,25 €) + transit Cotonou/Car (660 € TTC) devraient donner 752,25 € TTC : ${quotePrice.textContent}`);
+  if (!/783/.test(quotePrice.textContent)) throw new Error(`Enlèvement (123,00 €) + transit Cotonou/Car (660 € TTC) devraient donner 783,00 € TTC : ${quotePrice.textContent}`);
   const transportLine = vdoc.getElementById('roro-quote-transport');
   if (!/660/.test(transportLine.textContent)) throw new Error(`La ligne Transport Ro-Ro devrait afficher 660 € : ${transportLine.textContent}`);
   const pickupLine = vdoc.getElementById('roro-quote-pickup');
-  if (!/92,25/.test(pickupLine.textContent)) throw new Error(`La ligne Enlèvement devrait afficher 92,25 € : ${pickupLine.textContent}`);
+  if (!/123/.test(pickupLine.textContent)) throw new Error(`La ligne Enlèvement devrait afficher 123,00 € : ${pickupLine.textContent}`);
   const smallVanBtn = Array.from(vdoc.querySelectorAll('.roro-category')).find((button) => button.dataset.category === 'van');
   smallVanBtn.click();
   await wait(150);
-  if (!/832,25/.test(quotePrice.textContent)) throw new Error(`Cotonou/Small Van + enlèvement devraient afficher 832,25 € TTC : ${quotePrice.textContent}`);
+  if (!/863/.test(quotePrice.textContent)) throw new Error(`Cotonou/Small Van + enlèvement devraient afficher 863,00 € TTC : ${quotePrice.textContent}`);
   const carBtn = Array.from(vdoc.querySelectorAll('.roro-category')).find((button) => button.dataset.category === 'car');
   carBtn.click();
   await wait(150);
-  if (!/752,25/.test(quotePrice.textContent)) throw new Error(`Le retour à Car devrait réafficher 752,25 € TTC : ${quotePrice.textContent}`);
-  console.log('✓ Un seul prix : enlèvement (92,25 €) + transit (660 € / 740 € Car–Small Van, Cotonou)');
+  if (!/783/.test(quotePrice.textContent)) throw new Error(`Le retour à Car devrait réafficher 783,00 € TTC : ${quotePrice.textContent}`);
+  console.log('✓ Un seul prix : enlèvement (123,00 €) + transit (660 € / 740 € Car–Small Van, Cotonou)');
 
   /* Détection automatique : 4,9 × 1,8 × 1,6 m → Car */
   const setDim = (id, value) => {
@@ -190,11 +190,11 @@ async function main() {
   if (!vdoc.querySelector('.confirm-card')) throw new Error('Confirmation Ro-Ro absente');
   const confirmText = vdoc.querySelector('.confirm-card').textContent.replace(/\s+/g, ' ');
   noKm(confirmText, 'sur la page de confirmation');
-  if (!/Enlèvement estimé : 92,25/.test(confirmText)) throw new Error('Estimation d’enlèvement absente de la confirmation');
+  if (!/Enlèvement estimé : 123/.test(confirmText)) throw new Error('Estimation d’enlèvement absente de la confirmation');
   if (!/Port d'Anvers/.test(confirmText)) throw new Error('Port de départ absent de la confirmation');
   if (!/Destination : Cotonou \(Bénin\)/.test(confirmText)) throw new Error('Destination absente de la confirmation');
   if (!/Devis estimé : 660/.test(confirmText)) throw new Error('Devis estimé absent de la confirmation');
-  if (!/Devis estimé total \(ro-ro \+ enlèvement\) : 752,25/.test(confirmText)) throw new Error(`Total ro-ro + enlèvement absent de la confirmation : ${confirmText}`);
+  if (!/Devis estimé total \(ro-ro \+ enlèvement\) : 783/.test(confirmText)) throw new Error(`Total ro-ro + enlèvement absent de la confirmation : ${confirmText}`);
   if (/Votre trajet|Destination du véhicule|Port de Douala/.test(confirmText)) throw new Error('Un sélecteur de trajet est encore demandé au client');
   console.log('✓ Demande Ro-Ro confirmée avec le montant de l’enlèvement seul :', vdoc.querySelector('.quote-ref strong').textContent.trim());
 

@@ -2,7 +2,7 @@
 
 Application web mobile-first permettant à un client de réserver et de coter :
 
-- le transport Ro-Ro de son véhicule : **les références du véhicule suffisent** à établir la cotation. Si le client demande l'enlèvement, il ajoute la localisation du véhicule — le **port de départ le plus proche** (Anvers, Hambourg ou Marseille), la **distance** et le **prix du déplacement** (0,90 €/km) sont alors calculés automatiquement ;
+- le transport Ro-Ro de son véhicule : **les références du véhicule suffisent** à établir la cotation. Si le client demande l'enlèvement, il ajoute la localisation du véhicule — le **port de départ le plus proche** (Anvers, Hambourg ou Marseille), la **distance** et le **prix du déplacement** (1,20 €/km) sont alors calculés automatiquement ;
 - un service complémentaire (dédouanement, transport routier, assurance cargo, groupage).
 
 Aucun compte n'est obligatoire : le visiteur peut envoyer une demande dans chaque onglet. Le compte client sert uniquement à conserver ses références et à suivre ses demandes. L'espace administrateur permet de piloter les départs, les ports, le slider, les services, les cotations et les utilisateurs.
@@ -63,7 +63,7 @@ Conventions **à-plat intégral — aucune ombre portée nulle part** (cartes, b
 - **Page de connexion** avec choix « Se connecter / Créer un compte / Mot de passe oublié » et bouton **Continuer en visiteur**.
 - **Accueil** : slider de 5 images (défilement automatique toutes les 5 s, pause au survol/toucher, flèches, indicateurs), puis les services et un bandeau d'appel. Aucun départ, port ni trajet n'est visible sur l'accueil ni dans l'onglet Ro-Ro.
 - **Ro-Ro** : le client ne choisit **rien** qui ressemble à un trajet — ni départ, ni port, ni pays, ni ville d'arrivée. La page ne contient que la demande de cotation. Deux chemins selon l'option d'acheminement :
-  - *« Je souhaite que vous déplaciez mon véhicule jusqu'au port »* → un champ **Où se trouve le véhicule ?** ; **le port de départ n'est pas un choix du client** : c'est le port de chargement le plus proche de la ville saisie, retenu tout seul. La distance est calculée en silence (itinéraire routier, sinon vol d'oiseau) pour produire `km × 0,90 €`, mais **le client ne voit que le montant** : dans le bloc localisation s'affiche uniquement le prix (« 92,25 € »), jamais le kilométrage, jamais le port, jamais aucune ligne d'explication — l'encart sous le champ disparaît une fois le prix calculé. Sur la page de confirmation ne figure que « Enlèvement estimé : X € ». Le kilométrage et le port partent dans la demande et restent lisibles côté administration.
+  - *« Je souhaite que vous déplaciez mon véhicule jusqu'au port »* → un champ **Où se trouve le véhicule ?** ; **le port de départ n'est pas un choix du client** : c'est le port de chargement le plus proche de la ville saisie, retenu tout seul. La distance est calculée en silence (itinéraire routier, sinon vol d'oiseau) pour produire `km × 1,20 €`, mais **le client ne voit que le montant** : dans le bloc localisation s'affiche uniquement le prix (« 123,00 € »), jamais le kilométrage, jamais le port, jamais aucune ligne d'explication — l'encart sous le champ disparaît une fois le prix calculé. Sur la page de confirmation ne figure que « Enlèvement estimé : X € ». Le kilométrage et le port partent dans la demande et restent lisibles côté administration.
   - *« Je vais déplacer mon véhicule moi-même jusqu'au port »* → **rien de plus à saisir** : le bloc localisation, la distance et l'estimation disparaissent, la demande ne contient que les références du véhicule et les coordonnées.
   Ni carte, ni GPS, ni sélecteur de port : Travex attribue le navire, le port d'arrivée et la date de dépôt dans la réponse — le client n'a jamais à les choisir.
 - **Autres services** : 4 services avec page de cotation dédiée.
@@ -200,7 +200,7 @@ Le cahier des charges listait plusieurs points à valider avant le développemen
 | Canal de réponse | E-mail (SMTP) + WhatsApp (lien), notifications in-app | Canal prioritaire |
 | Langues | Interface en français ; préférence anglais enregistrée mais interface non traduite | Traduction anglaise |
 | Devises | Prix saisi librement par l'administrateur (FCFA, EUR…) | Devises et règles d'affichage |
-| Tarif d'enlèvement | 0,90 **EUR** par km, constant dans `public/js/app.js` (`PORTAGE_PRICE_PER_KM`, `PORTAGE_CURRENCY`) ; l'estimation est jointe à la réservation, jamais facturée d'office | Montant, devise, seuil minimum de facturation, barème par tranche ? |
+| Tarif d'enlèvement | 1,20 **EUR** par km, constant dans `public/js/app.js` (`PORTAGE_PRICE_PER_KM`, `PORTAGE_CURRENCY`) ; l'estimation est jointe à la réservation, jamais facturée d'office | Montant, devise, seuil minimum de facturation, barème par tranche ? |
 | Port de chargement | Trois ports de chargement ouverts : **Anvers**, **Hambourg**, **Marseille** ; un seul serait retenu si vous confirmez lequel | Quel unique port de chargement pour l'Afrique ? |
 | Port d'arrivée et navire | Rien n'est demandé au client : l'administrateur attribue navire, port d'arrivée et date de dépôt dans la réponse (`toPortId` et `departureId` restent acceptés par l'API pour ça) | Faut-il proposer un départ au client, ou est-ce toujours à l'agence de le choisir ? |
 | Paiement | Aucun paiement en ligne : simple demande de prix | — |
