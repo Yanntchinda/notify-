@@ -423,7 +423,7 @@
       `
       <h1 class="sr-only">Travex Global Forwarding — transport maritime Ro-Ro</h1>
       ${sliders.length ? sliderHtml(sliders) : heroFallback()}
-      ${homeHowHtml()}
+      ${homeCompanyHtml()}
       ${homePortsAfricaHtml()}
       ${homeDeparturesHtml()}
       ${homePartnersHtml()}
@@ -489,31 +489,17 @@
 
   /* ------------------------------ Sections accueil ----------------------- */
 
-  function homeHowHtml() {
-    const steps = [
-      ['1', 'Votre demande', 'Indiquez le véhicule, sa destination et si Travex doit l’enlever.'],
-      ['2', 'Le calcul', 'Travex retient le port le plus proche et calcule le prix Ro-Ro + enlèvement.'],
-      ['3', 'Votre cotation', 'Vous recevez une offre sous 24 h par e-mail ou WhatsApp.'],
-    ];
+  function homeCompanyHtml() {
     return `<section class="section home-section">
       <div class="container">
-        <h2 class="section-title">Comment ça marche</h2>
-        <p class="section-subtitle">Trois étapes, aucun engagement.</p>
-        <ol class="how-grid">
-          ${steps
-            .map(
-              ([number, title, text]) => `<li class="how-item">
-                <span class="how-number">${number}</span>
-                <strong>${title}</strong>
-                <p>${text}</p>
-              </li>`
-            )
-            .join('')}
-        </ol>
-        <ul class="trust-row">
-          <li>${icon('check', 16)} Réponse humaine sous 24 h</li>
-          <li>${icon('check', 16)} Compte facultatif</li>
-          <li>${icon('check', 16)} Enlèvement partout en Europe, transit vers l’Afrique</li>
+        <p class="eyebrow">Qui sommes-nous</p>
+        <h2 class="section-title">L’entreprise qui exporte vos véhicules</h2>
+        <p class="section-subtitle">Travex Global Forwarding répond au besoin d’exportation des véhicules de l’Europe vers l’Afrique.</p>
+        <p class="company-text">Nous enlevons le véhicule chez le vendeur ou chez vous, nous l’acheminons jusqu’au port de chargement le plus proche (Anvers, Hambourg, Marseille) et nous organisons le transit Ro-Ro jusqu’au port de destination en Afrique — Douala, Lomé, Cotonou, Conakry, Dakar, Lagos ou Pointe-Noire. Une seule agence, un seul interlocuteur, de l’enlèvement jusqu’à l’embarquement.</p>
+        <ul class="company-badges">
+          <li>Enlèvement vendeur</li>
+          <li>Transit Ro-Ro Europe → Afrique</li>
+          <li>Voitures, 4x4, utilitaires &amp; engins</li>
         </ul>
       </div>
     </section>`;
