@@ -3899,32 +3899,100 @@ html {
   margin: 0 0 16px;
 }
 
-/* --- Qui sommes-nous --- */
-.company-text {
-  color: var(--text);
-  font-size: 14.5px;
-  line-height: 1.65;
-  margin: 0 0 14px;
-  max-width: 640px;
+/* --- Qui sommes-nous : cadre export Europe → Afrique --- */
+.company-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  padding: 26px 20px 22px;
+  color: #fff;
+  background: linear-gradient(150deg, var(--deep) 0%, var(--navy, #0a2540) 58%, #062b45 100%);
+  border-top: 4px solid var(--gold);
+  box-shadow: 0 14px 34px rgba(6, 30, 51, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
-.company-badges {
-  list-style: none;
+.company-frame-glow {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  right: -70px;
+  top: -70px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 180, 216, 0.35) 0%, rgba(0, 180, 216, 0) 70%);
+  pointer-events: none;
+}
+
+.company-eyebrow {
+  position: relative;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--light-blue);
   margin: 0;
-  padding: 0;
+}
+
+.company-frame-title {
+  position: relative;
+  font-size: clamp(22px, 5.4vw, 34px);
+  line-height: 1.18;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: #fff;
+}
+
+.company-frame-title span {
+  color: var(--gold);
+}
+
+.company-frame-route {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  align-items: center;
+  gap: 6px;
 }
 
-.company-badges li {
-  font-size: 11.5px;
+.cframe-port {
+  font-size: 10.5px;
   font-weight: 700;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+  padding: 5px 8px;
   letter-spacing: 0.02em;
-  color: var(--deep);
-  background: var(--light-blue);
-  border-radius: 999px;
-  padding: 6px 12px;
+}
+
+.cframe-port-africa {
+  background: rgba(0, 180, 216, 0.16);
+  border-color: rgba(0, 180, 216, 0.45);
+  color: var(--light-blue);
+}
+
+.cframe-arrow {
+  display: inline-flex;
+  color: var(--gold);
+  margin: 0 2px;
+}
+
+.company-frame-tag {
+  position: relative;
+  margin: 0;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.72);
+  letter-spacing: 0.02em;
+}
+
+@media (min-width: 720px) {
+  .company-frame {
+    padding: 34px 34px 28px;
+    gap: 18px;
+  }
 }
 
 /* --- Questions fréquentes --- */

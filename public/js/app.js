@@ -490,17 +490,27 @@
   /* ------------------------------ Sections accueil ----------------------- */
 
   function homeCompanyHtml() {
-    return `<section class="section home-section">
+    return `<section class="section home-section pt-0">
       <div class="container">
-        <p class="eyebrow">Qui sommes-nous</p>
-        <h2 class="section-title">L’entreprise qui exporte vos véhicules</h2>
-        <p class="section-subtitle">Travex Global Forwarding répond au besoin d’exportation des véhicules de l’Europe vers l’Afrique.</p>
-        <p class="company-text">Nous enlevons le véhicule chez le vendeur ou chez vous, nous l’acheminons jusqu’au port de chargement le plus proche (Anvers, Hambourg, Marseille) et nous organisons le transit Ro-Ro jusqu’au port de destination en Afrique — Douala, Lomé, Cotonou, Conakry, Dakar, Lagos ou Pointe-Noire. Une seule agence, un seul interlocuteur, de l’enlèvement jusqu’à l’embarquement.</p>
-        <ul class="company-badges">
-          <li>Enlèvement vendeur</li>
-          <li>Transit Ro-Ro Europe → Afrique</li>
-          <li>Voitures, 4x4, utilitaires &amp; engins</li>
-        </ul>
+        <div class="company-frame">
+          <div class="company-frame-glow" aria-hidden="true"></div>
+          <p class="company-eyebrow">Qui sommes-nous</p>
+          <h2 class="company-frame-title">L’entreprise d’export de véhicules<br /><span>de l’Europe vers l’Afrique</span></h2>
+          <div class="company-frame-route" aria-label="Ports de chargement et ports d’arrivée">
+            <span class="cframe-port">Anvers</span>
+            <span class="cframe-port">Hambourg</span>
+            <span class="cframe-port">Marseille</span>
+            <span class="cframe-arrow">${icon('arrow-right', 18)}</span>
+            <span class="cframe-port cframe-port-africa">Douala</span>
+            <span class="cframe-port cframe-port-africa">Lomé</span>
+            <span class="cframe-port cframe-port-africa">Cotonou</span>
+            <span class="cframe-port cframe-port-africa">Conakry</span>
+            <span class="cframe-port cframe-port-africa">Dakar</span>
+            <span class="cframe-port cframe-port-africa">Lagos</span>
+            <span class="cframe-port cframe-port-africa">Pointe-Noire</span>
+          </div>
+          <p class="company-frame-tag">Enlèvement vendeur · Transit Ro-Ro · Voitures, 4x4, utilitaires &amp; engins</p>
+        </div>
       </div>
     </section>`;
   }
