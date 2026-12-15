@@ -423,7 +423,7 @@
       ${sliders.length ? sliderHtml(sliders) : heroFallback()}
       ${homeCompanyHtml()}
       ${homePortsAfricaHtml()}
-      ${homeDeparturesHtml()}
+      ${homeVehiclesHtml()}
       ${homePartnersHtml()}
       ${homeFaqHtml()}
       ${homeContactFooterHtml()}
@@ -557,47 +557,23 @@
     </section>`;
   }
 
-  function nextLoadingDepartures() {
-    const deps = ((state.content && state.content.departures) || []).filter((d) => d.status !== 'departed');
-    const picked = [];
-    const used = new Set();
-    for (const loadingId of ['port_antwerp', 'port_hamburg', 'port_marseille']) {
-      const found = deps.find((d) => d.fromPortId === loadingId);
-      if (found) {
-        picked.push(found);
-        used.add(found.id);
-      }
-    }
-    for (const d of deps) {
-      if (picked.length >= 3) break;
-      if (!used.has(d.id)) {
-        picked.push(d);
-        used.add(d.id);
-      }
-    }
-    return picked.slice(0, 3);
-  }
-
-  function homeDeparturesHtml() {
-    const picked = nextLoadingDepartures();
-    const items = picked
-      .map((d) => {
-        const from = port(d.fromPortId);
-        return `<article class="h-departure">
-          <div class="h-departure-header"><strong>${esc(((from && from.city) || '').toUpperCase())}</strong></div>
-          <a class="h-departure-btn" href="#/roro">Réserver</a>
-        </article>`;
-      })
-      .join('');
+  function homeVehiclesHtml() {
     return `<section class="section home-section pt-0">
       <div class="container">
-        <h2 class="section-title">Prochaines traversées</h2>
-        <p class="section-subtitle">Indiquez la ville du véhicule : Travex trouve le port le plus proche et calcule la distance d’enlèvement.</p>
-        ${
-          items
-            ? `<div class="departure-list">${items}</div>`
-            : `<p class="home-empty">Aucune traversée à venir pour le moment. <a class="link-arrow" href="mailto:contact@travex.app">Écrivez-nous ${icon('arrow-right', 14)}</a> — on vous rappelle.</p>`
-        }
+        <div class="vehicles-panel">
+          <div class="vehicles-main">
+            <p class="eyebrow">Véhicules acceptés</p>
+            <h2 class="vehicles-title">Ce que nous exportons<br />de l’Europe vers l’Afrique</h2>
+            <ul class="vehicles-chips">
+              <li>Voitures</li>
+              <li>4x4 &amp; SUV</li>
+              <li>Utilitaires</li>
+              <li>Motos &amp; scooters</li>
+              <li>Engins roulants</li>
+            </ul>
+          </div>
+          <a class="btn btn-primary vehicles-btn" href="#/roro">Demander une cotation ${icon('arrow-right', 16)}</a>
+        </div>
       </div>
     </section>`;
   }

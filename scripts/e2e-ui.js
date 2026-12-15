@@ -212,6 +212,8 @@ async function main() {
   if (/Date de départ|dépôt avant/.test(homeHtml)) throw new Error('Une date de départ est encore affichée sur l’accueil');
   if (!/Réserver/.test(homeHtml)) throw new Error('Le bouton Réserver a disparu de l’accueil');
   if (!/Qui sommes-nous/.test(homeHtml) || !/de l’Europe vers l’Afrique/.test(homeHtml) || !/company-frame/.test(homeHtml)) throw new Error('Cadre de présentation de l’entreprise absent de l’accueil');
+  if (/Prochaines traversées/.test(homeHtml)) throw new Error('L’ancienne section « Prochaines traversées » est encore visible');
+  if (!/Véhicules acceptés/.test(homeHtml) || !/Engins roulants/.test(homeHtml)) throw new Error('Section « Véhicules acceptés » absente de l’accueil');
   if (/Comment ça marche/.test(homeHtml)) throw new Error('L’ancienne section « Comment ça marche » est encore visible');
   if (!/Questions fréquentes/.test(homeHtml)) throw new Error('FAQ absente de l’accueil');
   if (/Suivez le chemin|Escale \d|Le port le plus proche, automatiquement/.test(homeHtml)) throw new Error('Une ancienne section est encore visible sur l’accueil');
