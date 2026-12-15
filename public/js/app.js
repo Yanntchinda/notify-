@@ -191,19 +191,17 @@
     if (params.admin) state.loginIntent = 'admin';
     document.getElementById('app').innerHTML = `
       <div class="login-shell">
-        <section class="login-hero">
-          <img src="/img/slider/slide1.jpg" alt="" />
-          <div class="login-hero-overlay"></div>
-          <div class="login-hero-content">
-            <div class="brand brand-light">
-              <span class="brand-mark">${icon('ship', 24)}</span>
-              <span class="brand-name">TRAVEX<small>Global Forwarding</small></span>
-            </div>
-            <h1>Enlèvement vendeur<br />– Acheminement<br />au port de destination</h1>
+        <img class="login-bg" src="/img/slider/slide3.jpg" alt="" aria-hidden="true" />
+        <div class="login-bg-overlay" aria-hidden="true"></div>
+        <div class="login-bg-glow" aria-hidden="true"></div>
+        <h1 class="sr-only">Connexion — Travex Global Forwarding</h1>
+        <div class="login-inner">
+          <div class="brand brand-light login-brand">
+            <span class="brand-mark">${icon('ship', 26)}</span>
+            <span class="brand-name">TRAVEX<small>Global Forwarding</small></span>
           </div>
-        </section>
-        <section class="login-panel">
-          <div class="login-card">
+          <section class="login-panel">
+            <div class="login-card">
             <div class="login-tabs" role="tablist">
               <button class="login-tab active" data-auth-tab="login" type="button">Connexion</button>
               <button class="login-tab" data-auth-tab="register" type="button">Créer un compte</button>
@@ -226,8 +224,8 @@
                 <button class="link-btn" data-demo="client" type="button">Client</button>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
       </div>`;
 
     $$('[data-auth-tab]').forEach((btn) => {
