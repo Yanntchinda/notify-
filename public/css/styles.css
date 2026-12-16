@@ -5048,3 +5048,35 @@ a.info-value:hover {
 @media (min-width: 720px) {
   .lang-fab { bottom: 18px; right: 18px; }
 }
+
+/* ===== Carte « À propos de Travex » ===== */
+.xh-about-card {
+  margin-top: 0;
+  padding: 22px 20px;
+  border-radius: 16px;
+  border: 1px solid #d5e2f7;
+  background: linear-gradient(165deg, #f4f8ff 0%, #e9effc 100%);
+}
+.xh-about .xh-h2 { font-size: 1.45rem; }
+.xh-points { display: grid; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
+.xh-point {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #dde8f7;
+}
+.xh-point-ic {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #dde8f7;
+  color: #1b62c8;
+}
+.xh-point b { display: block; font-size: 0.95rem; line-height: 1.2; color: #16202e; }
+.xh-point small { display: block; margin-top: 2px; font-size: 0.8rem; line-height: 1.3; color: #5b6573; }

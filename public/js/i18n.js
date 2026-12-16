@@ -238,6 +238,12 @@ window.T = window.T || {};
     'N°, nom, e-mail, téléphone…': 'Number, name, email, phone…',
     'Votre ville': 'Your city',
     'Votre véhicule, pris en charge jusqu’au port': 'Your vehicle, picked up to the port',
+    'Spécialiste du Ro-Ro de l’Europe vers l’Afrique': 'The Ro-Ro specialist, from Europe to Africa',
+    'Travex Global Forwarding organise le transport maritime Ro-Ro de vos voitures, 4x4, utilitaires et engins — depuis Anvers et Hambourg, vers 21 destinations d’Afrique de l’Ouest et centrale, avec des navires réguliers et une équipe dédiée.': 'Travex Global Forwarding arranges the Ro-Ro shipping of your cars, 4x4s, vans and machinery — from Antwerp and Hamburg to 21 destinations in West and Central Africa, with regular vessels and a dedicated team.',
+    'Départs réguliers': 'Regular departures',
+    'Anvers (Belgique) · Hambourg (Allemagne)': 'Antwerp (Belgium) · Hamburg (Germany)',
+    '21 destinations': '21 destinations',
+    'Du lundi au samedi': 'Monday to Saturday',
   };
 
   const DE = {
@@ -457,6 +463,12 @@ window.T = window.T || {};
     'N°, nom, e-mail, téléphone…': 'Nr., Name, E-Mail, Telefon…',
     'Votre ville': 'Ihre Stadt',
     'Votre véhicule, pris en charge jusqu’au port': 'Ihr Fahrzeug, Abholung bis zum Hafen',
+    'Spécialiste du Ro-Ro de l’Europe vers l’Afrique': 'Der Ro-Ro-Spezialist — von Europa nach Afrika',
+    'Travex Global Forwarding organise le transport maritime Ro-Ro de vos voitures, 4x4, utilitaires et engins — depuis Anvers et Hambourg, vers 21 destinations d’Afrique de l’Ouest et centrale, avec des navires réguliers et une équipe dédiée.': 'Travex Global Forwarding organisiert den Ro-Ro-Seetransport Ihrer Pkw, 4x4, Transporter und Maschinen — ab Antwerpen und Hamburg in 21 Ziele in West- und Zentralafrika, mit regelmäßigen Schiffen und einem eigenen Team.',
+    'Départs réguliers': 'Regelmäßige Abfahrten',
+    'Anvers (Belgique) · Hambourg (Allemagne)': 'Antwerpen (Belgien) · Hamburg (Deutschland)',
+    '21 destinations': '21 Ziele',
+    'Du lundi au samedi': 'Montag bis Samstag',
   };
 
   const DICTS = { en: EN, de: DE };

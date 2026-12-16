@@ -576,18 +576,21 @@
         </div>
 
         <section class="xh-sec xh-about">
-          <p class="xh-eyebrow">À propos de Travex</p>
-          <h2 class="xh-h2">Spécialiste de l’export de véhicules de l’Europe vers l’Afrique</h2>
-          <p class="xh-t">Travex Global Forwarding organise le transport maritime Ro-Ro de vos véhicules vers l’Afrique de l’Ouest et centrale, avec des navires réguliers et une équipe dédiée.</p>
-          <div class="xh-lane">
-            <div class="xh-end"><i></i><b>Europe</b></div>
-            <div class="xh-line">${icon('ship', 30)}</div>
-            <div class="xh-end r"><i></i><b>Afrique</b></div>
+          <div class="xh-about-card">
+            <p class="xh-eyebrow">À propos de Travex</p>
+            <h2 class="xh-h2">Spécialiste du Ro-Ro de l’Europe vers l’Afrique</h2>
+            <p class="xh-t">Travex Global Forwarding organise le transport maritime Ro-Ro de vos voitures, 4x4, utilitaires et engins — depuis Anvers et Hambourg, vers 21 destinations d’Afrique de l’Ouest et centrale, avec des navires réguliers et une équipe dédiée.</p>
+            <ul class="xh-points">
+              <li class="xh-point"><span class="xh-point-ic">${icon('ship', 20)}</span><span><b>Départs réguliers</b><small>Anvers (Belgique) · Hambourg (Allemagne)</small></span></li>
+              <li class="xh-point"><span class="xh-point-ic">${icon('globe', 20)}</span><span><b>21 destinations</b><small>Afrique de l’Ouest et centrale</small></span></li>
+              <li class="xh-point"><span class="xh-point-ic">${icon('clock', 20)}</span><span><b>Réponse sous 24 h ouvrées</b><small>Du lundi au samedi</small></span></li>
+            </ul>
+            <div class="xh-lane">
+              <div class="xh-end"><i></i><b>Europe</b></div>
+              <div class="xh-line">${icon('ship', 30)}</div>
+              <div class="xh-end r"><i></i><b>Afrique</b></div>
+            </div>
           </div>
-          <dl class="xh-facts">
-            <div><dt>Transport</dt><dd>Maritime Ro-Ro</dd></div>
-            <div><dt>Véhicules</dt><dd>Voitures, 4x4, utilitaires, engins</dd></div>
-          </dl>
         </section>
 
         <section class="xh-sec">
