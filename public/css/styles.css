@@ -4837,7 +4837,7 @@ a.info-value:hover {
 .xh-intro { margin-top: 10px; color: #5b6573; }
 
 .xh-cards { display: grid; gap: 12px; margin-top: 18px; }
-.xh-card { display: flex; gap: 16px; padding: 18px; border: 1px solid #dfe4ea; border-radius: 12px; background: #fff; }
+.xh-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 18px; border: 1px solid #dfe4ea; border-radius: 12px; background: #fff; }
 .xh-ic { flex: none; width: 48px; height: 48px; border-radius: 12px; background: #dde8f7; display: grid; place-items: center; color: #1b62c8; }
 .xh-card b { display: block; font-size: 1.1rem; line-height: 1.2; }
 .xh-card span { display: block; margin-top: 5px; color: #5b6573; }
@@ -4851,8 +4851,8 @@ a.info-value:hover {
 .xh-band { background: #f2f5f9; margin-top: 40px; padding: 32px 0; }
 .xh-band .xh-sec { padding-top: 0; }
 .xh-why { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
-.xh-w { padding: 16px; border-radius: 12px; background: #fff; border: 1px solid #dfe4ea; }
-.xh-w .icon, .xh-w .xh-ico { color: #1b62c8; width: 28px; height: 28px; }
+.xh-w { padding: 16px; border-radius: 12px; background: #fff; border: 1px solid #dfe4ea; text-align: center; }
+.xh-w .icon, .xh-w .xh-ico { color: #1b62c8; width: 28px; height: 28px; margin: 0 auto; }
 .xh-w b { display: block; margin-top: 10px; font-size: 1rem; line-height: 1.2; }
 .xh-w span { display: block; margin-top: 4px; font-size: 0.88rem; line-height: 1.4; color: #5b6573; }
 

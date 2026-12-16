@@ -592,8 +592,6 @@
 
         <section class="xh-sec">
           <p class="xh-eyebrow">Nos partenaires</p>
-          <h2 class="xh-h2">Des compagnies maritimes de confiance</h2>
-          <p class="xh-intro">Elles acheminent vos véhicules vers l’Afrique.</p>
           <div class="xh-partners">
             ${HOME_PARTNERS.map(
               (partner) => `<div class="xh-partner">
