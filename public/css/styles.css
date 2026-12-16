@@ -4887,16 +4887,19 @@ a.info-value:hover {
 .xh-partners { display: grid; gap: 10px; margin-top: 18px; }
 .xh-partner {
   display: flex;
-  gap: 14px;
-  padding: 14px 16px;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
   border: 1px solid #dfe4ea;
   border-radius: 12px;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   background: #fff;
 }
-.xh-partner img { width: 72px; height: 44px; object-fit: contain; flex: none; }
+.xh-partner img { width: 96px; height: 48px; object-fit: contain; flex: none; }
 .xh-partner b { font-size: 1rem; line-height: 1.2; }
-.xh-partner small { font-weight: 600; color: #5b6573; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; margin-left: auto; flex: none; }
+.xh-partner small { font-weight: 600; color: #5b6573; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; flex: none; }
 
 .xh-cta { margin-top: 40px; background: #0b2a55; color: #fff; padding: 30px 18px; }
 .xh-cta h2 { font-size: 1.55rem; line-height: 1.1; font-weight: 800; color: #fff; }
