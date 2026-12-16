@@ -1,10 +1,10 @@
 apply plugin: 'com.android.application'
 
 android {
-    namespace "cm.transit.app"
+    namespace "cm.travex.app"
     compileSdk rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "cm.transit.app"
+        applicationId "cm.travex.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         // Numéro de version fourni par la CI (permet les mises à jour propres)

@@ -1,4 +1,4 @@
-package cm.transit.app;
+package cm.travex.app;
 
 import com.getcapacitor.BridgeActivity;
 
