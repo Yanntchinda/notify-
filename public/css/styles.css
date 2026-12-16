@@ -4910,3 +4910,21 @@ a.info-value:hover {
 @media (min-width: 520px) {
   .xh-page { border-top: 0; }
 }
+
+.roro-quote-note {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--gold);
+  background: var(--paper);
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.roro-quote-note[hidden] { display: none; }
+.roro-quote-note .icon { color: var(--blue); flex: none; margin-top: 1px; }
+.roro-quote-lines[hidden] { display: none; }

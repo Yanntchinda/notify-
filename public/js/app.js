@@ -553,7 +553,10 @@
      Hambourg), calcule la distance et, si Travex doit déplacer le véhicule,
      la multiplie par le prix au kilomètre. Ni GPS, ni carte, ni sélecteur de pays. */
 
-  const PORTAGE_PRICE_PER_KM = 1.2; /* prix au kilomètre de l'enlèvement */
+  /* Enlèvement : forfait de 260 € couvrant le premier km, puis 1,20 € par km supplémentaire. */
+  const PORTAGE_PRICE_PER_KM = 1.2;
+  const PORTAGE_BASE_AMOUNT = 260;
+  const PORTAGE_INCLUDED_KM = 1;
   const PORTAGE_CURRENCY = 'EUR';
 
   function loadingPorts() {
@@ -572,10 +575,13 @@
 
   function portageEstimate(distance) {
     if (!distance || !Number.isFinite(distance.km) || distance.km <= 0) return null;
+    const billableKm = Math.max(0, distance.km - PORTAGE_INCLUDED_KM);
+    const amount = Math.round((PORTAGE_BASE_AMOUNT + billableKm * PORTAGE_PRICE_PER_KM) * 100) / 100;
     return {
       km: distance.km,
+      baseAmount: PORTAGE_BASE_AMOUNT,
       pricePerKm: PORTAGE_PRICE_PER_KM,
-      amount: Math.round(distance.km * PORTAGE_PRICE_PER_KM * 100) / 100,
+      amount,
       currency: PORTAGE_CURRENCY,
     };
   }
@@ -975,13 +981,14 @@
             <div class="roro-quote" id="roro-quote" aria-live="polite">
               <span class="roro-quote-label" id="roro-quote-label">Estimation de votre devis Ro-Ro</span>
               <strong class="roro-quote-price" id="roro-quote-price">—&nbsp;€ <small>TTC</small></strong>
-              <ul class="roro-quote-lines">
+              <ul class="roro-quote-lines" id="roro-quote-lines">
                 <li><span>Catégorie</span><strong id="roro-quote-category">Car</strong></li>
                 <li><span>Transport Ro-Ro</span><strong id="roro-quote-transport">—</strong></li>
                 <li id="roro-quote-pickup-row" hidden><span>Enlèvement du véhicule</span><strong id="roro-quote-pickup">—</strong></li>
                 <li><span>Dimensions</span><strong id="roro-quote-dimensions">—</strong></li>
                 <li><span>Photo</span><strong id="roro-quote-photo">Non ajoutée</strong></li>
               </ul>
+              <p class="roro-quote-note" id="roro-quote-note" hidden>${icon('info', 16)} Les Big Van font l’objet d’un devis personnalisé : Travex étudie votre demande et vous répond sous 24 h ouvrées. Aucun montant n’est affiché en ligne.</p>
             </div>
           </section>
 
@@ -1046,7 +1053,7 @@
     const categoryWrap = document.getElementById('roro-categories');
 
     const fmtDim = (value) => (value == null || !Number.isFinite(value) ? null : String(Math.round(value * 10) / 10));
-    /* Montant complet : « 958,00 » ou « 835 » selon les centimes, français. */
+    /* Montant complet : « 1 216,80 » ou « 835 » selon les centimes, français. */
     const fmtEuroParts = (n) => Number(n).toLocaleString('fr-FR', { minimumFractionDigits: Number.isInteger(Number(n)) ? 0 : 2, maximumFractionDigits: 2 });
     const validate = () => {
       const dims = s.dimensions;
@@ -1065,15 +1072,21 @@
       if (submitBtn) submitBtn.disabled = !ok;
     };
     const refreshQuoteBox = () => {
-      const rate = currentRate();
-      s.price = rate;
       const mode = currentMode();
+      const isQuote = s.category === 'bigvan';
+      const rate = isQuote ? null : currentRate();
+      s.price = rate;
       /* Enlèvement : le prix du trajet jusqu'au port est additionné au transit — un seul prix. */
-      const pickup = mode === 'pickup' ? portageEstimate(s.distance) : null;
+      const pickup = !isQuote && mode === 'pickup' ? portageEstimate(s.distance) : null;
       const quoteLabelEl = document.getElementById('roro-quote-label');
+      const linesEl = document.getElementById('roro-quote-lines');
+      const noteEl = document.getElementById('roro-quote-note');
       let priceHtml = '—&nbsp;€ <small>TTC</small>';
       let quoteLabel = 'Estimation de votre devis Ro-Ro';
-      if (rate != null && pickup) {
+      if (isQuote) {
+        priceHtml = 'Sur devis <small>après étude</small>';
+        quoteLabel = 'Big Van — demande sur devis';
+      } else if (rate != null && pickup) {
         priceHtml = `${fmtEuroParts(rate + pickup.amount)}&nbsp;€ <small>TTC</small>`;
         quoteLabel = 'Estimation ro-ro + enlèvement';
       } else if (rate != null) {
@@ -1084,6 +1097,8 @@
       }
       if (priceEl) priceEl.innerHTML = priceHtml;
       if (quoteLabelEl) quoteLabelEl.textContent = quoteLabel;
+      if (linesEl) linesEl.hidden = isQuote;
+      if (noteEl) noteEl.hidden = !isQuote;
       const cat = RORO_CATEGORIES[s.category] || RORO_CATEGORIES.car;
       if (categoryEl) categoryEl.textContent = cat.label;
       const transportEl = document.getElementById('roro-quote-transport');
@@ -1342,13 +1357,15 @@
       if (!contact.name) return toast('Indiquez votre nom.', 'error');
       if (!contact.phone && !contact.email) return toast('Indiquez un téléphone ou un e-mail.', 'error');
 
-      const estimate = portageEstimate(distance);
-      const rate = currentRate();
+      const isBigVan = s.category === 'bigvan';
+      const estimate = isBigVan ? null : portageEstimate(distance);
+      const rate = isBigVan ? null : currentRate();
       setLoading(button, true, 'Envoi…');
       try {
         const payload = {
           vehicle,
           category: s.category,
+          quoteMode: isBigVan ? 'sur-devis' : 'estimate',
           roroRate: rate,
           destinationName: destination.label,
           photo: s.photoUrl,
@@ -1758,6 +1775,7 @@
         lines.push(`<strong>Catégorie :</strong> ${esc(catLabel || '—')}${hasDims ? ` · ${esc(dimText)} m` : ''}`);
       }
       if (p.destinationName) lines.push(`<strong>Destination :</strong> ${esc(p.destinationName)}`);
+      if (p.quoteMode === 'sur-devis') lines.push('<strong>Devis :</strong> sur demande — Travex vous répond sous 24 h ouvrées');
       if (p.roroRate != null) lines.push(`<strong>Devis estimé :</strong> ${esc(Number(p.roroRate).toLocaleString('fr-FR'))} € TTC <small>(à confirmer par Travex)</small>`);
       if (p.roroRate != null && pk.mode !== 'dropoff' && pk.amount != null) {
         const total = Math.round((Number(p.roroRate) + Number(pk.amount)) * 100) / 100;
