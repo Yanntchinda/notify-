@@ -127,9 +127,12 @@ jobs:
             -PandroidVersionCode="$ANDROID_VERSION_CODE" \
             -PandroidVersionName="$ANDROID_VERSION_NAME"
 
-      - name: Construire l'APK de release (à signer)
+      - name: Construire l'APK de release (signé)
         working-directory: android
-        run: ./gradlew assembleRelease --no-daemon
+        run: |
+          ./gradlew assembleRelease --no-daemon \
+            -PandroidVersionCode="$ANDROID_VERSION_CODE" \
+            -PandroidVersionName="$ANDROID_VERSION_NAME"
 
       - name: Publier les APK (archive Actions)
         uses: actions/upload-artifact@v4
