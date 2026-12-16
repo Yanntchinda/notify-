@@ -415,271 +415,136 @@
 
   /* -------------------------------- Home --------------------------------- */
 
-  function renderHome() {
-    const sliders = state.content.sliders || [];
-    shell(
-      `
-      <h1 class="sr-only">Travex Global Forwarding — transport maritime Ro-Ro</h1>
-      ${sliders.length ? sliderHtml(sliders) : heroFallback()}
-      ${homeCompanyHtml()}
-      ${homePortsAfricaHtml()}
-      ${homeVehiclesHtml()}
-      ${homePartnersHtml()}
-      ${homeFaqHtml()}
-      ${homeContactFooterHtml()}
-      `,
-      { active: 'home', topbar: false }
-    );
-    if (sliders.length) initSlider();
-  }
-
-  function heroFallback() {
-    return `<section class="hero-fallback">
-      <div class="container">
-        <p class="eyebrow">Travex Global Forwarding</p>
-        <h1>Enlèvement vendeur – Acheminement au port de destination.</h1>
-        <div class="slide-actions"><a class="btn btn-primary" href="#/roro">Demander une cotation</a></div>
-      </div>
-    </section>`;
-  }
-
-  function sliderHtml(sliders) {
-    const accountHref = state.user ? '#/account' : '#/login';
-    return `<section class="hero-slider" id="hero-slider" aria-roledescription="carousel" aria-label="Actualités">
-      <div class="slides">
-        ${sliders
-          .map(
-            (slider, index) => `
-          <div class="slide ${index === 0 ? 'active' : ''}" data-index="${index}">
-            <img src="${esc(slider.src)}" alt="${esc(slider.caption)}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
-            <div class="slide-overlay"></div>
-            <div class="slide-head">
-              <span class="slide-brand">TRAVEX<small>Global Forwarding</small></span>
-              <a class="gear-btn" href="${accountHref}" aria-label="Mon compte">${icon('settings', 20)}</a>
-            </div>
-            <div class="slide-content">
-              <h2 class="slide-title">${esc(slider.caption)}</h2>
-              <p class="slide-sub">${esc(slider.sub)}</p>
-              <div class="slide-actions">
-                <a class="btn btn-primary btn-block" href="#/roro">Demander une cotation ${icon('arrow-right', 16)}</a>
-              </div>
-            </div>
-          </div>`
-          )
-          .join('')}
-      </div>
-      <div class="slider-controls">
-        <div class="slider-dots">
-          ${sliders
-            .map(
-              (_, index) =>
-                `<button class="dot ${index === 0 ? 'active' : ''}" type="button" data-dot="${index}" aria-label="Aller à l’image ${index + 1}"></button>`
-            )
-            .join('')}
-        </div>
-        <div class="slider-arrows">
-          <button class="slider-arrow prev" type="button" data-slide-prev aria-label="Image précédente">${icon('chevron-left', 18)}</button>
-          <button class="slider-arrow next" type="button" data-slide-next aria-label="Image suivante">${icon('chevron-right', 18)}</button>
-        </div>
-      </div>
-    </section>`;
-  }
-
-  /* ------------------------------ Sections accueil ----------------------- */
-
-  function homeCompanyHtml() {
-    return `<section class="section home-section pt-0">
-      <div class="container">
-        <div class="company-frame">
-          <div class="company-frame-glow" aria-hidden="true"></div>
-          <p class="company-eyebrow">Qui sommes-nous</p>
-          <h2 class="company-frame-title">L’entreprise d’export de véhicules<br /><span>de l’Europe vers l’Afrique</span></h2>
-          <div class="company-frame-route" aria-label="Ports de chargement et ports d’arrivée">
-            <span class="cframe-port">Anvers</span>
-            <span class="cframe-port">Hambourg</span>
-            <span class="cframe-arrow">${icon('arrow-right', 18)}</span>
-            <span class="cframe-port cframe-port-africa">Douala</span>
-            <span class="cframe-port cframe-port-africa">Lomé</span>
-            <span class="cframe-port cframe-port-africa">Cotonou</span>
-            <span class="cframe-port cframe-port-africa">Conakry</span>
-            <span class="cframe-port cframe-port-africa">Dakar</span>
-            <span class="cframe-port cframe-port-africa">Lagos</span>
-            <span class="cframe-port cframe-port-africa">Pointe-Noire</span>
-          </div>
-          <p class="company-frame-tag">Enlèvement vendeur · Transit Ro-Ro · Voitures, 4x4, utilitaires &amp; engins</p>
-        </div>
-      </div>
-    </section>`;
-  }
-
-
-  const AFRICA_PORTS = [
-    { id: 'port_douala', name: 'Douala', country: 'Cameroun' },
-    { id: 'port_lome', name: 'Lomé', country: 'Togo' },
-    { id: 'port_cotonou', name: 'Cotonou', country: 'Bénin' },
-    { id: 'port_conakry', name: 'Conakry', country: 'Guinée' },
-    { id: 'port_dakar', name: 'Dakar', country: 'Sénégal' },
-    { id: 'port_lagos', name: 'Lagos', country: 'Nigeria' },
-    { id: 'port_pointe_noire', name: 'Pointe-Noire', country: 'Congo' },
-  ];
-
-  /* Accueil : pas de catalogue services — seulement l'enlèvement et le transit
-     jusqu'à nos ports d'Afrique. Cadres identiques aux cadres service, sans image
-     et sans bouton ; les ports défilent automatiquement en boucle. */
-  function portCardHtml(afric) {
-    return `<div class="h-service h-service-static port-card">
-      ${icon('ship', 32)}
-      <h3>${esc(afric.name)}</h3>
-      <p>${esc(afric.country)} · transit Ro-Ro</p>
-    </div>`;
-  }
-
-  function homePortsAfricaHtml() {
-    const cards = AFRICA_PORTS.map(portCardHtml).join('');
-    return `<section class="section home-section pt-0">
-      <div class="container">
-        <h2 class="section-title" style="margin-bottom: 4px;">Enlèvement &amp; transit vers nos ports d’Afrique</h2>
-        <p class="section-subtitle" style="margin-bottom: 14px;">Enlèvement à votre ville, transit Ro-Ro jusqu’au port africain de votre choix.</p>
-        <div class="h-service h-service-orange" style="margin-bottom: 14px;">
-          ${icon('ship', 36)}
-          <h3>Transport maritime Ro-Ro</h3>
-          <p>Voitures, 4x4, utilitaires et engins roulent à bord de navires réguliers et voyagent à l’abri dans les ponts.</p>
-          <a class="h-service-btn" href="#/roro">Réserver une place</a>
-        </div>
-        <div class="ports-marquee" aria-label="Ports d’Afrique desservis">
-          <div class="ports-track">
-            <div class="ports-set">${cards}</div>
-            <div class="ports-set" aria-hidden="true">${cards}</div>
-          </div>
-        </div>
-      </div>
-    </section>`;
-  }
-
-  function homeVehiclesHtml() {
-    return `<section class="section home-section pt-0">
-      <div class="container">
-        <div class="vehicles-panel">
-          <div class="vehicles-main">
-            <p class="eyebrow">Véhicules acceptés</p>
-            <h2 class="vehicles-title">Ce que nous exportons<br />de l’Europe vers l’Afrique</h2>
-            <ul class="vehicles-chips">
-              <li>Voitures</li>
-              <li>4x4 &amp; SUV</li>
-              <li>Utilitaires</li>
-              <li>Motos &amp; scooters</li>
-              <li>Engins roulants</li>
-            </ul>
-          </div>
-          <a class="btn btn-primary vehicles-btn" href="#/roro">Demander une cotation ${icon('arrow-right', 16)}</a>
-        </div>
-      </div>
-    </section>`;
-  }
-
+  /* Accueil « exacTLY comme la maquette Travex Global Forwarding.html » :
+     bandeau marine, hero + illustration navire, carte de chiffres qui chevauche,
+     accès rapides, services, étapes, pourquoi, à propos, partenaires, CTA. */
   const HOME_PARTNERS = [
     { name: 'Africa Express Line', logo: '/img/partners/africa-express-line.jpg' },
     { name: 'Sallaum Lines', logo: '/img/partners/sallaum-lines.webp' },
     { name: 'Grimaldi Lines', logo: '/img/partners/grimaldi-lines.png' },
   ];
 
-  function homePartnersHtml() {
-    return `<section class="section home-section pt-0">
-      <div class="container">
-        <h2 class="section-title" style="margin-bottom: 4px;">Nos partenaires</h2>
-        <p class="section-subtitle" style="margin-bottom: 14px;">Les compagnies maritimes de confiance qui acheminent vos véhicules vers nos ports d’Afrique.</p>
-        <div class="partners-logos">
-          ${HOME_PARTNERS.map(
-            (partner) => `<div class="partner-logo">
-              <img src="${partner.logo}" alt="${esc(partner.name)}" loading="lazy" />
-              <span>${esc(partner.name)}</span>
-            </div>`
-          ).join('')}
+  function renderHome() {
+    cleanupPage();
+    shell(
+      `
+      <h1 class="sr-only">Travex Global Forwarding — transport maritime Ro-Ro de véhicules de l’Europe vers l’Afrique</h1>
+      <div class="xh-page">
+
+        <header class="xh-top">
+          <div class="xh-bar">
+            <div class="xh-brand"><span class="xh-mark">TRAVEX</span><span class="xh-sub">Global Forwarding</span></div>
+            <span class="xh-lang">FR</span>
+          </div>
+          <section class="xh-hero">
+            <p class="xh-tagline">Transport maritime Ro-Ro</p>
+            <h2 class="xh-h1">Expédiez votre véhicule de l’Europe vers l’Afrique</h2>
+            <p class="xh-lead">Voitures, 4x4, utilitaires et engins voyagent à bord de navires réguliers, du terminal le plus proche jusqu’à chez vous.</p>
+            <a class="xh-btn" href="#/roro">Obtenir une cotation ${icon('arrow-right', 20)}</a>
+            <svg class="xh-ship" viewBox="0 0 400 110" role="img" aria-label="Navire Ro-Ro">
+              <g>
+                <path d="M178 32L162 72H178Z" fill="#9db3d1"/>
+                <rect x="178" y="32" width="150" height="40" rx="2" fill="#dde8f7"/>
+                <path d="M188 46H318M188 58H318" stroke="#9db3d1" stroke-width="2" stroke-dasharray="8 6"/>
+                <rect x="328" y="14" width="58" height="58" rx="2" fill="#ffffff"/>
+                <g fill="#0b2a55"><rect x="336" y="24" width="8" height="7"/><rect x="350" y="24" width="8" height="7"/><rect x="364" y="24" width="8" height="7"/><rect x="336" y="40" width="8" height="7"/><rect x="350" y="40" width="8" height="7"/><rect x="364" y="40" width="8" height="7"/></g>
+                <rect x="358" y="0" width="20" height="14" fill="#1b62c8"/><rect x="358" y="4" width="20" height="4" fill="#ffffff"/>
+                <path d="M170 72H392L374 100H192Z" fill="#c9d6ea"/>
+                <rect x="172" y="72" width="218" height="6" fill="#1b62c8"/>
+              </g>
+              <path d="M0 98c25 0 25 8 50 8s25-8 50-8 25 8 50 8 25-8 50-8 25 8 50 8 25-8 50-8 25 8 50 8 25-8 50-8 25 8 50 8" fill="none" stroke="#6f9bdc" stroke-width="2.5" stroke-linecap="round" transform="translate(0 2)"/>
+            </svg>
+          </section>
+        </header>
+
+        <section class="xh-stats" aria-label="Travex en bref">
+          <div class="xh-stat-grid">
+            <div class="xh-stat"><b>24 h</b><span>Cotation Ro-Ro</span></div>
+            <div class="xh-stat"><b>Ro-Ro</b><span>Navires réguliers</span></div>
+            <div class="xh-stat"><b>Lun–Sam</b><span>Équipe disponible</span></div>
+          </div>
+        </section>
+
+        <nav class="xh-quick" aria-label="Accès rapides">
+          <a class="xh-q xh-q-hot" href="#/roro">${icon('file-check', 26)}<b>Cotation</b></a>
+          <a class="xh-q" href="#/roro">${icon('truck', 26)}<b>Véhicules</b></a>
+          <a class="xh-q" href="#/contact">${icon('chat', 26)}<b>Contact</b></a>
+        </nav>
+
+        <section class="xh-sec">
+          <p class="xh-eyebrow">Nos services</p>
+          <h2 class="xh-h2">Un transport maritime simple et sécurisé</h2>
+          <div class="xh-cards">
+            <article class="xh-card"><span class="xh-ic">${icon('ship', 26)}</span><div><b>Transport maritime Ro-Ro</b><span>Votre véhicule roule à bord et voyage à l’abri dans les ponts du navire.</span></div></article>
+            <article class="xh-card"><span class="xh-ic">${icon('file-check', 26)}</span><div><b>Cotation rapide</b><span>Envoyez votre demande, notre équipe vous répond en moins de 24 h.</span></div></article>
+            <article class="xh-card"><span class="xh-ic">${icon('route', 26)}</span><div><b>Suivi de bout en bout</b><span>Une équipe à vos côtés, de votre demande jusqu’à l’arrivée en Afrique.</span></div></article>
+          </div>
+        </section>
+
+        <section class="xh-sec">
+          <p class="xh-eyebrow">Comment ça marche</p>
+          <h2 class="xh-h2">Trois étapes, sans complication</h2>
+          <div class="xh-how">
+            <div class="xh-step"><i>1</i><b>Cotation</b><span>Réponse sous 24 h ouvrées</span></div>
+            <div class="xh-step"><i>2</i><b>Chargement</b><span>À bord d’un navire Ro-Ro</span></div>
+            <div class="xh-step"><i>3</i><b>Arrivée</b><span>En Afrique de l’Ouest et centrale</span></div>
+          </div>
+        </section>
+
+        <div class="xh-band">
+          <section class="xh-sec">
+            <p class="xh-eyebrow">Pourquoi Travex</p>
+            <h2 class="xh-h2">Ce qui fait la différence</h2>
+            <div class="xh-why">
+              <div class="xh-w">${icon('shield', 28)}<b>Navires réguliers</b><span>Des compagnies maritimes reconnues.</span></div>
+              <div class="xh-w">${icon('box', 28)}<b>Tous les véhicules</b><span>Voitures, 4x4, utilitaires, motos, engins.</span></div>
+              <div class="xh-w"><svg class="xh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15.5 14.3c3 0 5.5 2 5.5 5.2"/></svg><b>Équipe à l’écoute</b><span>Réponse sous 24 h ouvrées.</span></div>
+              <div class="xh-w">${icon('user', 28)}<b>Sans compte</b><span>Demandez une cotation en visiteur.</span></div>
+            </div>
+          </section>
         </div>
+
+        <section class="xh-sec xh-about">
+          <p class="xh-eyebrow">À propos de Travex</p>
+          <h2 class="xh-h2">Spécialiste de l’export de véhicules de l’Europe vers l’Afrique</h2>
+          <p class="xh-t">Travex Global Forwarding organise le transport maritime Ro-Ro de vos véhicules vers l’Afrique de l’Ouest et centrale, avec des navires réguliers et une équipe dédiée.</p>
+          <div class="xh-lane">
+            <div class="xh-end"><i></i><b>Europe</b><span>Départ</span></div>
+            <div class="xh-line">${icon('ship', 30)}</div>
+            <div class="xh-end r"><i></i><b>Afrique</b><span>Ouest et centrale</span></div>
+          </div>
+          <dl class="xh-facts">
+            <div><dt>Transport</dt><dd>Maritime Ro-Ro</dd></div>
+            <div><dt>Véhicules</dt><dd>Voitures, 4x4, utilitaires, engins</dd></div>
+          </dl>
+        </section>
+
+        <section class="xh-sec">
+          <p class="xh-eyebrow">Nos partenaires</p>
+          <h2 class="xh-h2">Des compagnies maritimes de confiance</h2>
+          <p class="xh-intro">Elles acheminent vos véhicules vers l’Afrique.</p>
+          <div class="xh-partners">
+            ${HOME_PARTNERS.map(
+              (partner) => `<div class="xh-partner">
+                <img src="${partner.logo}" alt="${esc(partner.name)}" loading="lazy" />
+                <b>${esc(partner.name)}</b>
+                <small>Partenaire</small>
+              </div>`
+            ).join('')}
+          </div>
+        </section>
+
+        <section class="xh-cta">
+          <h2>Prêt à expédier votre véhicule ?</h2>
+          <p>Notre équipe vous répond sous 24 h ouvrées, du lundi au samedi.</p>
+          <a class="xh-btn xh-btn-light" href="#/roro">Obtenir une cotation ${icon('arrow-right', 20)}</a>
+        </section>
+
+        <footer class="xh-foot"><b>TRAVEX</b> Global Forwarding<br /><a href="mailto:contact@travex.app">contact@travex.app</a></footer>
       </div>
-    </section>`;
-  }
-
-  const HOME_FAQ = [
-    ['Quels véhicules Travex accepte ?', 'Voitures, 4x4, utilitaires, motos et engins roulants — roulants, en bon état de marche, avec leurs documents.'],
-    ['Quels sont les ports desservis ?', 'Au départ : Anvers et Hambourg. À l’arrivée : Abidjan, Banjul, Bata, Casablanca, Conakry, Cotonou, Dakar, Douala, Freetown, Lagos, Libreville, Lomé, Luanda, Malabo, Monrovia, Nouakchott, Pointe-Noire, Takoradi et Tema — ainsi que les variantes « Transit » de Conakry et Dakar.'],
-    ['Combien coûte l’enlèvement ?', '1,20 € par kilomètre entre la ville du véhicule et le port de départ, calculé automatiquement. Le fret Ro-Ro et les frais sont confirmés dans la cotation.'],
-    ['Faut-il créer un compte ?', 'Non. Le compte sert seulement à conserver vos références et à suivre vos demandes ; la demande se fait aussi en visiteur.'],
-  ];
-
-  function homeFaqHtml() {
-    return `<section class="section home-section pt-0">
-      <div class="container">
-        <h2 class="section-title">Questions fréquentes</h2>
-        <div class="faq-list">
-          ${HOME_FAQ.map(
-            ([question, answer]) => `<details class="faq-item">
-              <summary>${esc(question)}<span class="faq-chevron">${icon('chevron-down', 18)}</span></summary>
-              <p>${esc(answer)}</p>
-            </details>`
-          ).join('')}
-        </div>
-      </div>
-    </section>`;
-  }
-
-  function homeContactFooterHtml() {
-    return `<footer class="contact-footer">
-      <h2>Un projet de transport ?</h2>
-      <p>Notre équipe vous répond sous 24 h ouvrées, du lundi au samedi. Compte non obligatoire.</p>
-      <a class="footer-btn" href="#/roro">Demander une cotation Ro-Ro</a>
-      <a class="footer-email" href="mailto:contact@travex.app">${icon('mail', 14)} contact@travex.app</a>
-    </footer>`;
-  }
-
-  function initSlider() {
-    const root = document.getElementById('hero-slider');
-    if (!root) return;
-    const slides = $$('.slide', root);
-    const dots = $$('[data-dot]', root);
-    let index = 0;
-    let paused = false;
-
-    const show = (next) => {
-      index = (next + slides.length) % slides.length;
-      slides.forEach((slide, i) => slide.classList.toggle('active', i === index));
-      dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
-    };
-    const start = () => {
-      stop();
-      state.sliderTimer = setInterval(() => {
-        if (!paused) show(index + 1);
-      }, 5000);
-    };
-    const stop = () => {
-      if (state.sliderTimer) clearInterval(state.sliderTimer);
-      state.sliderTimer = null;
-    };
-
-    $('[data-slide-prev]', root).addEventListener('click', () => {
-      paused = false;
-      show(index - 1);
-      start();
-    });
-    $('[data-slide-next]', root).addEventListener('click', () => {
-      paused = false;
-      show(index + 1);
-      start();
-    });
-    dots.forEach((dot) => {
-      dot.addEventListener('click', () => {
-        paused = false;
-        show(Number(dot.dataset.dot));
-        start();
-      });
-    });
-    root.addEventListener('mouseenter', () => (paused = true));
-    root.addEventListener('mouseleave', () => (paused = false));
-    root.addEventListener('touchstart', () => (paused = true), { passive: true });
-    root.addEventListener('touchend', () => (paused = false), { passive: true });
-    root.addEventListener('focusin', () => (paused = true));
-    root.addEventListener('focusout', () => (paused = false));
-    start();
+      `,
+      { active: 'home', topbar: false }
+    );
   }
 
   /* -------------------------- Enlèvement du véhicule ----------------------- */

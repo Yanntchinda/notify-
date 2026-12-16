@@ -200,30 +200,20 @@ async function main() {
   if (/Votre trajet|Destination du véhicule|Port de Douala/.test(confirmText)) throw new Error('Un sélecteur de trajet est encore demandé au client');
   console.log('✓ Demande Ro-Ro confirmée avec le montant de l’enlèvement seul :', vdoc.querySelector('.quote-ref strong').textContent.trim());
 
-  /* --------- Accueil : ports d’Afrique, sans dates ni badges --------- */
+  /* --------- Accueil : maquette « TRAVEX application » --------- */
   vwindow.location.hash = '#/home';
   await wait(700);
   const homeHtml = vdoc.getElementById('app') ? vdoc.getElementById('app').innerHTML : vdoc.body.innerHTML;
-  if (!/Enlèvement &amp; transit vers nos ports d’Afrique|Enlèvement & transit vers nos ports d’Afrique/.test(homeHtml)) throw new Error('Section ports d’Afrique absente de l’accueil');
-  for (const port of ['Douala', 'Lomé', 'Cotonou', 'Conakry', 'Dakar', 'Lagos', 'Pointe-Noire']) {
-    if (!homeHtml.includes(port)) throw new Error(`Port d’Afrique absent de l’accueil : ${port}`);
-  }
-  if (/Dédouanement|Transport 4x4|Assurance cargo|Groupage/.test(homeHtml)) throw new Error('Un autre service est encore affiché sur l’accueil');
-  if (/Tous les services|Un accompagnement complet/.test(homeHtml)) throw new Error('Lien « Tous les services » encore visible sur l’accueil');
-  if (/<strong>\s*Disponible\s*<|<strong>\s*Complet\s*<|badge-dispo|badge-full/.test(homeHtml)) throw new Error('Un badge Disponible/Complet est encore visible sur l’accueil');
-  if (/Date de départ|dépôt avant/.test(homeHtml)) throw new Error('Une date de départ est encore affichée sur l’accueil');
-  if (!/Réserver/.test(homeHtml)) throw new Error('Le bouton Réserver a disparu de l’accueil');
-  if (!/Qui sommes-nous/.test(homeHtml) || !/de l’Europe vers l’Afrique/.test(homeHtml) || !/company-frame/.test(homeHtml)) throw new Error('Cadre de présentation de l’entreprise absent de l’accueil');
-  if (/Prochaines traversées/.test(homeHtml)) throw new Error('L’ancienne section « Prochaines traversées » est encore visible');
-  if (!/Véhicules acceptés/.test(homeHtml) || !/Engins roulants/.test(homeHtml)) throw new Error('Section « Véhicules acceptés » absente de l’accueil');
-  if (/Comment ça marche/.test(homeHtml)) throw new Error('L’ancienne section « Comment ça marche » est encore visible');
-  if (!/Questions fréquentes/.test(homeHtml)) throw new Error('FAQ absente de l’accueil');
-  if (/Suivez le chemin|Escale \d|Le port le plus proche, automatiquement/.test(homeHtml)) throw new Error('Une ancienne section est encore visible sur l’accueil');
+  if (!/Expédiez votre véhicule de l’Europe vers l’Afrique/.test(homeHtml)) throw new Error('Héro de la maquette absent de l’accueil');
+  if (!/Obtenir une cotation/.test(homeHtml)) throw new Error('CTA « Obtenir une cotation » absent de l’accueil');
+  if (!/Nos services/.test(homeHtml) || !/Trois étapes, sans complication/.test(homeHtml)) throw new Error('Sections « Nos services » / « Comment ça marche » absentes de l’accueil');
+  if (!/Pourquoi Travex/.test(homeHtml) || !/À propos de Travex/.test(homeHtml)) throw new Error('Sections « Pourquoi Travex » / « À propos » absentes de l’accueil');
+  if (/Qui sommes-nous|company-frame|Prochaines traversées|Questions fréquentes/.test(homeHtml)) throw new Error('Une ancienne section est encore visible sur l’accueil');
   if (!/Nos partenaires/.test(homeHtml)) throw new Error('Section « Nos partenaires » absente de l’accueil');
   for (const logo of ['africa-express-line.jpg', 'sallaum-lines.webp', 'grimaldi-lines.png']) {
     if (!homeHtml.includes(logo)) throw new Error(`Logo partenaire absent de l’accueil : ${logo}`);
   }
-  console.log('✓ Accueil : ports d’Afrique, partenaires, sans dates ni badges, réservation conservée');
+  console.log('✓ Accueil : maquette TRAVEX (hero, chiffres, services, étapes, pourquoi, partenaires)');
 
   /* --------- Dépôt direct : références seules, ni ville ni distance --------- */
   vwindow.location.hash = '#/home';
