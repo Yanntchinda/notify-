@@ -8,7 +8,6 @@ truncate table public.services cascade;
 
 insert into public.ports (id, name, city, country, country_code, role, lat, lng) values ('port_antwerp', 'Port d''Anvers', 'Anvers', 'Belgique', 'BE', 'loading', 51.2616, 4.4024);
 insert into public.ports (id, name, city, country, country_code, role, lat, lng) values ('port_hamburg', 'Port de Hambourg', 'Hambourg', 'Allemagne', 'DE', 'loading', 53.5413, 9.9844);
-insert into public.ports (id, name, city, country, country_code, role, lat, lng) values ('port_marseille', 'Port de Marseille', 'Marseille', 'France', 'FR', 'loading', 43.2964, 5.3698);
 insert into public.ports (id, name, city, country, country_code, role, lat, lng) values ('port_douala', 'Port de Douala', 'Douala', 'Cameroun', 'CM', 'discharge', 4.0443, 9.7005);
 insert into public.ports (id, name, city, country, country_code, role, lat, lng) values ('port_lagos', 'Port de Lagos (Apapa)', 'Lagos', 'Nigeria', 'NG', 'discharge', 6.4478, 3.3946);
 insert into public.ports (id, name, city, country, country_code, role, lat, lng) values ('port_abidjan', 'Port d''Abidjan', 'Abidjan', 'Côte d''Ivoire', 'CI', 'discharge', 5.3, -4.0333);
@@ -20,16 +19,27 @@ insert into public.ports (id, name, city, country, country_code, role, lat, lng)
 insert into public.ports (id, name, city, country, country_code, role, lat, lng) values ('port_conakry', 'Port de Conakry', 'Conakry', 'Guinée', 'GN', 'discharge', 9.515, -13.7122);
 insert into public.ports (id, name, city, country, country_code, role, lat, lng) values ('port_pointe_noire', 'Port de Pointe-Noire', 'Pointe-Noire', 'Congo', 'CG', 'discharge', -4.797, 11.863);
 insert into public.ports (id, name, city, country, country_code, role, lat, lng) values ('port_matadi', 'Port de Matadi', 'Matadi', 'RD Congo', 'CD', 'discharge', -5.8203, 13.4496);
+insert into public.ports (id, name, city, country, country_code, role, lat, lng) values ('port_banjul', 'Port de Banjul', 'Banjul', 'Gambie', 'GM', 'discharge', 13.4523, -16.5778);
+insert into public.ports (id, name, city, country, country_code, role, lat, lng) values ('port_bata', 'Port de Bata', 'Bata', 'Guinée équatoriale', 'GQ', 'discharge', 1.8627, 9.7606);
+insert into public.ports (id, name, city, country, country_code, role, lat, lng) values ('port_casablanca', 'Port de Casablanca', 'Casablanca', 'Maroc', 'MA', 'discharge', 33.605, -7.595);
+insert into public.ports (id, name, city, country, country_code, role, lat, lng) values ('port_conakry_transit', 'Conakry (Transit)', 'Conakry', 'Guinée', 'GN', 'discharge', 9.515, -13.7122);
+insert into public.ports (id, name, city, country, country_code, role, lat, lng) values ('port_dakar_transit', 'Dakar (Transit)', 'Dakar', 'Sénégal', 'SN', 'discharge', 14.6928, -17.4464);
+insert into public.ports (id, name, city, country, country_code, role, lat, lng) values ('port_freetown', 'Port de Freetown', 'Freetown', 'Sierra Leone', 'SL', 'discharge', 8.4657, -13.2317);
+insert into public.ports (id, name, city, country, country_code, role, lat, lng) values ('port_luanda', 'Port de Luanda', 'Luanda', 'Angola', 'AO', 'discharge', -8.8137, 13.2302);
+insert into public.ports (id, name, city, country, country_code, role, lat, lng) values ('port_malabo', 'Port de Malabo', 'Malabo', 'Guinée équatoriale', 'GQ', 'discharge', 3.7523, 8.7378);
+insert into public.ports (id, name, city, country, country_code, role, lat, lng) values ('port_monrovia', 'Port de Monrovia', 'Monrovia', 'Libéria', 'LR', 'discharge', 6.3156, -10.8014);
+insert into public.ports (id, name, city, country, country_code, role, lat, lng) values ('port_nouakchott', 'Port de Nouakchott', 'Nouakchott', 'Mauritanie', 'MR', 'discharge', 18.0834, -16.0306);
+insert into public.ports (id, name, city, country, country_code, role, lat, lng) values ('port_takoradi', 'Port de Takoradi', 'Takoradi', 'Ghana', 'GH', 'discharge', 4.905, -1.762);
 
 insert into public.departures (id, ship, from_port_id, to_port_id, status, note, created_at) values ('dep_atlantic', 'MV Atlantic Star', 'port_antwerp', 'port_douala', 'open', 'Voitures, 4x4 et engins', now());
 insert into public.departures (id, ship, from_port_id, to_port_id, status, note, created_at) values ('dep_hansa', 'MV Hansa Pioneer', 'port_hamburg', 'port_lagos', 'open', 'Tous véhicules, utilitaires et remorques', now());
-insert into public.departures (id, ship, from_port_id, to_port_id, status, note, created_at) values ('dep_provence', 'MV Provence Express', 'port_marseille', 'port_abidjan', 'open', 'Véhicules et machinerie légère', now());
+insert into public.departures (id, ship, from_port_id, to_port_id, status, note, created_at) values ('dep_provence', 'MV Provence Express', 'port_hamburg', 'port_abidjan', 'open', 'Véhicules et machinerie légère', now());
 insert into public.departures (id, ship, from_port_id, to_port_id, status, note, created_at) values ('dep_scheldt', 'MV Scheldt Rover', 'port_antwerp', 'port_cotonou', 'full', 'Complet — liste d’attente', now());
 insert into public.departures (id, ship, from_port_id, to_port_id, status, note, created_at) values ('dep_elbe', 'MV Elbe Trader', 'port_hamburg', 'port_lome', 'open', 'Ro-Ro classique', now());
-insert into public.departures (id, ship, from_port_id, to_port_id, status, note, created_at) values ('dep_thonet', 'MV Thonét Bay', 'port_marseille', 'port_douala', 'open', 'Véhicules particuliers et 4x4', now());
+insert into public.departures (id, ship, from_port_id, to_port_id, status, note, created_at) values ('dep_thonet', 'MV Thonét Bay', 'port_hamburg', 'port_douala', 'open', 'Véhicules particuliers et 4x4', now());
 insert into public.departures (id, ship, from_port_id, to_port_id, status, note, created_at) values ('dep_waasland', 'MV Waasland Star', 'port_antwerp', 'port_tema', 'open', 'Véhicules et matériel roulant', now());
 insert into public.departures (id, ship, from_port_id, to_port_id, status, note, created_at) values ('dep_albana', 'MV Albana Trader', 'port_hamburg', 'port_dakar', 'open', 'Voitures, motos et engins', now());
-insert into public.departures (id, ship, from_port_id, to_port_id, status, note, created_at) values ('dep_rhone', 'MV Rhône Express', 'port_marseille', 'port_matadi', 'open', 'Véhicules et marchandises roulantes', now());
+insert into public.departures (id, ship, from_port_id, to_port_id, status, note, created_at) values ('dep_rhone', 'MV Rhône Express', 'port_antwerp', 'port_matadi', 'open', 'Véhicules et marchandises roulantes', now());
 insert into public.departures (id, ship, from_port_id, to_port_id, status, note, created_at) values ('dep_helvetia', 'MV Helvetia Bridge', 'port_antwerp', 'port_libreville', 'open', 'Départ régulier Belgique → Gabon', now());
 insert into public.departures (id, ship, from_port_id, to_port_id, status, note, created_at) values ('dep_kongo', 'MV Kongo Star', 'port_antwerp', 'port_matadi', 'departed', 'Départ effectué', now());
 
@@ -37,7 +47,7 @@ insert into public.containers (id, name, short_name, description, dimensions, vo
 insert into public.containers (id, name, short_name, description, dimensions, volume, image, active) values ('c40', 'Conteneur 40 pieds', '40 ft', 'Le format le plus demandé pour le fret et le stockage. Deux fois la capacité d’un 20 pieds, avec une surface au sol maximale.', '12,19 × 2,44 × 2,59 m', '67,7 m³', '/img/containers/40ft.jpg', true);
 insert into public.containers (id, name, short_name, description, dimensions, volume, image, active) values ('c40hc', 'Conteneur 40 pieds High Cube', '40 ft HC', 'Plus haut de 30 cm qu’un conteneur standard, il offre un volume accru pour les marchandises volumineuses.', '12,19 × 2,44 × 2,90 m', '76,4 m³', '/img/containers/40ft-hc.jpg', true);
 
-insert into public.sliders (id, src, caption, sub, "order", active) values ('slide1', '/img/interfaces/accueil.jpg', 'Votre véhicule, du terminal le plus proche jusqu’à chez vous', 'Départs d’Anvers, Hambourg et Marseille vers l’Afrique de l’Ouest et centrale', 1, true);
+insert into public.sliders (id, src, caption, sub, "order", active) values ('slide1', '/img/interfaces/accueil.jpg', 'Votre véhicule, du terminal le plus proche jusqu’à chez vous', 'Départs d’Anvers et Hambourg vers l’Afrique de l’Ouest et centrale', 1, true);
 insert into public.sliders (id, src, caption, sub, "order", active) values ('slide2', '/img/interfaces/roro.jpg', 'Vos véhicules chargés au port', 'Voitures, 4x4, utilitaires et engins — navires Ro-Ro réguliers', 2, true);
 insert into public.sliders (id, src, caption, sub, "order", active) values ('slide3', '/img/interfaces/services.jpg', 'Des départs réguliers', 'Consultez les prochaines traversées et réservez votre place', 3, true);
 insert into public.sliders (id, src, caption, sub, "order", active) values ('slide4', '/img/slider/slide4.jpg', 'Enlèvement vendeur – Acheminement au port', 'Cotation Ro-Ro vers nos ports d’Afrique en moins de 24 h', 4, true);

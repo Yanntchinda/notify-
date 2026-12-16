@@ -4,7 +4,7 @@
       "id": "slide1",
       "src": "/img/interfaces/accueil.jpg",
       "caption": "Votre véhicule, du terminal le plus proche jusqu’à chez vous",
-      "sub": "Départs d’Anvers, Hambourg et Marseille vers l’Afrique de l’Ouest et centrale",
+      "sub": "Départs d’Anvers et Hambourg vers l’Afrique de l’Ouest et centrale",
       "order": 1
     },
     {
@@ -58,7 +58,7 @@
     {
       "id": "dep_provence",
       "ship": "MV Provence Express",
-      "fromPortId": "port_marseille",
+      "fromPortId": "port_hamburg",
       "toPortId": "port_abidjan",
       "status": "open",
       "note": "Véhicules et machinerie légère",
@@ -85,7 +85,7 @@
     {
       "id": "dep_thonet",
       "ship": "MV Thonét Bay",
-      "fromPortId": "port_marseille",
+      "fromPortId": "port_hamburg",
       "toPortId": "port_douala",
       "status": "open",
       "note": "Véhicules particuliers et 4x4",
@@ -112,7 +112,7 @@
     {
       "id": "dep_rhone",
       "ship": "MV Rhône Express",
-      "fromPortId": "port_marseille",
+      "fromPortId": "port_antwerp",
       "toPortId": "port_matadi",
       "status": "open",
       "note": "Véhicules et marchandises roulantes",
@@ -148,16 +148,6 @@
       "role": "loading",
       "lat": 53.5413,
       "lng": 9.9844
-    },
-    {
-      "id": "port_marseille",
-      "name": "Port de Marseille",
-      "city": "Marseille",
-      "country": "France",
-      "countryCode": "FR",
-      "role": "loading",
-      "lat": 43.2964,
-      "lng": 5.3698
     },
     {
       "id": "port_douala",
@@ -268,6 +258,116 @@
       "role": "discharge",
       "lat": -5.8203,
       "lng": 13.4496
+    },
+    {
+      "id": "port_banjul",
+      "name": "Port de Banjul",
+      "city": "Banjul",
+      "country": "Gambie",
+      "countryCode": "GM",
+      "role": "discharge",
+      "lat": 13.4523,
+      "lng": -16.5778
+    },
+    {
+      "id": "port_bata",
+      "name": "Port de Bata",
+      "city": "Bata",
+      "country": "Guinée équatoriale",
+      "countryCode": "GQ",
+      "role": "discharge",
+      "lat": 1.8627,
+      "lng": 9.7606
+    },
+    {
+      "id": "port_casablanca",
+      "name": "Port de Casablanca",
+      "city": "Casablanca",
+      "country": "Maroc",
+      "countryCode": "MA",
+      "role": "discharge",
+      "lat": 33.605,
+      "lng": -7.595
+    },
+    {
+      "id": "port_conakry_transit",
+      "name": "Conakry (Transit)",
+      "city": "Conakry",
+      "country": "Guinée",
+      "countryCode": "GN",
+      "role": "discharge",
+      "lat": 9.515,
+      "lng": -13.7122
+    },
+    {
+      "id": "port_dakar_transit",
+      "name": "Dakar (Transit)",
+      "city": "Dakar",
+      "country": "Sénégal",
+      "countryCode": "SN",
+      "role": "discharge",
+      "lat": 14.6928,
+      "lng": -17.4464
+    },
+    {
+      "id": "port_freetown",
+      "name": "Port de Freetown",
+      "city": "Freetown",
+      "country": "Sierra Leone",
+      "countryCode": "SL",
+      "role": "discharge",
+      "lat": 8.4657,
+      "lng": -13.2317
+    },
+    {
+      "id": "port_luanda",
+      "name": "Port de Luanda",
+      "city": "Luanda",
+      "country": "Angola",
+      "countryCode": "AO",
+      "role": "discharge",
+      "lat": -8.8137,
+      "lng": 13.2302
+    },
+    {
+      "id": "port_malabo",
+      "name": "Port de Malabo",
+      "city": "Malabo",
+      "country": "Guinée équatoriale",
+      "countryCode": "GQ",
+      "role": "discharge",
+      "lat": 3.7523,
+      "lng": 8.7378
+    },
+    {
+      "id": "port_monrovia",
+      "name": "Port de Monrovia",
+      "city": "Monrovia",
+      "country": "Libéria",
+      "countryCode": "LR",
+      "role": "discharge",
+      "lat": 6.3156,
+      "lng": -10.8014
+    },
+    {
+      "id": "port_nouakchott",
+      "name": "Port de Nouakchott",
+      "city": "Nouakchott",
+      "country": "Mauritanie",
+      "countryCode": "MR",
+      "role": "discharge",
+      "lat": 18.0834,
+      "lng": -16.0306
+    },
+    {
+      "id": "port_takoradi",
+      "name": "Port de Takoradi",
+      "city": "Takoradi",
+      "country": "Ghana",
+      "countryCode": "GH",
+      "role": "discharge",
+      "lat": 4.905,
+      "lng": -1.762
     }
   ],
   "containers": [

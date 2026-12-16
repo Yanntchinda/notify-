@@ -101,7 +101,9 @@ async function main() {
   if (vdoc.querySelectorAll('.roro-category').length !== 3) throw new Error('Les trois cartes de catégorie ne sont pas affichées');
   const destinationSel = vdoc.getElementById('roro-destination');
   if (!destinationSel) throw new Error('Le sélecteur de destination est absent');
-  if (destinationSel.querySelectorAll('option').length !== 8) throw new Error('La destination et ses 7 choix ne sont pas affichés');
+  if (destinationSel.querySelectorAll('option').length !== 22) throw new Error('La destination et ses 21 choix ne sont pas affichés');
+  const departureSelEl = vdoc.getElementById('roro-departure-port');
+  if (!departureSelEl || departureSelEl.querySelectorAll('option').length !== 2) throw new Error('Le port de départ et ses 2 choix (Anvers, Hambourg) ne sont pas proposés');
   console.log('✓ Onglet Ro-Ro sans choix de départ, de port ni de destination');
 
   const address = vdoc.getElementById('roro-address');
@@ -130,20 +132,20 @@ async function main() {
   destinationSel.value = 'port_cotonou';
   destinationSel.dispatchEvent(new vwindow.Event('change', { bubbles: true }));
   await wait(150);
-  if (!/783/.test(quotePrice.textContent)) throw new Error(`Enlèvement (123,00 €) + transit Cotonou/Car (660 € TTC) devraient donner 783,00 € TTC : ${quotePrice.textContent}`);
+  if (!/958/.test(quotePrice.textContent)) throw new Error(`Enlèvement (123,00 €) + transit Cotonou/Car (835 € TTC) devraient donner 958,00 € TTC : ${quotePrice.textContent}`);
   const transportLine = vdoc.getElementById('roro-quote-transport');
-  if (!/660/.test(transportLine.textContent)) throw new Error(`La ligne Transport Ro-Ro devrait afficher 660 € : ${transportLine.textContent}`);
+  if (!/835/.test(transportLine.textContent)) throw new Error(`La ligne Transport Ro-Ro devrait afficher 835 € : ${transportLine.textContent}`);
   const pickupLine = vdoc.getElementById('roro-quote-pickup');
   if (!/123/.test(pickupLine.textContent)) throw new Error(`La ligne Enlèvement devrait afficher 123,00 € : ${pickupLine.textContent}`);
   const smallVanBtn = Array.from(vdoc.querySelectorAll('.roro-category')).find((button) => button.dataset.category === 'van');
   smallVanBtn.click();
   await wait(150);
-  if (!/863/.test(quotePrice.textContent)) throw new Error(`Cotonou/Small Van + enlèvement devraient afficher 863,00 € TTC : ${quotePrice.textContent}`);
+  if (!/1\s*068/.test(quotePrice.textContent)) throw new Error(`Cotonou/Small Van + enlèvement devraient afficher 1 068,00 € TTC : ${quotePrice.textContent}`);
   const carBtn = Array.from(vdoc.querySelectorAll('.roro-category')).find((button) => button.dataset.category === 'car');
   carBtn.click();
   await wait(150);
-  if (!/783/.test(quotePrice.textContent)) throw new Error(`Le retour à Car devrait réafficher 783,00 € TTC : ${quotePrice.textContent}`);
-  console.log('✓ Un seul prix : enlèvement (123,00 €) + transit (660 € / 740 € Car–Small Van, Cotonou)');
+  if (!/958/.test(quotePrice.textContent)) throw new Error(`Le retour à Car devrait réafficher 958,00 € TTC : ${quotePrice.textContent}`);
+  console.log('✓ Un seul prix : enlèvement (123,00 €) + transit (835 € / 945 € Car–Small Van, Cotonou, départ Anvers)');
 
   /* Détection automatique : 4,9 × 1,8 × 1,6 m → Car */
   const setDim = (id, value) => {
@@ -193,8 +195,8 @@ async function main() {
   if (!/Enlèvement estimé : 123/.test(confirmText)) throw new Error('Estimation d’enlèvement absente de la confirmation');
   if (!/Port d'Anvers/.test(confirmText)) throw new Error('Port de départ absent de la confirmation');
   if (!/Destination : Cotonou \(Bénin\)/.test(confirmText)) throw new Error('Destination absente de la confirmation');
-  if (!/Devis estimé : 660/.test(confirmText)) throw new Error('Devis estimé absent de la confirmation');
-  if (!/Devis estimé total \(ro-ro \+ enlèvement\) : 783/.test(confirmText)) throw new Error(`Total ro-ro + enlèvement absent de la confirmation : ${confirmText}`);
+  if (!/Devis estimé : 835/.test(confirmText)) throw new Error('Devis estimé absent de la confirmation');
+  if (!/Devis estimé total \(ro-ro \+ enlèvement\) : 958/.test(confirmText)) throw new Error(`Total ro-ro + enlèvement absent de la confirmation : ${confirmText}`);
   if (/Votre trajet|Destination du véhicule|Port de Douala/.test(confirmText)) throw new Error('Un sélecteur de trajet est encore demandé au client');
   console.log('✓ Demande Ro-Ro confirmée avec le montant de l’enlèvement seul :', vdoc.querySelector('.quote-ref strong').textContent.trim());
 
@@ -247,9 +249,9 @@ async function main() {
   const dropoffText = dropoffConfirm.textContent.replace(/\s+/g, ' ');
   if (!/vous déposez le véhicule au terminal/.test(dropoffText)) throw new Error(`Récapitulatif de dépôt inattendu : ${dropoffText}`);
   if (/Enlèvement|Distance/.test(dropoffText)) throw new Error('Une distance ou un frais apparaît en dépôt direct');
-  if (!/Port et départ : à vous confirmer/.test(dropoffText)) throw new Error('Le récapitulatif ne dit pas que le départ reste à confirmer');
+  if (!/Port de dépôt choisi : Port d’Anvers/.test(dropoffText) && !/Port de dépôt choisi : Port d'Anvers/.test(dropoffText)) throw new Error('Le port de dépôt choisi n’apparaît pas dans le récapitulatif');
   if (!/Destination : Douala \(Cameroun\)/.test(dropoffText)) throw new Error('Destination absente du récapitulatif de dépôt direct');
-  if (!/Devis estimé : 670/.test(dropoffText)) throw new Error('Devis estimé Douala/Car absent du récapitulatif de dépôt direct');
+  if (!/Devis estimé : 775/.test(dropoffText)) throw new Error('Devis estimé Douala/Car (départ Anvers) absent du récapitulatif de dépôt direct');
   if (/Devis estimé total/.test(dropoffText)) throw new Error('Le total ro-ro + enlèvement ne devrait pas apparaître en dépôt direct');
   console.log('✓ Dépôt direct : cotation sur les seules références —', vdoc.querySelector('.quote-ref strong').textContent.trim());
   vwindow.close();

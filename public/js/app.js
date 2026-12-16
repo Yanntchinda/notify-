@@ -497,7 +497,6 @@
           <div class="company-frame-route" aria-label="Ports de chargement et ports d’arrivée">
             <span class="cframe-port">Anvers</span>
             <span class="cframe-port">Hambourg</span>
-            <span class="cframe-port">Marseille</span>
             <span class="cframe-arrow">${icon('arrow-right', 18)}</span>
             <span class="cframe-port cframe-port-africa">Douala</span>
             <span class="cframe-port cframe-port-africa">Lomé</span>
@@ -603,7 +602,7 @@
 
   const HOME_FAQ = [
     ['Quels véhicules Travex accepte ?', 'Voitures, 4x4, utilitaires, motos et engins roulants — roulants, en bon état de marche, avec leurs documents.'],
-    ['Quels sont les ports desservis ?', 'Au départ : Anvers, Hambourg et Marseille. À l’arrivée : Douala, Lomé, Cotonou, Conakry, Dakar, Lagos et Pointe-Noire.'],
+    ['Quels sont les ports desservis ?', 'Au départ : Anvers et Hambourg. À l’arrivée : Abidjan, Banjul, Bata, Casablanca, Conakry, Cotonou, Dakar, Douala, Freetown, Lagos, Libreville, Lomé, Luanda, Malabo, Monrovia, Nouakchott, Pointe-Noire, Takoradi et Tema — ainsi que les variantes « Transit » de Conakry et Dakar.'],
     ['Combien coûte l’enlèvement ?', '1,20 € par kilomètre entre la ville du véhicule et le port de départ, calculé automatiquement. Le fret Ro-Ro et les frais sont confirmés dans la cotation.'],
     ['Faut-il créer un compte ?', 'Non. Le compte sert seulement à conserver vos références et à suivre vos demandes ; la demande se fait aussi en visiteur.'],
   ];
@@ -685,8 +684,8 @@
 
   /* -------------------------- Enlèvement du véhicule ----------------------- */
   /* Le client saisit la localisation de son véhicule. L'application retient
-     automatiquement le port de départ Ro-Ro le plus proche (Anvers, Hambourg ou
-     Marseille), calcule la distance et, si Travex doit déplacer le véhicule,
+     automatiquement le port de départ Ro-Ro le plus proche (Anvers ou
+     Hambourg), calcule la distance et, si Travex doit déplacer le véhicule,
      la multiplie par le prix au kilomètre. Ni GPS, ni carte, ni sélecteur de pays. */
 
   const PORTAGE_PRICE_PER_KM = 1.2; /* prix au kilomètre de l'enlèvement */
@@ -863,22 +862,80 @@
   /* Grille tarifaire Ro-Ro par destination (€ TTC) — carte fournie par Travex.
      L’estimation est indicative ; le tarif définitif est confirmé par Travex. */
   const RORO_DESTINATIONS = [
-    { id: 'port_cotonou', label: 'Cotonou (Bénin)' },
-    { id: 'port_lome', label: 'Lomé (Togo)' },
+    { id: 'port_abidjan', label: 'Abidjan (Côte d’Ivoire)' },
+    { id: 'port_banjul', label: 'Banjul (Gambie)' },
+    { id: 'port_bata', label: 'Bata (Guinée équatoriale)' },
+    { id: 'port_casablanca', label: 'Casablanca (Maroc)' },
     { id: 'port_conakry', label: 'Conakry (Guinée)' },
+    { id: 'port_conakry_transit', label: 'Conakry (Transit) (Guinée)' },
+    { id: 'port_cotonou', label: 'Cotonou (Bénin)' },
     { id: 'port_dakar', label: 'Dakar (Sénégal)' },
-    { id: 'port_lagos', label: 'Lagos (Nigeria)' },
+    { id: 'port_dakar_transit', label: 'Dakar (Transit) (Sénégal)' },
     { id: 'port_douala', label: 'Douala (Cameroun)' },
+    { id: 'port_freetown', label: 'Freetown (Sierra Leone)' },
+    { id: 'port_lagos', label: 'Lagos (Nigeria)' },
+    { id: 'port_libreville', label: 'Libreville (Gabon)' },
+    { id: 'port_lome', label: 'Lomé (Togo)' },
+    { id: 'port_luanda', label: 'Luanda (Angola)' },
+    { id: 'port_malabo', label: 'Malabo (Guinée équatoriale)' },
+    { id: 'port_monrovia', label: 'Monrovia (Libéria)' },
+    { id: 'port_nouakchott', label: 'Nouakchott (Mauritanie)' },
     { id: 'port_pointe_noire', label: 'Pointe-Noire (Congo)' },
+    { id: 'port_takoradi', label: 'Takoradi (Ghana)' },
+    { id: 'port_tema', label: 'Tema (Ghana)' },
   ];
+  /* Grille tarifaire Ro-Ro par port de départ et destination (€ TTC) — tarif officiel
+     Travex Global Forwarding (grille « Départ Anvers » et « Départ Hambourg »).
+     « Big Van » correspond au tarif utilitaire du tarif officiel ; les colonnes
+     « Truck / mètre linéaire » et « Truck additionnel » ne sont pas proposées en ligne.
+     L’estimation est indicative ; le tarif définitif est confirmé par Travex. */
   const RORO_RATES = {
-    port_cotonou: { car: 660, van: 740, bigvan: 1475 },
-    port_lome: { car: 670, van: 775, bigvan: 1435 },
-    port_conakry: { car: 680, van: 840, bigvan: 1560 },
-    port_dakar: { car: 660, van: 780, bigvan: 1260 },
-    port_lagos: { car: 775, van: 890, bigvan: 1540 },
-    port_douala: { car: 670, van: 790, bigvan: 1550 },
-    port_pointe_noire: { car: 685, van: 875, bigvan: 1765 },
+    port_antwerp: {
+      port_abidjan: { car: 765, van: 935, bigvan: 1735 },
+      port_banjul: { car: 1195, van: 1360, bigvan: 2630 },
+      port_bata: { car: 1340, van: 1485, bigvan: 2480 },
+      port_casablanca: { car: 950, van: 1095, bigvan: 2175 },
+      port_conakry: { car: 1045, van: 1205, bigvan: 2255 },
+      port_conakry_transit: { car: 995, van: 1155, bigvan: 2205 },
+      port_cotonou: { car: 835, van: 945, bigvan: 1910 },
+      port_dakar: { car: 910, van: 1055, bigvan: 1735 },
+      port_dakar_transit: { car: 785, van: 930, bigvan: 1610 },
+      port_douala: { car: 775, van: 920, bigvan: 1890 },
+      port_freetown: { car: 1180, van: 1315, bigvan: 2385 },
+      port_lagos: { car: 880, van: 1005, bigvan: 1820 },
+      port_libreville: { car: 1325, van: 1490, bigvan: 2590 },
+      port_lome: { car: 790, van: 905, bigvan: 1765 },
+      port_luanda: { car: 1305, van: 1470, bigvan: 3025 },
+      port_malabo: { car: 1340, van: 1485, bigvan: 2480 },
+      port_monrovia: { car: 1315, van: 1460, bigvan: 2540 },
+      port_nouakchott: { car: 1080, van: 1240, bigvan: 2245 },
+      port_pointe_noire: { car: 1115, van: 1230, bigvan: 2400 },
+      port_takoradi: { car: 915, van: 1060, bigvan: 2115 },
+      port_tema: { car: 905, van: 1050, bigvan: 2115 },
+    },
+    port_hamburg: {
+      port_abidjan: { car: 785, van: 960, bigvan: 1760 },
+      port_banjul: { car: 1195, van: 1365, bigvan: 2645 },
+      port_bata: { car: 1190, van: 1340, bigvan: 2475 },
+      port_casablanca: { car: 940, van: 1090, bigvan: 2170 },
+      port_conakry: { car: 1065, van: 1225, bigvan: 2285 },
+      port_conakry_transit: { car: 1015, van: 1175, bigvan: 2235 },
+      port_cotonou: { car: 835, van: 950, bigvan: 1935 },
+      port_dakar: { car: 925, van: 1075, bigvan: 2010 },
+      port_dakar_transit: { car: 800, van: 950, bigvan: 1885 },
+      port_douala: { car: 800, van: 950, bigvan: 1930 },
+      port_freetown: { car: 1180, van: 1330, bigvan: 2380 },
+      port_lagos: { car: 900, van: 1050, bigvan: 1815 },
+      port_libreville: { car: 1330, van: 1500, bigvan: 2605 },
+      port_lome: { car: 800, van: 920, bigvan: 1790 },
+      port_luanda: { car: 1280, van: 1450, bigvan: 3045 },
+      port_malabo: { car: 1190, van: 1340, bigvan: 2475 },
+      port_monrovia: { car: 1350, van: 1500, bigvan: 2580 },
+      port_nouakchott: { car: 1070, van: 1235, bigvan: 2240 },
+      port_pointe_noire: { car: 1135, van: 1255, bigvan: 2420 },
+      port_takoradi: { car: 890, van: 1040, bigvan: 2115 },
+      port_tema: { car: 890, van: 1040, bigvan: 2115 },
+    },
   };
 
   const RORO_CATEGORY_SVG = {
@@ -1030,7 +1087,16 @@
               </div>
               <div id="roro-distance" class="distance-panel" aria-live="polite"></div>
             </div>
-            <p class="mode-help" id="roro-dropoff-help"${withPickupBool ? ' hidden' : ''}>${icon('info', 16)} Vous amenez le véhicule vous-même au terminal : rien à calculer ici. Le port de départ, le navire et la date de dépôt vous seront confirmés.</p>
+            <p class="mode-help" id="roro-dropoff-help"${withPickupBool ? ' hidden' : ''}>${icon('info', 16)} Choisissez le port où vous déposerez le véhicule — le tarif dépend du terminal de départ. Le navire et la date de dépôt vous seront confirmés par Travex.</p>
+
+            <div class="form-group" style="margin-top: 14px;">
+              <label class="contact-label" for="roro-departure-port">Port de départ <span class="required">*</span></label>
+              <select class="contact-input destination-select" id="roro-departure-port">
+                <option value="port_antwerp">Anvers (Belgique)</option>
+                <option value="port_hamburg">Hambourg (Allemagne)</option>
+              </select>
+              <p class="mode-help departure-help" id="roro-departure-hint">${icon('info', 16)} Port retenu automatiquement : le plus proche de votre véhicule.</p>
+            </div>
 
             <div class="form-group" style="margin-top: 14px;">
               <label class="contact-label" for="roro-destination">Destination du véhicule <span class="required">*</span></label>
@@ -1093,10 +1159,17 @@
     const phoneInput = () => document.getElementById('roro-phone');
     const emailInput = () => document.getElementById('roro-email');
 
+    const departureSel = () => document.getElementById('roro-departure-port');
+    const currentDepartureId = () => {
+      const select = departureSel();
+      const value = select ? select.value : 'port_antwerp';
+      return RORO_RATES[value] ? value : 'port_antwerp';
+    };
     const currentRate = () => {
       const dest = destinationSel ? destinationSel.value : '';
-      const grid = RORO_RATES[dest];
-      return grid ? grid[s.category] : null;
+      const grid = RORO_RATES[currentDepartureId()];
+      const line = grid ? grid[dest] : null;
+      return line ? line[s.category] : null;
     };
     const currentDestination = () => RORO_DESTINATIONS.find((destination) => destination.id === (destinationSel ? destinationSel.value : '')) || null;
 
@@ -1108,7 +1181,7 @@
     const categoryWrap = document.getElementById('roro-categories');
 
     const fmtDim = (value) => (value == null || !Number.isFinite(value) ? null : String(Math.round(value * 10) / 10));
-    /* Montant complet : « 783,00 » ou « 660 » selon les centimes, français. */
+    /* Montant complet : « 958,00 » ou « 835 » selon les centimes, français. */
     const fmtEuroParts = (n) => Number(n).toLocaleString('fr-FR', { minimumFractionDigits: Number.isInteger(Number(n)) ? 0 : 2, maximumFractionDigits: 2 });
     const validate = () => {
       const dims = s.dimensions;
@@ -1217,6 +1290,8 @@
       });
     });
     if (destinationSel) destinationSel.addEventListener('change', refreshQuoteBox);
+    const departureChange = departureSel();
+    if (departureChange) departureChange.addEventListener('change', refreshQuoteBox);
 
     /* ------------------------------- Photo véhicule ------------------------------ */
     const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
@@ -1297,6 +1372,10 @@
         s.port = result.port;
         s.autoPort = result.autoPort;
         s.distance = result.distance;
+        if (currentMode() === 'pickup' && result.port) {
+          const select = departureSel();
+          if (select) select.value = result.port.id;
+        }
         refreshQuoteBox();
         /* Un calcul lancé avant le changement de mode ne doit rien réafficher en dépôt direct. */
         if (currentMode() !== 'pickup') return;
@@ -1315,7 +1394,19 @@
       });
       if (pickupBlock) pickupBlock.hidden = !withPickup;
       if (dropoffHelp) dropoffHelp.hidden = withPickup;
+      const select = departureSel();
+      const hint = document.getElementById('roro-departure-hint');
+      if (select) {
+        select.disabled = withPickup;
+        if (withPickup && s.port) select.value = s.port.id;
+      }
+      if (hint) {
+        hint.innerHTML = withPickup
+          ? `${icon('info', 16)} Port retenu automatiquement : le plus proche de votre véhicule.`
+          : `${icon('info', 16)} Choisissez le terminal où vous déposerez le véhicule.`;
+      }
       s.mode = mode;
+      refreshQuoteBox();
       validate();
     };
     $$('input[name="roro-mode"]').forEach((input) => {
@@ -1414,7 +1505,7 @@
               }
             : { mode },
         };
-        if (location) payload.fromPortId = targetPort.id;
+        payload.fromPortId = mode === 'pickup' && targetPort ? targetPort.id : currentDepartureId();
         const distancePayload = distance
           ? {
               km: distance.km,
@@ -1819,7 +1910,8 @@
       }
       if (pk.mode === 'dropoff') {
         lines.push('<strong>Acheminement :</strong> vous déposez le véhicule au terminal');
-        if (!p.ship && !from) lines.push('<strong>Port et départ :</strong> à vous confirmer par Travex');
+        if (from) lines.push(`<strong>Port de dépôt choisi :</strong> ${esc(from.name)}`);
+        else if (!p.ship) lines.push('<strong>Port et départ :</strong> à vous confirmer par Travex');
       } else {
         if (pk.city) lines.push(`<strong>Ville du véhicule :</strong> ${esc(pk.city)}${pk.country ? `, ${esc(pk.country)}` : ''}`);
         if (from || pk.portName) {
