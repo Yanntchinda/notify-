@@ -424,7 +424,88 @@
     { name: 'Grimaldi Lines', logo: '/img/partners/grimaldi-lines.png' },
   ];
 
+  function sliderHtml(sliders) {
+    return `<section class="xh-slider" id="hero-slider" aria-roledescription="carousel" aria-label="Actualités">
+      <div class="xh-slides">
+        ${sliders
+          .map(
+            (slider, index) => `
+          <div class="xh-slide ${index === 0 ? 'active' : ''}" data-index="${index}">
+            <img src="${esc(slider.src)}" alt="${esc(slider.caption)}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
+            <div class="xh-slide-overlay"></div>
+            <div class="xh-slide-content">
+              <h2 class="xh-slide-title">${esc(slider.caption)}</h2>
+              <p class="xh-slide-sub">${esc(slider.sub)}</p>
+              <a class="xh-btn xh-slide-cta" href="#/roro">Obtenir une cotation ${icon('arrow-right', 20)}</a>
+            </div>
+          </div>`
+          )
+          .join('')}
+      </div>
+      <div class="xh-slider-controls">
+        <div class="xh-slider-dots">
+          ${sliders
+            .map(
+              (_, index) =>
+                `<button class="xh-dot ${index === 0 ? 'active' : ''}" type="button" data-dot="${index}" aria-label="Aller à l’image ${index + 1}"></button>`
+            )
+            .join('')}
+        </div>
+        <div class="xh-slider-arrows">
+          <button class="xh-slider-arrow prev" type="button" data-slide-prev aria-label="Image précédente">${icon('chevron-left', 22)}</button>
+          <button class="xh-slider-arrow next" type="button" data-slide-next aria-label="Image suivante">${icon('chevron-right', 22)}</button>
+        </div>
+      </div>
+    </section>`;
+  }
+
+  function initSlider() {
+    const root = document.getElementById('hero-slider');
+    if (!root) return;
+    const slides = $$('.xh-slide', root);
+    const dots = $$('[data-dot]', root);
+    let index = 0;
+    let paused = false;
+
+    const show = (next) => {
+      index = (next + slides.length) % slides.length;
+      slides.forEach((slide, i) => slide.classList.toggle('active', i === index));
+      dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+    };
+    const start = () => {
+      if (state.sliderTimer) clearInterval(state.sliderTimer);
+      state.sliderTimer = setInterval(() => {
+        if (!paused) show(index + 1);
+      }, 5000);
+    };
+    const stop = () => {
+      if (state.sliderTimer) clearInterval(state.sliderTimer);
+      state.sliderTimer = null;
+    };
+
+    const prev = $('[data-slide-prev]', root);
+    const next = $('[data-slide-next]', root);
+    if (prev) prev.addEventListener('click', () => { paused = false; show(index - 1); start(); });
+    if (next) next.addEventListener('click', () => { paused = false; show(index + 1); start(); });
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        paused = false;
+        show(Number(dot.dataset.dot));
+        start();
+      });
+    });
+    root.addEventListener('mouseenter', () => (paused = true));
+    root.addEventListener('mouseleave', () => (paused = false));
+    root.addEventListener('touchstart', () => (paused = true), { passive: true });
+    root.addEventListener('touchend', () => (paused = false), { passive: true });
+    root.addEventListener('focusin', () => (paused = true));
+    root.addEventListener('focusout', () => (paused = false));
+    stop();
+    start();
+  }
+
   function renderHome() {
+    const sliders = state.content.sliders || [];
     cleanupPage();
     shell(
       `
@@ -434,27 +515,17 @@
         <header class="xh-top">
           <div class="xh-bar">
             <div class="xh-brand"><span class="xh-mark">TRAVEX</span><span class="xh-sub">Global Forwarding</span></div>
-            <span class="xh-lang">FR</span>
           </div>
-          <section class="xh-hero">
-            <p class="xh-tagline">Transport maritime Ro-Ro</p>
-            <h2 class="xh-h1">Expédiez votre véhicule de l’Europe vers l’Afrique</h2>
-            <p class="xh-lead">Voitures, 4x4, utilitaires et engins voyagent à bord de navires réguliers, du terminal le plus proche jusqu’à chez vous.</p>
-            <a class="xh-btn" href="#/roro">Obtenir une cotation ${icon('arrow-right', 20)}</a>
-            <svg class="xh-ship" viewBox="0 0 400 110" role="img" aria-label="Navire Ro-Ro">
-              <g>
-                <path d="M178 32L162 72H178Z" fill="#9db3d1"/>
-                <rect x="178" y="32" width="150" height="40" rx="2" fill="#dde8f7"/>
-                <path d="M188 46H318M188 58H318" stroke="#9db3d1" stroke-width="2" stroke-dasharray="8 6"/>
-                <rect x="328" y="14" width="58" height="58" rx="2" fill="#ffffff"/>
-                <g fill="#0b2a55"><rect x="336" y="24" width="8" height="7"/><rect x="350" y="24" width="8" height="7"/><rect x="364" y="24" width="8" height="7"/><rect x="336" y="40" width="8" height="7"/><rect x="350" y="40" width="8" height="7"/><rect x="364" y="40" width="8" height="7"/></g>
-                <rect x="358" y="0" width="20" height="14" fill="#1b62c8"/><rect x="358" y="4" width="20" height="4" fill="#ffffff"/>
-                <path d="M170 72H392L374 100H192Z" fill="#c9d6ea"/>
-                <rect x="172" y="72" width="218" height="6" fill="#1b62c8"/>
-              </g>
-              <path d="M0 98c25 0 25 8 50 8s25-8 50-8 25 8 50 8 25-8 50-8 25 8 50 8 25-8 50-8 25 8 50 8 25-8 50-8 25 8 50 8" fill="none" stroke="#6f9bdc" stroke-width="2.5" stroke-linecap="round" transform="translate(0 2)"/>
-            </svg>
-          </section>
+          ${
+            sliders.length
+              ? sliderHtml(sliders)
+              : `<section class="xh-hero">
+                  <p class="xh-tagline">Transport maritime Ro-Ro</p>
+                  <h2 class="xh-h1">Expédiez votre véhicule de l’Europe vers l’Afrique</h2>
+                  <p class="xh-lead">Voitures, 4x4, utilitaires et engins voyagent à bord de navires réguliers, du terminal le plus proche jusqu’à chez vous.</p>
+                  <a class="xh-btn" href="#/roro">Obtenir une cotation ${icon('arrow-right', 20)}</a>
+                </section>`
+          }
         </header>
 
         <section class="xh-stats" aria-label="Travex en bref">
@@ -545,6 +616,7 @@
       `,
       { active: 'home', topbar: false }
     );
+    if (sliders.length) initSlider();
   }
 
   /* -------------------------- Enlèvement du véhicule ----------------------- */
@@ -3255,6 +3327,7 @@
     } else {
       route();
     }
+    if (window.T && T.i18n && T.i18n.observe) T.i18n.observe();
     window.addEventListener('hashchange', route);
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
       navigator.serviceWorker.register('/sw.js').catch(() => {});

@@ -216,7 +216,8 @@ async function main() {
   vwindow.location.hash = '#/home';
   await wait(700);
   const homeHtml = vdoc.getElementById('app') ? vdoc.getElementById('app').innerHTML : vdoc.body.innerHTML;
-  if (!/Expédiez votre véhicule de l’Europe vers l’Afrique/.test(homeHtml)) throw new Error('Héro de la maquette absent de l’accueil');
+  if (!/xh-slider|Expédiez votre véhicule de l’Europe vers l’Afrique/.test(homeHtml)) throw new Error('Slider (ou héro de secours) absent de l’accueil');
+  if (/xh-slider/.test(homeHtml) && !/xh-slide(?!-)|xh-slide active/.test(homeHtml)) throw new Error('Le slider ne contient aucune glissière');
   if (!/Obtenir une cotation/.test(homeHtml)) throw new Error('CTA « Obtenir une cotation » absent de l’accueil');
   if (!/Nos services/.test(homeHtml) || !/Trois étapes, sans complication/.test(homeHtml)) throw new Error('Sections « Nos services » / « Comment ça marche » absentes de l’accueil');
   if (!/Pourquoi Travex/.test(homeHtml) || !/À propos de Travex/.test(homeHtml)) throw new Error('Sections « Pourquoi Travex » / « À propos » absentes de l’accueil');

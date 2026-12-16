@@ -4928,3 +4928,120 @@ a.info-value:hover {
 .roro-quote-note[hidden] { display: none; }
 .roro-quote-note .icon { color: var(--blue); flex: none; margin-top: 1px; }
 .roro-quote-lines[hidden] { display: none; }
+
+/* ===== Slider d’accueil (bande marine) ===== */
+.xh-slider { position: relative; }
+.xh-slides { position: relative; height: 320px; overflow: hidden; }
+@media (min-width: 720px) { .xh-slides { height: 400px; } }
+
+.xh-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.6s ease, transform 0.9s ease;
+  pointer-events: none;
+}
+.xh-slide.active { opacity: 1; transform: scale(1); pointer-events: auto; }
+.xh-slide img { width: 100%; height: 100%; object-fit: cover; object-position: center 38%; display: block; }
+.xh-slide-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 42, 85, 0.15) 0%, rgba(11, 42, 85, 0.35) 45%, rgba(11, 42, 85, 0.92) 100%);
+}
+.xh-slide-content {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 18px 18px 52px;
+}
+.xh-slide-title {
+  font-size: clamp(1.25rem, 5.2vw, 1.7rem);
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #fff;
+  text-wrap: balance;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+}
+.xh-slide-sub { margin-top: 8px; font-size: 0.9rem; color: #d5e2f7; max-width: 46ch; }
+.xh-slide-cta { width: auto; min-height: 46px; padding: 0 20px; margin-top: 14px; }
+
+.xh-slider-controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  z-index: 2;
+}
+.xh-slider-dots { display: flex; gap: 8px; }
+.xh-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  border: none;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+.xh-dot.active { width: 22px; background: #fff; }
+.xh-slider-arrows { display: flex; gap: 8px; }
+.xh-slider-arrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(11, 42, 85, 0.35);
+  color: #fff;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+.xh-slider-arrow:hover { background: rgba(11, 42, 85, 0.6); }
+
+@media (prefers-reduced-motion: reduce) {
+  .xh-slide { transition: opacity 0.2s ease; transform: none; }
+  .xh-slide.active { transform: none; }
+}
+
+/* ===== Sélecteur de langue flottant ===== */
+.lang-fab {
+  position: fixed;
+  right: 14px;
+  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 99px;
+  background: rgba(11, 42, 85, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 10px 30px rgba(6, 30, 51, 0.35);
+}
+
+.lang-fab-btn {
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 7px 12px;
+  border-radius: 99px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.lang-fab-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.12); }
+.lang-fab-btn.active { background: var(--gold, #e8b93e); color: #0b2a55; }
+
+@media (min-width: 720px) {
+  .lang-fab { bottom: 18px; right: 18px; }
+}
