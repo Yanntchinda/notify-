@@ -73,6 +73,31 @@ jobs:
           path: ~/.android/debug.keystore
           key: android-debug-keystore-v1
 
+      - name: Restaurer la clé de signature de release
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/travex-release.p12
+          key: travex-release-key-v1
+
+      - name: Générer la clé de release si absente
+        run: |
+          if [ ! -f "$HOME/.android/travex-release.p12" ]; then
+            keytool -genkeypair -v \
+              -storetype PKCS12 \
+              -keystore "$HOME/.android/travex-release.p12" \
+              -alias travex \
+              -storepass travex-release-keystore \
+              -keypass travex-release-keystore \
+              -keyalg RSA -keysize 2048 -validity 10950 \
+              -dname "CN=Travex Global Forwarding,O=Travex Global Forwarding,C=CM"
+            keytool -list -v -keystore "$HOME/.android/travex-release.p12" \
+              -storetype PKCS12 \
+              -storepass travex-release-keystore -alias travex 2>/dev/null | grep -E "SHA256:|Valid" || true
+            echo "Clé de release générée."
+          else
+            echo "Clé de release restaurée depuis le cache."
+          fi
+
       - name: Générer la clé de signature si absente
         run: |
           if [ ! -f "$HOME/.android/debug.keystore" ]; then
@@ -113,7 +138,7 @@ jobs:
           if-no-files-found: error
           path: |
             android/app/build/outputs/apk/debug/app-debug.apk
-            android/app/build/outputs/apk/release/app-release-unsigned.apk
+            android/app/build/outputs/apk/release/app-release.apk
 
       # L'artefact Actions se télécharge toujours en ZIP. La Release, elle,
       # fournit le fichier .apk directement — c'est le lien à donner aux clients.
@@ -127,9 +152,10 @@ jobs:
             Application Android (APK) — build automatique.
             Version **${{ github.run_number }}**.
 
-            **Installation** : télécharger `app-debug.apk`, l'ouvrir sur le téléphone
-            et accepter « Sources inconnues ».
+            **Installation** : télécharger `app-release.apk`, l'ouvrir sur le téléphone
+            et accepter « Sources inconnues ». (Si une ancienne version est installée,
+            désinstallez-la d'abord.)
 
             Android 5.0 ou plus récent.
-          files: android/app/build/outputs/apk/debug/app-debug.apk
+          files: android/app/build/outputs/apk/release/app-release.apk
           make_latest: true

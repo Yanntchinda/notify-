@@ -17,10 +17,22 @@ android {
             ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    /* Clé de release : générée/restaurée par la CI via le cache GitHub (voir android.yml),
+       jamais committée. Signature stable ⇒ les mises à jour s'installent par-dessus. */
+    signingConfigs {
+        release {
+            storeFile file("${System.getProperty('user.home')}/.android/travex-release.p12")
+            storeType 'PKCS12'
+            storePassword 'travex-release-keystore'
+            keyAlias 'travex'
+            keyPassword 'travex-release-keystore'
+        }
+    }
     buildTypes {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.release
         }
     }
 }

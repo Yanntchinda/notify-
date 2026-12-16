@@ -228,8 +228,10 @@ L'application est empaquetée avec **Capacitor** : l'APK ouvre l'application dan
 2. Pousser le code : `git push`. Aller dans l'onglet **Actions** du dépôt GitHub.
 3. Choisir **Android APK** → **Run workflow** (ou pousser un tag `v1.0.0`).
 4. À la fin du travail, télécharger l'artefact **transit-apk** (≈ 10 Mo) :
-   - `app-debug.apk` — installable immédiatement sur un téléphone (activation « sources inconnues ») ;
-   - `app-release-unsigned.apk` — à signer pour une publication.
+   - `app-debug.apk` — build de débogage (activation « sources inconnues ») ;
+   - `app-release.apk` — **build de release signé** (clé générée/persistée par la CI via le cache GitHub,
+     jamais dans le dépôt) — c'est lui qui est publié en téléchargement direct sur la page des releases ;
+     les mises à jour s'installent par-dessus.
 
    Lien direct : onglet **Actions** → dernière exécution **Android APK** → **Artifacts** → `transit-apk`.
 
