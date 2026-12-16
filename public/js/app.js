@@ -580,9 +580,9 @@
           <h2 class="xh-h2">Spécialiste de l’export de véhicules de l’Europe vers l’Afrique</h2>
           <p class="xh-t">Travex Global Forwarding organise le transport maritime Ro-Ro de vos véhicules vers l’Afrique de l’Ouest et centrale, avec des navires réguliers et une équipe dédiée.</p>
           <div class="xh-lane">
-            <div class="xh-end"><i></i><b>Europe</b><span>Départ</span></div>
+            <div class="xh-end"><i></i><b>Europe</b></div>
             <div class="xh-line">${icon('ship', 30)}</div>
-            <div class="xh-end r"><i></i><b>Afrique</b><span>Ouest et centrale</span></div>
+            <div class="xh-end r"><i></i><b>Afrique</b></div>
           </div>
           <dl class="xh-facts">
             <div><dt>Transport</dt><dd>Maritime Ro-Ro</dd></div>
