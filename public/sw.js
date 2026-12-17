@@ -1,7 +1,7 @@
 'use strict';
 
 /* Service worker minimal : coquille hors ligne, API toujours en réseau. */
-const CACHE = 'travex-shell-v78';
+const CACHE = 'travex-shell-v79';
 const SHELL = [
   '/',
   '/index.html',
@@ -15,15 +15,12 @@ const SHELL = [
   '/data/demo-content.json',
   '/img/icon.svg',
   '/manifest.webmanifest',
-  '/vendor/fonts/montserrat.css',
-  '/vendor/fonts/montserrat-latin-wght-normal.woff2',
-  '/vendor/fonts/montserrat-latin-ext-wght-normal.woff2',
-  '/vendor/fonts/poppins-latin-400-normal.woff2',
-  '/vendor/fonts/poppins-latin-ext-400-normal.woff2',
-  '/vendor/fonts/poppins-latin-600-normal.woff2',
-  '/vendor/fonts/poppins-latin-ext-600-normal.woff2',
-  '/vendor/fonts/poppins-latin-700-normal.woff2',
-  '/vendor/fonts/poppins-latin-ext-700-normal.woff2',
+  '/vendor/fonts/manrope.css',
+  '/vendor/fonts/inter.css',
+  '/vendor/fonts/manrope-latin-wght-normal.woff2',
+  '/vendor/fonts/manrope-latin-ext-wght-normal.woff2',
+  '/vendor/fonts/inter-latin-wght-normal.woff2',
+  '/vendor/fonts/inter-latin-ext-wght-normal.woff2',
 ];
 
 self.addEventListener('install', (event) => {

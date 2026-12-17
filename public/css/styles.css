@@ -42,7 +42,7 @@
   --radius-sm: 10px;
   --shadow: none;
   --shadow-lg: none;
-  --font: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 * {
@@ -5150,13 +5150,13 @@ body { background: var(--bg); }
 .xh-band { color: var(--text); }
 
 /* ============================================================
-   Typographie titres & boutons : Poppins (grand titre Bold,
-   sous-titre Regular, boutons SemiBold). Corps de texte : Montserrat.
+   Typographie titres & boutons : Manrope (grands titres Bold,
+   sous-titres Medium, boutons SemiBold). Corps de texte & tableaux : Inter.
    ============================================================ */
 h1,
 .xh-h1,
 .xh-slide-title {
-  font-family: 'Poppins', 'Montserrat', system-ui, sans-serif;
+  font-family: 'Manrope', 'Inter', system-ui, sans-serif;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.12;
@@ -5193,7 +5193,7 @@ h2,
 .card-title,
 .panel-head h3,
 .empty-state h3 {
-  font-family: 'Poppins', 'Montserrat', system-ui, sans-serif;
+  font-family: 'Manrope', 'Inter', system-ui, sans-serif;
   font-weight: 400;
   letter-spacing: 0.005em;
 }
@@ -5209,7 +5209,7 @@ h2,
 .upload-btn,
 .lang-switch-btn,
 .subject-chip {
-  font-family: 'Poppins', 'Montserrat', system-ui, sans-serif;
+  font-family: 'Manrope', 'Inter', system-ui, sans-serif;
   font-weight: 600;
 }
 
@@ -5285,7 +5285,7 @@ h2,
   background: rgba(4, 24, 40, 0.72);
   border: 1px solid rgba(126, 240, 255, 0.45);
   color: #8df1ff;
-  font-family: 'Poppins', 'Montserrat', system-ui, sans-serif;
+  font-family: 'Manrope', 'Inter', system-ui, sans-serif;
   font-weight: 600;
   font-size: 0.68rem;
   letter-spacing: 0.14em;
@@ -5294,7 +5294,7 @@ h2,
 }
 
 /* ============================================================
-   Réduction des titres & sous-titres — Poppins (large) :
+   Réduction des titres & sous-titres — Manrope (large) :
    plus aucun caractère ne sort de son cadre.
    ============================================================ */
 h1,
