@@ -231,6 +231,17 @@ async function main() {
   }
   console.log('✓ Accueil : maquette TRAVEX (hero, chiffres, services, étapes, pourquoi, partenaires)');
 
+  /* --------- Page publicitaire : Groupage & conteneurs --------- */
+  vwindow.location.hash = '#/groupage';
+  await wait(700);
+  const groupageHtml = vdoc.getElementById('app') ? vdoc.getElementById('app').innerHTML : vdoc.body.innerHTML;
+  if (!/Des conteneurs à votre disposition/.test(groupageHtml)) throw new Error('Page Groupage absente (titre héro)');
+  if (!/Conteneurs 20’ &amp; 40’|Conteneurs 20’ & 40’/.test(groupageHtml)) throw new Error('Argument « Conteneurs 20′ & 40′ » absent');
+  if (!/Groupage \(LCL\)/.test(groupageHtml) || !/Conteneur complet \(FCL\)/.test(groupageHtml)) throw new Error('Arguments LCL/FCL absents');
+  if (!/svc_groupage/.test(groupageHtml)) throw new Error('Lien « Demander un devis groupage » absent');
+  if (!/bottomnav/.test(groupageHtml) || !/Groupage/.test(groupageHtml)) throw new Error('Onglet Groupage absent de la barre de navigation');
+  console.log('✓ Page Groupage : publicité conteneurs à disposition (LCL/FCL) avec CTA devis');
+
   /* --------- Dépôt direct : références seules, ni ville ni distance --------- */
   vwindow.location.hash = '#/home';
   await wait(600);

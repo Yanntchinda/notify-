@@ -173,6 +173,7 @@
     const items = [
       { id: 'home', label: 'Accueil', href: '#/home', icon: 'home' },
       { id: 'roro', label: 'Expédition', href: '#/roro', icon: 'truck' },
+      { id: 'groupage', label: 'Groupage', href: '#/groupage', icon: 'container' },
       { id: 'contact', label: 'Contact', href: '#/contact', icon: 'chat' },
     ];
     return `<nav class="bottomnav" aria-label="Navigation principale">
@@ -1478,6 +1479,57 @@
         setLoading(button, false);
       }
     });
+  }
+
+  /* ------------------ Publicité : Groupage & conteneurs ------------------ */
+  function renderGroupage() {
+    shell(
+      `
+      <section class="page-hero">
+        <div class="container">
+          <p class="eyebrow">Groupage &amp; conteneurs</p>
+          <h1>Des conteneurs à votre disposition</h1>
+          <p class="lead">Groupage (LCL) ou conteneur complet (FCL) : vos marchandises trouvent toujours une place — depuis Anvers et Hambourg, vers nos ports d’Afrique.</p>
+          <a class="btn btn-primary" href="#/service/svc_groupage">Demander un devis groupage ${icon('arrow-right', 18)}</a>
+        </div>
+      </section>
+
+      <div class="container section">
+        <div class="xh-cards">
+          <article class="xh-card">
+            <span class="xh-ic">${icon('container', 26)}</span>
+            <div><b>Conteneurs 20’ &amp; 40’</b><span>Dry ou High Cube : chargés à votre adresse ou à notre dépôt, selon vos besoins.</span></div>
+          </article>
+          <article class="xh-card">
+            <span class="xh-ic">${icon('box', 26)}</span>
+            <div><b>Groupage (LCL)</b><span>Vos lots partagent un conteneur : vous ne payez que l’espace réellement utilisé.</span></div>
+          </article>
+          <article class="xh-card">
+            <span class="xh-ic">${icon('ship', 26)}</span>
+            <div><b>Conteneur complet (FCL)</b><span>Un conteneur entier dédié, scellé jusqu’au port d’arrivée.</span></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="container section">
+        <p class="eyebrow">Comment ça marche</p>
+        <h2 class="xh-h2">Trois étapes, sans complication</h2>
+        <div class="xh-how">
+          <div class="xh-step"><i>1</i><b>Devis groupage</b><span>Réponse sous 24 h ouvrées</span></div>
+          <div class="xh-step"><i>2</i><b>Chargement</b><span>Conteneur scellé au départ</span></div>
+          <div class="xh-step"><i>3</i><b>Arrivée</b><span>En Afrique de l’Ouest et centrale</span></div>
+        </div>
+      </div>
+
+      <section class="xh-cta">
+        <h2>Vos marchandises ont une place</h2>
+        <p>Devis sous 24 h ouvrées, du lundi au samedi.</p>
+        <a class="xh-btn" href="#/service/svc_groupage">Demander un devis groupage ${icon('arrow-right', 20)}</a><br />
+        <a class="groupage-contact-link" href="#/contact">Nous contacter</a>
+      </section>
+      `,
+      { active: 'groupage' }
+    );
   }
 
   function renderContact() {
@@ -3291,6 +3343,7 @@
     if (path === 'home' || path === '') return renderHome();
     if (path === 'roro') return renderRoro(params);
     if (path === 'services') return renderServices();
+    if (path === 'groupage') return renderGroupage();
     if (path === 'contact') return renderContact();
     if (path.startsWith('service/')) return renderServiceQuote(path.split('/')[1]);
     if (path === 'account') return renderAccount();
