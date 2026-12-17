@@ -226,7 +226,7 @@ async function main() {
   if (!/Pourquoi Travex/.test(homeHtml) || !/À propos de Travex/.test(homeHtml)) throw new Error('Sections « Pourquoi Travex » / « À propos » absentes de l’accueil');
   if (/Qui sommes-nous|company-frame|Prochaines traversées|Questions fréquentes/.test(homeHtml)) throw new Error('Une ancienne section est encore visible sur l’accueil');
   if (!/Nos partenaires/.test(homeHtml)) throw new Error('Section « Nos partenaires » absente de l’accueil');
-  for (const logo of ['africa-express-line.jpg', 'sallaum-lines.webp', 'grimaldi-lines.png']) {
+  for (const logo of ['africa-express-line.jpg', 'sallaum-lines.webp', 'grimaldi-lines.png', 'cma-cgm.jpg', 'msc.jpg']) {
     if (!homeHtml.includes(logo)) throw new Error(`Logo partenaire absent de l’accueil : ${logo}`);
   }
   console.log('✓ Accueil : maquette TRAVEX (hero, chiffres, services, étapes, pourquoi, partenaires)');

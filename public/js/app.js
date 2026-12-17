@@ -436,6 +436,8 @@
     { name: 'Africa Express Line', logo: '/img/partners/africa-express-line.jpg' },
     { name: 'Sallaum Lines', logo: '/img/partners/sallaum-lines.webp' },
     { name: 'Grimaldi Lines', logo: '/img/partners/grimaldi-lines.png' },
+    { name: 'CMA CGM', logo: '/img/partners/cma-cgm.jpg' },
+    { name: 'MSC', logo: '/img/partners/msc.jpg' },
   ];
 
   function sliderHtml(sliders) {
