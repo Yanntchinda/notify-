@@ -602,12 +602,7 @@
           <div class="xh-about-card">
             <p class="xh-eyebrow">À propos de Travex</p>
             <h2 class="xh-h2">Spécialiste de l’expédition de l’Europe vers l’Afrique</h2>
-            <p class="xh-t">Travex Global Forwarding organise l’expédition de vos voitures, 4x4, utilitaires et engins — depuis Anvers et Hambourg, vers 21 destinations d’Afrique de l’Ouest et centrale, avec des navires réguliers et une équipe dédiée.</p>
-            <ul class="xh-points">
-              <li class="xh-point"><span class="xh-point-ic">${icon('ship', 20)}</span><span><b>Départs réguliers</b><small>Anvers (Belgique) · Hambourg (Allemagne)</small></span></li>
-              <li class="xh-point"><span class="xh-point-ic">${icon('globe', 20)}</span><span><b>21 destinations</b><small>Afrique de l’Ouest et centrale</small></span></li>
-              <li class="xh-point"><span class="xh-point-ic">${icon('clock', 20)}</span><span><b>Réponse sous 24 h ouvrées</b><small>Du lundi au samedi</small></span></li>
-            </ul>
+            <p class="xh-t">Anvers &amp; Hambourg vers 21 destinations d’Afrique de l’Ouest et centrale.</p>
             <div class="xh-lane">
               <div class="xh-end"><i></i><b>Europe</b></div>
               <div class="xh-line">${icon('ship', 30)}</div>

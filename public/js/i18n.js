@@ -265,6 +265,7 @@ window.T = window.T || {};
     'Anvers (Belgique) · Hambourg (Allemagne)': 'Antwerp (Belgium) · Hamburg (Germany)',
     '21 destinations': '21 destinations',
     'Du lundi au samedi': 'Monday to Saturday',
+    "Anvers & Hambourg vers 21 destinations d’Afrique de l’Ouest et centrale.": "Antwerp & Hamburg to 21 destinations across West and Central Africa.",
   };
 
   const DE = {
@@ -511,6 +512,7 @@ window.T = window.T || {};
     'Anvers (Belgique) · Hambourg (Allemagne)': 'Antwerpen (Belgien) · Hamburg (Deutschland)',
     '21 destinations': '21 Ziele',
     'Du lundi au samedi': 'Montag bis Samstag',
+    "Anvers & Hambourg vers 21 destinations d’Afrique de l’Ouest et centrale.": "Antwerpen & Hamburg — 21 Ziele in West- und Zentralafrika.",
   };
 
   const DICTS = { en: EN, de: DE };
