@@ -113,12 +113,11 @@ async function main() {
   const noKm = (text, where) => {
     if (/\d\s?km\b/i.test(text)) throw new Error(`Kilométrage encore affiché ${where} : ${text}`);
   };
-  const distancePanel = vdoc.getElementById('roro-distance').textContent.replace(/\s+/g, ' ').trim();
-  if (/€|\d/.test(distancePanel)) throw new Error(`Le montant de l’enlèvement ne doit plus apparaître près de la localisation : ${distancePanel}`);
+  if (vdoc.getElementById('roro-distance')) throw new Error('La bande d’information sous la recherche de ville est encore présente');
   if (vdoc.getElementById('roro-strip')) throw new Error('Les pastilles « Localisation du véhicule / Port d’Anvers » ne doivent plus apparaître');
   if (vdoc.getElementById('roro-quote-port')) throw new Error('La ligne « Port de départ » ne doit plus apparaître dans le devis');
   if (vdoc.getElementById('roro-quote-destination')) throw new Error('La ligne « Destination » ne doit plus apparaître dans le devis');
-  console.log('✓ Ni pastille, ni destination, ni port affichés : seuls les prix et la catégorie restent');
+  console.log('✓ Aucune bande sous la ville : ni calcul, ni port, ni pastille — seuls les prix et la catégorie restent');
 
   if (vdoc.querySelectorAll('.port-chip, [data-port]').length) throw new Error('Le client peut encore choisir son port de départ');
   if (vdoc.getElementById('roro-ports')) throw new Error('Le sélecteur de port est encore dans la page');

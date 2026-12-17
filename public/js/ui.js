@@ -306,22 +306,3 @@ window.T = window.T || {};
   };
 })();
 
-/* Sélecteur de langue flottant FR / EN / DE — visible sur toutes les pages. */
-(function () {
-  if (typeof document === 'undefined') return;
-  const fab = document.createElement('div');
-  fab.className = 'lang-fab';
-  fab.setAttribute('aria-label', 'Langue / Language / Sprache');
-  const render = () => {
-    const cur = (window.T && T.i18n && T.i18n.locale) || 'fr';
-    fab.innerHTML = ['fr', 'en', 'de']
-      .map((l) => `<button type="button" class="lang-fab-btn${l === cur ? ' active' : ''}" data-lang="${l}" aria-pressed="${l === cur}">${l.toUpperCase()}</button>`)
-      .join('');
-  };
-  render();
-  fab.addEventListener('click', (event) => {
-    const btn = event.target.closest('[data-lang]');
-    if (btn && window.T && T.i18n) T.i18n.set(btn.dataset.lang);
-  });
-  document.body.appendChild(fab);
-})();

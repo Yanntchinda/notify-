@@ -131,6 +131,18 @@
 
   /* -------------------------------- Shell -------------------------------- */
 
+  function langSwitchHtml() {
+    const cur = (window.T && T.i18n && T.i18n.locale) || 'fr';
+    const labels = [
+      { code: 'fr', label: 'FR' },
+      { code: 'en', label: 'EN' },
+      { code: 'de', label: 'DE' },
+    ];
+    return `<nav class="lang-switch" aria-label="${esc((window.T && T.i18n && T.i18n.t('Langue')) || 'Langue')}">${labels
+      .map(({ code, label }) => `<button type="button" class="lang-switch-btn${code === cur ? ' active' : ''}" data-lang="${code}" aria-pressed="${code === cur}">${label}</button>`)
+      .join('')}</nav>`;
+  }
+
   function topbarHtml() {
     const user = state.user;
     return `<header class="topbar">
@@ -139,6 +151,7 @@
         <span class="brand-name">TRAVEX<small>Global Forwarding</small></span>
       </a>
       <div class="topbar-actions">
+        ${langSwitchHtml()}
         ${
           user && user.role === 'admin'
             ? `<a href="#/admin" class="topbar-link">${icon('dashboard', 18)}<span>Admin</span></a>`
@@ -195,6 +208,7 @@
         <div class="login-bg-overlay" aria-hidden="true"></div>
         <div class="login-bg-glow" aria-hidden="true"></div>
         <h1 class="sr-only">Connexion — Travex Global Forwarding</h1>
+        <div class="login-lang">${langSwitchHtml()}</div>
         <div class="login-inner">
           <div class="brand brand-light login-brand">
             <span class="brand-mark">${icon('ship', 26)}</span>
@@ -513,13 +527,16 @@
       <div class="xh-page">
 
         <header class="xh-top">
-          <div class="xh-bar">
-            <div class="xh-brand"><span class="xh-mark">TRAVEX</span><span class="xh-sub">Global Forwarding</span></div>
-          </div>
           ${
             sliders.length
-              ? sliderHtml(sliders)
-              : `<section class="xh-hero">
+              ? `${sliderHtml(sliders)}<div class="xh-bar xh-bar--overlay"><div class="xh-brand"><span class="xh-mark">TRAVEX</span><span class="xh-sub">Global Forwarding</span></div>${langSwitchHtml()}</div>`
+              : `<div class="xh-bar"><div class="xh-brand"><span class="xh-mark">TRAVEX</span><span class="xh-sub">Global Forwarding</span></div>${langSwitchHtml()}</div>
+               <section class="xh-hero">`
+          }
+          ${
+            sliders.length
+              ? ''
+              : `
                   <p class="xh-tagline">Transport maritime Ro-Ro</p>
                   <h2 class="xh-h1">Expédiez votre véhicule de l’Europe vers l’Afrique</h2>
                   <p class="xh-lead">Voitures, 4x4, utilitaires et engins voyagent à bord de navires réguliers, du terminal le plus proche jusqu’à chez vous.</p>
@@ -1029,7 +1046,6 @@
                 <label class="contact-label" for="roro-address">Où se trouve le véhicule ? <span class="required">*</span></label>
                 <input class="contact-input" id="roro-address" type="text" value="${esc((s.location && s.location.displayName) || '')}" placeholder="Ex. Liège, Belgique" autocomplete="street-address" />
               </div>
-              <div id="roro-distance" class="distance-panel" aria-live="polite"></div>
             </div>
             <p class="mode-help" id="roro-dropoff-help"${withPickupBool ? ' hidden' : ''}>${icon('info', 16)} Choisissez le port où vous déposerez le véhicule — le tarif dépend du terminal de départ. Le navire et la date de dépôt vous seront confirmés par Travex.</p>
 
@@ -1086,7 +1102,7 @@
   function bindRoro() {
     const s = state.roro;
     const inputEl = document.getElementById('roro-address');
-    const panelEl = document.getElementById('roro-distance');
+    const panelEl = null; // bande supprimée à la demande d’un client : seul le prix compte
     const pickupBlock = document.getElementById('roro-pickup');
     const dropoffHelp = document.getElementById('roro-dropoff-help');
     const destinationSel = document.getElementById('roro-destination');
@@ -3329,6 +3345,10 @@
       route();
     }
     if (window.T && T.i18n && T.i18n.observe) T.i18n.observe();
+    document.addEventListener('click', (event) => {
+      const btn = event.target.closest && event.target.closest('[data-lang]');
+      if (btn && window.T && T.i18n) T.i18n.set(btn.dataset.lang);
+    });
     window.addEventListener('hashchange', route);
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
       navigator.serviceWorker.register('/sw.js').catch(() => {});
