@@ -172,7 +172,7 @@
   function bottomNavHtml(active) {
     const items = [
       { id: 'home', label: 'Accueil', href: '#/home', icon: 'home' },
-      { id: 'roro', label: 'Ro-Ro', href: '#/roro', icon: 'truck' },
+      { id: 'roro', label: 'Expédition', href: '#/roro', icon: 'truck' },
       { id: 'contact', label: 'Contact', href: '#/contact', icon: 'chat' },
     ];
     return `<nav class="bottomnav" aria-label="Navigation principale">
@@ -448,7 +448,7 @@
             <img src="${esc(slider.src)}" alt="${esc(slider.caption)}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
             <div class="xh-slide-overlay"></div>
             <div class="xh-slide-content">
-              <p class="xh-slide-kicker">Shipping de véhicules · Ro-Ro</p>
+              <p class="xh-slide-kicker">Expédition de véhicules</p>
               <h2 class="xh-slide-title">${esc(slider.caption)}</h2>
               <p class="xh-slide-sub">${esc(slider.sub)}</p>
               <a class="xh-btn xh-slide-cta" href="#/roro">Demander une cotation ${icon('arrow-right', 20)}</a>
@@ -524,7 +524,7 @@
     cleanupPage();
     shell(
       `
-      <h1 class="sr-only">Travex Global Forwarding — transport maritime Ro-Ro de véhicules de l’Europe vers l’Afrique</h1>
+      <h1 class="sr-only">Travex Global Forwarding — expédition maritime de véhicules de l’Europe vers l’Afrique</h1>
       <header class="xh-top">
           ${
             sliders.length
@@ -536,7 +536,7 @@
             sliders.length
               ? ''
               : `
-                  <p class="xh-tagline">Transport maritime Ro-Ro</p>
+                  <p class="xh-tagline">Expédition maritime</p>
                   <h2 class="xh-h1">Expédiez votre véhicule de l’Europe vers l’Afrique</h2>
                   <p class="xh-lead">Voitures, 4x4, utilitaires et engins voyagent à bord de navires réguliers, du terminal le plus proche jusqu’à chez vous.</p>
                   <a class="xh-btn" href="#/roro">Demander une cotation ${icon('arrow-right', 20)}</a>
@@ -547,8 +547,8 @@
       <div class="xh-page">
         <section class="xh-stats" aria-label="Travex en bref">
           <div class="xh-stat-grid">
-            <div class="xh-stat"><b>24 h</b><span>Cotation Ro-Ro</span></div>
-            <div class="xh-stat"><b>Ro-Ro</b><span>Navires réguliers</span></div>
+            <div class="xh-stat"><b>24 h</b><span>Cotation expédition</span></div>
+            <div class="xh-stat"><b>21</b><span>Destinations d’Afrique</span></div>
             <div class="xh-stat"><b>Lun–Sam</b><span>Équipe disponible</span></div>
           </div>
         </section>
@@ -564,7 +564,7 @@
           <p class="xh-eyebrow">Nos services</p>
           <h2 class="xh-h2">Un transport maritime simple et sécurisé</h2>
           <div class="xh-cards">
-            <article class="xh-card"><span class="xh-ic">${icon('ship', 26)}</span><div><b>Transport maritime Ro-Ro</b><span>Votre véhicule roule à bord et voyage à l’abri dans les ponts du navire.</span></div></article>
+            <article class="xh-card"><span class="xh-ic">${icon('ship', 26)}</span><div><b>Expédition maritime</b><span>Votre véhicule roule à bord et voyage à l’abri dans les ponts du navire.</span></div></article>
             <article class="xh-card"><span class="xh-ic">${icon('file-check', 26)}</span><div><b>Cotation rapide</b><span>Envoyez votre demande, notre équipe vous répond en moins de 24 h.</span></div></article>
             <article class="xh-card"><span class="xh-ic">${icon('route', 26)}</span><div><b>Suivi de bout en bout</b><span>Une équipe à vos côtés, de votre demande jusqu’à l’arrivée en Afrique.</span></div></article>
           </div>
@@ -577,7 +577,7 @@
           <h2 class="xh-h2">Trois étapes, sans complication</h2>
           <div class="xh-how">
             <div class="xh-step"><i>1</i><b>Cotation</b><span>Réponse sous 24 h ouvrées</span></div>
-            <div class="xh-step"><i>2</i><b>Chargement</b><span>À bord d’un navire Ro-Ro</span></div>
+            <div class="xh-step"><i>2</i><b>Chargement</b><span>À bord d’un navire d’expédition</span></div>
             <div class="xh-step"><i>3</i><b>Arrivée</b><span>En Afrique de l’Ouest et centrale</span></div>
           </div>
         </section>
@@ -599,8 +599,8 @@
         <section class="xh-sec xh-about">
           <div class="xh-about-card">
             <p class="xh-eyebrow">À propos de Travex</p>
-            <h2 class="xh-h2">Spécialiste du Ro-Ro de l’Europe vers l’Afrique</h2>
-            <p class="xh-t">Travex Global Forwarding organise le transport maritime Ro-Ro de vos voitures, 4x4, utilitaires et engins — depuis Anvers et Hambourg, vers 21 destinations d’Afrique de l’Ouest et centrale, avec des navires réguliers et une équipe dédiée.</p>
+            <h2 class="xh-h2">Spécialiste de l’expédition de l’Europe vers l’Afrique</h2>
+            <p class="xh-t">Travex Global Forwarding organise l’expédition de vos voitures, 4x4, utilitaires et engins — depuis Anvers et Hambourg, vers 21 destinations d’Afrique de l’Ouest et centrale, avec des navires réguliers et une équipe dédiée.</p>
             <ul class="xh-points">
               <li class="xh-point"><span class="xh-point-ic">${icon('ship', 20)}</span><span><b>Départs réguliers</b><small>Anvers (Belgique) · Hambourg (Allemagne)</small></span></li>
               <li class="xh-point"><span class="xh-point-ic">${icon('globe', 20)}</span><span><b>21 destinations</b><small>Afrique de l’Ouest et centrale</small></span></li>
@@ -643,7 +643,7 @@
 
   /* -------------------------- Enlèvement du véhicule ----------------------- */
   /* Le client saisit la localisation de son véhicule. L'application retient
-     automatiquement le port de départ Ro-Ro le plus proche (Anvers ou
+     automatiquement le port de départ le plus proche (Anvers ou
      Hambourg), calcule la distance et, si Travex doit déplacer le véhicule,
      la multiplie par le prix au kilomètre. Ni GPS, ni carte, ni sélecteur de pays. */
 
@@ -789,7 +789,7 @@
     return { refresh: compute, render, getState: () => ({ location, port, autoPort, distance }) };
   }
 
-  /* -------------------------------- Ro-Ro -------------------------------- */
+  /* -------------------------------- Expédition -------------------------------- */
   /* Une demande de cotation = les références du véhicule, et rien d’autre.
      La localisation n’est demandée que si Travex doit enlever le véhicule :
      le port le plus proche, la distance et le prix du déplacement sont alors
@@ -816,7 +816,7 @@
     return s;
   }
 
-  const CONTACT_SUBJECTS = ['Cotation Ro-Ro', 'Suivi de véhicule', 'Assurance cargo', 'Autre demande'];
+  const CONTACT_SUBJECTS = ['Cotation expédition', 'Suivi de véhicule', 'Assurance cargo', 'Autre demande'];
 
   const RORO_CATEGORIES = {
     car: { label: 'Car', desc: 'Max 23 cbm' },
@@ -824,7 +824,7 @@
     bigvan: { label: 'Big Van', desc: 'Max 30 cbm' },
   };
 
-  /* Grille tarifaire Ro-Ro par destination (€ TTC) — carte fournie par Travex.
+  /* Grille tarifaire expédition par destination (€ TTC) — carte fournie par Travex.
      L’estimation est indicative ; le tarif définitif est confirmé par Travex. */
   const RORO_DESTINATIONS = [
     { id: 'port_abidjan', label: 'Abidjan (Côte d’Ivoire)' },
@@ -849,7 +849,7 @@
     { id: 'port_takoradi', label: 'Takoradi (Ghana)' },
     { id: 'port_tema', label: 'Tema (Ghana)' },
   ];
-  /* Grille tarifaire Ro-Ro par port de départ et destination (€ TTC) — tarif officiel
+  /* Grille tarifaire expédition par port de départ et destination (€ TTC) — tarif officiel
      Travex Global Forwarding (grille « Départ Anvers » et « Départ Hambourg »).
      « Big Van » correspond au tarif utilitaire du tarif officiel ; les colonnes
      « Truck / mètre linéaire » et « Truck additionnel » ne sont pas proposées en ligne.
@@ -958,7 +958,7 @@
       <section class="contact-intro">
         <div class="container">
           <h1>Votre véhicule, vos références<br />et c’est tout</h1>
-          <p>Remplissez le formulaire ci-dessous pour obtenir une cotation Ro-Ro personnalisée.</p>
+          <p>Remplissez le formulaire ci-dessous pour obtenir une cotation d’expédition personnalisée.</p>
         </div>
       </section>
 
@@ -1072,7 +1072,7 @@
 
 
             <div class="roro-quote" id="roro-quote" aria-live="polite">
-              <span class="roro-quote-label" id="roro-quote-label">Estimation de votre devis Ro-Ro</span>
+              <span class="roro-quote-label" id="roro-quote-label">Estimation de votre devis d’expédition</span>
               <strong class="roro-quote-price" id="roro-quote-price">—&nbsp;€ <small>TTC</small></strong>
               <p class="roro-quote-note" id="roro-quote-note" hidden>${icon('info', 16)} Les Big Van font l’objet d’un devis personnalisé : Travex étudie votre demande et vous répond sous 24 h ouvrées. Aucun montant n’est affiché en ligne.</p>
             </div>
@@ -1164,13 +1164,13 @@
       const quoteLabelEl = document.getElementById('roro-quote-label');
       const noteEl = document.getElementById('roro-quote-note');
       let priceHtml = '—&nbsp;€ <small>TTC</small>';
-      let quoteLabel = 'Estimation de votre devis Ro-Ro';
+      let quoteLabel = 'Estimation de votre devis d’expédition';
       if (isQuote) {
         priceHtml = 'Sur devis <small>après étude</small>';
         quoteLabel = 'Big Van — demande sur devis';
       } else if (rate != null && pickup) {
         priceHtml = `${fmtEuroParts(rate + pickup.amount)}&nbsp;€ <small>TTC</small>`;
-        quoteLabel = 'Estimation ro-ro';
+        quoteLabel = 'Estimation expédition';
       } else if (rate != null) {
         priceHtml = `${fmtEuroParts(rate)}&nbsp;€ <small>TTC</small>`;
       } else if (!(destinationSel && destinationSel.value)) {
@@ -1852,7 +1852,7 @@
       if (p.roroRate != null) lines.push(`<strong>Devis estimé :</strong> ${esc(Number(p.roroRate).toLocaleString('fr-FR'))} € TTC <small>(à confirmer par Travex)</small>`);
       if (p.roroRate != null && pk.mode !== 'dropoff' && pk.amount != null) {
         const total = Math.round((Number(p.roroRate) + Number(pk.amount)) * 100) / 100;
-        lines.push(`<strong>Devis estimé total (ro-ro + enlèvement) :</strong> ${esc(total.toLocaleString('fr-FR', { maximumFractionDigits: 2 }))} € TTC <small>(à confirmer par Travex)</small>`);
+        lines.push(`<strong>Devis estimé total (expédition + enlèvement) :</strong> ${esc(total.toLocaleString('fr-FR', { maximumFractionDigits: 2 }))} € TTC <small>(à confirmer par Travex)</small>`);
       }
       if (p.photo) {
         lines.push(`<strong>Photo :</strong> <a class="inline-link" href="${esc(p.photo)}" target="_blank" rel="noopener">voir la photo en grand</a><img class="quote-photo" src="${esc(p.photo)}" alt="Photo du véhicule" loading="lazy" />`);
@@ -2374,7 +2374,7 @@
                     (d) => `<div class="mini-row"><div><strong>${esc(d.ship)}</strong><p>${esc(port(d.fromPortId) ? port(d.fromPortId).city : '')} → ${esc(port(d.toPortId) ? port(d.toPortId).city : '')}</p></div></div>`
                   )
                   .join('')}</div>`
-              : emptyState('ship', 'Aucun départ', 'Créez un départ Ro-Ro.', '<a class="btn btn-primary btn-sm" href="#/admin/departures">Ajouter</a>')
+              : emptyState('ship', 'Aucun départ', 'Créez un premier départ.', '<a class="btn btn-primary btn-sm" href="#/admin/departures">Ajouter</a>')
           }
         </section>
       </div>`;
@@ -2547,7 +2547,7 @@
           if (p.roroRate != null) rows.push(`<div><dt>Devis estimé client</dt><dd>${esc(Number(p.roroRate).toLocaleString('fr-FR'))} € TTC</dd></div>`);
           if (p.roroRate != null && pk.mode !== 'dropoff' && pk.amount != null) {
             const total = Math.round((Number(p.roroRate) + Number(pk.amount)) * 100) / 100;
-            rows.push(`<div><dt>Devis estimé total (ro-ro + enlèvement)</dt><dd>${esc(total.toLocaleString('fr-FR', { maximumFractionDigits: 2 }))} € TTC</dd></div>`);
+            rows.push(`<div><dt>Devis estimé total (expédition + enlèvement)</dt><dd>${esc(total.toLocaleString('fr-FR', { maximumFractionDigits: 2 }))} € TTC</dd></div>`);
           }
           if (p.photo) rows.push(`<div><dt>Photo</dt><dd><a href="${esc(p.photo)}" target="_blank" rel="noopener"><img class="quote-photo" src="${esc(p.photo)}" alt="Photo du véhicule" loading="lazy" /></a></dd></div>`);
           return rows.join('');
@@ -2656,7 +2656,7 @@
   function adminDeparturesHtml(departures) {
     return `<div class="panel">
       <div class="panel-head">
-        <div><h2>Départs Ro-Ro</h2><p>${departures.length} départ(s) enregistré(s)</p></div>
+        <div><h2>Départs d’expédition</h2><p>${departures.length} départ(s) enregistré(s)</p></div>
         <button class="btn btn-primary btn-sm" id="add-departure" type="button">${icon('plus', 16)} Nouveau départ</button>
       </div>
       ${
@@ -2679,7 +2679,7 @@
                   .join('')}
               </tbody>
             </table></div>`
-          : emptyState('ship', 'Aucun départ', 'Créez un premier départ Ro-Ro.')
+          : emptyState('ship', 'Aucun départ', 'Créez un premier départ.')
       }
     </div>`;
   }
@@ -2738,7 +2738,7 @@
       </div>
     </form>`;
     modal({
-      title: departure ? 'Modifier le départ' : 'Nouveau départ Ro-Ro',
+      title: departure ? 'Modifier le départ' : 'Nouveau départ',
       body,
       footer: `<button class="btn btn-ghost" type="button" data-cancel>Annuler</button><button class="btn btn-primary" type="button" data-save>${icon('save', 17)} Enregistrer</button>`,
       onOpen: (modalEl, close) => {
@@ -3014,7 +3014,7 @@
         <p class="form-hint">Images compressées recommandées (1600 × 900 px, JPEG ou WebP).</p>
       </div>
       <div class="field"><label for="sl-caption">Légende principale</label><input id="sl-caption" required value="${esc(slider ? slider.caption : '')}" placeholder="Votre véhicule, pris en charge jusqu’au port" /></div>
-      <div class="field"><label for="sl-sub">Sous-titre</label><input id="sl-sub" value="${esc(slider ? slider.sub : '')}" placeholder="Ro-Ro régulier vers l’Europe…" /></div>
+      <div class="field"><label for="sl-sub">Sous-titre</label><input id="sl-sub" value="${esc(slider ? slider.sub : '')}" placeholder="Expédition régulière vers l’Europe…" /></div>
     </form>`;
     modal({
       title: slider ? 'Modifier l’image du slider' : 'Ajouter une image au slider',

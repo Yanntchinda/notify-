@@ -4,14 +4,14 @@
       "id": "slide1",
       "src": "/img/slider/slide1.jpg",
       "caption": "Shipping de véhicules, d’Europe vers l’Afrique",
-      "sub": "Voitures, 4x4, utilitaires et engins — départs Ro-Ro réguliers d’Anvers et Hambourg",
+      "sub": "Voitures, 4x4, utilitaires et engins — départs Expédition réguliers d’Anvers et Hambourg",
       "order": 1
     },
     {
       "id": "slide2",
       "src": "/img/slider/slide2.jpg",
       "caption": "Vos véhicules chargés au port",
-      "sub": "Voitures et pick-up embarqués directement à bord des navires Ro-Ro",
+      "sub": "Voitures et pick-up embarqués directement à bord des navires Expédition",
       "order": 2
     },
     {
@@ -25,14 +25,14 @@
       "id": "slide4",
       "src": "/img/slider/slide4.jpg",
       "caption": "Enlèvement vendeur – Acheminement au port",
-      "sub": "Cotation Ro-Ro vers nos ports d’Afrique en moins de 24 h",
+      "sub": "Cotation Expédition vers nos ports d’Afrique en moins de 24 h",
       "order": 4
     },
     {
       "id": "slide5",
       "src": "/img/slider/slide5.jpg",
       "caption": "Un accompagnement de bout en bout",
-      "sub": "Enlèvement à votre ville et transit Ro-Ro jusqu’aux ports d’Afrique",
+      "sub": "Enlèvement à votre ville et transit Expédition jusqu’aux ports d’Afrique",
       "order": 5
     }
   ],
@@ -79,7 +79,7 @@
       "fromPortId": "port_hamburg",
       "toPortId": "port_lome",
       "status": "open",
-      "note": "Ro-Ro classique",
+      "note": "Expédition classique",
       "createdAt": "2026-11-01T09:00:00.000Z"
     },
     {
@@ -342,6 +342,15 @@
       "status": "open",
       "note": "",
       "createdAt": "2026-12-17T11:04:01.279Z"
+    },
+    {
+      "id": "dep_e23e432f7db8fd08",
+      "ship": "MV UI Test",
+      "fromPortId": "port_antwerp",
+      "toPortId": "port_douala",
+      "status": "open",
+      "note": "",
+      "createdAt": "2026-12-17T11:14:04.072Z"
     }
   ],
   "ports": [

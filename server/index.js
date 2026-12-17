@@ -429,7 +429,7 @@ function saveRefsFromQuote(user, type, payload) {
 
 /* Contact public (sans compte) : message libre + sujet rapide.
    Enregistré dans la base, notifié à l'admin (cloche) et par e-mail si SMTP est configuré. */
-const CONTACT_SUBJECTS = ['Cotation Ro-Ro', 'Suivi de véhicule', 'Assurance cargo', 'Autre demande'];
+const CONTACT_SUBJECTS = ['Cotation expédition', 'Suivi de véhicule', 'Assurance cargo', 'Autre demande'];
 
 app.post('/api/contact', (req, res) => {
   const body = req.body || {};
@@ -566,7 +566,7 @@ app.post('/api/quotes', (req, res) => {
   data.quotes.unshift(quote);
   saveRefsFromQuote(req.user, type, payload);
 
-  const labels = { roro: 'Ro-Ro', container: 'Conteneur', service: 'Autre service' };
+  const labels = { roro: 'Expédition', container: 'Conteneur', service: 'Autre service' };
   pushNotification(
     null,
     'new_quote',

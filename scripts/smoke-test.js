@@ -50,7 +50,7 @@ async function main() {
     console.log(`${label} (${hash}):`, html.length, 'chars', /loading-block/.test(html) ? 'LOADING' : 'OK');
   }
 
-  await go('#/roro', 'Ro-Ro');
+  await go('#/roro', 'Expédition');
   console.log('Roro form:', !!window.document.getElementById('roro-form'), 'strip:', !!window.document.getElementById('roro-strip'));
   await go('#/containers', 'Conteneurs (supprimés -> accueil)');
   if (/Choisissez votre corridor|home-corridor|corridor-card/.test(app().innerHTML)) throw new Error('Le corridor est encore présent sur l’accueil');

@@ -19,10 +19,10 @@ const corsHeaders = {
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY') ?? '';
 const ADMIN_EMAIL = Deno.env.get('ADMIN_EMAIL') ?? '';
 const APP_URL = Deno.env.get('APP_URL') ?? '';
-const MAIL_FROM = Deno.env.get('MAIL_FROM') ?? 'Transit Ro-Ro <onboarding@resend.dev>';
+const MAIL_FROM = Deno.env.get('MAIL_FROM') ?? 'Travex <onboarding@resend.dev>';
 
 const LABELS: Record<string, string> = {
-  roro: 'Ro-Ro',
+  roro: 'Expédition',
   container: 'Conteneur',
   service: 'Autre service',
 };

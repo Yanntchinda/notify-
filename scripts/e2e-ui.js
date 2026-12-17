@@ -81,7 +81,7 @@ async function attachPhoto(vwindow, vdoc, wait) {
 }
 
 async function main() {
-  /* ----------------------- Visiteur : Ro-Ro, port le plus proche ----------------------- */
+  /* ----------------------- Visiteur : Expédition, port le plus proche ----------------------- */
   const visitorDom = await createDom();
   const vwindow = visitorDom.window;
   const vdoc = vwindow.document;
@@ -93,10 +93,10 @@ async function main() {
 
   /* L’onglet ne propose plus ni départ, ni port, ni trajet à choisir : seul le port le plus proche est retenu. */
   if (vdoc.querySelector('.trajet-card, #roro-departures, #roro-from-country, #roro-to-country')) {
-    throw new Error('Un sélecteur de départ, de pays ou de port est encore présent dans l’onglet Ro-Ro');
+    throw new Error('Un sélecteur de départ, de pays ou de port est encore présent dans l’onglet Expédition');
   }
   for (const id of ['roro-brand', 'roro-model', 'roro-year']) {
-    if (!vdoc.getElementById(id)) throw new Error(`Le champ ${id} est absent du formulaire Ro-Ro`);
+    if (!vdoc.getElementById(id)) throw new Error(`Le champ ${id} est absent du formulaire Expédition`);
   }
   if (vdoc.querySelectorAll('.roro-category').length !== 3) throw new Error('Les trois cartes de catégorie ne sont pas affichées');
   const destinationSel = vdoc.getElementById('roro-destination');
@@ -135,7 +135,7 @@ async function main() {
   destinationSel.dispatchEvent(new vwindow.Event('change', { bubbles: true }));
   await wait(150);
   if (!/1\s*216,80/.test(quotePrice.textContent)) throw new Error(`Enlèvement (381,80 €) + transit Cotonou/Car (835 € TTC) devraient donner 1 216,80 € TTC : ${quotePrice.textContent}`);
-  if (quoteLabel.textContent.trim() !== 'Estimation ro-ro') throw new Error(`Le libellé devrait être « Estimation ro-ro » : ${quoteLabel.textContent}`);
+  if (quoteLabel.textContent.trim() !== 'Estimation expédition') throw new Error(`Le libellé devrait être « Estimation expédition » : ${quoteLabel.textContent}`);
   if (vdoc.getElementById('roro-quote-transport') || vdoc.getElementById('roro-quote-pickup') || vdoc.getElementById('roro-quote-category') || vdoc.getElementById('roro-quote-dimensions') || vdoc.getElementById('roro-quote-photo') || vdoc.getElementById('roro-quote-lines')) {
     throw new Error('Les lignes de détail du devis (catégorie, transport, enlèvement, dimensions, photo) devraient être absentes');
   }
@@ -204,16 +204,16 @@ async function main() {
   await attachPhoto(vwindow, vdoc, wait);
   vdoc.getElementById('roro-form').dispatchEvent(new vwindow.Event('submit', { bubbles: true, cancelable: true }));
   await wait(2500);
-  if (!vdoc.querySelector('.confirm-card')) throw new Error('Confirmation Ro-Ro absente');
+  if (!vdoc.querySelector('.confirm-card')) throw new Error('Confirmation Expédition absente');
   const confirmText = vdoc.querySelector('.confirm-card').textContent.replace(/\s+/g, ' ');
   noKm(confirmText, 'sur la page de confirmation');
   if (!/Enlèvement estimé : 381,80/.test(confirmText)) throw new Error('Estimation d’enlèvement absente de la confirmation');
   if (!/Port d'Anvers/.test(confirmText)) throw new Error('Port de départ absent de la confirmation');
   if (!/Destination : Cotonou \(Bénin\)/.test(confirmText)) throw new Error('Destination absente de la confirmation');
   if (!/Devis estimé : 835/.test(confirmText)) throw new Error('Devis estimé absent de la confirmation');
-  if (!/Devis estimé total \(ro-ro \+ enlèvement\) : 1\s*216,8/.test(confirmText)) throw new Error(`Total ro-ro + enlèvement absent de la confirmation : ${confirmText}`);
+  if (!/Devis estimé total \(expédition \+ enlèvement\) : 1\s*216,8/.test(confirmText)) throw new Error(`Total expédition + enlèvement absent de la confirmation : ${confirmText}`);
   if (/Votre trajet|Destination du véhicule|Port de Douala/.test(confirmText)) throw new Error('Un sélecteur de trajet est encore demandé au client');
-  console.log('✓ Demande Ro-Ro confirmée avec le montant de l’enlèvement seul :', vdoc.querySelector('.quote-ref strong').textContent.trim());
+  console.log('✓ Demande Expédition confirmée avec le montant de l’enlèvement seul :', vdoc.querySelector('.quote-ref strong').textContent.trim());
 
   /* --------- Accueil : maquette « TRAVEX application » --------- */
   vwindow.location.hash = '#/home';
@@ -258,7 +258,7 @@ async function main() {
   if (!/Port de dépôt choisi : Port d’Anvers/.test(dropoffText) && !/Port de dépôt choisi : Port d'Anvers/.test(dropoffText)) throw new Error('Le port de dépôt choisi n’apparaît pas dans le récapitulatif');
   if (!/Destination : Douala \(Cameroun\)/.test(dropoffText)) throw new Error('Destination absente du récapitulatif de dépôt direct');
   if (!/Devis estimé : 775/.test(dropoffText)) throw new Error('Devis estimé Douala/Car (départ Anvers) absent du récapitulatif de dépôt direct');
-  if (/Devis estimé total/.test(dropoffText)) throw new Error('Le total ro-ro + enlèvement ne devrait pas apparaître en dépôt direct');
+  if (/Devis estimé total/.test(dropoffText)) throw new Error('Le total expédition + enlèvement ne devrait pas apparaître en dépôt direct');
   console.log('✓ Dépôt direct : cotation sur les seules références —', vdoc.querySelector('.quote-ref strong').textContent.trim());
   vwindow.close();
 

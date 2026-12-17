@@ -31,7 +31,7 @@ function layout(title, body) {
   <div style="max-width:560px;margin:0 auto;padding:24px 16px">
     <div style="background:#0a2540;border-radius:16px 16px 0 0;padding:20px 24px">
       <div style="color:#ffffff;font-size:20px;font-weight:700;letter-spacing:.04em">TRAVEX</div>
-      <div style="color:#caf0f8;font-size:13px">Global Forwarding · Ro-Ro</div>
+      <div style="color:#caf0f8;font-size:13px">Global Forwarding · Expédition</div>
     </div>
     <div style="background:#ffffff;padding:28px 24px;border-radius:0 0 16px 16px;box-shadow:0 8px 24px rgba(10,37,64,.08)">
       <h1 style="margin:0 0 16px;font-size:20px;line-height:1.4">${escapeHtml(title)}</h1>
@@ -55,7 +55,7 @@ async function sendMail(to, subject, html) {
 
 async function sendQuoteConfirmation(quote) {
   if (!quote.contact.email) return false;
-  const typeLabel = { roro: 'Ro-Ro', container: 'Conteneur', service: 'Autre service' }[quote.type] || quote.type;
+  const typeLabel = { roro: 'Expédition', container: 'Conteneur', service: 'Autre service' }[quote.type] || quote.type;
   return sendMail(
     quote.contact.email,
     `Votre demande de cotation ${quote.number} est enregistrée`,
@@ -109,7 +109,7 @@ async function sendPasswordReset(user, resetUrl) {
 
 async function sendNewQuoteAlert(quote) {
   if (!process.env.ADMIN_EMAIL) return false;
-  const typeLabel = { roro: 'Ro-Ro', container: 'Conteneur', service: 'Autre service' }[quote.type] || quote.type;
+  const typeLabel = { roro: 'Expédition', container: 'Conteneur', service: 'Autre service' }[quote.type] || quote.type;
   return sendMail(
     process.env.ADMIN_EMAIL,
     `Nouvelle demande de cotation ${quote.number}`,

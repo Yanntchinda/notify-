@@ -88,7 +88,7 @@ window.T = window.T || {};
   };
 
   const QUOTE_TYPE = {
-    roro: { label: 'Ro-Ro', cls: 'roro', icon: 'ship' },
+    roro: { label: 'Expédition', cls: 'roro', icon: 'ship' },
     container: { label: 'Conteneur', cls: 'container', icon: 'container' },
     service: { label: 'Autre service', cls: 'service', icon: 'grid' },
   };

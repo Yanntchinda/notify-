@@ -1,5 +1,5 @@
 -- ============================================================================
---  Application de transit Ro-Ro — schéma Supabase
+--  Application de transit expédition — schéma Supabase
 --  À exécuter dans Supabase : SQL Editor → coller ce fichier → Run
 --  Aucun serveur : toute la logique métier vit dans PostgreSQL et RLS.
 -- ============================================================================
@@ -326,7 +326,7 @@ declare
   v_label text;
 begin
   v_label := case new.type
-    when 'roro' then 'Ro-Ro'
+    when 'roro' then 'Expédition'
     when 'container' then 'Conteneur'
     else 'Autre service'
   end;

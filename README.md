@@ -1,8 +1,8 @@
-# Travex Global Forwarding — réservation et cotation Ro-Ro
+# Travex Global Forwarding — réservation et cotation expédition
 
 Application web mobile-first permettant à un client de réserver et de coter :
 
-- le transport Ro-Ro de son véhicule : **les références du véhicule suffisent** à établir la cotation. Si le client demande l'enlèvement, il ajoute la localisation du véhicule — le **port de départ le plus proche** (Anvers ou Hambourg), la **distance** et le **prix du déplacement** (forfait 260 € couvrant le premier km, puis 1,20 € par km supplémentaire) sont alors calculés automatiquement ;
+- le transport expédition de son véhicule : **les références du véhicule suffisent** à établir la cotation. Si le client demande l'enlèvement, il ajoute la localisation du véhicule — le **port de départ le plus proche** (Anvers ou Hambourg), la **distance** et le **prix du déplacement** (forfait 260 € couvrant le premier km, puis 1,20 € par km supplémentaire) sont alors calculés automatiquement ;
 - un service complémentaire (dédouanement, transport routier, assurance cargo, groupage).
 
 Aucun compte n'est obligatoire : le visiteur peut envoyer une demande dans chaque onglet. Le compte client sert uniquement à conserver ses références et à suivre ses demandes. L'espace administrateur permet de piloter les départs, les ports, le slider, les services, les cotations et les utilisateurs.
@@ -61,8 +61,8 @@ Conventions **à-plat intégral — aucune ombre portée nulle part** (cartes, b
 ### Parcours visiteur
 
 - **Page de connexion** avec choix « Se connecter / Créer un compte / Mot de passe oublié » et bouton **Continuer en visiteur**.
-- **Accueil** : slider de 5 images (défilement automatique toutes les 5 s, pause au survol/toucher, flèches, indicateurs), puis les services et un bandeau d'appel. Aucun départ, port ni trajet n'est visible sur l'accueil ni dans l'onglet Ro-Ro.
-- **Ro-Ro** : le client ne choisit **rien** qui ressemble à un trajet — ni départ, ni port, ni pays, ni ville d'arrivée. La page ne contient que la demande de cotation. Deux chemins selon l'option d'acheminement :
+- **Accueil** : slider de 5 images (défilement automatique toutes les 5 s, pause au survol/toucher, flèches, indicateurs), puis les services et un bandeau d'appel. Aucun départ, port ni trajet n'est visible sur l'accueil ni dans l'onglet expédition.
+- **expédition** : le client ne choisit **rien** qui ressemble à un trajet — ni départ, ni port, ni pays, ni ville d'arrivée. La page ne contient que la demande de cotation. Deux chemins selon l'option d'acheminement :
   - *« Je souhaite que vous déplaciez mon véhicule jusqu'au port »* → un champ **Où se trouve le véhicule ?** ; **le port de départ n'est pas un choix du client** : c'est le port de chargement le plus proche de la ville saisie, retenu tout seul. La distance est calculée en silence (itinéraire routier, sinon vol d'oiseau) pour produire `260 € + 1,20 € × (km − 1)`, mais **le client ne voit que le montant** : dans le bloc localisation s'affiche uniquement le prix, jamais le kilométrage, jamais le port, jamais aucune ligne d'explication. Sur la page de confirmation ne figure que « Enlèvement estimé : X € ». Le kilométrage et le port partent dans la demande et restent lisibles côté administration.
   - *« Je vais déplacer mon véhicule moi-même jusqu'au port »* → **rien de plus à saisir** : le bloc localisation, la distance et l'estimation disparaissent, la demande ne contient que les références du véhicule et les coordonnées.
   Ni carte, ni GPS, ni sélecteur de port : Travex attribue le navire, le port d'arrivée et la date de dépôt dans la réponse — le client n'a jamais à les choisir.
@@ -74,8 +74,8 @@ Conventions **à-plat intégral — aucune ombre portée nulle part** (cartes, b
 
 - **Tableau de bord** : demandes totales, à traiter, départs à venir, clients, demandes récentes.
 - **Cotations** : filtres par onglet, statut, recherche (numéro, nom, e-mail, téléphone) et dates ; détail complet ; réponse avec prix et message ; changement de statut.
-- **Départs Ro-Ro** : création, modification, suppression, statuts ouvert / complet / parti.
-- **Ports** : nom, pays, rôle (chargement / déchargement / les deux), coordonnées GPS exactes. Le rôle « chargement » définit à lui seul les ports que l'onglet Ro-Ro retient pour un client : le client, lui, ne voit aucun sélecteur de port.
+- **Départs expédition** : création, modification, suppression, statuts ouvert / complet / parti.
+- **Ports** : nom, pays, rôle (chargement / déchargement / les deux), coordonnées GPS exactes. Le rôle « chargement » définit à lui seul les ports que l'onglet expédition retient pour un client : le client, lui, ne voit aucun sélecteur de port.
 - **Slider** : ajouter, remplacer, réordonner, supprimer (contrainte de 5 à 6 images).
 - **Services** : gestion des services complémentaires.
 - **Utilisateurs** : consultation, activation/désactivation, changement de rôle, suppression des comptes clients.
@@ -101,7 +101,7 @@ Conventions **à-plat intégral — aucune ombre portée nulle part** (cartes, b
 
 L'application n'affiche **aucune carte**. Les fonds de plan (tuiles OpenStreetMap, CARTO, Esri…) étaient bloqués sur le réseau de plusieurs utilisateurs — erreurs 403, iframes d'aperçu, connexions mobiles filtrées — et ils font appel à des serveurs extérieurs à chaque affichage. À la place, tout est **tracé ou calculé localement** :
 
-- **Formulaire Ro-Ro — tracé « votre ville → port »** : le véhicule et le port sont placés sur une ligne, le kilométrage sert au calcul de l'enlèvement (le client ne lit que le montant). Il n'apparaît que lorsque le client demande l'enlèvement.
+- **Formulaire expédition — tracé « votre ville → port »** : le véhicule et le port sont placés sur une ligne, le kilométrage sert au calcul de l'enlèvement (le client ne lit que le montant). Il n'apparaît que lorsque le client demande l'enlèvement.
 - **Aucune dépendance extérieure** : ni Leaflet, ni tuiles, ni clé API. Le tracé fonctionne hors ligne, sur tous les réseaux, et pèse quelques kilo-octets dans l'APK.
 
 Seuls les services de **distance** restent externes, et ils sont facultatifs : Nominatim pour trouver une adresse, OSRM pour l'itinéraire routier. Au premier échec, l'application bascule sur le répertoire de villes embarqué et la distance à vol d'oiseau — le formulaire reste utilisable de bout en bout.
@@ -112,7 +112,7 @@ Quand Nominatim ou OSRM ne répondent pas (réseau bloqué, connexion lente), l'
 
 ### Pourquoi le formulaire n'utilise plus la géolocalisation
 
-Le parcours Ro-Ro ne demande **aucune autorisation de localisation** et n'affiche pas de bouton « Me localiser ». La permission GPS est refusée ou impossible dans un cadre embarqué (aperçu d'iframe, WebView Android/iOS, connexion d'entreprise) et elle impose de toute façon du HTTPS ; elle ferait échouer la réservation pour des clients qui, de toute manière, doivent écrire la ville du véhicule. Le champ de saisie unique — résolu par géocodage puis par le répertoire embarqué — couvre le même besoin sans blocage ni temporisation.
+Le parcours expédition ne demande **aucune autorisation de localisation** et n'affiche pas de bouton « Me localiser ». La permission GPS est refusée ou impossible dans un cadre embarqué (aperçu d'iframe, WebView Android/iOS, connexion d'entreprise) et elle impose de toute façon du HTTPS ; elle ferait échouer la réservation pour des clients qui, de toute manière, doivent écrire la ville du véhicule. Le champ de saisie unique — résolu par géocodage puis par le répertoire embarqué — couvre le même besoin sans blocage ni temporisation.
 
 La géolocalisation reste utilisée à un seul endroit, côté administrateur : le bouton « Utiliser ma position » du formulaire de port, qui remplit les coordonnées GPS du terminal.
 

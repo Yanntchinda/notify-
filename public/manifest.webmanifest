@@ -1,7 +1,7 @@
 {
   "name": "Travex Global Forwarding",
   "short_name": "Travex",
-  "description": "Réservation Ro-Ro depuis Anvers, Hambourg ou Marseille — distance et enlèvement calculés automatiquement.",
+  "description": "Expédition de véhicules depuis Anvers, Hambourg ou Marseille — distance et enlèvement calculés automatiquement.",
   "lang": "fr",
   "start_url": "/",
   "scope": "/",

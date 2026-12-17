@@ -1,6 +1,6 @@
 'use strict';
 
-/* Test de fumée complet : visiteur, cotation Ro-Ro, connexion admin, modules admin. */
+/* Test de fumée complet : visiteur, cotation Expédition, connexion admin, modules admin. */
 const { JSDOM, VirtualConsole } = require('jsdom');
 
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:3000';
@@ -57,7 +57,7 @@ async function main() {
 
   vwindow.location.hash = '#/roro';
   await wait(900);
-  if (!vdoc.getElementById('roro-form')) throw new Error('Formulaire Ro-Ro absent');
+  if (!vdoc.getElementById('roro-form')) throw new Error('Formulaire Expédition absent');
 
   // Aucun bouton GPS ni carte : la ville du véhicule et la destination sont saisies au clavier.
   vdoc.getElementById('roro-brand').value = 'Toyota';
@@ -86,9 +86,9 @@ async function main() {
   vdoc.getElementById('roro-form').dispatchEvent(new vwindow.Event('submit', { bubbles: true, cancelable: true }));
   await wait(2500);
   const confirmation = vdoc.querySelector('.confirm-card');
-  if (!confirmation) throw new Error('Page de confirmation absente après envoi Ro-Ro');
+  if (!confirmation) throw new Error('Page de confirmation absente après envoi Expédition');
   const number = vdoc.querySelector('.quote-ref strong').textContent.trim();
-  log('✓ Cotation Ro-Ro visiteur créée :', number);
+  log('✓ Cotation Expédition visiteur créée :', number);
   if (!/^RR-\d{4}-\d{4}$/.test(number)) throw new Error(`Numéro de demande inattendu : ${number}`);
   const photoInRecap = confirmation.querySelector('img.quote-photo');
   if (!photoInRecap) throw new Error('Photo du véhicule absente du récapitulatif');

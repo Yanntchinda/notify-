@@ -8,7 +8,7 @@ function iso(dateStr) {
 
 function buildSeed() {
   const ports = [
-    /* Ports de départ Ro-Ro : c'est le port le plus proche du véhicule qui est retenu. */
+    /* Ports de départ d’expédition : c'est le port le plus proche du véhicule qui est retenu. */
     { id: 'port_antwerp', name: "Port d'Anvers", city: 'Anvers', country: 'Belgique', countryCode: 'BE', role: 'loading', lat: 51.2616, lng: 4.4024 },
     { id: 'port_hamburg', name: 'Port de Hambourg', city: 'Hambourg', country: 'Allemagne', countryCode: 'DE', role: 'loading', lat: 53.5413, lng: 9.9844 },
     /* Ports de déchargement desservis en Afrique de l'Ouest et centrale. */
@@ -23,7 +23,7 @@ function buildSeed() {
     { id: 'port_conakry', name: 'Port de Conakry', city: 'Conakry', country: 'Guinée', countryCode: 'GN', role: 'discharge', lat: 9.515, lng: -13.7122 },
     { id: 'port_pointe_noire', name: 'Port de Pointe-Noire', city: 'Pointe-Noire', country: 'Congo', countryCode: 'CG', role: 'discharge', lat: -4.797, lng: 11.863 },
     { id: 'port_matadi', name: 'Port de Matadi', city: 'Matadi', country: 'RD Congo', countryCode: 'CD', role: 'discharge', lat: -5.8203, lng: 13.4496 },
-    /* Destinations Ro-Ro du tarif officiel Travex (hors desserte régulière Anvers/Hambourg). */
+    /* Destinations d’expédition du tarif officiel Travex (hors desserte régulière Anvers/Hambourg). */
     { id: 'port_banjul', name: 'Port de Banjul', city: 'Banjul', country: 'Gambie', countryCode: 'GM', role: 'discharge', lat: 13.4523, lng: -16.5778 },
     { id: 'port_bata', name: 'Port de Bata', city: 'Bata', country: 'Guinée équatoriale', countryCode: 'GQ', role: 'discharge', lat: 1.8627, lng: 9.7606 },
     { id: 'port_casablanca', name: 'Port de Casablanca', city: 'Casablanca', country: 'Maroc', countryCode: 'MA', role: 'discharge', lat: 33.605, lng: -7.595 },
@@ -41,7 +41,7 @@ function buildSeed() {
     { id: 'dep_hansa', ship: 'MV Hansa Pioneer', fromPortId: 'port_hamburg', toPortId: 'port_lagos', status: 'open', note: 'Tous véhicules, utilitaires et remorques' },
     { id: 'dep_provence', ship: 'MV Provence Express', fromPortId: 'port_hamburg', toPortId: 'port_abidjan', status: 'open', note: 'Véhicules et machinerie légère' },
     { id: 'dep_scheldt', ship: 'MV Scheldt Rover', fromPortId: 'port_antwerp', toPortId: 'port_cotonou', status: 'full', note: 'Complet — liste d’attente' },
-    { id: 'dep_elbe', ship: 'MV Elbe Trader', fromPortId: 'port_hamburg', toPortId: 'port_lome', status: 'open', note: 'Ro-Ro classique' },
+    { id: 'dep_elbe', ship: 'MV Elbe Trader', fromPortId: 'port_hamburg', toPortId: 'port_lome', status: 'open', note: 'Expédition régulière' },
     { id: 'dep_thonet', ship: 'MV Thonét Bay', fromPortId: 'port_hamburg', toPortId: 'port_douala', status: 'open', note: 'Véhicules particuliers et 4x4' },
     { id: 'dep_waasland', ship: 'MV Waasland Star', fromPortId: 'port_antwerp', toPortId: 'port_tema', status: 'open', note: 'Véhicules et matériel roulant' },
     { id: 'dep_albana', ship: 'MV Albana Trader', fromPortId: 'port_hamburg', toPortId: 'port_dakar', status: 'open', note: 'Voitures, motos et engins' },
@@ -90,11 +90,11 @@ function buildSeed() {
   ];
 
   const sliders = [
-    { id: 'slide1', src: '/img/slider/slide1.jpg', caption: 'Shipping de véhicules, d’Europe vers l’Afrique', sub: 'Voitures, 4x4, utilitaires et engins — départs Ro-Ro réguliers d’Anvers et Hambourg', order: 1 },
-    { id: 'slide2', src: '/img/slider/slide2.jpg', caption: 'Vos véhicules chargés au port', sub: 'Voitures et pick-up embarqués directement à bord des navires Ro-Ro', order: 2 },
+    { id: 'slide1', src: '/img/slider/slide1.jpg', caption: 'Shipping de véhicules, d’Europe vers l’Afrique', sub: 'Voitures, 4x4, utilitaires et engins — départs réguliers d’Anvers et Hambourg', order: 1 },
+    { id: 'slide2', src: '/img/slider/slide2.jpg', caption: 'Vos véhicules chargés au port', sub: 'Voitures et pick-up embarqués directement à bord des navires', order: 2 },
     { id: 'slide3', src: '/img/slider/slide3.jpg', caption: 'Traversées directes vers l’Afrique', sub: 'Afrique de l’Ouest et centrale desservies chaque semaine', order: 3 },
-    { id: 'slide4', src: '/img/slider/slide4.jpg', caption: 'Enlèvement vendeur – Acheminement au port', sub: 'Cotation Ro-Ro vers nos ports d’Afrique en moins de 24 h', order: 4 },
-    { id: 'slide5', src: '/img/slider/slide5.jpg', caption: 'Un accompagnement de bout en bout', sub: 'Enlèvement à votre ville et transit Ro-Ro jusqu’aux ports d’Afrique', order: 5 },
+    { id: 'slide4', src: '/img/slider/slide4.jpg', caption: 'Enlèvement vendeur – Acheminement au port', sub: 'Cotation d’expédition vers nos ports d’Afrique en moins de 24 h', order: 4 },
+    { id: 'slide5', src: '/img/slider/slide5.jpg', caption: 'Un accompagnement de bout en bout', sub: 'Enlèvement à votre ville et expédition jusqu’aux ports d’Afrique', order: 5 },
   ];
 
   const users = [
@@ -302,7 +302,7 @@ function buildSeed() {
       userId: null,
       kind: 'new_quote',
       title: 'Nouvelle demande RR-2026-0003',
-      message: 'Ibrahim Sow — Ro-Ro, Conakry → Anvers',
+      message: 'Ibrahim Sow — Expédition, Conakry → Anvers',
       quoteId: 'q_seed_6',
       read: false,
       createdAt: iso('2026-11-23'),

@@ -99,11 +99,11 @@ async function main() {
       to: { lat: 4.0443, lng: 9.7005, name: 'Port de Douala' },
     },
   });
-  assert(roro.status === 201 && /^RR-\d{4}-\d{4}$/.test(roro.data.number), `Cotation Ro-Ro créée (${roro.data.number})`);
+  assert(roro.status === 201 && /^RR-\d{4}-\d{4}$/.test(roro.data.number), `Cotation Expédition créée (${roro.data.number})`);
   assert(roro.data.quote.distance && roro.data.quote.distance.km === 247.4, 'Distance enregistrée avec la demande');
   assert(roro.data.quote.payload.pickup.amount === 381.8, 'Estimation d’enlèvement enregistrée avec la demande');
 
-  /* Un départ retenu depuis le slider de l’onglet Ro-Ro voyage avec la demande. */
+  /* Un départ retenu depuis le slider de l’onglet Expédition voyage avec la demande. */
   const withDeparture = await anonymous.post('/api/quotes', {
     type: 'roro',
     contact: { name: 'API Test Depart', phone: '+32460000013', email: 'api.depart@example.be' },
@@ -129,9 +129,9 @@ async function main() {
       pickup: { mode: 'dropoff' },
     },
   });
-  assert(refsOnly.status === 201 && /^RR-\d{4}-\d{4}$/.test(refsOnly.data.number), 'Cotation Ro-Ro sans port ni distance acceptée');
+  assert(refsOnly.status === 201 && /^RR-\d{4}-\d{4}$/.test(refsOnly.data.number), 'Cotation Expédition sans port ni distance acceptée');
 
-  /* Le devis estimé de la grille Ro-Ro voyage avec la demande. */
+  /* Le devis estimé de la grille Expédition voyage avec la demande. */
   const withRate = await anonymous.post('/api/quotes', {
     type: 'roro',
     contact: { name: 'API Test Tarif', phone: '+32460000018', email: 'api.tarif@example.be' },
@@ -146,7 +146,7 @@ async function main() {
   });
   assert(
     withRate.status === 201 && withRate.data.quote.payload.roroRate === 835 && withRate.data.quote.payload.destinationName === 'Cotonou (Bénin)',
-    'Devis estimé Ro-Ro (835 € TTC Cotonou) enregistré avec la demande'
+    'Devis estimé Expédition (835 € TTC Cotonou) enregistré avec la demande'
   );
   const unknownPort = await anonymous.post('/api/quotes', {
     type: 'roro',
