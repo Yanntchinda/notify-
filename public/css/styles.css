@@ -5478,3 +5478,22 @@ body { font-size: 13.5px; }
   text-underline-offset: 3px;
 }
 .groupage-contact-link:hover { color: #03222f; }
+
+/* ============================================================
+   Page Groupage — panneau « Comment ça marche » navy, textes blancs
+   ============================================================ */
+.groupage-how {
+  background: #1e3454;
+  border-radius: 16px;
+  padding: 26px 18px 22px;
+}
+.groupage-how .eyebrow { color: #ffffff; }
+.groupage-how .eyebrow::before { background: var(--gold); }
+.groupage-how .xh-h2 { color: #ffffff; }
+.groupage-how .xh-step {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+.groupage-how .xh-step i { background: var(--gold); color: #06202e; }
+.groupage-how .xh-step b { color: #ffffff; }
+.groupage-how .xh-step span { color: rgba(255, 255, 255, 0.82); }

@@ -1512,12 +1512,14 @@
       </div>
 
       <div class="container section">
+        <div class="groupage-how">
         <p class="eyebrow">Comment ça marche</p>
         <h2 class="xh-h2">Trois étapes, sans complication</h2>
         <div class="xh-how">
           <div class="xh-step"><i>1</i><b>Devis groupage</b><span>Réponse sous 24 h ouvrées</span></div>
           <div class="xh-step"><i>2</i><b>Chargement</b><span>Conteneur scellé au départ</span></div>
           <div class="xh-step"><i>3</i><b>Arrivée</b><span>En Afrique de l’Ouest et centrale</span></div>
+        </div>
         </div>
       </div>
 
