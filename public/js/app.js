@@ -450,7 +450,7 @@
             <div class="xh-slide-content">
               <h2 class="xh-slide-title">${esc(slider.caption)}</h2>
               <p class="xh-slide-sub">${esc(slider.sub)}</p>
-              <a class="xh-btn xh-slide-cta" href="#/roro">Obtenir une cotation ${icon('arrow-right', 20)}</a>
+              <a class="xh-btn xh-slide-cta" href="#/roro">Demander une cotation ${icon('arrow-right', 20)}</a>
             </div>
           </div>`
           )
@@ -538,7 +538,7 @@
                   <p class="xh-tagline">Transport maritime Ro-Ro</p>
                   <h2 class="xh-h1">Expédiez votre véhicule de l’Europe vers l’Afrique</h2>
                   <p class="xh-lead">Voitures, 4x4, utilitaires et engins voyagent à bord de navires réguliers, du terminal le plus proche jusqu’à chez vous.</p>
-                  <a class="xh-btn" href="#/roro">Obtenir une cotation ${icon('arrow-right', 20)}</a>
+                  <a class="xh-btn" href="#/roro">Demander une cotation ${icon('arrow-right', 20)}</a>
                 </section>`
           }
       </header>
@@ -629,7 +629,7 @@
         <section class="xh-cta">
           <h2>Prêt à expédier votre véhicule ?</h2>
           <p>Notre équipe vous répond sous 24 h ouvrées, du lundi au samedi.</p>
-          <a class="xh-btn xh-btn-light" href="#/roro">Obtenir une cotation ${icon('arrow-right', 20)}</a>
+          <a class="xh-btn xh-btn-light" href="#/roro">Demander une cotation ${icon('arrow-right', 20)}</a>
         </section>
 
         <footer class="xh-foot"><b>TRAVEX</b> Global Forwarding<br /><a href="mailto:contact@travex.app">contact@travex.app</a></footer>
