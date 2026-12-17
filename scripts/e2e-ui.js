@@ -127,11 +127,15 @@ async function main() {
   console.log('✓ Plus aucun détail d’estimation affiché : le bloc a été supprimé de la page');
 
   const quotePrice = vdoc.getElementById('roro-quote-price');
-  if (!/381,80/.test(quotePrice.textContent)) throw new Error(`Avant destination, seul l’enlèvement est connu (381,80 €) : ${quotePrice.textContent}`);
+  const quoteLabel = vdoc.getElementById('roro-quote-label');
+  if (/\d/.test(quotePrice.textContent)) throw new Error(`Avant la destination, aucun prix ne doit apparaître : ${quotePrice.textContent}`);
+  if (!/destination/i.test(quoteLabel.textContent)) throw new Error(`Avant la destination, le libellé devrait inviter à choisir la destination : ${quoteLabel.textContent}`);
+  console.log('✓ Aucun prix avant le choix de la destination du véhicule');
   destinationSel.value = 'port_cotonou';
   destinationSel.dispatchEvent(new vwindow.Event('change', { bubbles: true }));
   await wait(150);
   if (!/1\s*216,80/.test(quotePrice.textContent)) throw new Error(`Enlèvement (381,80 €) + transit Cotonou/Car (835 € TTC) devraient donner 1 216,80 € TTC : ${quotePrice.textContent}`);
+  if (quoteLabel.textContent.trim() !== 'Estimation ro-ro') throw new Error(`Le libellé devrait être « Estimation ro-ro » : ${quoteLabel.textContent}`);
   if (vdoc.getElementById('roro-quote-transport') || vdoc.getElementById('roro-quote-pickup') || vdoc.getElementById('roro-quote-category') || vdoc.getElementById('roro-quote-dimensions') || vdoc.getElementById('roro-quote-photo') || vdoc.getElementById('roro-quote-lines')) {
     throw new Error('Les lignes de détail du devis (catégorie, transport, enlèvement, dimensions, photo) devraient être absentes');
   }

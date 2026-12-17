@@ -1166,12 +1166,13 @@
         quoteLabel = 'Big Van — demande sur devis';
       } else if (rate != null && pickup) {
         priceHtml = `${fmtEuroParts(rate + pickup.amount)}&nbsp;€ <small>TTC</small>`;
-        quoteLabel = 'Estimation ro-ro + enlèvement';
+        quoteLabel = 'Estimation ro-ro';
       } else if (rate != null) {
         priceHtml = `${fmtEuroParts(rate)}&nbsp;€ <small>TTC</small>`;
-      } else if (pickup) {
-        priceHtml = `${fmtEuroParts(pickup.amount)}&nbsp;€`;
-        quoteLabel = 'Enlèvement estimé — choisissez la destination';
+      } else if (!(destinationSel && destinationSel.value)) {
+        /* Aucun prix avant le choix de la destination du véhicule. */
+        priceHtml = '—&nbsp;€ <small>TTC</small>';
+        quoteLabel = 'Choisissez la destination du véhicule';
       }
       if (priceEl) priceEl.innerHTML = priceHtml;
       if (quoteLabelEl) quoteLabelEl.textContent = quoteLabel;
