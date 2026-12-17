@@ -5353,3 +5353,48 @@ h2,
 .card-title {
   font-size: 16px;
 }
+
+/* ============================================================
+   Réduction globale de la police — surcouche finale (encore −10 %)
+   Manrope pour les titres ; Inter pour les textes & tableaux.
+   ============================================================ */
+body { font-size: 14.5px; }
+
+.lead { font-size: 14.5px; }
+
+.field label { font-size: 11.5px; }
+.field input,
+.field select,
+.field textarea,
+.filters input,
+.filters select { font-size: 13.5px; }
+
+.btn { font-size: 13px; }
+
+/* Grands titres */
+.page-hero h1 {
+  font-size: clamp(19px, 4vw, 28px);
+}
+.contact-intro h1 { font-size: 18px; }
+.confirm-card h1 { font-size: clamp(19px, 4.1vw, 25px); }
+.auth-card h1 { font-size: 18px; }
+.xh-h1 { font-size: clamp(1.34rem, 6.4vw, 1.72rem); }
+.xh-slide-title { font-size: clamp(0.94rem, 4vw, 1.24rem); }
+
+/* Sous-titres */
+.xh-h2 { font-size: 1.16rem; }
+.xh-about .xh-h2 { font-size: 1.08rem; }
+.xh-cta h2 { font-size: 1.13rem; }
+.card-title { font-size: 14.5px; }
+.section-subtitle { font-size: 12px; }
+
+/* Tableaux */
+.data-table { font-size: 11.5px; }
+.data-table th { font-size: 10px; }
+.data-table small { font-size: 10px; }
+.data-table code { font-size: 10.5px; }
+.data-table select { font-size: 11px; }
+
+/* Chiffres & raccourcis de l’accueil */
+.xh-stat b { font-size: clamp(0.88rem, 4.1vw, 1.05rem); }
+.xh-quick b { font-size: 0.76rem; }
