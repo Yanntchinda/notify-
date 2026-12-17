@@ -5212,3 +5212,64 @@ h2,
   font-family: 'Poppins', 'Montserrat', system-ui, sans-serif;
   font-weight: 600;
 }
+
+/* ============================================================
+   Couleurs titres & boutons — surcouche finale
+   Grand titre : #0B1D3A · Sous-titres : #475569 · Boutons : #2563EB
+   ============================================================ */
+:root {
+  --heading: #0B1D3A;
+  --muted: #475569;
+  --btn: #2563EB;
+  --btn-hover: #1D4ED8;
+}
+
+/* Grand titre sur surfaces claires (textes blancs conservés sur fond bleu nuit) */
+.auth-card h1,
+.confirm-card h1 {
+  color: #0B1D3A;
+}
+
+/* Sous-titres : sections, cartes, panneaux (sur surfaces claires) */
+h2,
+.xh-h2,
+.card-title,
+.panel-head h2,
+.panel-head h3,
+.page-head h2 {
+  color: #475569;
+}
+
+.xh-slide-title { color: #ffffff; }
+.xh-cta h2 { color: #0B1D3A; }
+
+/* Boutons pleins principaux */
+.btn-primary,
+.xh-btn {
+  background: #2563EB;
+  border-color: #2563EB;
+  color: #ffffff;
+}
+
+.btn-primary {
+  background-image: none;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+}
+
+.btn-primary:hover,
+.xh-btn:hover {
+  background: #1D4ED8;
+  border-color: #1D4ED8;
+  box-shadow: 0 10px 26px rgba(37, 99, 235, 0.34);
+}
+
+.link-btn { color: #2563EB; }
+.link-btn:hover { color: #1D4ED8; }
+
+/* Bouton d’accès principal du raccourci Cotation */
+.xh-q-hot,
+.xh-q-hot:hover {
+  background: #2563EB;
+  border-color: #2563EB;
+  color: #ffffff;
+}
