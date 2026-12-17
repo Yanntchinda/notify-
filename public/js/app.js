@@ -429,9 +429,129 @@
 
   /* -------------------------------- Home --------------------------------- */
 
-  /* Accueil « exacTLY comme la maquette Travex Global Forwarding.html » :
-     bandeau marine, hero + illustration navire, carte de chiffres qui chevauche,
-     accès rapides, services, étapes, pourquoi, à propos, partenaires, CTA. */
+  /* Accueil « comme au début » : slider plein écran + qui sommes-nous,
+     enlèvement & expédition vers les ports d’Afrique (défilement), véhicules
+     acceptés, partenaires, FAQ, pied de page contact. */
+  const AFRICA_PORTS = [
+    { id: 'port_douala', name: 'Douala', country: 'Cameroun' },
+    { id: 'port_lome', name: 'Lomé', country: 'Togo' },
+    { id: 'port_cotonou', name: 'Cotonou', country: 'Bénin' },
+    { id: 'port_conakry', name: 'Conakry', country: 'Guinée' },
+    { id: 'port_dakar', name: 'Dakar', country: 'Sénégal' },
+    { id: 'port_lagos', name: 'Lagos', country: 'Nigeria' },
+    { id: 'port_pointe_noire', name: 'Pointe-Noire', country: 'Congo' },
+  ];
+
+  /* ------------------- Accueil : sections « comme au début » ---------------- */
+  function homeCompanyHtml() {
+    return `<section class="hf-section hf-company" aria-labelledby="hf-company-title">
+      <p class="hf-eyebrow">Qui sommes-nous</p>
+      <h2 class="hf-company-title" id="hf-company-title">L’entreprise d’expédition de véhicules de l’Europe vers l’Afrique</h2>
+      <div class="hf-route" aria-label="Ports de départ et d’arrivée">
+        <span class="hf-port">Anvers</span>
+        <span class="hf-port">Hambourg</span>
+        <span class="hf-route-arrow">${icon('arrow-right', 18)}</span>
+        <span class="hf-port hf-port-africa">Douala</span>
+        <span class="hf-port hf-port-africa">Lomé</span>
+        <span class="hf-port hf-port-africa">Cotonou</span>
+        <span class="hf-port hf-port-africa">Conakry</span>
+        <span class="hf-port hf-port-africa">Dakar</span>
+        <span class="hf-port hf-port-africa">Lagos</span>
+        <span class="hf-port hf-port-africa">Pointe-Noire</span>
+      </div>
+      <p class="hf-tag">Enlèvement vendeur · Expédition · Voitures, 4x4, utilitaires &amp; engins</p>
+    </section>`;
+  }
+
+  function portCardHtml(port) {
+    return `<div class="port-card">
+      ${icon('ship', 28)}
+      <h3>${esc(port.name)}</h3>
+      <p>${esc(port.country)}</p>
+    </div>`;
+  }
+
+  function homePortsAfricaHtml() {
+    const cards = AFRICA_PORTS.map(portCardHtml).join('');
+    return `<section class="hf-section" aria-labelledby="hf-ports-title">
+      <h2 class="hf-h2" id="hf-ports-title">Enlèvement &amp; expédition vers nos ports d’Afrique</h2>
+      <p class="hf-sub">Enlèvement à votre ville, acheminement direct jusqu’au port africain de votre choix.</p>
+      <div class="hf-ship-card">
+        ${icon('ship', 34)}
+        <h3>Expédition maritime de véhicules</h3>
+        <p>Voitures, 4x4, utilitaires et engins roulent à bord de navires réguliers et voyagent à l’abri dans les ponts.</p>
+        <a class="hf-ship-btn" href="#/roro">Demander une cotation ${icon('arrow-right', 18)}</a>
+      </div>
+      <div class="ports-marquee" aria-label="Ports d’Afrique desservis">
+        <div class="ports-track">
+          <div class="ports-set">${cards}</div>
+          <div class="ports-set" aria-hidden="true">${cards}</div>
+        </div>
+      </div>
+    </section>`;
+  }
+
+  function homeVehiclesHtml() {
+    return `<section class="hf-section" aria-labelledby="hf-vehicles-title">
+      <p class="hf-eyebrow">Véhicules acceptés</p>
+      <h2 class="hf-h2" id="hf-vehicles-title">Ce que nous exportons de l’Europe vers l’Afrique</h2>
+      <ul class="hf-chips">
+        <li>Voitures</li>
+        <li>4x4 &amp; SUV</li>
+        <li>Utilitaires</li>
+        <li>Motos &amp; scooters</li>
+        <li>Engins roulants</li>
+      </ul>
+      <a class="btn btn-primary btn-block" href="#/roro">Demander une cotation ${icon('arrow-right', 18)}</a>
+    </section>`;
+  }
+
+  function homePartnersHtml() {
+    return `<section class="hf-section" aria-labelledby="hf-partners-title">
+      <h2 class="hf-h2" id="hf-partners-title">Nos partenaires</h2>
+      <p class="hf-sub">Les compagnies maritimes de confiance qui acheminent vos véhicules vers nos ports d’Afrique.</p>
+      <div class="hf-partners">
+        ${HOME_PARTNERS.map(
+          (partner) => `<div class="hf-partner">
+            <img src="${partner.logo}" alt="${esc(partner.name)}" loading="lazy" />
+            <span>${esc(partner.name)}</span>
+          </div>`
+        ).join('')}
+      </div>
+    </section>`;
+  }
+
+  const HOME_FAQ = [
+    ['Quels véhicules Travex accepte ?', 'Voitures, 4x4, utilitaires, motos et engins roulants — roulants, en bon état de marche, avec leurs documents.'],
+    ['Quels sont les ports desservis ?', 'Au départ : Anvers et Hambourg. À l’arrivée : Douala, Lomé, Cotonou, Conakry, Dakar, Lagos et Pointe-Noire.'],
+    ['Combien coûte l’enlèvement ?', 'Forfait de 260 € couvrant le premier kilomètre, puis 1,20 € par kilomètre supplémentaire, calculé automatiquement. Le transport maritime et les frais vous sont confirmés dans la cotation.'],
+    ['Faut-il créer un compte ?', 'Non. Le compte sert seulement à conserver vos références et à suivre vos demandes ; la demande se fait aussi en visiteur.'],
+  ];
+
+  function homeFaqHtml() {
+    return `<section class="hf-section" aria-labelledby="hf-faq-title">
+      <h2 class="hf-h2" id="hf-faq-title">Questions fréquentes</h2>
+      <div class="hf-faq">
+        ${HOME_FAQ.map(
+          ([question, answer]) => `<details class="hf-faq-item">
+            <summary>${esc(question)}<span class="hf-faq-chevron">${icon('chevron-down', 18)}</span></summary>
+            <p>${esc(answer)}</p>
+          </details>`
+        ).join('')}
+      </div>
+    </section>`;
+  }
+
+  function homeContactFooterHtml() {
+    return `<footer class="hf-footer">
+      <h2>Un projet de transport ?</h2>
+      <p>Notre équipe vous répond sous 24 h ouvrées, du lundi au samedi. Compte non obligatoire.</p>
+      <a class="hf-ship-btn hf-ship-btn-center" href="#/roro">Demander une cotation ${icon('arrow-right', 18)}</a>
+      <br />
+      <a class="footer-email" href="mailto:contact@travex.app">${icon('mail', 14)} contact@travex.app</a>
+    </footer>`;
+  }
+
   const HOME_PARTNERS = [
     { name: 'Africa Express Line', logo: '/img/partners/africa-express-line.jpg' },
     { name: 'Sallaum Lines', logo: '/img/partners/sallaum-lines.webp' },
@@ -544,96 +664,13 @@
           }
       </header>
 
-      <div class="xh-page">
-        <section class="xh-stats" aria-label="Travex en bref">
-          <div class="xh-stat-grid">
-            <div class="xh-stat"><b>24 h</b><span>Cotation expédition</span></div>
-            <div class="xh-stat"><b>21</b><span>Destinations d’Afrique</span></div>
-            <div class="xh-stat"><b>Lun–Sam</b><span>Équipe disponible</span></div>
-          </div>
-        </section>
-
-        <nav class="xh-quick" aria-label="Accès rapides">
-          <a class="xh-q xh-q-hot" href="#/roro">${icon('file-check', 26)}<b>Cotation</b></a>
-          <a class="xh-q" href="#/roro">${icon('truck', 26)}<b>Véhicules</b></a>
-          <a class="xh-q" href="#/contact">${icon('chat', 26)}<b>Contact</b></a>
-        </nav>
-
-        <div class="xh-band xh-band--gold">
-        <section class="xh-sec">
-          <p class="xh-eyebrow">Nos services</p>
-          <h2 class="xh-h2">Un transport maritime simple et sécurisé</h2>
-          <div class="xh-cards">
-            <article class="xh-card"><span class="xh-ic">${icon('ship', 26)}</span><div><b>Expédition maritime</b><span>Votre véhicule roule à bord et voyage à l’abri dans les ponts du navire.</span></div></article>
-            <article class="xh-card"><span class="xh-ic">${icon('file-check', 26)}</span><div><b>Cotation rapide</b><span>Envoyez votre demande, notre équipe vous répond en moins de 24 h.</span></div></article>
-            <article class="xh-card"><span class="xh-ic">${icon('route', 26)}</span><div><b>Suivi de bout en bout</b><span>Une équipe à vos côtés, de votre demande jusqu’à l’arrivée en Afrique.</span></div></article>
-          </div>
-        </section>
-        </div>
-
-        <div class="xh-band xh-band--blue">
-        <section class="xh-sec">
-          <p class="xh-eyebrow">Comment ça marche</p>
-          <h2 class="xh-h2">Trois étapes, sans complication</h2>
-          <div class="xh-how">
-            <div class="xh-step"><i>1</i><b>Cotation</b><span>Réponse sous 24 h ouvrées</span></div>
-            <div class="xh-step"><i>2</i><b>Chargement</b><span>À bord d’un navire d’expédition</span></div>
-            <div class="xh-step"><i>3</i><b>Arrivée</b><span>En Afrique de l’Ouest et centrale</span></div>
-          </div>
-        </section>
-        </div>
-
-        <div class="xh-band">
-          <section class="xh-sec">
-            <p class="xh-eyebrow">Pourquoi Travex</p>
-            <h2 class="xh-h2">Ce qui fait la différence</h2>
-            <div class="xh-why">
-              <div class="xh-w">${icon('shield', 28)}<b>Navires réguliers</b><span>Des compagnies maritimes reconnues.</span></div>
-              <div class="xh-w">${icon('box', 28)}<b>Tous les véhicules</b><span>Voitures, 4x4, utilitaires, motos, engins.</span></div>
-              <div class="xh-w"><svg class="xh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15.5 14.3c3 0 5.5 2 5.5 5.2"/></svg><b>Équipe à l’écoute</b><span>Réponse sous 24 h ouvrées.</span></div>
-              <div class="xh-w">${icon('user', 28)}<b>Sans compte</b><span>Demandez une cotation en visiteur.</span></div>
-            </div>
-          </section>
-        </div>
-
-        <section class="xh-sec xh-about">
-          <div class="xh-about-card">
-            <p class="xh-eyebrow">À propos de Travex</p>
-            <h2 class="xh-h2">Spécialiste de l’expédition de l’Europe vers l’Afrique</h2>
-            <p class="xh-t">Travex Global Forwarding organise l’expédition de vos voitures, 4x4, utilitaires et engins — depuis Anvers et Hambourg, vers 21 destinations d’Afrique de l’Ouest et centrale, avec des navires réguliers et une équipe dédiée.</p>
-            <ul class="xh-points">
-              <li class="xh-point"><span class="xh-point-ic">${icon('ship', 20)}</span><span><b>Départs réguliers</b><small>Anvers (Belgique) · Hambourg (Allemagne)</small></span></li>
-              <li class="xh-point"><span class="xh-point-ic">${icon('globe', 20)}</span><span><b>21 destinations</b><small>Afrique de l’Ouest et centrale</small></span></li>
-              <li class="xh-point"><span class="xh-point-ic">${icon('clock', 20)}</span><span><b>Réponse sous 24 h ouvrées</b><small>Du lundi au samedi</small></span></li>
-            </ul>
-            <div class="xh-lane">
-              <div class="xh-end"><i></i><b>Europe</b></div>
-              <div class="xh-line">${icon('ship', 30)}</div>
-              <div class="xh-end r"><i></i><b>Afrique</b></div>
-            </div>
-          </div>
-        </section>
-
-        <section class="xh-sec">
-          <p class="xh-eyebrow">Nos partenaires</p>
-          <div class="xh-partners">
-            ${HOME_PARTNERS.map(
-              (partner) => `<div class="xh-partner">
-                <img src="${partner.logo}" alt="${esc(partner.name)}" loading="lazy" />
-                <b>${esc(partner.name)}</b>
-                <small>Partenaire</small>
-              </div>`
-            ).join('')}
-          </div>
-        </section>
-
-        <section class="xh-cta">
-          <h2>Prêt à expédier votre véhicule ?</h2>
-          <p>Notre équipe vous répond sous 24 h ouvrées, du lundi au samedi.</p>
-          <a class="xh-btn xh-btn-light" href="#/roro">Demander une cotation ${icon('arrow-right', 20)}</a>
-        </section>
-
-        <footer class="xh-foot"><b>TRAVEX</b> Global Forwarding<br /><a href="mailto:contact@travex.app">contact@travex.app</a></footer>
+      <div class="hf-page">
+      ${homeCompanyHtml()}
+      ${homePortsAfricaHtml()}
+      ${homeVehiclesHtml()}
+      ${homePartnersHtml()}
+      ${homeFaqHtml()}
+      ${homeContactFooterHtml()}
       </div>
       `,
       { active: 'home', topbar: false }

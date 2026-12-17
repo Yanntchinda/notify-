@@ -90,7 +90,7 @@ function buildSeed() {
   ];
 
   const sliders = [
-    { id: 'slide1', src: '/img/slider/slide1.jpg', caption: 'Shipping de véhicules, d’Europe vers l’Afrique', sub: 'Voitures, 4x4, utilitaires et engins — départs réguliers d’Anvers et Hambourg', order: 1 },
+    { id: 'slide1', src: '/img/slider/slide1.jpg', caption: 'Expédition de véhicules, d’Europe vers l’Afrique', sub: 'Voitures, 4x4, utilitaires et engins — départs réguliers d’Anvers et Hambourg', order: 1 },
     { id: 'slide2', src: '/img/slider/slide2.jpg', caption: 'Vos véhicules chargés au port', sub: 'Voitures et pick-up embarqués directement à bord des navires', order: 2 },
     { id: 'slide3', src: '/img/slider/slide3.jpg', caption: 'Traversées directes vers l’Afrique', sub: 'Afrique de l’Ouest et centrale desservies chaque semaine', order: 3 },
     { id: 'slide4', src: '/img/slider/slide4.jpg', caption: 'Enlèvement vendeur – Acheminement au port', sub: 'Cotation d’expédition vers nos ports d’Afrique en moins de 24 h', order: 4 },
