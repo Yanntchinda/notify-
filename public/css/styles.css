@@ -5398,3 +5398,50 @@ body { font-size: 14.5px; }
 /* Chiffres & raccourcis de l’accueil */
 .xh-stat b { font-size: clamp(0.88rem, 4.1vw, 1.05rem); }
 .xh-quick b { font-size: 0.76rem; }
+
+/* ============================================================
+   Réduction encore — surcouche finale (encore −7 % environ)
+   Les écritures de la bannière (hero/slider : .xh-slide-kicker,
+   .xh-slide-title, .xh-slide-sub, .xh-h1 de secours) NE sont PAS touchées.
+   ============================================================ */
+body { font-size: 13.5px; }
+
+.lead { font-size: 13px; }
+
+.field label { font-size: 11px; }
+.field input,
+.field select,
+.field textarea,
+.filters input,
+.filters select { font-size: 12.5px; }
+
+.btn { font-size: 12px; }
+
+/* Grands titres hors bannière */
+.page-hero h1 { font-size: clamp(17px, 3.6vw, 25px); }
+.contact-intro h1 { font-size: 16.5px; }
+.confirm-card h1 { font-size: clamp(17px, 3.6vw, 22px); }
+.auth-card h1 { font-size: 16.5px; }
+
+/* Sous-titres */
+.xh-h2 { font-size: 1.05rem; }
+.xh-about .xh-h2 { font-size: 0.98rem; }
+.xh-cta h2 { font-size: 1.02rem; }
+.card-title { font-size: 13px; }
+.section-subtitle { font-size: 11px; }
+
+/* Tableaux */
+.data-table { font-size: 10.5px; }
+.data-table th { font-size: 9.5px; }
+.data-table small { font-size: 9.5px; }
+.data-table code { font-size: 10px; }
+.data-table select { font-size: 10.5px; }
+
+/* Chiffres & raccourcis de l’accueil */
+.xh-stat b { font-size: clamp(0.82rem, 3.8vw, 0.98rem); }
+.xh-stat span { font-size: 0.66rem; }
+.xh-quick b { font-size: 0.72rem; }
+
+/* FAQ / cartes secondaires */
+.xh-sub,
+.xh-t { font-size: 0.92rem; }
