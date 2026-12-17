@@ -524,9 +524,7 @@
     shell(
       `
       <h1 class="sr-only">Travex Global Forwarding — transport maritime Ro-Ro de véhicules de l’Europe vers l’Afrique</h1>
-      <div class="xh-page">
-
-        <header class="xh-top">
+      <header class="xh-top">
           ${
             sliders.length
               ? `${sliderHtml(sliders)}<div class="xh-bar xh-bar--overlay"><div class="xh-brand"><span class="xh-mark">TRAVEX</span><span class="xh-sub">Global Forwarding</span></div>${langSwitchHtml()}</div>`
@@ -543,8 +541,9 @@
                   <a class="xh-btn" href="#/roro">Obtenir une cotation ${icon('arrow-right', 20)}</a>
                 </section>`
           }
-        </header>
+      </header>
 
+      <div class="xh-page">
         <section class="xh-stats" aria-label="Travex en bref">
           <div class="xh-stat-grid">
             <div class="xh-stat"><b>24 h</b><span>Cotation Ro-Ro</span></div>

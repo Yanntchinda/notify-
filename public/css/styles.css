@@ -4569,6 +4569,31 @@ a.info-value:hover {
   padding-bottom: 46px;
   position: relative;
   overflow: hidden;
+  width: 100%;
+}
+/* La bannière prend toute la largeur de l’écran, quelle que soit sa dimension ;
+   le contenu (barre, accroche, légende du slider) reste aligné sur la colonne 480 px. */
+.xh-top > .xh-hero {
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+.xh-top > .xh-bar:not(.xh-bar--overlay) {
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+/* Barre superposée au slider : pleine largeur, contenu aligné sur la colonne. */
+.xh-bar--overlay {
+  padding-left: max(18px, calc((100vw - 480px) / 2 + 18px));
+  padding-right: max(18px, calc((100vw - 480px) / 2 + 18px));
+}
+.xh-slide-content {
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .xh-top::before {
