@@ -4667,10 +4667,15 @@ a.info-value:hover {
   border-radius: 12px;
   box-shadow: 0 10px 28px rgba(11, 42, 85, 0.14);
 }
-.xh-stat { padding: 16px 8px; text-align: center; min-width: 0; }
+.xh-stat { padding: 16px 4px; text-align: center; min-width: 0; }
 .xh-stat + .xh-stat { border-left: 1px solid #dfe4ea; }
-.xh-stat b { display: block; font-size: 1.35rem; font-weight: 800; color: #1b62c8; line-height: 1.1; }
-.xh-stat span { display: block; margin-top: 4px; font-size: 0.78rem; line-height: 1.25; color: #5b6573; font-weight: 600; }
+.xh-stat b { display: block; font-size: clamp(1rem, 4.6vw, 1.2rem); font-weight: 800; color: #1b62c8; line-height: 1.1; white-space: nowrap; }
+.xh-stat span { display: block; margin-top: 4px; font-size: 0.7rem; line-height: 1.25; color: #5b6573; font-weight: 600; white-space: nowrap; }
+@media (max-width: 380px) {
+  .xh-stat { padding: 14px 3px; }
+  .xh-stat b { font-size: 0.92rem; }
+  .xh-stat span { font-size: 0.64rem; }
+}
 
 .xh-quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 16px 18px 0; }
 .xh-q {
