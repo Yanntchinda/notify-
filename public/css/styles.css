@@ -4759,6 +4759,8 @@ a.info-value:hover {
 .xh-step span { display: block; margin-top: 4px; font-size: 0.78rem; line-height: 1.3; color: #5b6573; }
 
 .xh-band { background: #f2f5f9; margin-top: 40px; padding: 32px 0; }
+.xh-band--gold { background: #fdf1d7; }
+.xh-band--blue { background: #e9effa; }
 .xh-band .xh-sec { padding-top: 0; }
 .xh-why { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
 .xh-w { padding: 16px; border-radius: 12px; background: #fff; border: 1px solid #dfe4ea; text-align: center; }

@@ -558,6 +558,7 @@
           <a class="xh-q" href="#/contact">${icon('chat', 26)}<b>Contact</b></a>
         </nav>
 
+        <div class="xh-band xh-band--gold">
         <section class="xh-sec">
           <p class="xh-eyebrow">Nos services</p>
           <h2 class="xh-h2">Un transport maritime simple et sécurisé</h2>
@@ -567,7 +568,9 @@
             <article class="xh-card"><span class="xh-ic">${icon('route', 26)}</span><div><b>Suivi de bout en bout</b><span>Une équipe à vos côtés, de votre demande jusqu’à l’arrivée en Afrique.</span></div></article>
           </div>
         </section>
+        </div>
 
+        <div class="xh-band xh-band--blue">
         <section class="xh-sec">
           <p class="xh-eyebrow">Comment ça marche</p>
           <h2 class="xh-h2">Trois étapes, sans complication</h2>
@@ -577,6 +580,7 @@
             <div class="xh-step"><i>3</i><b>Arrivée</b><span>En Afrique de l’Ouest et centrale</span></div>
           </div>
         </section>
+        </div>
 
         <div class="xh-band">
           <section class="xh-sec">
