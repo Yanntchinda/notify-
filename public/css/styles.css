@@ -5445,3 +5445,22 @@ body { font-size: 13.5px; }
 /* FAQ / cartes secondaires */
 .xh-sub,
 .xh-t { font-size: 0.92rem; }
+
+/* ============================================================
+   Sous-titres : réduction globale — surcouche finale
+   Tous les sous-titres (Manrope 400, #475569) et textes
+   secondaires sont encore réduits. La bannière est exclue.
+   ============================================================ */
+.xh-h2 { font-size: 0.92rem; }
+.xh-about .xh-h2 { font-size: 0.86rem; }
+.xh-cta h2 { font-size: 0.9rem; }
+.card-title { font-size: 11.5px; }
+.section-subtitle { font-size: 10px; }
+.panel-head h2,
+.panel-head h3 { font-size: 14.5px; }
+.panel-head p { font-size: 11.5px; }
+.empty-state h3 { font-size: 13.5px; }
+.empty-state p { font-size: 11.5px; }
+.lead { font-size: 11.5px; }
+.xh-t,
+.xh-sub { font-size: 0.84rem; }
