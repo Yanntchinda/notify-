@@ -1049,13 +1049,13 @@
             </div>
             <p class="mode-help" id="roro-dropoff-help"${withPickupBool ? ' hidden' : ''}>${icon('info', 16)} Choisissez le port où vous déposerez le véhicule — le tarif dépend du terminal de départ. Le navire et la date de dépôt vous seront confirmés par Travex.</p>
 
-            <div class="form-group" style="margin-top: 14px;">
+            <div class="form-group" style="margin-top: 14px;" id="roro-departure-block">
               <label class="contact-label" for="roro-departure-port">Port de départ <span class="required">*</span></label>
               <select class="contact-input destination-select" id="roro-departure-port">
                 <option value="port_antwerp">Anvers (Belgique)</option>
                 <option value="port_hamburg">Hambourg (Allemagne)</option>
               </select>
-              <p class="mode-help departure-help" id="roro-departure-hint">${icon('info', 16)} Port retenu automatiquement : le plus proche de votre véhicule.</p>
+              <p class="mode-help departure-help" id="roro-departure-hint">${icon('info', 16)} Choisissez le terminal où vous déposerez le véhicule.</p>
             </div>
 
             <div class="form-group" style="margin-top: 14px;">
@@ -1070,13 +1070,6 @@
             <div class="roro-quote" id="roro-quote" aria-live="polite">
               <span class="roro-quote-label" id="roro-quote-label">Estimation de votre devis Ro-Ro</span>
               <strong class="roro-quote-price" id="roro-quote-price">—&nbsp;€ <small>TTC</small></strong>
-              <ul class="roro-quote-lines" id="roro-quote-lines">
-                <li><span>Catégorie</span><strong id="roro-quote-category">Car</strong></li>
-                <li><span>Transport Ro-Ro</span><strong id="roro-quote-transport">—</strong></li>
-                <li id="roro-quote-pickup-row" hidden><span>Enlèvement du véhicule</span><strong id="roro-quote-pickup">—</strong></li>
-                <li><span>Dimensions</span><strong id="roro-quote-dimensions">—</strong></li>
-                <li><span>Photo</span><strong id="roro-quote-photo">Non ajoutée</strong></li>
-              </ul>
               <p class="roro-quote-note" id="roro-quote-note" hidden>${icon('info', 16)} Les Big Van font l’objet d’un devis personnalisé : Travex étudie votre demande et vous répond sous 24 h ouvrées. Aucun montant n’est affiché en ligne.</p>
             </div>
           </section>
@@ -1135,9 +1128,6 @@
     const currentDestination = () => RORO_DESTINATIONS.find((destination) => destination.id === (destinationSel ? destinationSel.value : '')) || null;
 
     const priceEl = document.getElementById('roro-quote-price');
-    const categoryEl = document.getElementById('roro-quote-category');
-    const dimensionsEl = document.getElementById('roro-quote-dimensions');
-    const photoEl = document.getElementById('roro-quote-photo');
     const detectionEl = document.getElementById('roro-detection');
     const categoryWrap = document.getElementById('roro-categories');
 
@@ -1168,7 +1158,6 @@
       /* Enlèvement : le prix du trajet jusqu'au port est additionné au transit — un seul prix. */
       const pickup = !isQuote && mode === 'pickup' ? portageEstimate(s.distance) : null;
       const quoteLabelEl = document.getElementById('roro-quote-label');
-      const linesEl = document.getElementById('roro-quote-lines');
       const noteEl = document.getElementById('roro-quote-note');
       let priceHtml = '—&nbsp;€ <small>TTC</small>';
       let quoteLabel = 'Estimation de votre devis Ro-Ro';
@@ -1186,19 +1175,7 @@
       }
       if (priceEl) priceEl.innerHTML = priceHtml;
       if (quoteLabelEl) quoteLabelEl.textContent = quoteLabel;
-      if (linesEl) linesEl.hidden = isQuote;
       if (noteEl) noteEl.hidden = !isQuote;
-      const cat = RORO_CATEGORIES[s.category] || RORO_CATEGORIES.car;
-      if (categoryEl) categoryEl.textContent = cat.label;
-      const transportEl = document.getElementById('roro-quote-transport');
-      const pickupRow = document.getElementById('roro-quote-pickup-row');
-      const pickupEl = document.getElementById('roro-quote-pickup');
-      if (transportEl) transportEl.textContent = rate != null ? `${fmtEuroParts(rate)} € TTC` : '—';
-      if (pickupRow) pickupRow.hidden = mode !== 'pickup';
-      if (pickupEl) pickupEl.textContent = pickup ? `${fmtEuroParts(pickup.amount)} €` : 'Après localisation';
-      const dims = [fmtDim(s.dimensions.length), fmtDim(s.dimensions.width), fmtDim(s.dimensions.height)];
-      if (dimensionsEl) dimensionsEl.textContent = dims.every((value) => value != null) ? `${dims.join(' × ')} m` : '—';
-      if (photoEl) photoEl.textContent = s.photoUrl ? 'Ajoutée' : 'Non ajoutée';
       if (categoryWrap) {
         categoryWrap.querySelectorAll('.roro-category').forEach((button) => {
           const active = button.dataset.category === s.category;
@@ -1369,6 +1346,8 @@
         select.disabled = withPickup;
         if (withPickup && s.port) select.value = s.port.id;
       }
+      const departureBlock = document.getElementById('roro-departure-block');
+      if (departureBlock) departureBlock.hidden = withPickup;
       if (hint) {
         hint.innerHTML = withPickup
           ? `${icon('info', 16)} Port retenu automatiquement : le plus proche de votre véhicule.`

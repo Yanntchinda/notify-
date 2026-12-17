@@ -102,9 +102,9 @@ async function main() {
   const destinationSel = vdoc.getElementById('roro-destination');
   if (!destinationSel) throw new Error('Le sélecteur de destination est absent');
   if (destinationSel.querySelectorAll('option').length !== 22) throw new Error('La destination et ses 21 choix ne sont pas affichés');
-  const departureSelEl = vdoc.getElementById('roro-departure-port');
-  if (!departureSelEl || departureSelEl.querySelectorAll('option').length !== 2) throw new Error('Le port de départ et ses 2 choix (Anvers, Hambourg) ne sont pas proposés');
-  console.log('✓ Onglet Ro-Ro sans choix de départ, de port ni de destination');
+  const departureBlock = vdoc.getElementById('roro-departure-block');
+  if (!departureBlock || !departureBlock.hidden) throw new Error('Le bloc « Port de départ » doit être masqué en mode enlèvement');
+  console.log('✓ Aucun port de départ affiché en mode enlèvement (retenu automatiquement)');
 
   const address = vdoc.getElementById('roro-address');
   address.value = 'Liège, Belgique';
@@ -132,10 +132,9 @@ async function main() {
   destinationSel.dispatchEvent(new vwindow.Event('change', { bubbles: true }));
   await wait(150);
   if (!/1\s*216,80/.test(quotePrice.textContent)) throw new Error(`Enlèvement (381,80 €) + transit Cotonou/Car (835 € TTC) devraient donner 1 216,80 € TTC : ${quotePrice.textContent}`);
-  const transportLine = vdoc.getElementById('roro-quote-transport');
-  if (!/835/.test(transportLine.textContent)) throw new Error(`La ligne Transport Ro-Ro devrait afficher 835 € : ${transportLine.textContent}`);
-  const pickupLine = vdoc.getElementById('roro-quote-pickup');
-  if (!/381,80/.test(pickupLine.textContent)) throw new Error(`La ligne Enlèvement devrait afficher 381,80 € : ${pickupLine.textContent}`);
+  if (vdoc.getElementById('roro-quote-transport') || vdoc.getElementById('roro-quote-pickup') || vdoc.getElementById('roro-quote-category') || vdoc.getElementById('roro-quote-dimensions') || vdoc.getElementById('roro-quote-photo') || vdoc.getElementById('roro-quote-lines')) {
+    throw new Error('Les lignes de détail du devis (catégorie, transport, enlèvement, dimensions, photo) devraient être absentes');
+  }
   const smallVanBtn = Array.from(vdoc.querySelectorAll('.roro-category')).find((button) => button.dataset.category === 'van');
   smallVanBtn.click();
   await wait(150);
@@ -148,14 +147,13 @@ async function main() {
   bigVanBtn.click();
   await wait(150);
   if (!/Sur devis/.test(quotePrice.textContent)) throw new Error(`Big Van devrait afficher « Sur devis » : ${quotePrice.textContent}`);
-  const bigVanLines = vdoc.getElementById('roro-quote-lines');
-  if (bigVanLines && !bigVanLines.hidden) throw new Error('Les lignes du devis devraient être masquées pour Big Van');
+  if (vdoc.getElementById('roro-quote-lines')) throw new Error('La liste de lignes du devis ne devrait plus exister');
   const bigVanNote = vdoc.getElementById('roro-quote-note');
   if (bigVanNote && bigVanNote.hidden) throw new Error('La note « sur devis » devrait être visible pour Big Van');
   carBtn.click();
   await wait(150);
   if (!/1\s*216,80/.test(quotePrice.textContent)) throw new Error('Le retour à Car devrait réafficher 1 216,80 € TTC');
-  console.log('✓ Un seul prix : enlèvement (381,80 € forfait 260 € + 1,20 €/km) + transit (835 € / 945 € Car–Small Van, Cotonou, départ Anvers)');
+  console.log('✓ Un seul prix, sans lignes de détail : enlèvement (381,80 €) + transit (835 € / 945 € Car–Small Van) = 1 216,80 € / 1 326,80 € TTC');
   console.log('✓ Big Van : demande sur devis, aucune estimation affichée');
 
   /* Détection automatique : 4,9 × 1,8 × 1,6 m → Car */
@@ -183,11 +181,13 @@ async function main() {
   if (!pickupBlock.hidden) throw new Error('Le bloc localisation devrait être masqué en dépôt direct');
   if (vdoc.querySelector('.estimate-idle, .estimate-card, .estimate-wrap')) throw new Error('Une estimation est encore affichée en dépôt direct');
   if (vdoc.getElementById('roro-dropoff-help').hidden) throw new Error('Le message d’aide du dépôt direct est absent');
+  if (vdoc.getElementById('roro-departure-block').hidden) throw new Error('Le sélecteur de port de départ doit être visible en dépôt direct');
   const pickup = vdoc.querySelector('input[name="roro-mode"][value="pickup"]');
   pickup.checked = true;
   pickup.dispatchEvent(new vwindow.Event('change', { bubbles: true }));
   await wait(400);
   if (pickupBlock.hidden) throw new Error('Le bloc localisation devrait réapparaître pour l’enlèvement');
+  if (!vdoc.getElementById('roro-departure-block').hidden) throw new Error('Le bloc « Port de départ » doit être à nouveau masqué en mode enlèvement');
   if (vdoc.querySelector('.estimate-idle, .estimate-card, .estimate-wrap')) throw new Error('Le détail de l’estimation est revenu au retour en mode enlèvement');
   console.log('✓ La localisation et l’estimation n’existent que pour l’enlèvement');
 
