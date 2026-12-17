@@ -2,23 +2,23 @@
   "sliders": [
     {
       "id": "slide1",
-      "src": "/img/interfaces/accueil.jpg",
-      "caption": "Votre véhicule, du terminal le plus proche jusqu’à chez vous",
-      "sub": "Départs d’Anvers et Hambourg vers l’Afrique de l’Ouest et centrale",
+      "src": "/img/slider/slide1.jpg",
+      "caption": "Shipping de véhicules, d’Europe vers l’Afrique",
+      "sub": "Voitures, 4x4, utilitaires et engins — départs Ro-Ro réguliers d’Anvers et Hambourg",
       "order": 1
     },
     {
       "id": "slide2",
-      "src": "/img/interfaces/roro.jpg",
+      "src": "/img/slider/slide2.jpg",
       "caption": "Vos véhicules chargés au port",
-      "sub": "Voitures, 4x4, utilitaires et engins — navires Ro-Ro réguliers",
+      "sub": "Voitures et pick-up embarqués directement à bord des navires Ro-Ro",
       "order": 2
     },
     {
       "id": "slide3",
-      "src": "/img/interfaces/services.jpg",
-      "caption": "Des départs réguliers",
-      "sub": "Consultez les prochaines traversées et réservez votre place",
+      "src": "/img/slider/slide3.jpg",
+      "caption": "Traversées directes vers l’Afrique",
+      "sub": "Afrique de l’Ouest et centrale desservies chaque semaine",
       "order": 3
     },
     {
@@ -126,6 +126,222 @@
       "status": "open",
       "note": "Départ régulier Belgique → Gabon",
       "createdAt": "2026-11-01T09:00:00.000Z"
+    },
+    {
+      "id": "dep_fbf2c47c781fb25c",
+      "ship": "MV UI Test",
+      "fromPortId": "port_antwerp",
+      "toPortId": "port_douala",
+      "status": "open",
+      "note": "",
+      "createdAt": "2026-12-16T10:47:44.272Z"
+    },
+    {
+      "id": "dep_64b6e8200e28fb16",
+      "ship": "MV UI Test",
+      "fromPortId": "port_antwerp",
+      "toPortId": "port_douala",
+      "status": "open",
+      "note": "",
+      "createdAt": "2026-12-16T10:48:23.843Z"
+    },
+    {
+      "id": "dep_d1111372a8956457",
+      "ship": "MV UI Test",
+      "fromPortId": "port_antwerp",
+      "toPortId": "port_douala",
+      "status": "open",
+      "note": "",
+      "createdAt": "2026-12-16T11:00:04.810Z"
+    },
+    {
+      "id": "dep_4767d972db0b55dc",
+      "ship": "MV UI Test",
+      "fromPortId": "port_antwerp",
+      "toPortId": "port_douala",
+      "status": "open",
+      "note": "",
+      "createdAt": "2026-12-16T11:08:57.442Z"
+    },
+    {
+      "id": "dep_84b68837d74b5b6e",
+      "ship": "MV UI Test",
+      "fromPortId": "port_antwerp",
+      "toPortId": "port_douala",
+      "status": "open",
+      "note": "",
+      "createdAt": "2026-12-16T12:33:53.171Z"
+    },
+    {
+      "id": "dep_4cd57629d22b76fb",
+      "ship": "MV UI Test",
+      "fromPortId": "port_antwerp",
+      "toPortId": "port_douala",
+      "status": "open",
+      "note": "",
+      "createdAt": "2026-12-16T12:59:20.477Z"
+    },
+    {
+      "id": "dep_e03161ad4d8fa759",
+      "ship": "MV UI Test",
+      "fromPortId": "port_antwerp",
+      "toPortId": "port_douala",
+      "status": "open",
+      "note": "",
+      "createdAt": "2026-12-16T13:14:30.059Z"
+    },
+    {
+      "id": "dep_f069eaf59c902cc1",
+      "ship": "MV UI Test",
+      "fromPortId": "port_antwerp",
+      "toPortId": "port_douala",
+      "status": "open",
+      "note": "",
+      "createdAt": "2026-12-16T13:47:33.328Z"
+    },
+    {
+      "id": "dep_34c77222ad9fa6ef",
+      "ship": "MV UI Test",
+      "fromPortId": "port_antwerp",
+      "toPortId": "port_douala",
+      "status": "open",
+      "note": "",
+      "createdAt": "2026-12-17T04:39:11.640Z"
+    },
+    {
+      "id": "dep_4e276d51d64b247c",
+      "ship": "MV UI Test",
+      "fromPortId": "port_antwerp",
+      "toPortId": "port_douala",
+      "status": "open",
+      "note": "",
+      "createdAt": "2026-12-17T05:17:48.086Z"
+    },
+    {
+      "id": "dep_5f30659167c2fcf0",
+      "ship": "MV UI Test",
+      "fromPortId": "port_antwerp",
+      "toPortId": "port_douala",
+      "status": "open",
+      "note": "",
+      "createdAt": "2026-12-17T05:18:32.700Z"
+    },
+    {
+      "id": "dep_26797446a287d4d7",
+      "ship": "MV UI Test",
+      "fromPortId": "port_antwerp",
+      "toPortId": "port_douala",
+      "status": "open",
+      "note": "",
+      "createdAt": "2026-12-17T05:23:51.497Z"
+    },
+    {
+      "id": "dep_7d98f8bfb098639a",
+      "ship": "MV UI Test",
+      "fromPortId": "port_antwerp",
+      "toPortId": "port_douala",
+      "status": "open",
+      "note": "",
+      "createdAt": "2026-12-17T05:33:36.559Z"
+    },
+    {
+      "id": "dep_0d7c7c7ee2bb1c99",
+      "ship": "MV UI Test",
+      "fromPortId": "port_antwerp",
+      "toPortId": "port_douala",
+      "status": "open",
+      "note": "",
+      "createdAt": "2026-12-17T05:43:00.662Z"
+    },
+    {
+      "id": "dep_da4fa86179a4646c",
+      "ship": "MV UI Test",
+      "fromPortId": "port_antwerp",
+      "toPortId": "port_douala",
+      "status": "open",
+      "note": "",
+      "createdAt": "2026-12-17T08:11:59.297Z"
+    },
+    {
+      "id": "dep_b8ff6a5ebb3d3e73",
+      "ship": "MV UI Test",
+      "fromPortId": "port_antwerp",
+      "toPortId": "port_douala",
+      "status": "open",
+      "note": "",
+      "createdAt": "2026-12-17T08:35:51.177Z"
+    },
+    {
+      "id": "dep_fefbd369a4889d65",
+      "ship": "MV UI Test",
+      "fromPortId": "port_antwerp",
+      "toPortId": "port_douala",
+      "status": "open",
+      "note": "",
+      "createdAt": "2026-12-17T08:50:01.733Z"
+    },
+    {
+      "id": "dep_69d20c3c02f7712c",
+      "ship": "MV UI Test",
+      "fromPortId": "port_antwerp",
+      "toPortId": "port_douala",
+      "status": "open",
+      "note": "",
+      "createdAt": "2026-12-17T08:53:34.989Z"
+    },
+    {
+      "id": "dep_eb49c6670e5db0cb",
+      "ship": "MV UI Test",
+      "fromPortId": "port_antwerp",
+      "toPortId": "port_douala",
+      "status": "open",
+      "note": "",
+      "createdAt": "2026-12-17T08:54:53.288Z"
+    },
+    {
+      "id": "dep_b5bdc0635cecaf1e",
+      "ship": "MV UI Test",
+      "fromPortId": "port_antwerp",
+      "toPortId": "port_douala",
+      "status": "open",
+      "note": "",
+      "createdAt": "2026-12-17T10:33:15.537Z"
+    },
+    {
+      "id": "dep_06e5a6f8575ba829",
+      "ship": "MV UI Test",
+      "fromPortId": "port_antwerp",
+      "toPortId": "port_douala",
+      "status": "open",
+      "note": "",
+      "createdAt": "2026-12-17T10:43:37.466Z"
+    },
+    {
+      "id": "dep_ccaee5babe8b398c",
+      "ship": "MV UI Test",
+      "fromPortId": "port_antwerp",
+      "toPortId": "port_douala",
+      "status": "open",
+      "note": "",
+      "createdAt": "2026-12-17T10:51:24.800Z"
+    },
+    {
+      "id": "dep_dbc8ed3282cfefe3",
+      "ship": "MV UI Test",
+      "fromPortId": "port_antwerp",
+      "toPortId": "port_douala",
+      "status": "open",
+      "note": "",
+      "createdAt": "2026-12-17T10:58:33.065Z"
+    },
+    {
+      "id": "dep_fc97c32e071d6f86",
+      "ship": "MV UI Test",
+      "fromPortId": "port_antwerp",
+      "toPortId": "port_douala",
+      "status": "open",
+      "note": "",
+      "createdAt": "2026-12-17T11:04:01.279Z"
     }
   ],
   "ports": [

@@ -5273,3 +5273,22 @@ h2,
   border-color: #2563EB;
   color: #ffffff;
 }
+
+/* Badge « Shipping de véhicules » posé sur chaque glissière du slider */
+.xh-slide-kicker {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  margin: 0 0 10px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(4, 24, 40, 0.72);
+  border: 1px solid rgba(126, 240, 255, 0.45);
+  color: #8df1ff;
+  font-family: 'Poppins', 'Montserrat', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  backdrop-filter: blur(3px);
+}
