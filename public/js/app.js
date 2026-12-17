@@ -442,81 +442,106 @@
     { id: 'port_pointe_noire', name: 'Pointe-Noire', country: 'Congo' },
   ];
 
-  /* ------------------- Accueil : sections « comme au début » ---------------- */
-  function homeCompanyHtml() {
-    return `<section class="hf-section hf-company" aria-labelledby="hf-company-title">
-      <p class="hf-eyebrow">Qui sommes-nous</p>
-      <h2 class="hf-company-title" id="hf-company-title">L’entreprise d’expédition de véhicules de l’Europe vers l’Afrique</h2>
-      <div class="hf-route" aria-label="Ports de départ et d’arrivée">
-        <span class="hf-port">Anvers</span>
-        <span class="hf-port">Hambourg</span>
-        <span class="hf-route-arrow">${icon('arrow-right', 18)}</span>
-        <span class="hf-port hf-port-africa">Douala</span>
-        <span class="hf-port hf-port-africa">Lomé</span>
-        <span class="hf-port hf-port-africa">Cotonou</span>
-        <span class="hf-port hf-port-africa">Conakry</span>
-        <span class="hf-port hf-port-africa">Dakar</span>
-        <span class="hf-port hf-port-africa">Lagos</span>
-        <span class="hf-port hf-port-africa">Pointe-Noire</span>
+  /* --------------- Accueil : sections identiques à la version d’origine --------------- */
+  function heroFallback() {
+    return `<section class="hero-fallback">
+      <div class="container">
+        <p class="eyebrow on-dark">Travex Global Forwarding</p>
+        <h1>Enlèvement vendeur — de l’Europe vers les ports d’Afrique.</h1>
+        <div class="slide-actions"><a class="btn btn-primary" href="#/roro">Demander une cotation</a></div>
       </div>
-      <p class="hf-tag">Enlèvement vendeur · Expédition · Voitures, 4x4, utilitaires &amp; engins</p>
+    </section>`;
+  }
+
+  function homeCompanyHtml() {
+    return `<section class="section home-section pt-0">
+      <div class="container">
+        <div class="company-frame">
+          <div class="company-frame-glow" aria-hidden="true"></div>
+          <p class="company-eyebrow">Qui sommes-nous</p>
+          <h2 class="company-frame-title">L’entreprise d’export de véhicules<br /><span>de l’Europe vers l’Afrique</span></h2>
+          <div class="company-frame-route" aria-label="Ports de départ et d’arrivée">
+            <span class="cframe-port">Anvers</span>
+            <span class="cframe-port">Hambourg</span>
+            <span class="cframe-arrow">${icon('arrow-right', 18)}</span>
+            <span class="cframe-port cframe-port-africa">Douala</span>
+            <span class="cframe-port cframe-port-africa">Lomé</span>
+            <span class="cframe-port cframe-port-africa">Cotonou</span>
+            <span class="cframe-port cframe-port-africa">Conakry</span>
+            <span class="cframe-port cframe-port-africa">Dakar</span>
+            <span class="cframe-port cframe-port-africa">Lagos</span>
+            <span class="cframe-port cframe-port-africa">Pointe-Noire</span>
+          </div>
+          <p class="company-frame-tag">Enlèvement vendeur · Expédition · Voitures, 4x4, utilitaires &amp; engins</p>
+        </div>
+      </div>
     </section>`;
   }
 
   function portCardHtml(port) {
-    return `<div class="port-card">
-      ${icon('ship', 28)}
+    return `<div class="h-service h-service-static port-card">
+      ${icon('ship', 32)}
       <h3>${esc(port.name)}</h3>
-      <p>${esc(port.country)}</p>
+      <p>${esc(port.country)} · Expédition</p>
     </div>`;
   }
 
   function homePortsAfricaHtml() {
     const cards = AFRICA_PORTS.map(portCardHtml).join('');
-    return `<section class="hf-section" aria-labelledby="hf-ports-title">
-      <h2 class="hf-h2" id="hf-ports-title">Enlèvement &amp; expédition vers nos ports d’Afrique</h2>
-      <p class="hf-sub">Enlèvement à votre ville, acheminement direct jusqu’au port africain de votre choix.</p>
-      <div class="hf-ship-card">
-        ${icon('ship', 34)}
-        <h3>Expédition maritime de véhicules</h3>
-        <p>Voitures, 4x4, utilitaires et engins roulent à bord de navires réguliers et voyagent à l’abri dans les ponts.</p>
-        <a class="hf-ship-btn" href="#/roro">Demander une cotation ${icon('arrow-right', 18)}</a>
-      </div>
-      <div class="ports-marquee" aria-label="Ports d’Afrique desservis">
-        <div class="ports-track">
-          <div class="ports-set">${cards}</div>
-          <div class="ports-set" aria-hidden="true">${cards}</div>
+    return `<section class="section home-section pt-0">
+      <div class="container">
+        <h2 class="section-title" style="margin-bottom: 4px;">Enlèvement &amp; expédition vers nos ports d’Afrique</h2>
+        <p class="section-subtitle" style="margin-bottom: 14px;">Enlèvement à votre ville, acheminement direct jusqu’au port africain de votre choix.</p>
+        <div class="h-service h-service-orange" style="margin-bottom: 14px;">
+          ${icon('ship', 36)}
+          <h3>Expédition maritime de véhicules</h3>
+          <p>Voitures, 4x4, utilitaires et engins roulent à bord de navires réguliers et voyagent à l’abri dans les ponts.</p>
+          <a class="h-service-btn" href="#/roro">Demander une cotation</a>
+        </div>
+        <div class="ports-marquee" aria-label="Ports d’Afrique desservis">
+          <div class="ports-track">
+            <div class="ports-set">${cards}</div>
+            <div class="ports-set" aria-hidden="true">${cards}</div>
+          </div>
         </div>
       </div>
     </section>`;
   }
 
   function homeVehiclesHtml() {
-    return `<section class="hf-section" aria-labelledby="hf-vehicles-title">
-      <p class="hf-eyebrow">Véhicules acceptés</p>
-      <h2 class="hf-h2" id="hf-vehicles-title">Ce que nous exportons de l’Europe vers l’Afrique</h2>
-      <ul class="hf-chips">
-        <li>Voitures</li>
-        <li>4x4 &amp; SUV</li>
-        <li>Utilitaires</li>
-        <li>Motos &amp; scooters</li>
-        <li>Engins roulants</li>
-      </ul>
-      <a class="btn btn-primary btn-block" href="#/roro">Demander une cotation ${icon('arrow-right', 18)}</a>
+    return `<section class="section home-section pt-0">
+      <div class="container">
+        <div class="vehicles-panel">
+          <div class="vehicles-main">
+            <p class="eyebrow">Véhicules acceptés</p>
+            <h2 class="vehicles-title">Ce que nous exportons<br />de l’Europe vers l’Afrique</h2>
+            <ul class="vehicles-chips">
+              <li>Voitures</li>
+              <li>4x4 &amp; SUV</li>
+              <li>Utilitaires</li>
+              <li>Motos &amp; scooters</li>
+              <li>Engins roulants</li>
+            </ul>
+          </div>
+          <a class="btn btn-primary vehicles-btn" href="#/roro">Demander une cotation ${icon('arrow-right', 16)}</a>
+        </div>
+      </div>
     </section>`;
   }
 
   function homePartnersHtml() {
-    return `<section class="hf-section" aria-labelledby="hf-partners-title">
-      <h2 class="hf-h2" id="hf-partners-title">Nos partenaires</h2>
-      <p class="hf-sub">Les compagnies maritimes de confiance qui acheminent vos véhicules vers nos ports d’Afrique.</p>
-      <div class="hf-partners">
-        ${HOME_PARTNERS.map(
-          (partner) => `<div class="hf-partner">
-            <img src="${partner.logo}" alt="${esc(partner.name)}" loading="lazy" />
-            <span>${esc(partner.name)}</span>
-          </div>`
-        ).join('')}
+    return `<section class="section home-section pt-0">
+      <div class="container">
+        <h2 class="section-title" style="margin-bottom: 4px;">Nos partenaires</h2>
+        <p class="section-subtitle" style="margin-bottom: 14px;">Les compagnies maritimes de confiance qui acheminent vos véhicules vers nos ports d’Afrique.</p>
+        <div class="partners-logos">
+          ${HOME_PARTNERS.map(
+            (partner) => `<div class="partner-logo">
+              <img src="${partner.logo}" alt="${esc(partner.name)}" loading="lazy" />
+              <span>${esc(partner.name)}</span>
+            </div>`
+          ).join('')}
+        </div>
       </div>
     </section>`;
   }
@@ -529,25 +554,26 @@
   ];
 
   function homeFaqHtml() {
-    return `<section class="hf-section" aria-labelledby="hf-faq-title">
-      <h2 class="hf-h2" id="hf-faq-title">Questions fréquentes</h2>
-      <div class="hf-faq">
-        ${HOME_FAQ.map(
-          ([question, answer]) => `<details class="hf-faq-item">
-            <summary>${esc(question)}<span class="hf-faq-chevron">${icon('chevron-down', 18)}</span></summary>
-            <p>${esc(answer)}</p>
-          </details>`
-        ).join('')}
+    return `<section class="section home-section pt-0">
+      <div class="container">
+        <h2 class="section-title">Questions fréquentes</h2>
+        <div class="faq-list">
+          ${HOME_FAQ.map(
+            ([question, answer]) => `<details class="faq-item">
+              <summary>${esc(question)}<span class="faq-chevron">${icon('chevron-down', 18)}</span></summary>
+              <p>${esc(answer)}</p>
+            </details>`
+          ).join('')}
+        </div>
       </div>
     </section>`;
   }
 
   function homeContactFooterHtml() {
-    return `<footer class="hf-footer">
+    return `<footer class="contact-footer">
       <h2>Un projet de transport ?</h2>
       <p>Notre équipe vous répond sous 24 h ouvrées, du lundi au samedi. Compte non obligatoire.</p>
-      <a class="hf-ship-btn hf-ship-btn-center" href="#/roro">Demander une cotation ${icon('arrow-right', 18)}</a>
-      <br />
+      <a class="footer-btn" href="#/roro">Demander une cotation</a>
       <a class="footer-email" href="mailto:contact@travex.app">${icon('mail', 14)} contact@travex.app</a>
     </footer>`;
   }
@@ -559,36 +585,42 @@
   ];
 
   function sliderHtml(sliders) {
-    return `<section class="xh-slider" id="hero-slider" aria-roledescription="carousel" aria-label="Actualités">
-      <div class="xh-slides">
+    const accountHref = state.user ? '#/account' : '#/login';
+    return `<section class="hero-slider" id="hero-slider" aria-roledescription="carousel" aria-label="Actualités">
+      <div class="slides">
         ${sliders
           .map(
             (slider, index) => `
-          <div class="xh-slide ${index === 0 ? 'active' : ''}" data-index="${index}">
+          <div class="slide ${index === 0 ? 'active' : ''}" data-index="${index}">
             <img src="${esc(slider.src)}" alt="${esc(slider.caption)}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
-            <div class="xh-slide-overlay"></div>
-            <div class="xh-slide-content">
-              <p class="xh-slide-kicker">Expédition de véhicules</p>
-              <h2 class="xh-slide-title">${esc(slider.caption)}</h2>
-              <p class="xh-slide-sub">${esc(slider.sub)}</p>
-              <a class="xh-btn xh-slide-cta" href="#/roro">Demander une cotation ${icon('arrow-right', 20)}</a>
+            <div class="slide-overlay"></div>
+            <div class="slide-head">
+              <span class="slide-brand">TRAVEX<small>Global Forwarding</small></span>
+              <span class="slide-head-actions">${langSwitchHtml()}<a class="gear-btn" href="${accountHref}" aria-label="Mon compte">${icon('settings', 20)}</a></span>
+            </div>
+            <div class="slide-content">
+              <h2 class="slide-title">${esc(slider.caption)}</h2>
+              <p class="slide-sub">${esc(slider.sub)}</p>
+              <div class="slide-actions">
+                <a class="btn btn-primary btn-block" href="#/roro">Demander une cotation ${icon('arrow-right', 16)}</a>
+              </div>
             </div>
           </div>`
           )
           .join('')}
       </div>
-      <div class="xh-slider-controls">
-        <div class="xh-slider-dots">
+      <div class="slider-controls">
+        <div class="slider-dots">
           ${sliders
             .map(
               (_, index) =>
-                `<button class="xh-dot ${index === 0 ? 'active' : ''}" type="button" data-dot="${index}" aria-label="Aller à l’image ${index + 1}"></button>`
+                `<button class="dot ${index === 0 ? 'active' : ''}" type="button" data-dot="${index}" aria-label="Aller à l’image ${index + 1}"></button>`
             )
             .join('')}
         </div>
-        <div class="xh-slider-arrows">
-          <button class="xh-slider-arrow prev" type="button" data-slide-prev aria-label="Image précédente">${icon('chevron-left', 22)}</button>
-          <button class="xh-slider-arrow next" type="button" data-slide-next aria-label="Image suivante">${icon('chevron-right', 22)}</button>
+        <div class="slider-arrows">
+          <button class="slider-arrow prev" type="button" data-slide-prev aria-label="Image précédente">${icon('chevron-left', 18)}</button>
+          <button class="slider-arrow next" type="button" data-slide-next aria-label="Image suivante">${icon('chevron-right', 18)}</button>
         </div>
       </div>
     </section>`;
@@ -597,7 +629,7 @@
   function initSlider() {
     const root = document.getElementById('hero-slider');
     if (!root) return;
-    const slides = $$('.xh-slide', root);
+    const slides = $$('.slide', root);
     const dots = $$('[data-dot]', root);
     let index = 0;
     let paused = false;
@@ -645,32 +677,14 @@
     shell(
       `
       <h1 class="sr-only">Travex Global Forwarding — expédition maritime de véhicules de l’Europe vers l’Afrique</h1>
-      <header class="xh-top">
-          ${
-            sliders.length
-              ? `${sliderHtml(sliders)}<div class="xh-bar xh-bar--overlay"><div class="xh-brand"><span class="xh-mark">TRAVEX</span><span class="xh-sub">Global Forwarding</span></div>${langSwitchHtml()}</div>`
-              : `<div class="xh-bar"><div class="xh-brand"><span class="xh-mark">TRAVEX</span><span class="xh-sub">Global Forwarding</span></div>${langSwitchHtml()}</div>
-               <section class="xh-hero">`
-          }
-          ${
-            sliders.length
-              ? ''
-              : `
-                  <p class="xh-tagline">Expédition maritime</p>
-                  <h2 class="xh-h1">Expédiez votre véhicule de l’Europe vers l’Afrique</h2>
-                  <p class="xh-lead">Voitures, 4x4, utilitaires et engins voyagent à bord de navires réguliers, du terminal le plus proche jusqu’à chez vous.</p>
-                  <a class="xh-btn" href="#/roro">Demander une cotation ${icon('arrow-right', 20)}</a>
-                </section>`
-          }
-      </header>
-
-      <div class="hf-page">
-      ${homeCompanyHtml()}
-      ${homePortsAfricaHtml()}
-      ${homeVehiclesHtml()}
-      ${homePartnersHtml()}
-      ${homeFaqHtml()}
-      ${homeContactFooterHtml()}
+      ${sliders.length ? sliderHtml(sliders) : heroFallback()}
+      <div class="home-shell">
+        ${homeCompanyHtml()}
+        ${homePortsAfricaHtml()}
+        ${homeVehiclesHtml()}
+        ${homePartnersHtml()}
+        ${homeFaqHtml()}
+        ${homeContactFooterHtml()}
       </div>
       `,
       { active: 'home', topbar: false }

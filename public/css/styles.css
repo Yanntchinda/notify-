@@ -5355,276 +5355,539 @@ h2,
 }
 
 /* ============================================================
-   Accueil « comme au début » — sections portées de la maquette
-   d’origine (slider + qui sommes-nous + ports + véhicules + partenaires +
-   FAQ + pied de page), remise au goût du thème « bleu doux + blanc ».
-   Titres : #0B1D3A · Sous-titres : #475569 · Boutons : #2563EB
+   Accueil — design d’origine (avant refonte), porté e7b7cd5.
+   Scoped sous .home-shell : fond #f0f7fb, cartes blanches, hero bleu nuit,
+   turquoise #00B4D8, titres bleu nuit. Le reste de l’app garde le thème actuel.
    ============================================================ */
-.hf-page {
-  background: #1e3454; /* bleu nuit adouci — même fond que l’ancienne couverture */
+.home-shell {
+  --deep: #0a2540;
+  --deep-700: #1a3a5f;
+  --logo: #0a2540;
+  --gold: #00b4d8;
+  --gold-dark: #0096b3;
+  --gold-300: #caf0f8;
+  --light-blue: #caf0f8;
+  --heading: #0a2540;
+  --text: #0a2540;
+  --muted: #6b7c8f;
+  --paper: #ffffff;
+  --surface: #ffffff;
+  --line: #d6e4e8;
+  --paper-2: #d6e4e8;
+  --bg: #f0f7fb;
+  --radius-sm: 10px;
+  --font: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: #f0f7fb;
   padding-bottom: 24px;
 }
 
-.hf-section {
-  background: #ffffff;
-  border-radius: 16px;
-  margin: 14px 12px 0;
-  padding: 22px 16px;
-  box-shadow: 0 10px 28px rgba(8, 28, 48, 0.18);
+.home-shell .container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
 }
 
-.hf-eyebrow {
-  margin: 0 0 6px;
-  font-family: 'Poppins', 'Montserrat', system-ui, sans-serif;
-  font-weight: 600;
-  font-size: 0.68rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #2563EB;
-}
+.home-shell .section { padding: 0; }
+.home-shell .home-section { padding: 26px 0; }
+.home-shell .home-section.pt-0 { padding-top: 0; }
 
-.hf-h2 {
-  font-family: 'Poppins', 'Montserrat', system-ui, sans-serif;
-  font-weight: 700;
-  font-size: 1.32rem;
-  line-height: 1.2;
+.home-shell .section-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--heading);
   letter-spacing: -0.01em;
-  color: #0B1D3A;
+  margin: 0 0 6px;
+}
+
+.home-shell .section-subtitle {
+  color: var(--muted);
+  font-size: 13.5px;
+  margin: 0 0 16px;
+}
+
+.home-shell .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--deep);
   margin: 0 0 8px;
-  overflow-wrap: break-word;
 }
 
-.hf-sub {
-  font-family: 'Poppins', 'Montserrat', system-ui, sans-serif;
-  font-weight: 400;
-  color: #475569;
-  font-size: 13px;
-  line-height: 1.5;
-  margin: 0 0 14px;
+.home-shell .eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 4px;
+  background: var(--gold);
+  flex: none;
 }
 
-/* --- Qui sommes-nous : cadre export Europe → Afrique (bleu nuit) --- */
-.hf-company {
+.home-shell .eyebrow.on-dark { color: #fff; }
+
+/* --- Boutons plats d’origine (à-plat, zéro ombre, majuscules) --- */
+.home-shell .btn {
+  font-family: var(--font);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: none !important;
+}
+
+.home-shell .btn-primary {
+  background: var(--gold);
+  background-image: none;
+  border: 2px solid var(--deep);
+  color: var(--deep);
+  border-radius: var(--radius-sm);
+}
+
+.home-shell .btn-primary:hover {
+  background: #caf0f8;
+  border-color: var(--deep);
+  color: var(--deep);
+}
+
+.home-shell .btn-primary:active { background: #0096b3; }
+.home-shell .btn-block { width: 100%; }
+
+/* ============ Hero slider — design d’origine ============ */
+.hero-slider {
+  position: relative;
+  height: 460px;
+  overflow: hidden;
+  background: #0a2540;
+  border-radius: 0 0 30px 30px;
+}
+
+.home-shell .slides,
+.hero-slider .slides,
+.hero-slider .slide { position: absolute; inset: 0; }
+
+.hero-slider .slide {
+  opacity: 0;
+  transition: opacity 0.7s ease;
+  pointer-events: none;
+}
+
+.hero-slider .slide.active { opacity: 1; pointer-events: auto; }
+
+.hero-slider .slide img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-slider .slide-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 37, 64, 0.78) 0%, rgba(10, 37, 64, 0.18) 32%, rgba(10, 37, 64, 0.28) 58%, rgba(10, 37, 64, 0.88) 100%);
+}
+
+.hero-slider .slide-head {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  gap: 10px;
+}
+
+.hero-slider .slide-brand {
+  color: #fff;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.hero-slider .slide-brand small {
+  display: block;
+  margin-top: 3px;
+  font-weight: 300;
+  font-size: 9px;
+  letter-spacing: 0.8px;
+  color: #caf0f8;
+}
+
+.hero-slider .slide-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-slider .slide-head-actions .lang-switch {
+  background: rgba(10, 37, 64, 0.55);
+  border-color: rgba(255, 255, 255, 0.28);
+  height: 36px;
+  border-radius: 999px;
+}
+
+.hero-slider .slide-head-actions .lang-switch-btn {
+  color: rgba(255, 255, 255, 0.82);
+  border-radius: 999px;
+  font-size: 11px;
+  padding: 0 10px;
+}
+
+.hero-slider .slide-head-actions .lang-switch-btn.active {
+  background: #00b4d8;
+  color: #0a2540;
+}
+
+.gear-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.25s ease;
+}
+
+.gear-btn:hover { background: rgba(255, 255, 255, 0.25); }
+
+.hero-slider .slide-content {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 60px;
+  z-index: 2;
+  width: 100%;
+  color: #fff;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.hero-slider .slide-title {
+  font-size: clamp(18px, 4.2vw, 24px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  max-width: 620px;
+  margin: 0 auto 8px;
+  color: #fff;
+}
+
+.hero-slider .slide-sub {
+  margin: 0 auto;
+  font-size: 12px;
+  color: #caf0f8;
+  max-width: 480px;
+}
+
+.hero-slider .slide-actions {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-slider .slide-actions .btn { padding-left: 26px; padding-right: 26px; }
+
+.hero-slider .slider-controls {
+  position: absolute;
+  bottom: 14px;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.hero-slider .slider-dots { display: flex; gap: 6px; }
+
+.hero-slider .dot {
+  width: 20px;
+  height: 4px;
+  border-radius: 2px;
+  border: none;
+  background: #1a3a5f;
+  padding: 0;
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.hero-slider .dot.active { width: 32px; background: #00b4d8; }
+
+.hero-slider .slider-arrows { display: flex; gap: 8px; }
+
+.hero-slider .slider-arrow {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #1a3a5f;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease;
+  padding: 0;
+}
+
+.hero-slider .slider-arrow:hover { background: rgba(255, 255, 255, 0.18); }
+.hero-slider .slider-arrow:active { background: #00b4d8; border-color: #00b4d8; }
+
+/* --- Héro de secours (sans sliders) --- */
+.hero-fallback {
+  background: radial-gradient(circle at 15% 20%, #0a2540 0, transparent 55%), #0a2540;
+  color: #fff;
+  padding: 72px 20px;
+}
+
+.hero-fallback h1 {
+  font-size: clamp(28px, 6vw, 52px);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  color: #fff;
+  max-width: 700px;
+  margin: 10px 0 0;
+}
+
+.hero-fallback .slide-actions { justify-content: flex-start; margin-top: 22px; }
+
+/* --- Qui sommes-nous : cadre export Europe → Afrique --- */
+.home-shell .company-frame {
   position: relative;
   overflow: hidden;
-  border-radius: 18px;
-  padding: 24px 18px 20px;
-  color: #ffffff;
-  background: linear-gradient(150deg, #071f3a 0%, #0b2a55 55%, #10365f 100%);
-  border-top: 3px solid #2563EB;
-  box-shadow: 0 16px 40px rgba(3, 14, 28, 0.45);
-  margin: 14px 12px 0;
+  border-radius: 22px;
+  padding: 26px 20px 22px;
+  color: #fff;
+  background: linear-gradient(150deg, #061e33 0%, #0a2540 58%, #062b45 100%);
+  border-top: 4px solid #00b4d8;
+  box-shadow: 0 14px 34px rgba(6, 30, 51, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
-.hf-company .hf-eyebrow { color: #8df1ff; }
-
-.hf-company-title {
-  font-family: 'Poppins', 'Montserrat', system-ui, sans-serif;
-  font-weight: 700;
-  font-size: clamp(1.28rem, 5.2vw, 1.9rem);
-  line-height: 1.22;
-  letter-spacing: -0.01em;
-  color: #ffffff;
-  margin: 0 0 12px;
-  overflow-wrap: break-word;
+.home-shell .company-frame-glow {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  right: -70px;
+  top: -70px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 180, 216, 0.35) 0%, rgba(0, 180, 216, 0) 70%);
+  pointer-events: none;
 }
 
-.hf-route {
+.home-shell .company-eyebrow {
+  position: relative;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #caf0f8;
+  margin: 0;
+}
+
+.home-shell .company-frame-title {
+  position: relative;
+  font-size: clamp(22px, 5.4vw, 34px);
+  line-height: 1.18;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: #fff;
+}
+
+.home-shell .company-frame-title span { color: #00b4d8; }
+
+.home-shell .company-frame-route {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  margin-bottom: 12px;
 }
 
-.hf-port {
+.home-shell .cframe-port {
   font-size: 10.5px;
   font-weight: 700;
-  color: #ffffff;
+  color: #fff;
   background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 8px;
   padding: 5px 8px;
   letter-spacing: 0.02em;
 }
 
-.hf-port-africa {
-  background: rgba(141, 241, 255, 0.14);
-  border-color: rgba(141, 241, 255, 0.42);
-  color: #8df1ff;
+.home-shell .cframe-port-africa {
+  background: rgba(0, 180, 216, 0.16);
+  border-color: rgba(0, 180, 216, 0.45);
+  color: #caf0f8;
 }
 
-.hf-route-arrow {
-  display: inline-flex;
-  color: #8df1ff;
-  margin: 0 2px;
-}
+.home-shell .cframe-arrow { display: inline-flex; color: #00b4d8; margin: 0 2px; }
 
-.hf-tag {
+.home-shell .company-frame-tag {
+  position: relative;
   margin: 0;
   font-size: 11px;
+  color: rgba(255, 255, 255, 0.72);
   letter-spacing: 0.02em;
-  color: rgba(255, 255, 255, 0.78);
 }
 
-/* --- Expédition maritime : carte bleu nuit + bouton #2563EB --- */
-.hf-ship-card {
-  background: linear-gradient(150deg, #071f3a 0%, #0b2a55 60%, #10365f 100%);
+/* --- Cartes expédition / ports (cyan d’origine) --- */
+.home-shell .h-service {
+  background: var(--paper);
   border-radius: 16px;
-  padding: 20px 18px;
-  margin: 0 0 14px;
-  color: #ffffff;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  box-shadow: 0 10px 28px rgba(3, 14, 28, 0.35);
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  color: var(--text);
+  box-shadow: 0 4px 12px rgba(10, 37, 64, 0.06);
+  display: block;
 }
 
-.hf-ship-card svg { color: #8df1ff; }
+.home-shell .h-service-static { cursor: default; }
+.home-shell .h-service .icon { margin-bottom: 12px; color: inherit; }
 
-.hf-ship-card h3 {
-  font-family: 'Poppins', 'Montserrat', system-ui, sans-serif;
-  font-weight: 700;
-  font-size: 1.02rem;
-  line-height: 1.3;
-  margin: 0;
-  color: #ffffff;
-  overflow-wrap: break-word;
+.home-shell .h-service h3 {
+  font-size: 17px;
+  margin: 0 0 8px;
+  color: inherit;
+  letter-spacing: -0.01em;
 }
 
-.hf-ship-card p {
-  margin: 0;
-  font-size: 12.5px;
-  line-height: 1.55;
-  color: rgba(255, 255, 255, 0.82);
-}
-
-.hf-ship-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 6px;
-  background: #2563EB;
-  border: 2px solid #2563EB;
-  color: #ffffff;
-  padding: 11px 20px;
-  border-radius: 12px;
-  font-family: 'Poppins', 'Montserrat', system-ui, sans-serif;
-  font-weight: 600;
+.home-shell .h-service p {
   font-size: 13px;
+  line-height: 1.5;
+  opacity: 0.92;
+  margin: 0 0 12px;
+}
+
+.home-shell .h-service-orange { background: #00b4d8; color: #061e33; }
+
+.home-shell .h-service-btn {
+  display: inline-block;
+  background: #0a2540;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
   text-decoration: none;
-  transition: background 0.2s ease, border-color 0.2s ease;
 }
-
-.hf-ship-btn:hover {
-  background: #1D4ED8;
-  border-color: #1D4ED8;
-}
-
-.hf-ship-btn-center { align-self: center; }
 
 /* --- Défilement automatique des ports d’Afrique --- */
-.ports-marquee {
+.home-shell .ports-marquee {
   overflow: hidden;
-  padding: 2px 2px 8px;
+  padding: 2px 2px 10px;
   mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
 }
 
-.ports-track {
+.home-shell .ports-track {
   display: flex;
   width: max-content;
-  animation: ports-scroll 32s linear infinite;
+  animation: home-ports-scroll 32s linear infinite;
 }
 
-.ports-marquee:hover .ports-track { animation-play-state: paused; }
+.home-shell .ports-marquee:hover .ports-track { animation-play-state: paused; }
 
-.ports-set {
+.home-shell .ports-set {
   display: flex;
-  gap: 12px;
-  padding-right: 12px;
+  gap: 14px;
+  padding-right: 14px;
 }
 
-.port-card {
-  flex: 0 0 172px;
-  background: #f1f5fb;
-  border: 1px solid #dbe4ef;
-  border-radius: 12px;
-  padding: 14px 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  color: #0B1D3A;
-}
+.home-shell .port-card { flex: 0 0 200px; }
 
-.port-card svg { color: #2563EB; }
-
-.port-card h3 {
-  font-family: 'Poppins', 'Montserrat', system-ui, sans-serif;
-  font-weight: 700;
-  font-size: 14.5px;
-  margin: 0;
-  color: #0B1D3A;
-}
-
-.port-card p {
-  margin: 0;
-  font-size: 11px;
-  color: #475569;
-}
-
-@keyframes ports-scroll {
+@keyframes home-ports-scroll {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ports-marquee {
+  .home-shell .ports-marquee {
     overflow-x: auto;
     mask-image: none;
     -webkit-mask-image: none;
     scrollbar-width: none;
   }
-  .ports-marquee::-webkit-scrollbar { display: none; }
-  .ports-track { animation: none; }
+  .home-shell .ports-marquee::-webkit-scrollbar { display: none; }
+  .home-shell .ports-track { animation: none; }
 }
 
 /* --- Véhicules acceptés --- */
-.hf-chips {
+.home-shell .vehicles-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid #00b4d8;
+  border-radius: 20px;
+  padding: 22px 20px;
+  box-shadow: 0 8px 24px rgba(10, 37, 64, 0.07);
+}
+
+.home-shell .vehicles-title {
+  font-size: clamp(20px, 5vw, 28px);
+  line-height: 1.22;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--deep);
+  margin: 6px 0 14px;
+}
+
+.home-shell .vehicles-chips {
   list-style: none;
-  margin: 0 0 14px;
+  margin: 0;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.hf-chips li {
+.home-shell .vehicles-chips li {
   font-size: 12.5px;
-  font-weight: 600;
-  font-family: 'Poppins', 'Montserrat', system-ui, sans-serif;
-  color: #0B1D3A;
-  background: #eef2f8;
-  border: 1px solid #dbe4ef;
+  font-weight: 700;
+  color: var(--deep);
+  background: #caf0f8;
+  border: 1px solid #bfe3ea;
   border-radius: 10px;
   padding: 8px 12px;
 }
 
+.home-shell .vehicles-btn { align-self: flex-start; }
+
 /* --- Partenaires --- */
-.hf-partners {
+.home-shell .partners-logos {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
   justify-content: center;
 }
 
-.hf-partner {
-  flex: 1 1 110px;
-  max-width: 200px;
+.home-shell .partner-logo {
+  flex: 1 1 96px;
+  max-width: 220px;
   min-width: 0;
-  background: #ffffff;
-  border: 1px solid #dbe4ef;
+  background: #fff;
+  border: 1px solid var(--line);
   border-radius: 14px;
   padding: 16px 12px 12px;
   display: flex;
@@ -5633,35 +5896,35 @@ h2,
   gap: 10px;
 }
 
-.hf-partner img {
+.home-shell .partner-logo img {
   max-width: 100%;
-  height: 52px;
+  height: 56px;
   object-fit: contain;
 }
 
-.hf-partner span {
+.home-shell .partner-logo span {
   font-size: 11px;
-  font-weight: 600;
-  color: #475569;
-  text-align: center;
+  font-weight: 700;
+  color: var(--muted);
   letter-spacing: 0.02em;
+  text-align: center;
 }
 
 /* --- Questions fréquentes --- */
-.hf-faq {
+.home-shell .faq-list {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.hf-faq-item {
-  background: #f8fafc;
-  border: 1px solid #dbe4ef;
+.home-shell .faq-item {
+  background: var(--paper);
+  border: 1px solid var(--line);
   border-radius: 14px;
-  padding: 2px 16px;
+  padding: 4px 16px;
 }
 
-.hf-faq-item summary {
+.home-shell .faq-item summary {
   list-style: none;
   cursor: pointer;
   display: flex;
@@ -5669,79 +5932,84 @@ h2,
   justify-content: space-between;
   gap: 12px;
   padding: 12px 0;
-  font-family: 'Poppins', 'Montserrat', system-ui, sans-serif;
-  font-weight: 600;
-  font-size: 13.5px;
-  color: #0B1D3A;
-  overflow-wrap: break-word;
-}
-
-.hf-faq-item summary::-webkit-details-marker { display: none; }
-
-.hf-faq-chevron {
-  flex: none;
-  color: #475569;
-  transition: transform 0.2s ease;
-  display: inline-flex;
-}
-
-.hf-faq-item[open] .hf-faq-chevron { transform: rotate(180deg); }
-
-.hf-faq-item p {
-  margin: 0 0 14px;
-  color: #475569;
-  font-size: 12.5px;
-  line-height: 1.6;
-}
-
-/* --- Pied de page contact (bleu nuit) --- */
-.hf-footer {
-  background: #0b2a55;
-  color: #ffffff;
-  padding: 30px 20px calc(30px + env(safe-area-inset-bottom));
-  text-align: center;
-  border-radius: 22px;
-  margin: 16px 12px 0;
-  box-shadow: 0 16px 40px rgba(3, 14, 28, 0.4);
-}
-
-.hf-footer h2 {
-  font-family: 'Poppins', 'Montserrat', system-ui, sans-serif;
   font-weight: 700;
-  font-size: 1.28rem;
-  line-height: 1.2;
-  margin: 0 0 8px;
-  color: #ffffff;
-  overflow-wrap: break-word;
+  font-size: 14px;
+  color: var(--heading);
 }
 
-.hf-footer p {
-  color: #caf0f8;
+.home-shell .faq-item summary::-webkit-details-marker { display: none; }
+
+.home-shell .faq-chevron {
+  flex: none;
+  color: var(--muted);
+  transition: transform 0.2s ease;
+}
+
+.home-shell .faq-item[open] .faq-chevron { transform: rotate(180deg); }
+
+.home-shell .faq-item p {
+  margin: 0 0 14px;
+  color: var(--muted);
   font-size: 13px;
-  margin: 0 auto 18px;
-  max-width: 420px;
   line-height: 1.55;
 }
 
-.hf-footer .footer-email {
-  color: #8df1ff;
+/* --- Pied de page contact bleu nuit --- */
+.contact-footer {
+  background: #0a2540;
+  color: #fff;
+  padding: 34px 22px calc(34px + env(safe-area-inset-bottom));
+  text-align: center;
+  border-radius: 30px 30px 0 0;
+  margin-top: 10px;
+}
+
+.contact-footer h2 {
+  font-size: 22px;
+  margin: 0 0 8px;
+  color: #fff;
+}
+
+.contact-footer p {
+  color: #caf0f8;
+  font-size: 13px;
+  margin: 0 auto 20px;
+  max-width: 420px;
+}
+
+.contact-footer .footer-btn {
+  background: #00b4d8;
+  color: #fff;
+  text-decoration: none;
+  padding: 14px 30px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 700;
+  display: block;
+  margin: 0 auto 16px;
+  max-width: 420px;
+  transition: background 0.2s ease;
+}
+
+.contact-footer .footer-btn:hover { background: #0096b3; }
+
+.contact-footer .footer-email {
+  color: #caf0f8;
   text-decoration: none;
   font-size: 13px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-top: 14px;
 }
 
-/* Desktop : légère respiration */
 @media (min-width: 720px) {
-  .hf-section,
-  .hf-company,
-  .hf-footer {
-    margin-left: auto;
-    margin-right: auto;
-    max-width: 1080px;
+  .home-shell .company-frame { padding: 34px 34px 28px; gap: 18px; }
+  .home-shell .vehicles-panel {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 26px 28px;
+    gap: 28px;
   }
-  .hf-section { padding: 28px 28px; }
-  .hf-company { padding: 34px 34px 28px; }
+  .home-shell .vehicles-btn { align-self: center; flex: none; }
 }

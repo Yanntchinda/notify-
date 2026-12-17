@@ -219,20 +219,22 @@ async function main() {
   vwindow.location.hash = '#/home';
   await wait(700);
   const homeHtml = vdoc.getElementById('app') ? vdoc.getElementById('app').innerHTML : vdoc.body.innerHTML;
-  if (!/xh-slider|Expédiez votre véhicule de l’Europe vers l’Afrique/.test(homeHtml)) throw new Error('Slider (ou héro de secours) absent de l’accueil');
-  if (/xh-slider/.test(homeHtml) && !/xh-slide(?!-)|xh-slide active/.test(homeHtml)) throw new Error('Le slider ne contient aucune glissière');
+  if (!/hero-slider|Enlèvement vendeur/.test(homeHtml)) throw new Error('Slider (ou héro de secours) absent de l’accueil');
+  if (/hero-slider/.test(homeHtml) && !/class="slide |class="slide active/.test(homeHtml)) throw new Error('Le slider ne contient aucune glissière');
   if (!/Demander une cotation/.test(homeHtml)) throw new Error('CTA « Demander une cotation » absent de l’accueil');
-  if (!/Qui sommes-nous/.test(homeHtml) || !/hf-company/.test(homeHtml)) throw new Error('Section « Qui sommes-nous » absente de l’accueil');
-  if (!/Enlèvement &amp; expédition vers nos ports d’Afrique|Enlèvement & expédition vers nos ports d’Afrique/.test(homeHtml)) throw new Error('Section ports d’Afrique absente de l’accueil');
+  if (!/gear-btn/.test(homeHtml)) throw new Error('Roue « Mon compte » absente du hero');
+  if (!/Qui sommes-nous/.test(homeHtml) || !/company-frame/.test(homeHtml)) throw new Error('Section « Qui sommes-nous » absente de l’accueil');
   if (!/ports-marquee/.test(homeHtml) || !/port-card/.test(homeHtml)) throw new Error('Défilement des ports d’Afrique absent de l’accueil');
-  if (!/Véhicules acceptés/.test(homeHtml) || !/hf-chips/.test(homeHtml)) throw new Error('Section « Véhicules acceptés » absente de l’accueil');
-  if (!/Questions fréquentes/.test(homeHtml) || !/hf-faq-item/.test(homeHtml)) throw new Error('Section « Questions fréquentes » absente de l’accueil');
-  if (/xh-quick|Accès rapides|Comment ça marche|Pourquoi Travex|xh-cta/.test(homeHtml)) throw new Error('Une section « maquette » est encore visible sur l’accueil');
+  if (!/h-service-orange/.test(homeHtml) || !/Expédition maritime de véhicules/.test(homeHtml)) throw new Error('Carte « Expédition maritime » absente de l’accueil');
+  if (!/Véhicules acceptés/.test(homeHtml) || !/vehicles-chips/.test(homeHtml)) throw new Error('Section « Véhicules acceptés » absente de l’accueil');
+  if (!/Questions fréquentes/.test(homeHtml) || !/faq-item/.test(homeHtml)) throw new Error('Section « Questions fréquentes » absente de l’accueil');
+  if (/xh-quick|xh-stats|xh-cta|Pourquoi Travex|Comment ça marche|Nos services|hf-company|hf-ship-card/.test(homeHtml)) throw new Error('Une section « maquette » est encore visible sur l’accueil');
   if (!/Nos partenaires/.test(homeHtml)) throw new Error('Section « Nos partenaires » absente de l’accueil');
+  if (!/contact-footer/.test(homeHtml) || !/footer-btn/.test(homeHtml)) throw new Error('Pied de page contact absent de l’accueil');
   for (const logo of ['africa-express-line.jpg', 'sallaum-lines.webp', 'grimaldi-lines.png']) {
     if (!homeHtml.includes(logo)) throw new Error(`Logo partenaire absent de l’accueil : ${logo}`);
   }
-  console.log('✓ Accueil : slider + qui sommes-nous, ports d’Afrique, véhicules, partenaires, FAQ, pied de page');
+  console.log('✓ Accueil : design d’origine (slider + roue Mon compte, qui sommes-nous, ports d’Afrique, véhicules, partenaires, FAQ, pied de page)');
 
   /* --------- Dépôt direct : références seules, ni ville ni distance --------- */
   vwindow.location.hash = '#/home';
