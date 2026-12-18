@@ -595,7 +595,7 @@
         <section class="xh-sec xh-about">
           <div class="xh-about-card">
             <p class="xh-eyebrow">À propos de Travex</p>
-            <h2 class="xh-h2">Spécialiste de l’expédition de l’Europe vers l’Afrique</h2>
+            <h2 class="xh-h2">Spécialiste de l’expédition de l’Europe vers l’Afrique et le Moyen-Orient</h2>
             <p class="xh-t">Anvers &amp; Hambourg vers plus de 80 ports desservis en Afrique et au Moyen-Orient.</p>
             <div class="xh-lane">
               <div class="xh-end"><i></i><b>Europe</b></div>
