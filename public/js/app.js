@@ -1478,7 +1478,7 @@
   function renderGroupage() {
     shell(
       `
-      <section class="page-hero">
+      <section class="page-hero page-hero--image">
         <div class="container">
           <p class="eyebrow">Groupage &amp; conteneurs</p>
           <h1>Des conteneurs à votre disposition</h1>

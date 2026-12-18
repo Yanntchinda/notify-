@@ -5813,3 +5813,36 @@ body { font-size: 13.5px; }
   max-width: 46ch;
   text-shadow: 0 1px 6px rgba(23, 43, 77, 0.55);
 }
+
+/* ============================================================
+   Page Groupage — bannière avec image de fond (port à conteneurs)
+   ============================================================ */
+.page-hero--image {
+  background:
+    linear-gradient(100deg, rgba(16, 30, 51, 0.95) 0%, rgba(23, 43, 77, 0.84) 36%, rgba(23, 43, 77, 0.45) 70%, rgba(23, 43, 77, 0.22) 100%),
+    url('/img/groupage-hero.jpg') center 38% / cover no-repeat,
+    var(--deep);
+  padding: 54px 0 82px;
+}
+.page-hero--image::after { display: none; }
+.page-hero--image .eyebrow { color: #ffffff; }
+.page-hero--image h1 { color: #ffffff; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35); }
+.page-hero--image .lead { color: rgba(255, 255, 255, 0.92); text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4); }
+.page-hero--image .btn-primary {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--primary);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+.page-hero--image .btn-primary:hover {
+  background: #ECEFF4;
+  border-color: #ECEFF4;
+  color: var(--primary-hover);
+}
+@media (max-width: 560px) {
+  .page-hero--image { background:
+    linear-gradient(180deg, rgba(16, 30, 51, 0.82) 0%, rgba(23, 43, 77, 0.66) 60%, rgba(23, 43, 77, 0.78) 100%),
+    url('/img/groupage-hero.jpg') center 30% / cover no-repeat,
+    var(--deep);
+  }
+}
