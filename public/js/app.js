@@ -390,7 +390,6 @@
             <img src="${esc(slider.src)}" alt="${esc(slider.caption)}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
             <div class="xh-slide-overlay"></div>
             <div class="xh-slide-content">
-              <p class="xh-slide-kicker">Expédition de véhicules</p>
               <h2 class="xh-slide-title">${esc(slider.caption)}</h2>
               <p class="xh-slide-sub">${esc(slider.sub)}</p>
               <a class="xh-btn xh-slide-cta" href="#/roro">Demander une cotation ${icon('arrow-right', 20)}</a>

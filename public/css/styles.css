@@ -5173,25 +5173,6 @@ h2,
 .link-btn:hover { color: #365477; }
 
 /* Bouton d’accès principal du raccourci Cotation */
-/* Badge « Shipping de véhicules » posé sur chaque glissière du slider */
-.xh-slide-kicker {
-  display: inline-flex;
-  align-items: center;
-  width: max-content;
-  margin: 0 0 10px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: rgba(23, 43, 77,0.72);
-  border: 1px solid rgba(221, 228, 236,0.45);
-  color: #DDE4EC;
-  font-family: var(--font);
-  font-weight: 600;
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  backdrop-filter: blur(3px);
-}
-
 /* ============================================================
    Réduction des titres & sous-titres — Inter (large) :
    plus aucun caractère ne sort de son cadre.
