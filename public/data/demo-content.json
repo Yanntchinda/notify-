@@ -4,31 +4,36 @@
       "id": "slide1",
       "src": "/img/slider/slide1.jpg",
       "caption": "Expédition de véhicules, d’Europe vers l’Afrique",
-      "order": 1
+      "order": 1,
+      "sub": "Plus de 80 ports desservis"
     },
     {
       "id": "slide2",
       "src": "/img/slider/slide2.jpg",
       "caption": "Vos véhicules chargés au port",
-      "order": 2
+      "order": 2,
+      "sub": "Cotation instantanée"
     },
     {
       "id": "slide3",
       "src": "/img/slider/slide3.jpg",
       "caption": "Traversées directes vers l’Afrique",
-      "order": 3
+      "order": 3,
+      "sub": "Ouvert 24 h/24"
     },
     {
       "id": "slide4",
       "src": "/img/slider/slide4.jpg",
       "caption": "Enlèvement vendeur – Acheminement au port",
-      "order": 4
+      "order": 4,
+      "sub": "Lundi à dimanche, notre équipe est disponible"
     },
     {
       "id": "slide5",
       "src": "/img/slider/slide5.jpg",
       "caption": "Un accompagnement de bout en bout",
-      "order": 5
+      "order": 5,
+      "sub": "Cotation instantanée"
     }
   ],
   "departures": [

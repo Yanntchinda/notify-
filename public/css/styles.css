@@ -5802,3 +5802,14 @@ body { font-size: 13.5px; }
 @media (max-width: 480px) {
   .xh-brand-btn { width: 100%; justify-content: center; }
 }
+
+/* Bannière : sous-titre « réassurance » (court, en blanc) */
+.xh-slide-sub {
+  margin: 6px 0 0;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  max-width: 46ch;
+  text-shadow: 0 1px 6px rgba(23, 43, 77, 0.55);
+}

@@ -391,6 +391,7 @@
             <div class="xh-slide-overlay"></div>
             <div class="xh-slide-content">
               <h2 class="xh-slide-title">${esc(slider.caption)}</h2>
+              ${slider.sub ? `<p class="xh-slide-sub">${esc(slider.sub)}</p>` : ''}
               <a class="xh-btn xh-slide-cta" href="#/roro">Demander une cotation ${icon('arrow-right', 20)}</a>
             </div>
           </div>`
@@ -3009,7 +3010,7 @@
           .map(
             (slider, index) => `<div class="slider-admin-item">
               <img src="${esc(slider.src)}" alt="${esc(slider.caption)}" />
-              <div class="slider-admin-text"><strong>${esc(slider.caption || 'Sans légende')}</strong><small>Position ${index + 1}</small></div>
+              <div class="slider-admin-text"><strong>${esc(slider.caption || 'Sans légende')}</strong><p>${esc(slider.sub || '')}</p><small>Position ${index + 1}</small></div>
               <div class="slider-admin-actions">
                 <button class="icon-btn" data-slider-up="${esc(slider.id)}" aria-label="Monter" ${index === 0 ? 'disabled' : ''}>${icon('chevron-up', 18)}</button>
                 <button class="icon-btn" data-slider-down="${esc(slider.id)}" aria-label="Descendre" ${index === sliders.length - 1 ? 'disabled' : ''}>${icon('chevron-down', 18)}</button>
@@ -3079,6 +3080,7 @@
         <p class="form-hint">Images compressées recommandées (1600 × 900 px, JPEG ou WebP).</p>
       </div>
       <div class="field"><label for="sl-caption">Légende principale</label><input id="sl-caption" required value="${esc(slider ? slider.caption : '')}" placeholder="Votre véhicule, pris en charge jusqu’au port" /></div>
+      <div class="field"><label for="sl-sub">Sous-titre</label><input id="sl-sub" value="${esc(slider ? slider.sub : '')}" placeholder="Plus de 80 ports desservis" /></div>
     </form>`;
     modal({
       title: slider ? 'Modifier l’image du slider' : 'Ajouter une image au slider',
@@ -3109,6 +3111,7 @@
             const payload = {
               src: image,
               caption: document.getElementById('sl-caption').value.trim(),
+              sub: document.getElementById('sl-sub').value.trim(),
             };
             if (slider) await T.api.put(`/api/admin/sliders/${slider.id}`, payload);
             else await T.api.post('/api/admin/sliders', payload);
