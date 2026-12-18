@@ -1,21 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0A2540"/>
-      <stop offset="1" stop-color="#1A3A5F"/>
-    </linearGradient>
-    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#00B4D8"/>
-      <stop offset="1" stop-color="#CAF0F8"/>
+      <stop offset="0" stop-color="#5046E5"/>
+      <stop offset="1" stop-color="#1970F1"/>
     </linearGradient>
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <g fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M112 286h288l-38 96H150z"/>
-    <path d="M160 286v-64h192v64"/>
-    <path d="M224 222v-46h64v46"/>
-    <path d="M256 176v-28"/>
-  </g>
-  <path d="M96 340c28 0 28 20 56 20s28-20 56-20 28 20 56 20 28-20 56-20 28 20 56 20 28-20 56-20" fill="none" stroke="url(#wave)" stroke-width="20" stroke-linecap="round"/>
-  <circle cx="256" cy="150" r="16" fill="#00B4D8"/>
+  <rect x="241.5" y="164.5" width="29" height="28" rx="6" fill="#ffffff"/>  <rect x="203" y="179.5" width="29" height="28.5" rx="6" fill="#ffffff"/>  <rect x="280" y="180" width="29" height="28" rx="6" fill="#ffffff"/>
+  <polygon points="256,204 345,251.5 333.5,326 178.5,326 167,251.5" fill="#ffffff"/>
+  <path d="M140.5 334 Q 254.75 353 369 333" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
 </svg>

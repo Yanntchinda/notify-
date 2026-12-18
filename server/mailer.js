@@ -27,16 +27,16 @@ function escapeHtml(value) {
 
 function layout(title, body) {
   return `<!doctype html>
-<html lang="fr"><body style="margin:0;padding:0;background:#f0f7fb;font-family:Arial,Helvetica,sans-serif;color:#0a2540">
+<html lang="fr"><body style="margin:0;padding:0;background:#F7F7F7;font-family:Arial,Helvetica,sans-serif;color:#191919">
   <div style="max-width:560px;margin:0 auto;padding:24px 16px">
-    <div style="background:#0a2540;border-radius:16px 16px 0 0;padding:20px 24px">
+    <div style="background:#5046E5;border-radius:16px 16px 0 0;padding:20px 24px">
       <div style="color:#ffffff;font-size:20px;font-weight:700;letter-spacing:.04em">TRAVEX</div>
-      <div style="color:#caf0f8;font-size:13px">Global Forwarding · Expédition</div>
+      <div style="color:#DCD9FF;font-size:13px">Global Forwarding · Expédition</div>
     </div>
-    <div style="background:#ffffff;padding:28px 24px;border-radius:0 0 16px 16px;box-shadow:0 8px 24px rgba(10,37,64,.08)">
+    <div style="background:#ffffff;padding:28px 24px;border-radius:0 0 16px 16px;box-shadow:0 8px 24px rgba(80,70,229,.10)">
       <h1 style="margin:0 0 16px;font-size:20px;line-height:1.4">${escapeHtml(title)}</h1>
       ${body}
-      <p style="margin:24px 0 0;font-size:12px;color:#6b7c8f">Cet e-mail a été envoyé par Travex Global Forwarding. Si vous n’êtes pas à l’origine de cette demande, vous pouvez l’ignorer.</p>
+      <p style="margin:24px 0 0;font-size:12px;color:#717277">Cet e-mail a été envoyé par Travex Global Forwarding. Si vous n’êtes pas à l’origine de cette demande, vous pouvez l’ignorer.</p>
     </div>
   </div>
 </body></html>`;
@@ -63,7 +63,7 @@ async function sendQuoteConfirmation(quote) {
       `Bonjour ${quote.contact.name},`,
       `<p style="margin:0 0 12px;font-size:15px;line-height:1.6">Nous avons bien reçu votre demande de cotation <strong>${escapeHtml(quote.number)}</strong> (${escapeHtml(typeLabel)}).</p>
        <p style="margin:0 0 12px;font-size:15px;line-height:1.6">Notre équipe l’étudie et vous répondra par e-mail ou WhatsApp dès que possible.</p>
-       <div style="background:#f0f7fb;border-left:4px solid #00b4d8;border-radius:8px;padding:14px 16px;margin:18px 0;font-size:14px;line-height:1.6">
+       <div style="background:#F7F7F7;border-left:4px solid #1970F1;border-radius:8px;padding:14px 16px;margin:18px 0;font-size:14px;line-height:1.6">
          <strong>Récapitulatif</strong><br>
          Demande : ${escapeHtml(quote.number)}<br>
          Type : ${escapeHtml(typeLabel)}<br>
@@ -81,11 +81,11 @@ async function sendQuoteResponse(quote) {
     layout(
       `Bonjour ${quote.contact.name},`,
       `<p style="margin:0 0 12px;font-size:15px;line-height:1.6">Votre demande <strong>${escapeHtml(quote.number)}</strong> a été traitée par notre équipe.</p>
-       <div style="background:#f0f7fb;border-left:4px solid #00b4d8;border-radius:8px;padding:14px 16px;margin:18px 0;font-size:14px;line-height:1.6">
+       <div style="background:#F7F7F7;border-left:4px solid #1970F1;border-radius:8px;padding:14px 16px;margin:18px 0;font-size:14px;line-height:1.6">
          <strong>Prix proposé :</strong> ${escapeHtml(quote.adminResponse.price || 'Sur devis')}<br><br>
          ${escapeHtml(quote.adminResponse.message || '').replace(/\n/g, '<br>')}
        </div>
-       <p style="margin:0;font-size:14px;color:#6b7c8f">Connectez-vous à votre espace client pour suivre l’avancement de votre demande.</p>`
+       <p style="margin:0;font-size:14px;color:#717277">Connectez-vous à votre espace client pour suivre l’avancement de votre demande.</p>`
     )
   );
 }
@@ -102,7 +102,7 @@ async function sendPasswordReset(user, resetUrl) {
       `Bonjour ${user.name},`,
       `<p style="margin:0 0 12px;font-size:15px;line-height:1.6">Vous avez demandé la réinitialisation de votre mot de passe.</p>
        <p style="margin:24px 0;text-align:center"><a href="${escapeHtml(resetUrl)}" style="display:inline-block;background:#0096b3;color:#ffffff;text-decoration:none;padding:12px 24px;border-radius:10px;font-weight:600">Choisir un nouveau mot de passe</a></p>
-       <p style="margin:0;font-size:13px;color:#6b7c8f">Ce lien expire dans 1 heure. Si vous n’êtes pas à l’origine de cette demande, ignorez ce message.</p>`
+       <p style="margin:0;font-size:13px;color:#717277">Ce lien expire dans 1 heure. Si vous n’êtes pas à l’origine de cette demande, ignorez ce message.</p>`
     )
   );
 }
@@ -118,12 +118,12 @@ async function sendNewQuoteAlert(quote) {
       `<p style="margin:0 0 12px;font-size:15px;line-height:1.6"><strong>${escapeHtml(
         quote.contact.name
       )}</strong> a envoyé une demande ${escapeHtml(typeLabel)}.</p>
-       <div style="background:#f0f7fb;border-left:4px solid #00b4d8;border-radius:8px;padding:14px 16px;margin:18px 0;font-size:14px;line-height:1.6">
+       <div style="background:#F7F7F7;border-left:4px solid #1970F1;border-radius:8px;padding:14px 16px;margin:18px 0;font-size:14px;line-height:1.6">
          Téléphone : ${escapeHtml(quote.contact.phone || '—')}<br>
          E-mail : ${escapeHtml(quote.contact.email || '—')}<br>
          Demande : ${escapeHtml(quote.number)}
        </div>
-       <p style="margin:0;font-size:13px;color:#6b7c8f">Connectez-vous à l’espace administrateur pour traiter cette demande.</p>`
+       <p style="margin:0;font-size:13px;color:#717277">Connectez-vous à l’espace administrateur pour traiter cette demande.</p>`
     )
   );
 }
@@ -138,12 +138,12 @@ async function sendNewContactAlert(message) {
       `<p style="margin:0 0 12px;font-size:15px;line-height:1.6"><strong>${escapeHtml(
         message.name
       )}</strong> a envoyé un message via la page Contact (${escapeHtml(message.subject)}).</p>
-       <div style="background:#f0f7fb;border-left:4px solid #00b4d8;border-radius:8px;padding:14px 16px;margin:18px 0;font-size:14px;line-height:1.6">
+       <div style="background:#F7F7F7;border-left:4px solid #1970F1;border-radius:8px;padding:14px 16px;margin:18px 0;font-size:14px;line-height:1.6">
          Téléphone : ${escapeHtml(message.phone || '—')}<br>
          E-mail : ${escapeHtml(message.email || '—')}<br>
          Message : ${escapeHtml(message.message)}
        </div>
-       <p style="margin:0;font-size:13px;color:#6b7c8f">Répondez directement au client : ses coordonnées sont ci-dessus.</p>`
+       <p style="margin:0;font-size:13px;color:#717277">Répondez directement au client : ses coordonnées sont ci-dessus.</p>`
     )
   );
 }
