@@ -5,7 +5,7 @@
       "src": "/img/slider/slide1.jpg",
       "caption": "Votre véhicule, notre expertise logistique.",
       "order": 1,
-      "sub": "Allemagne · Belgique · France vers Afrique de l’Ouest et centrale"
+      "sub": "Allemagne · Belgique · France vers Afrique et Moyen-Orient"
     },
     {
       "id": "slide2",
@@ -639,7 +639,7 @@
       "id": "svc_routier",
       "name": "Transport routier",
       "icon": "🚛",
-      "description": "Enlèvement de votre véhicule et acheminement jusqu’au port, partout en Afrique de l’Ouest et du Centre.",
+      "description": "Enlèvement de votre véhicule et acheminement jusqu’au port, partout en Afrique et au Moyen-Orient.",
       "active": true
     },
     {

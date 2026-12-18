@@ -546,7 +546,7 @@
             <div class="xh-brand-lanes">
               <span>Allemagne</span><i>·</i><span>Belgique</span><i>·</i><span>France</span>
               <b aria-hidden="true">→</b>
-              <span class="dest">Afrique de l’Ouest et centrale</span>
+              <span class="dest">Afrique et Moyen-Orient</span>
             </div>
             <div class="xh-brand-cta">
               <p>Vous souhaitez expédier un véhicule vers l’Afrique ?</p>
@@ -574,7 +574,7 @@
           <div class="xh-how">
             <div class="xh-step"><i>1</i><b>Cotation</b><span>Réponse sous 24 h ouvrées</span></div>
             <div class="xh-step"><i>2</i><b>Chargement</b><span>À bord d’un navire d’expédition</span></div>
-            <div class="xh-step"><i>3</i><b>Arrivée</b><span>En Afrique de l’Ouest et centrale</span></div>
+            <div class="xh-step"><i>3</i><b>Arrivée</b><span>En Afrique et au Moyen-Orient</span></div>
           </div>
         </section>
         </div>
@@ -596,7 +596,7 @@
           <div class="xh-about-card">
             <p class="xh-eyebrow">À propos de Travex</p>
             <h2 class="xh-h2">Spécialiste de l’expédition de l’Europe vers l’Afrique</h2>
-            <p class="xh-t">Anvers &amp; Hambourg vers 21 destinations d’Afrique de l’Ouest et centrale.</p>
+            <p class="xh-t">Anvers &amp; Hambourg vers plus de 80 ports desservis en Afrique et au Moyen-Orient.</p>
             <div class="xh-lane">
               <div class="xh-end"><i></i><b>Europe</b></div>
               <div class="xh-line">${icon('ship', 30)}</div>
@@ -1532,7 +1532,7 @@
         <div class="xh-how">
           <div class="xh-step"><i>1</i><b>Cotation groupage</b><span>Réponse sous 24 h ouvrées</span></div>
           <div class="xh-step"><i>2</i><b>Chargement</b><span>Conteneur scellé au départ</span></div>
-          <div class="xh-step"><i>3</i><b>Arrivée</b><span>En Afrique de l’Ouest et centrale</span></div>
+          <div class="xh-step"><i>3</i><b>Arrivée</b><span>En Afrique et au Moyen-Orient</span></div>
         </div>
         </div>
       </div>
