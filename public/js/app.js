@@ -540,6 +540,22 @@
           <a class="xh-q" href="#/contact">${icon('chat', 26)}<b>Contact</b></a>
         </nav>
 
+        <section class="xh-sec xh-brand" aria-label="TRAVEX Global Forwarding">
+          <div class="xh-brand-panel">
+            <p class="xh-brand-kicker">${icon('ship', 17)} TRAVEX <span>GLOBAL FORWARDING</span></p>
+            <h2 class="xh-brand-title">Votre véhicule, notre expertise logistique.</h2>
+            <div class="xh-brand-lanes">
+              <span>Allemagne</span><i>·</i><span>Belgique</span><i>·</i><span>France</span>
+              <b aria-hidden="true">→</b>
+              <span class="dest">Afrique de l’Ouest et centrale</span>
+            </div>
+            <div class="xh-brand-cta">
+              <p>Vous souhaitez expédier un véhicule vers l’Afrique ?</p>
+              <a class="xh-brand-btn" href="#/roro">Obtenez votre cotation instantanée ${icon('arrow-right', 18)}</a>
+            </div>
+          </div>
+        </section>
+
         <div class="xh-band xh-band--gold">
         <section class="xh-sec">
           <p class="xh-eyebrow">Nos services</p>

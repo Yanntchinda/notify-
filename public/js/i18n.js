@@ -17,6 +17,10 @@ window.T = window.T || {};
   const EN = {
     'Travex Global Forwarding — expédition maritime de véhicules': 'Travex Global Forwarding — vehicle shipping',
     'Travex Global Forwarding organise l’expédition maritime de votre véhicule depuis Anvers ou Hambourg : distance calculée automatiquement, enlèvement optionnel, sans compte obligatoire.': 'Travex Global Forwarding ships your vehicle by sea from Antwerp or Hamburg: distance calculated automatically, optional pickup, no account required.',
+    'Votre véhicule, notre expertise logistique.': 'Your vehicle, our logistics expertise.',
+    'Afrique de l’Ouest et centrale': 'West & Central Africa',
+    'Vous souhaitez expédier un véhicule vers l’Afrique ?': 'Want to ship a vehicle to Africa?',
+    'Obtenez votre cotation instantanée': 'Get your instant quote',
     'Navigation principale': 'Main navigation',
     'Accueil': 'Home',
     'Expédition': 'Shipping',
@@ -298,6 +302,10 @@ window.T = window.T || {};
   const DE = {
     'Travex Global Forwarding — expédition maritime de véhicules': 'Travex Global Forwarding — Fahrzeugversand',
     'Travex Global Forwarding organise l’expédition maritime de votre véhicule depuis Anvers ou Hambourg : distance calculée automatiquement, enlèvement optionnel, sans compte obligatoire.': 'Travex Global Forwarding organisiert den Seetransport Ihres Fahrzeugs ab Antwerpen oder Hamburg: berechnete Distanz, optionale Abholung, kein Konto erforderlich.',
+    'Votre véhicule, notre expertise logistique.': 'Ihr Fahrzeug, unsere Logistikexpertise.',
+    'Afrique de l’Ouest et centrale': 'West- und Zentralafrika',
+    'Vous souhaitez expédier un véhicule vers l’Afrique ?': 'Möchten Sie ein Fahrzeug nach Afrika verschicken?',
+    'Obtenez votre cotation instantanée': 'Sofortangebot anfordern',
     'Navigation principale': 'Hauptnavigation',
     'Accueil': 'Start',
     'Expédition': 'Versand',

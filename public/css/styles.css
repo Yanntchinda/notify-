@@ -5727,3 +5727,98 @@ body { font-size: 13.5px; }
   color: #ffffff;
   box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.75);
 }
+
+/* ============================================================
+   Accueil — bloc marque après les accès rapides
+   (TRAVEX GLOBAL FORWARDING / expertise / départs)
+   ============================================================ */
+.xh-brand-panel {
+  background: linear-gradient(150deg, var(--primary) 0%, var(--secondary) 100%);
+  border-radius: var(--radius);
+  padding: 26px 22px 22px;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+.xh-brand-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 0.24em;
+  color: #ffffff;
+}
+.xh-brand-kicker span {
+  font-weight: 700;
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  color: rgba(255, 255, 255, 0.78);
+}
+.xh-brand-title {
+  margin: 14px 0 0;
+  font-size: clamp(1.32rem, 5.4vw, 1.65rem);
+  line-height: 1.18;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+.xh-brand-lanes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+}
+.xh-brand-lanes span {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.10);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 6px 13px;
+  border-radius: 999px;
+}
+.xh-brand-lanes .dest {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--primary);
+}
+.xh-brand-lanes i,
+.xh-brand-lanes b {
+  color: rgba(255, 255, 255, 0.85);
+  font-style: normal;
+  font-weight: 700;
+}
+.xh-brand-cta {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+.xh-brand-cta p {
+  margin: 0 0 12px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+.xh-brand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: #ffffff;
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 0.88rem;
+  text-decoration: none;
+  border-radius: 12px;
+  padding: 13px 18px;
+  min-height: 46px;
+  letter-spacing: 0.01em;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.xh-brand-btn:hover { background: #ECEFF4; transform: translateY(-1px); }
+.xh-brand-btn:active { transform: translateY(1px); }
+@media (max-width: 480px) {
+  .xh-brand-btn { width: 100%; justify-content: center; }
+}
