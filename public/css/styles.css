@@ -688,56 +688,11 @@ ul {
   padding: 22px 20px 24px;
 }
 
-.login-tabs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 4px;
-  background: var(--paper);
-  padding: 4px;
-  border-radius: 12px;
-  margin-bottom: 20px;
-}
-
-.login-tab {
-  border: none;
-  background: transparent;
-  padding: 9px 4px;
-  border-radius: 9px;
-  font-size: 11.5px;
-  font-weight: 700;
-  color: var(--muted);
-  white-space: normal;
-  line-height: 1.15;
-}
-
-.login-tab.active {
-  background: var(--surface);
-  color: var(--text);
-  box-shadow: 0 2px 8px rgba(6, 30, 51, 0.1);
-}
-
 .login-legal {
   text-align: center;
   font-size: 11.5px;
   color: var(--muted);
   margin-top: 12px;
-}
-
-.demo-accounts {
-  margin-top: 18px;
-  padding-top: 16px;
-  border-top: 1px dashed var(--line);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.demo-accounts > div {
-  display: flex;
-  gap: 14px;
 }
 
 
@@ -2825,12 +2780,6 @@ ul {
   }
   .brand-name small {
     display: none;
-  }
-  .login-tabs {
-    grid-template-columns: 1fr;
-  }
-  .login-tab {
-    padding: 8px;
   }
   .slider-admin-item {
     flex-wrap: wrap;
@@ -5635,3 +5584,26 @@ body { font-size: 13.5px; }
 @media (prefers-reduced-motion: reduce) {
   .svcslide { transition: none; transform: none; }
 }
+
+/* ============================================================
+   Page de connexion — lien discret (Administration / Retour)
+   ============================================================ */
+.login-admin-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 14px auto 0;
+  padding: 6px 12px;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  cursor: pointer;
+  transition: opacity 0.18s ease, color 0.18s ease;
+}
+.login-admin-link:hover { opacity: 1; color: var(--text); }

@@ -316,7 +316,11 @@ async function main() {
   const awindow = adminDom.window;
   const adoc = awindow.document;
   await wait(1800);
-  adoc.querySelector('[data-demo="admin"]').click();
+  awindow.location.hash = '#/login?admin=1';
+  await wait(900);
+  adoc.getElementById('login-identifier').value = 'admin@transit.app';
+  adoc.getElementById('login-password').value = 'admin123';
+  adoc.getElementById('form-login').dispatchEvent(new awindow.Event('submit', { bubbles: true, cancelable: true }));
   await wait(1600);
   awindow.location.hash = '#/admin/quotes';
   await wait(1000);
@@ -351,7 +355,11 @@ async function main() {
   const accwindow = accountDom.window;
   const accdoc = accwindow.document;
   await wait(1800);
-  accdoc.querySelector('[data-demo="client"]').click();
+  accwindow.location.hash = '#/login?admin=1';
+  await wait(900);
+  accdoc.getElementById('login-identifier').value = 'client@transit.app';
+  accdoc.getElementById('login-password').value = 'client123';
+  accdoc.getElementById('form-login').dispatchEvent(new accwindow.Event('submit', { bubbles: true, cancelable: true }));
   await wait(1600);
   accwindow.location.hash = '#/account';
   await wait(1200);

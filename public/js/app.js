@@ -202,7 +202,8 @@
 
   function renderLogin(params = {}) {
     cleanupPage();
-    if (params.admin) state.loginIntent = 'admin';
+    const adminMode = !!params.admin;
+    if (adminMode) state.loginIntent = 'admin';
     document.getElementById('app').innerHTML = `
       <div class="login-shell">
         <section class="login-hero">
@@ -218,123 +219,47 @@
           </div>
         </section>
         <section class="login-panel">
-          <div class="login-card">
-            <div class="login-tabs" role="tablist">
-              <button class="login-tab active" data-auth-tab="login" type="button">Connexion</button>
-              <button class="login-tab" data-auth-tab="register" type="button">Créer un compte</button>
-              <button class="login-tab" data-auth-tab="forgot" type="button">Mot de passe oublié</button>
-            </div>
+          <div class="login-card" id="login-card">
             ${
-              params.admin
-                ? `<div class="notice notice-warning">${icon('lock', 18)}<span>Cet espace est réservé à l’administrateur. Connectez-vous avec un compte administrateur.</span></div>`
-                : ''
-            }
-            <div id="auth-panel"></div>
+              adminMode
+                ? `
+            <div class="notice notice-warning">${icon('lock', 18)}<span>Cet espace est réservé à l’administrateur. Connectez-vous avec un compte administrateur.</span></div>
+            <form id="form-login" class="form">
+              <div class="field"><label for="login-identifier">E-mail ou téléphone</label><input id="login-identifier" name="identifier" type="text" required autocomplete="username" placeholder="vous@exemple.com" /></div>
+              <div class="field"><label for="login-password">Mot de passe</label><input id="login-password" name="password" type="password" required autocomplete="current-password" placeholder="Votre mot de passe" /></div>
+              <button class="btn btn-primary btn-block" type="submit">Se connecter</button>
+              <p class="form-hint"><button type="button" class="link-btn" id="btn-forgot">Mot de passe oublié ?</button></p>
+            </form>
+            <button class="login-admin-link" id="btn-back-visitor" type="button">${icon('arrow-left', 13)}<span>Retour aux visiteurs</span></button>`
+                : `
             <button class="btn btn-visitor" id="btn-visitor" type="button">
               ${icon('navigation', 20)}<span>Continuer en visiteur</span>
             </button>
-            <p class="login-legal">Le compte est facultatif. Il sert uniquement à conserver vos références et à suivre vos demandes.</p>
-            <div class="demo-accounts">
-              <span>Comptes de démonstration</span>
-              <div>
-                <button class="link-btn" data-demo="admin" type="button">Admin</button>
-                <button class="link-btn" data-demo="client" type="button">Client</button>
-              </div>
-            </div>
+            <p class="login-legal">Aucun compte n’est nécessaire pour demander une cotation.</p>
+            <button class="login-admin-link" id="btn-admin-access" type="button">${icon('lock', 13)}<span>Administration</span></button>`
+            }
           </div>
         </section>
       </div>`;
 
-    $$('[data-auth-tab]').forEach((btn) => {
-      btn.addEventListener('click', () => switchAuthTab(btn.dataset.authTab));
-    });
-    switchAuthTab('login');
-
-    $('#btn-visitor').addEventListener('click', () => {
-      state.visitor = true;
-      storageSet('transit_visitor', '1');
-      toast('Vous continuez en visiteur. Aucun compte n’est nécessaire.', 'success');
-      navigate('#/home');
-    });
-
-    $$('[data-demo]').forEach((btn) => {
-      btn.addEventListener('click', () => loginDemo(btn.dataset.demo, btn));
-    });
-  }
-
-  function switchAuthTab(tab) {
-    $$('.login-tab').forEach((btn) => btn.classList.toggle('active', btn.dataset.authTab === tab));
-    const panel = $('#auth-panel');
-    if (!panel) return;
-    if (tab === 'register') {
-      panel.innerHTML = `
-        <form id="form-register" class="form">
-          <div class="field"><label for="reg-name">Nom complet</label><input id="reg-name" name="name" type="text" required autocomplete="name" placeholder="Votre nom" /></div>
-          <div class="field"><label for="reg-email">E-mail</label><input id="reg-email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.com" /></div>
-          <div class="field"><label for="reg-phone">Téléphone / WhatsApp <span class="label-optional">facultatif si e-mail</span></label><input id="reg-phone" name="phone" type="tel" autocomplete="tel" placeholder="+237 6 00 00 00 00" /></div>
-          <div class="field"><label for="reg-password">Mot de passe</label><input id="reg-password" name="password" type="password" required autocomplete="new-password" placeholder="6 caractères minimum" /></div>
-          <button class="btn btn-primary btn-block" type="submit">Créer mon compte</button>
-          <p class="form-hint">Les demandes envoyées en visiteur avec le même e-mail ou téléphone seront rattachées automatiquement.</p>
-        </form>`;
-      $('#form-register').addEventListener('submit', async (event) => {
-        event.preventDefault();
-        const form = event.currentTarget;
-        const button = form.querySelector('[type="submit"]');
-        setLoading(button, true, 'Création…');
-        try {
-          const data = await T.api.post('/api/auth/register', {
-            name: $('#reg-name').value.trim(),
-            email: $('#reg-email').value.trim(),
-            phone: $('#reg-phone').value.trim(),
-            password: $('#reg-password').value,
-          });
-          state.user = data.user;
-          state.visitor = false;
-          storageRemove('transit_visitor');
-          toast(
-            data.attachedQuotes
-              ? `Compte créé. ${data.attachedQuotes} demande(s) visiteur rattachée(s).`
-              : 'Compte créé avec succès.',
-            'success'
-          );
-          navigate('#/account');
-        } catch (err) {
-          toast(err.message, 'error');
-        } finally {
-          setLoading(button, false);
-        }
+    const visitorBtn = $('#btn-visitor');
+    if (visitorBtn) {
+      visitorBtn.addEventListener('click', () => {
+        state.visitor = true;
+        storageSet('transit_visitor', '1');
+        toast('Vous continuez en visiteur. Aucun compte n’est nécessaire.', 'success');
+        navigate('#/home');
       });
-    } else if (tab === 'forgot') {
-      panel.innerHTML = `
-        <form id="form-forgot" class="form">
-          <p class="form-intro">Indiquez l’e-mail ou le téléphone du compte. Un lien de réinitialisation vous sera envoyé.</p>
-          <div class="field"><label for="fg-identifier">E-mail ou téléphone</label><input id="fg-identifier" name="identifier" type="text" required placeholder="vous@exemple.com" /></div>
-          <button class="btn btn-primary btn-block" type="submit">Envoyer le lien</button>
-          <p class="form-hint">Le lien expire au bout d’une heure.</p>
-        </form>`;
-      $('#form-forgot').addEventListener('submit', async (event) => {
-        event.preventDefault();
-        const form = event.currentTarget;
-        const button = form.querySelector('[type="submit"]');
-        setLoading(button, true, 'Envoi…');
-        try {
-          const data = await T.api.post('/api/auth/forgot', { identifier: $('#fg-identifier').value.trim() });
-          form.innerHTML = `<div class="notice notice-success">${icon('check', 18)}<span>${esc(data.message)}</span></div>`;
-        } catch (err) {
-          toast(err.message, 'error');
-        } finally {
-          setLoading(button, false);
-        }
-      });
-    } else {
-      panel.innerHTML = `
-        <form id="form-login" class="form">
-          <div class="field"><label for="login-identifier">E-mail ou téléphone</label><input id="login-identifier" name="identifier" type="text" required autocomplete="username" placeholder="vous@exemple.com" /></div>
-          <div class="field"><label for="login-password">Mot de passe</label><input id="login-password" name="password" type="password" required autocomplete="current-password" placeholder="Votre mot de passe" /></div>
-          <button class="btn btn-primary btn-block" type="submit">Se connecter</button>
-          <p class="form-hint">Pas de compte ? <button type="button" class="link-btn" data-auth-tab="register">Créez-en un</button> — il sert uniquement à conserver vos références.</p>
-        </form>`;
-      $('#form-login').addEventListener('submit', async (event) => {
+    }
+    const adminAccess = $('#btn-admin-access');
+    if (adminAccess) adminAccess.addEventListener('click', () => navigate('#/login?admin=1'));
+    const backVisitor = $('#btn-back-visitor');
+    if (backVisitor) backVisitor.addEventListener('click', () => navigate('#/login'));
+    const forgotBtn = $('#btn-forgot');
+    if (forgotBtn) forgotBtn.addEventListener('click', renderForgotForm);
+    const loginForm = $('#form-login');
+    if (loginForm) {
+      loginForm.addEventListener('submit', async (event) => {
         event.preventDefault();
         const form = event.currentTarget;
         const button = form.querySelector('[type="submit"]');
@@ -351,8 +276,37 @@
           setLoading(button, false);
         }
       });
-      $$('[data-auth-tab]', panel).forEach((btn) => {
-        btn.addEventListener('click', () => switchAuthTab(btn.dataset.authTab));
+    }
+  }
+
+  function renderForgotForm() {
+    const card = document.getElementById('login-card');
+    if (!card) return;
+    card.innerHTML = `
+          <form id="form-forgot" class="form">
+            <p class="form-intro">Indiquez l’e-mail ou le téléphone du compte. Un lien de réinitialisation vous sera envoyé.</p>
+            <div class="field"><label for="fg-identifier">E-mail ou téléphone</label><input id="fg-identifier" name="identifier" type="text" required placeholder="vous@exemple.com" /></div>
+            <button class="btn btn-primary btn-block" type="submit">Envoyer le lien</button>
+            <p class="form-hint">Le lien expire au bout d’une heure.</p>
+          </form>
+          <button class="login-admin-link" id="btn-back-login" type="button">${icon('arrow-left', 13)}<span>Retour à la connexion</span></button>`;
+    const backLogin = $('#btn-back-login');
+    if (backLogin) backLogin.addEventListener('click', () => navigate('#/login?admin=1'));
+    const forgotForm = $('#form-forgot');
+    if (forgotForm) {
+      forgotForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const button = form.querySelector('[type="submit"]');
+        setLoading(button, true, 'Envoi…');
+        try {
+          const data = await T.api.post('/api/auth/forgot', { identifier: $('#fg-identifier').value.trim() });
+          form.innerHTML = `<div class="notice notice-success">${icon('check', 18)}<span>${esc(data.message)}</span></div>`;
+        } catch (err) {
+          toast(err.message, 'error');
+        } finally {
+          setLoading(button, false);
+        }
       });
     }
   }
@@ -367,23 +321,6 @@
     if (user.role === 'admin') navigate('#/admin');
     else if (intent === 'account') navigate('#/account');
     else navigate('#/home');
-  }
-
-  async function loginDemo(kind, button) {
-    const credentials =
-      kind === 'admin'
-        ? { identifier: 'admin@transit.app', password: 'admin123' }
-        : { identifier: 'client@transit.app', password: 'client123' };
-    setLoading(button, true, 'Connexion…');
-    try {
-      const data = await T.api.post('/api/auth/login', credentials);
-      state.loginIntent = kind === 'admin' ? 'admin' : null;
-      handleLoginSuccess(data.user);
-    } catch (err) {
-      toast(err.message, 'error');
-    } finally {
-      setLoading(button, false);
-    }
   }
 
   function renderReset(params) {

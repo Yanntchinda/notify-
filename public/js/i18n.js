@@ -288,6 +288,11 @@ window.T = window.T || {};
     "67,7 m³ — 12,19 × 2,44 × 2,59 m": "67.7 m³ — 12.19 × 2.44 × 2.59 m",
     "Conteneur 40 pieds High Cube": "40-ft High Cube container",
     "76,4 m³ — 12,19 × 2,44 × 2,90 m": "76.4 m³ — 12.19 × 2.44 × 2.90 m",
+    "Mot de passe oublié ?": "Forgot password?",
+    "Retour aux visiteurs": "Back to visitors",
+    "Retour à la connexion": "Back to sign in",
+    "Administration": "Administration",
+    "Aucun compte n’est nécessaire pour demander une cotation.": "No account is needed to request a quote.",
   };
 
   const DE = {
@@ -557,6 +562,11 @@ window.T = window.T || {};
     "67,7 m³ — 12,19 × 2,44 × 2,59 m": "67,7 m³ — 12,19 × 2,44 × 2,59 m",
     "Conteneur 40 pieds High Cube": "40-Fuß-High-Cube-Container",
     "76,4 m³ — 12,19 × 2,44 × 2,90 m": "76,4 m³ — 12,19 × 2,44 × 2,90 m",
+    "Mot de passe oublié ?": "Passwort vergessen?",
+    "Retour aux visiteurs": "Zurück zur Besucheransicht",
+    "Retour à la connexion": "Zurück zur Anmeldung",
+    "Administration": "Administration",
+    "Aucun compte n’est nécessaire pour demander une cotation.": "Kein Konto nötig, um ein Angebot anzufragen.",
   };
 
   const DICTS = { en: EN, de: DE };
