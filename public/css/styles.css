@@ -5886,3 +5886,8 @@ body { font-size: 13.5px; }
 .xh-brand-lanes span { font-size: 0.62rem; padding: 5px 11px; }
 .xh-brand-cta p { font-size: 0.78rem; }
 .xh-brand-btn { font-size: 0.76rem; padding: 11px 16px; min-height: 42px; }
+
+/* ============================================================
+   Accueil — statistique « Afrique et Moyen-Orient » : police réduite
+   ============================================================ */
+.xh-page .xh-stat--zone b { font-size: clamp(0.5rem, 2.4vw, 0.66rem); line-height: 1.15; }

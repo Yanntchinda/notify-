@@ -527,7 +527,7 @@
       <div class="xh-page">
         <section class="xh-stats" aria-label="Travex en bref">
           <div class="xh-stat-grid">
-            <div class="xh-stat"><b>Afrique et Moyen-Orient</b><span>Zone desservie</span></div>
+            <div class="xh-stat xh-stat--zone"><b>Afrique et Moyen-Orient</b><span>Zone desservie</span></div>
             <div class="xh-stat"><b>+80</b><span>Ports desservis</span></div>
             <div class="xh-stat"><b>24/24h – 7/7</b><span>Équipe disponible</span></div>
           </div>
