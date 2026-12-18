@@ -1063,9 +1063,9 @@
 
 
             <div class="roro-quote" id="roro-quote" aria-live="polite">
-              <span class="roro-quote-label" id="roro-quote-label">Estimation de votre devis d’expédition</span>
+              <span class="roro-quote-label" id="roro-quote-label">Estimation de votre cotation d’expédition</span>
               <strong class="roro-quote-price" id="roro-quote-price">—&nbsp;€ <small>TTC</small></strong>
-              <p class="roro-quote-note" id="roro-quote-note" hidden>${icon('info', 16)} Les Big Van font l’objet d’un devis personnalisé : Travex étudie votre demande et vous répond sous 24 h ouvrées. Aucun montant n’est affiché en ligne.</p>
+              <p class="roro-quote-note" id="roro-quote-note" hidden>${icon('info', 16)} Les Big Van font l’objet d’une cotation personnalisée : Travex étudie votre demande et vous répond sous 24 h ouvrées. Aucun montant n’est affiché en ligne.</p>
             </div>
           </section>
 
@@ -1155,10 +1155,10 @@
       const quoteLabelEl = document.getElementById('roro-quote-label');
       const noteEl = document.getElementById('roro-quote-note');
       let priceHtml = '—&nbsp;€ <small>TTC</small>';
-      let quoteLabel = 'Estimation de votre devis d’expédition';
+      let quoteLabel = 'Estimation de votre cotation d’expédition';
       if (isQuote) {
-        priceHtml = 'Sur devis <small>après étude</small>';
-        quoteLabel = 'Big Van — demande sur devis';
+        priceHtml = 'Sur cotation <small>après étude</small>';
+        quoteLabel = 'Big Van — demande sur cotation';
       } else if (rate != null && pickup) {
         priceHtml = `${fmtEuroParts(rate + pickup.amount)}&nbsp;€ <small>TTC</small>`;
         quoteLabel = 'Estimation expédition';
@@ -1483,7 +1483,7 @@
           <p class="eyebrow">Groupage &amp; conteneurs</p>
           <h1>Des conteneurs à votre disposition</h1>
           <p class="lead">Groupage (LCL) ou conteneur complet (FCL) : vos marchandises trouvent toujours une place — depuis Anvers et Hambourg, vers nos ports d’Afrique.</p>
-          <a class="btn btn-primary" href="#/service/svc_groupage">Demander un devis groupage ${icon('arrow-right', 18)}</a>
+          <a class="btn btn-primary" href="#/service/svc_groupage">Demander une cotation groupage ${icon('arrow-right', 18)}</a>
         </div>
       </section>
 
@@ -1530,7 +1530,7 @@
         <p class="eyebrow">Comment ça marche</p>
         <h2 class="xh-h2">Trois étapes, sans complication</h2>
         <div class="xh-how">
-          <div class="xh-step"><i>1</i><b>Devis groupage</b><span>Réponse sous 24 h ouvrées</span></div>
+          <div class="xh-step"><i>1</i><b>Cotation groupage</b><span>Réponse sous 24 h ouvrées</span></div>
           <div class="xh-step"><i>2</i><b>Chargement</b><span>Conteneur scellé au départ</span></div>
           <div class="xh-step"><i>3</i><b>Arrivée</b><span>En Afrique de l’Ouest et centrale</span></div>
         </div>
@@ -1539,8 +1539,8 @@
 
       <section class="xh-cta">
         <h2>Vos marchandises ont une place</h2>
-        <p>Devis sous 24 h ouvrées, du lundi au samedi.</p>
-        <a class="xh-btn" href="#/service/svc_groupage">Demander un devis groupage ${icon('arrow-right', 20)}</a><br />
+        <p>Cotation sous 24 h ouvrées, du lundi au samedi.</p>
+        <a class="xh-btn" href="#/service/svc_groupage">Demander une cotation groupage ${icon('arrow-right', 20)}</a><br />
         <a class="groupage-contact-link" href="#/contact">Nous contacter</a>
       </section>
       `,
@@ -1914,11 +1914,11 @@
         lines.push(`<strong>Catégorie :</strong> ${esc(catLabel || '—')}${hasDims ? ` · ${esc(dimText)} m` : ''}`);
       }
       if (p.destinationName) lines.push(`<strong>Destination :</strong> ${esc(p.destinationName)}`);
-      if (p.quoteMode === 'sur-devis') lines.push('<strong>Devis :</strong> sur demande — Travex vous répond sous 24 h ouvrées');
-      if (p.roroRate != null) lines.push(`<strong>Devis estimé :</strong> ${esc(Number(p.roroRate).toLocaleString('fr-FR'))} € TTC <small>(à confirmer par Travex)</small>`);
+      if (p.quoteMode === 'sur-devis') lines.push('<strong>Cotation :</strong> sur demande — Travex vous répond sous 24 h ouvrées');
+      if (p.roroRate != null) lines.push(`<strong>Cotation estimée :</strong> ${esc(Number(p.roroRate).toLocaleString('fr-FR'))} € TTC <small>(à confirmer par Travex)</small>`);
       if (p.roroRate != null && pk.mode !== 'dropoff' && pk.amount != null) {
         const total = Math.round((Number(p.roroRate) + Number(pk.amount)) * 100) / 100;
-        lines.push(`<strong>Devis estimé total (expédition + enlèvement) :</strong> ${esc(total.toLocaleString('fr-FR', { maximumFractionDigits: 2 }))} € TTC <small>(à confirmer par Travex)</small>`);
+        lines.push(`<strong>Cotation estimée totale (expédition + enlèvement) :</strong> ${esc(total.toLocaleString('fr-FR', { maximumFractionDigits: 2 }))} € TTC <small>(à confirmer par Travex)</small>`);
       }
       if (p.photo) {
         lines.push(`<strong>Photo :</strong> <a class="inline-link" href="${esc(p.photo)}" target="_blank" rel="noopener">voir la photo en grand</a><img class="quote-photo" src="${esc(p.photo)}" alt="Photo du véhicule" loading="lazy" />`);
@@ -2610,10 +2610,10 @@
           const rows = [];
           rows.push(`<div><dt>Catégorie</dt><dd>${esc(adminCat || '—')}${hasDims ? ` · ${esc(dimText)} m` : ''}</dd></div>`);
           if (p.destinationName) rows.push(`<div><dt>Destination</dt><dd>${esc(p.destinationName)}</dd></div>`);
-          if (p.roroRate != null) rows.push(`<div><dt>Devis estimé client</dt><dd>${esc(Number(p.roroRate).toLocaleString('fr-FR'))} € TTC</dd></div>`);
+          if (p.roroRate != null) rows.push(`<div><dt>Cotation estimée client</dt><dd>${esc(Number(p.roroRate).toLocaleString('fr-FR'))} € TTC</dd></div>`);
           if (p.roroRate != null && pk.mode !== 'dropoff' && pk.amount != null) {
             const total = Math.round((Number(p.roroRate) + Number(pk.amount)) * 100) / 100;
-            rows.push(`<div><dt>Devis estimé total (expédition + enlèvement)</dt><dd>${esc(total.toLocaleString('fr-FR', { maximumFractionDigits: 2 }))} € TTC</dd></div>`);
+            rows.push(`<div><dt>Cotation estimée totale (expédition + enlèvement)</dt><dd>${esc(total.toLocaleString('fr-FR', { maximumFractionDigits: 2 }))} € TTC</dd></div>`);
           }
           if (p.photo) rows.push(`<div><dt>Photo</dt><dd><a href="${esc(p.photo)}" target="_blank" rel="noopener"><img class="quote-photo" src="${esc(p.photo)}" alt="Photo du véhicule" loading="lazy" /></a></dd></div>`);
           return rows.join('');

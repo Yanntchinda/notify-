@@ -115,8 +115,8 @@ async function main() {
   };
   if (vdoc.getElementById('roro-distance')) throw new Error('La bande d’information sous la recherche de ville est encore présente');
   if (vdoc.getElementById('roro-strip')) throw new Error('Les pastilles « Localisation du véhicule / Port d’Anvers » ne doivent plus apparaître');
-  if (vdoc.getElementById('roro-quote-port')) throw new Error('La ligne « Port de départ » ne doit plus apparaître dans le devis');
-  if (vdoc.getElementById('roro-quote-destination')) throw new Error('La ligne « Destination » ne doit plus apparaître dans le devis');
+  if (vdoc.getElementById('roro-quote-port')) throw new Error('La ligne « Port de départ » ne doit plus apparaître dans la cotation');
+  if (vdoc.getElementById('roro-quote-destination')) throw new Error('La ligne « Destination » ne doit plus apparaître dans la cotation');
   console.log('✓ Aucune bande sous la ville : ni calcul, ni port, ni pastille — seuls les prix et la catégorie restent');
 
   if (vdoc.querySelectorAll('.port-chip, [data-port]').length) throw new Error('Le client peut encore choisir son port de départ');
@@ -137,7 +137,7 @@ async function main() {
   if (!/1\s*216,80/.test(quotePrice.textContent)) throw new Error(`Enlèvement (381,80 €) + transit Cotonou/Car (835 € TTC) devraient donner 1 216,80 € TTC : ${quotePrice.textContent}`);
   if (quoteLabel.textContent.trim() !== 'Estimation expédition') throw new Error(`Le libellé devrait être « Estimation expédition » : ${quoteLabel.textContent}`);
   if (vdoc.getElementById('roro-quote-transport') || vdoc.getElementById('roro-quote-pickup') || vdoc.getElementById('roro-quote-category') || vdoc.getElementById('roro-quote-dimensions') || vdoc.getElementById('roro-quote-photo') || vdoc.getElementById('roro-quote-lines')) {
-    throw new Error('Les lignes de détail du devis (catégorie, transport, enlèvement, dimensions, photo) devraient être absentes');
+    throw new Error('Les lignes de détail de la cotation (catégorie, transport, enlèvement, dimensions, photo) devraient être absentes');
   }
   const smallVanBtn = Array.from(vdoc.querySelectorAll('.roro-category')).find((button) => button.dataset.category === 'van');
   smallVanBtn.click();
@@ -150,15 +150,15 @@ async function main() {
   const bigVanBtn = Array.from(vdoc.querySelectorAll('.roro-category')).find((button) => button.dataset.category === 'bigvan');
   bigVanBtn.click();
   await wait(150);
-  if (!/Sur devis/.test(quotePrice.textContent)) throw new Error(`Big Van devrait afficher « Sur devis » : ${quotePrice.textContent}`);
-  if (vdoc.getElementById('roro-quote-lines')) throw new Error('La liste de lignes du devis ne devrait plus exister');
+  if (!/Sur cotation/.test(quotePrice.textContent)) throw new Error(`Big Van devrait afficher « Sur cotation » : ${quotePrice.textContent}`);
+  if (vdoc.getElementById('roro-quote-lines')) throw new Error('La liste de lignes de la cotation ne devrait plus exister');
   const bigVanNote = vdoc.getElementById('roro-quote-note');
-  if (bigVanNote && bigVanNote.hidden) throw new Error('La note « sur devis » devrait être visible pour Big Van');
+  if (bigVanNote && bigVanNote.hidden) throw new Error('La note « sur cotation » devrait être visible pour Big Van');
   carBtn.click();
   await wait(150);
   if (!/1\s*216,80/.test(quotePrice.textContent)) throw new Error('Le retour à Car devrait réafficher 1 216,80 € TTC');
   console.log('✓ Un seul prix, sans lignes de détail : enlèvement (381,80 €) + transit (835 € / 945 € Car–Small Van) = 1 216,80 € / 1 326,80 € TTC');
-  console.log('✓ Big Van : demande sur devis, aucune estimation affichée');
+  console.log('✓ Big Van : demande sur cotation, aucune estimation affichée');
 
   /* Détection automatique : 4,9 × 1,8 × 1,6 m → Car */
   const setDim = (id, value) => {
@@ -210,8 +210,8 @@ async function main() {
   if (!/Enlèvement estimé : 381,80/.test(confirmText)) throw new Error('Estimation d’enlèvement absente de la confirmation');
   if (!/Port d'Anvers/.test(confirmText)) throw new Error('Port de départ absent de la confirmation');
   if (!/Destination : Cotonou \(Bénin\)/.test(confirmText)) throw new Error('Destination absente de la confirmation');
-  if (!/Devis estimé : 835/.test(confirmText)) throw new Error('Devis estimé absent de la confirmation');
-  if (!/Devis estimé total \(expédition \+ enlèvement\) : 1\s*216,8/.test(confirmText)) throw new Error(`Total expédition + enlèvement absent de la confirmation : ${confirmText}`);
+  if (!/Cotation estimée : 835/.test(confirmText)) throw new Error('Cotation estimée absente de la confirmation');
+  if (!/Cotation estimée totale \(expédition \+ enlèvement\) : 1\s*216,8/.test(confirmText)) throw new Error(`Total expédition + enlèvement absent de la confirmation : ${confirmText}`);
   if (/Votre trajet|Destination du véhicule|Port de Douala/.test(confirmText)) throw new Error('Un sélecteur de trajet est encore demandé au client');
   console.log('✓ Demande Expédition confirmée avec le montant de l’enlèvement seul :', vdoc.querySelector('.quote-ref strong').textContent.trim());
 
@@ -238,11 +238,11 @@ async function main() {
   if (!/Des conteneurs à votre disposition/.test(groupageHtml)) throw new Error('Page Groupage absente (titre héro)');
   if (!/Conteneurs 20’ &amp; 40’|Conteneurs 20’ & 40’/.test(groupageHtml)) throw new Error('Argument « Conteneurs 20′ & 40′ » absent');
   if (!/Groupage \(LCL\)/.test(groupageHtml) || !/Conteneur complet \(FCL\)/.test(groupageHtml)) throw new Error('Arguments LCL/FCL absents');
-  if (!/svc_groupage/.test(groupageHtml)) throw new Error('Lien « Demander un devis groupage » absent');
+  if (!/svc_groupage/.test(groupageHtml)) throw new Error('Lien « Demander une cotation groupage » absent');
   if (!/img\/containers\/20ft\.jpg/.test(groupageHtml) || !/img\/containers\/40ft\.jpg/.test(groupageHtml) || !/img\/containers\/40ft-hc\.jpg/.test(groupageHtml)) throw new Error('Images des conteneurs absentes de la page Groupage');
   if (!/svc-slider/.test(groupageHtml)) throw new Error('Slider des services absent de la page Groupage');
   if (!/bottomnav/.test(groupageHtml) || !/Groupage/.test(groupageHtml)) throw new Error('Onglet Groupage absent de la barre de navigation');
-  console.log('✓ Page Groupage : publicité conteneurs à disposition (LCL/FCL) avec CTA devis');
+  console.log('✓ Page Groupage : publicité conteneurs à disposition (LCL/FCL) avec CTA cotation');
 
   /* --------- Dépôt direct : références seules, ni ville ni distance --------- */
   vwindow.location.hash = '#/home';
@@ -270,8 +270,8 @@ async function main() {
   if (/Enlèvement|Distance/.test(dropoffText)) throw new Error('Une distance ou un frais apparaît en dépôt direct');
   if (!/Port de dépôt choisi : Port d’Anvers/.test(dropoffText) && !/Port de dépôt choisi : Port d'Anvers/.test(dropoffText)) throw new Error('Le port de dépôt choisi n’apparaît pas dans le récapitulatif');
   if (!/Destination : Douala \(Cameroun\)/.test(dropoffText)) throw new Error('Destination absente du récapitulatif de dépôt direct');
-  if (!/Devis estimé : 775/.test(dropoffText)) throw new Error('Devis estimé Douala/Car (départ Anvers) absent du récapitulatif de dépôt direct');
-  if (/Devis estimé total/.test(dropoffText)) throw new Error('Le total expédition + enlèvement ne devrait pas apparaître en dépôt direct');
+  if (!/Cotation estimée : 775/.test(dropoffText)) throw new Error('Cotation estimée Douala/Car (départ Anvers) absent du récapitulatif de dépôt direct');
+  if (/Cotation estimée totale/.test(dropoffText)) throw new Error('Le total expédition + enlèvement ne devrait pas apparaître en dépôt direct');
   console.log('✓ Dépôt direct : cotation sur les seules références —', vdoc.querySelector('.quote-ref strong').textContent.trim());
   vwindow.close();
 

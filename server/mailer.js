@@ -82,7 +82,7 @@ async function sendQuoteResponse(quote) {
       `Bonjour ${quote.contact.name},`,
       `<p style="margin:0 0 12px;font-size:15px;line-height:1.6">Votre demande <strong>${escapeHtml(quote.number)}</strong> a été traitée par notre équipe.</p>
        <div style="background:#F7F7F7;border-left:4px solid #365477;border-radius:8px;padding:14px 16px;margin:18px 0;font-size:14px;line-height:1.6">
-         <strong>Prix proposé :</strong> ${escapeHtml(quote.adminResponse.price || 'Sur devis')}<br><br>
+         <strong>Prix proposé :</strong> ${escapeHtml(quote.adminResponse.price || 'Sur cotation')}<br><br>
          ${escapeHtml(quote.adminResponse.message || '').replace(/\n/g, '<br>')}
        </div>
        <p style="margin:0;font-size:14px;color:#717277">Connectez-vous à votre espace client pour suivre l’avancement de votre demande.</p>`

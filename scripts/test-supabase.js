@@ -6,7 +6,7 @@
  * Aucun projet Supabase nécessaire : un serveur HTTP local imite PostgREST,
  * GoTrue (auth) et les appels rpc(). L'application est chargée dans jsdom avec
  * une configuration pointant vers ce serveur : on vérifie que tout le parcours
- * (contenu public, inscription, demande de devis, administration) fonctionne
+ * (contenu public, inscription, demande de cotation, administration) fonctionne
  * sans le serveur Node.
  */
 
@@ -291,7 +291,7 @@ async function main() {
   check('/api/content', content.ports.length === 2 && content.departures.length === 1);
   check('/api/ports', (await api.get('/api/ports')).ports.length === 2);
 
-  console.log('\n— Demande de devis (visiteur) —');
+  console.log('\n— Demande de cotation (visiteur) —');
   const created = await api.post('/api/quotes', {
     type: 'roro',
     contact: { name: 'Client Test', email: 'client@test.cm', phone: '+237600000000' },

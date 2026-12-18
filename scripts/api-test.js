@@ -131,7 +131,7 @@ async function main() {
   });
   assert(refsOnly.status === 201 && /^RR-\d{4}-\d{4}$/.test(refsOnly.data.number), 'Cotation Expédition sans port ni distance acceptée');
 
-  /* Le devis estimé de la grille Expédition voyage avec la demande. */
+  /* La cotation estimée de la grille Expédition voyage avec la demande. */
   const withRate = await anonymous.post('/api/quotes', {
     type: 'roro',
     contact: { name: 'API Test Tarif', phone: '+32460000018', email: 'api.tarif@example.be' },
@@ -146,7 +146,7 @@ async function main() {
   });
   assert(
     withRate.status === 201 && withRate.data.quote.payload.roroRate === 835 && withRate.data.quote.payload.destinationName === 'Cotonou (Bénin)',
-    'Devis estimé Expédition (835 € TTC Cotonou) enregistré avec la demande'
+    'Cotation estimée Expédition (835 € TTC Cotonou) enregistré avec la demande'
   );
   const unknownPort = await anonymous.post('/api/quotes', {
     type: 'roro',

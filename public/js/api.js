@@ -20,7 +20,7 @@ T.api = {
     } catch (err) {
       /* Aucune base joignable : on affiche le contenu de démonstration embarqué
          pour que l'application reste présentable (APK, hors ligne, première
-         installation). Les demandes de devis restent impossibles : un message
+         installation). Les demandes de cotation échouent : un message
          clair le signale. */
       if (method === 'GET' && url === '/api/content') {
         const demo = await T.api.demoContent();

@@ -96,7 +96,7 @@ async function main() {
   const recap = confirmation.textContent.replace(/\s+/g, ' ');
   if (!/Port d'Anvers|Port de Marseille|Port de Hambourg/.test(recap)) throw new Error('Port de départ absent du récapitulatif');
   if (!/Destination : Cotonou \(Bénin\)/.test(recap)) throw new Error(`Destination absente du récapitulatif : ${recap}`);
-  if (!/Devis estimé : 835/.test(recap)) throw new Error(`Devis estimé Cotonou/Car absent : ${recap}`);
+  if (!/Cotation estimée : 835/.test(recap)) throw new Error(`Cotation estimée Cotonou/Car absente : ${recap}`);
   log('✓ Port de départ le plus proche et distance repris dans le récapitulatif');
   vwindow.close();
 
