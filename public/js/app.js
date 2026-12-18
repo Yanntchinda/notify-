@@ -544,7 +544,7 @@
             <p class="xh-brand-kicker">${icon('ship', 17)} TRAVEX <span>GLOBAL FORWARDING</span></p>
             <h2 class="xh-brand-title">Votre véhicule, notre expertise logistique.</h2>
             <div class="xh-brand-lanes">
-              <span>Allemagne</span><i>·</i><span>Belgique</span><i>·</i><span>France</span>
+              <span>Allemagne (Suisse)</span><i>·</i><span>Belgique</span><i>·</i><span>France (Alsace)</span>
               <b aria-hidden="true">→</b>
               <span class="dest">Afrique et Moyen-Orient</span>
             </div>
@@ -3080,7 +3080,7 @@
         <p class="form-hint">Images compressées recommandées (1600 × 900 px, JPEG ou WebP).</p>
       </div>
       <div class="field"><label for="sl-caption">Légende principale</label><input id="sl-caption" required value="${esc(slider ? slider.caption : '')}" placeholder="Votre véhicule, pris en charge jusqu’au port" /></div>
-      <div class="field"><label for="sl-sub">Sous-titre</label><input id="sl-sub" value="${esc(slider ? slider.sub : '')}" placeholder="Tous les véhicules acceptés" /></div>
+      <div class="field"><label for="sl-sub">Sous-titre</label><input id="sl-sub" value="${esc(slider ? slider.sub : '')}" placeholder="Obtenir votre cotation" /></div>
     </form>`;
     modal({
       title: slider ? 'Modifier l’image du slider' : 'Ajouter une image au slider',
