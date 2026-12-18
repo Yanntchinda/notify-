@@ -528,9 +528,9 @@
       <div class="xh-page">
         <section class="xh-stats" aria-label="Travex en bref">
           <div class="xh-stat-grid">
-            <div class="xh-stat"><b>24 h</b><span>Cotation expédition</span></div>
+            <div class="xh-stat"><b>Immédiate</b><span>Cotation</span></div>
             <div class="xh-stat"><b>21</b><span>Destinations d’Afrique</span></div>
-            <div class="xh-stat"><b>Lun–Sam</b><span>Équipe disponible</span></div>
+            <div class="xh-stat"><b>Lun–dim</b><span>Équipe disponible</span></div>
           </div>
         </section>
 
