@@ -207,7 +207,7 @@
     document.getElementById('app').innerHTML = `
       <div class="login-shell">
         <section class="login-hero">
-          <img src="/img/slider/slide1.jpg" alt="" />
+          <img src="/img/login-hero.jpg" alt="" />
           <div class="login-hero-overlay"></div>
           <div class="login-lang">${langSwitchHtml()}</div>
           <div class="login-hero-content">
