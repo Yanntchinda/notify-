@@ -4550,7 +4550,7 @@ a.info-value:hover {
   letter-spacing: 0.18em;
   text-transform: uppercase;
   margin-top: 4px;
-  color: #a5a0ff;
+  color: #ffffff;
 }
 
 .xh-hero { padding: 22px 18px 0; position: relative; }
@@ -5033,20 +5033,6 @@ body { background: var(--bg); }
 .xh-foot { background: #3730a3; border-top: 4px solid var(--gold); }
 
 /* Barre supérieure blanche */
-.topbar { background: #ffffff; border-bottom: 1px solid #e4e4e6; }
-.topbar .brand-name { color: #191919; }
-.topbar .brand-name small { color: #717277; }
-.topbar .brand-mark { background: var(--gold); color: #ffffff; }
-.topbar .brand-mark .icon, .topbar .brand-mark svg { color: #ffffff; }
-.topbar .topbar-link:hover { color: #191919; }
-.topbar .user-chip { background: #f7f7f7; border-color: #e4e4e6; color: #191919; }
-.topbar .user-chip:hover { border-color: #cfcfd4; }
-.topbar .user-chip .avatar { background: var(--gold); color: #ffffff; }
-.topbar .lang-switch { background: #f7f7f7; border-color: #e4e4e6; }
-.topbar .lang-switch-btn { color: #717277; }
-.topbar .lang-switch-btn:hover { color: #3730a3; background: #e4e4e6; }
-.topbar .lang-switch-btn.active { background: var(--gold); color: #ffffff; }
-
 /* Boutons et survols sur fond clair */
 .btn-outline { color: #191919; border-color: #e4e4e6; background: #ffffff; }
 .btn-outline:hover { background: #f7f7f7; border-color: #cfcfd4; color: #191919; }
@@ -5687,3 +5673,47 @@ body { font-size: 13.5px; }
 .groupage-how .xh-step i { background: #ffffff; color: var(--primary); }
 .brand-mark { background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); }
 .btn-amber { color: #ffffff; }
+
+/* Bannière : bouton « Demander une cotation » réduit */
+.xh-hero .xh-btn,
+.xh-slide-cta {
+  width: auto;
+  min-height: 40px;
+  padding: 0 16px;
+  margin-top: 12px;
+  font-size: 0.82rem;
+  gap: 8px;
+}
+
+/* ============================================================
+   En-tête public (.topbar) : chrome violet de marque,
+   wordmark « TRAVEX Global Forwarding » blanc
+   ============================================================ */
+.topbar {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-deep) 100%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff;
+}
+.topbar .brand-name { color: #ffffff !important; }
+.topbar .brand-name small { color: rgba(255, 255, 255, 0.72) !important; }
+.topbar .brand { color: #ffffff; }
+.topbar .brand-mark {
+  background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%) !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+.topbar .brand-mark .icon,
+.topbar .brand-mark svg { color: #ffffff !important; }
+.topbar .topbar-link { color: rgba(255, 255, 255, 0.75) !important; border-bottom-color: transparent; }
+.topbar .topbar-link:hover { color: #ffffff !important; border-bottom-color: var(--primary-light) !important; }
+.topbar .user-chip {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: #ffffff !important;
+}
+.topbar .user-chip:hover { background: rgba(255, 255, 255, 0.2) !important; }
+.topbar .user-chip .avatar { background: #ffffff !important; color: var(--primary) !important; }
+.topbar .lang-switch { background: rgba(255, 255, 255, 0.12) !important; border-color: rgba(255, 255, 255, 0.22) !important; }
+.topbar .lang-switch-btn { color: rgba(255, 255, 255, 0.8) !important; }
+.topbar .lang-switch-btn:hover { color: #ffffff !important; background: rgba(255, 255, 255, 0.16) !important; }
+.topbar .lang-switch-btn.active { background: #ffffff !important; color: var(--primary) !important; }
