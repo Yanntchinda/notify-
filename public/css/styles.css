@@ -5635,3 +5635,14 @@ body { font-size: 13.5px; }
   text-decoration: none;
 }
 .g-svc-link:hover { color: #1d4ed8; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ============================================================
+   Marque « TRAVEX Global Forwarding » — réduction de la police
+   (bandeau accueil, barre supérieure, logo de la page connexion)
+   ============================================================ */
+.xh-mark { font-size: 1.14rem; }
+.xh-sub { font-size: 0.6rem; margin-top: 3px; }
+.topbar .brand-name { font-size: 16px; }
+.topbar .brand-name small { font-size: 7px; }
+.brand-name { font-size: 13px; }
+.brand-name small { font-size: 8px; }
