@@ -5856,3 +5856,10 @@ body { font-size: 13.5px; }
 .xh-page .xh-h2 { font-size: 1.1rem; line-height: 1.15; }
 .groupage-how .eyebrow { font-size: 12.5px; }
 .groupage-how .xh-h2 { font-size: 1.1rem; }
+
+/* ============================================================
+   Page Groupage — resserre l’espace entre la bannière image et
+   le slider des formules (Groupage (LCL)…)
+   ============================================================ */
+.page-hero--image { padding: 46px 0 44px; }
+.page-hero--image + .container.section { padding-top: 12px; padding-bottom: 26px; }
