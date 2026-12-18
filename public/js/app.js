@@ -544,7 +544,7 @@
             <p class="xh-brand-kicker">${icon('ship', 17)} TRAVEX <span>GLOBAL FORWARDING</span></p>
             <h2 class="xh-brand-title">Votre véhicule, notre expertise logistique.</h2>
             <div class="xh-brand-lanes">
-              <span>Allemagne (Suisse)</span><i>·</i><span>Belgique</span><i>·</i><span>France (Alsace)</span>
+              <span>Allemagne</span><i>·</i><span>Belgique</span><i>·</i><span>France (Alsace)</span>
               <b aria-hidden="true">→</b>
               <span class="dest">Afrique et Moyen-Orient</span>
             </div>
