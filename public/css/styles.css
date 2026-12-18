@@ -5876,3 +5876,13 @@ body { font-size: 13.5px; }
   margin: 10px 0 12px;
   max-width: 340px;
 }
+
+/* ============================================================
+   Accueil — bloc marque : police réduite (textes resserrés)
+   ============================================================ */
+.xh-brand-kicker { font-size: 0.66rem; }
+.xh-brand-kicker span { font-size: 0.54rem; }
+.xh-brand-title { font-size: clamp(1.08rem, 4.6vw, 1.32rem); }
+.xh-brand-lanes span { font-size: 0.62rem; padding: 5px 11px; }
+.xh-brand-cta p { font-size: 0.78rem; }
+.xh-brand-btn { font-size: 0.76rem; padding: 11px 16px; min-height: 42px; }
