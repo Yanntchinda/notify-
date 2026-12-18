@@ -550,7 +550,7 @@
             </div>
             <div class="xh-brand-cta">
               <p>Vous souhaitez expédier un véhicule vers l’Afrique ?</p>
-              <a class="xh-brand-btn" href="#/roro">Obtenez votre cotation instantanée ${icon('arrow-right', 18)}</a>
+              <a class="xh-brand-btn" href="#/roro">Obtenez votre cotation ${icon('arrow-right', 18)}</a>
             </div>
           </div>
         </section>
