@@ -5527,3 +5527,31 @@ body { font-size: 13.5px; }
 @media (max-width: 720px) {
   .fleet-grid { grid-template-columns: 1fr; }
 }
+
+/* ============================================================
+   Page d’accueil — réduction renforcée à partir des statistiques
+   (bannière/hero/slider EXCLUS : .xh-top, .xh-slide-*, .xh-h1, .xh-tagline, .xh-lead)
+   Portée stricte : .xh-page (ne touche pas les autres pages)
+   ============================================================ */
+.xh-page .xh-stat b { font-size: clamp(0.66rem, 3vw, 0.8rem); }
+.xh-page .xh-stat span { font-size: 0.55rem; }
+.xh-page .xh-q b { font-size: 0.62rem; }
+.xh-page .xh-eyebrow { font-size: 9px; }
+.xh-page .xh-h2 { font-size: 0.78rem; }
+.xh-page .xh-about .xh-h2 { font-size: 0.72rem; }
+.xh-page .xh-card b { font-size: 0.88rem; }
+.xh-page .xh-card span { font-size: 0.68rem; }
+.xh-page .xh-step i { font-size: 0.75rem; }
+.xh-page .xh-step b { font-size: 0.76rem; }
+.xh-page .xh-step span { font-size: 0.66rem; }
+.xh-page .xh-w b { font-size: 0.8rem; }
+.xh-page .xh-w span { font-size: 0.7rem; }
+.xh-page .xh-t { font-size: 0.74rem; }
+.xh-page .xh-end b { font-size: 0.72rem; }
+.xh-page .xh-end span { font-size: 0.66rem; }
+.xh-page .xh-partner b { font-size: 0.8rem; }
+.xh-page .xh-partner small { font-size: 0.6rem; }
+.xh-page .xh-cta h2 { font-size: 0.78rem; }
+.xh-page .xh-cta p { font-size: 0.68rem; }
+.xh-page .xh-btn { font-size: 10.5px; }
+.xh-page .xh-foot { font-size: 0.7rem; }
