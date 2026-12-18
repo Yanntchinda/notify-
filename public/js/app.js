@@ -1497,18 +1497,47 @@
       </section>
 
       <div class="container section">
-        <div class="xh-cards">
-          <article class="xh-card">
-            <span class="xh-ic">${icon('container', 26)}</span>
-            <div><b>Conteneurs 20’ &amp; 40’</b><span>Dry ou High Cube : chargés à votre adresse ou à notre dépôt, selon vos besoins.</span></div>
+        <p class="eyebrow">Nos formules</p>
+        <h2 class="xh-h2">Trois façons de voyager</h2>
+        <div class="g-svc-grid">
+          <article class="g-svc">
+            <div class="g-svc-top">
+              <span class="g-svc-ic">${icon('container', 28)}</span>
+              <span class="g-svc-tag">Dry · High Cube</span>
+            </div>
+            <b>Conteneurs 20’ &amp; 40’</b>
+            <p>Dry ou High Cube : chargés à votre adresse ou à notre dépôt, selon vos besoins.</p>
+            <ul class="g-svc-list">
+              <li>${icon('check', 15)}20 et 40 pieds au choix</li>
+              <li>${icon('check', 15)}Chargement à votre adresse ou au dépôt</li>
+            </ul>
+            <a class="g-svc-link" href="#/service/svc_groupage">Demander un devis ${icon('arrow-right', 16)}</a>
           </article>
-          <article class="xh-card">
-            <span class="xh-ic">${icon('box', 26)}</span>
-            <div><b>Groupage (LCL)</b><span>Vos lots partagent un conteneur : vous ne payez que l’espace réellement utilisé.</span></div>
+          <article class="g-svc">
+            <div class="g-svc-top">
+              <span class="g-svc-ic">${icon('box', 28)}</span>
+              <span class="g-svc-tag">LCL · groupage</span>
+            </div>
+            <b>Groupage (LCL)</b>
+            <p>Vos lots partagent un conteneur : vous ne payez que l’espace réellement utilisé.</p>
+            <ul class="g-svc-list">
+              <li>${icon('check', 15)}Idéal pour les petits volumes</li>
+              <li>${icon('check', 15)}Vous ne payez que l’espace utilisé</li>
+            </ul>
+            <a class="g-svc-link" href="#/service/svc_groupage">Demander un devis ${icon('arrow-right', 16)}</a>
           </article>
-          <article class="xh-card">
-            <span class="xh-ic">${icon('ship', 26)}</span>
-            <div><b>Conteneur complet (FCL)</b><span>Un conteneur entier dédié, scellé jusqu’au port d’arrivée.</span></div>
+          <article class="g-svc">
+            <div class="g-svc-top">
+              <span class="g-svc-ic">${icon('ship', 28)}</span>
+              <span class="g-svc-tag">FCL · conteneur dédié</span>
+            </div>
+            <b>Conteneur complet (FCL)</b>
+            <p>Un conteneur entier dédié, scellé jusqu’au port d’arrivée.</p>
+            <ul class="g-svc-list">
+              <li>${icon('check', 15)}Scellé du départ à l’arrivée</li>
+              <li>${icon('check', 15)}Idéal grands volumes</li>
+            </ul>
+            <a class="g-svc-link" href="#/service/svc_groupage">Demander un devis ${icon('arrow-right', 16)}</a>
           </article>
         </div>
       </div>

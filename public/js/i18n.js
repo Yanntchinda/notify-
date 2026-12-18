@@ -290,6 +290,18 @@ window.T = window.T || {};
     "67,7 m³ — 12,19 × 2,44 × 2,59 m": "67.7 m³ — 12.19 × 2.44 × 2.59 m",
     "Conteneur 40 pieds High Cube": "40-ft High Cube container",
     "76,4 m³ — 12,19 × 2,44 × 2,90 m": "76.4 m³ — 12.19 × 2.44 × 2.90 m",
+    "Nos formules": "Our formulas",
+    "Trois façons de voyager": "Three ways to travel",
+    "Dry · High Cube": "Dry · High Cube",
+    "LCL · groupage": "LCL · groupage",
+    "FCL · conteneur dédié": "FCL · full container",
+    "20 et 40 pieds au choix": "20- and 40-ft available",
+    "Chargement à votre adresse ou au dépôt": "Loaded at your address or at our depot",
+    "Idéal pour les petits volumes": "Ideal for smaller volumes",
+    "Vous ne payez que l’espace utilisé": "Pay only for the space you use",
+    "Scellé du départ à l’arrivée": "Sealed from departure to arrival",
+    "Idéal grands volumes": "Ideal for larger volumes",
+    "Demander un devis": "Request a quote",
   };
 
   const DE = {
@@ -561,6 +573,18 @@ window.T = window.T || {};
     "67,7 m³ — 12,19 × 2,44 × 2,59 m": "67,7 m³ — 12,19 × 2,44 × 2,59 m",
     "Conteneur 40 pieds High Cube": "40-Fuß-High-Cube-Container",
     "76,4 m³ — 12,19 × 2,44 × 2,90 m": "76,4 m³ — 12,19 × 2,44 × 2,90 m",
+    "Nos formules": "Unsere Formeln",
+    "Trois façons de voyager": "Drei Arten zu reisen",
+    "Dry · High Cube": "Dry · High Cube",
+    "LCL · groupage": "LCL · Sammelladung",
+    "FCL · conteneur dédié": "FCL · Vollcontainer",
+    "20 et 40 pieds au choix": "20- und 40-Fuß verfügbar",
+    "Chargement à votre adresse ou au dépôt": "Beladen bei Ihnen oder in unserem Depot",
+    "Idéal pour les petits volumes": "Ideal für kleinere Sendungen",
+    "Vous ne payez que l’espace utilisé": "Sie zahlen nur den genutzten Platz",
+    "Scellé du départ à l’arrivée": "Versiegelt von Abfahrt bis Ankunft",
+    "Idéal grands volumes": "Ideal für große Sendungen",
+    "Demander un devis": "Angebot anfordern",
   };
 
   const DICTS = { en: EN, de: DE };
