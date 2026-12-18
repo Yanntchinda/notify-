@@ -5646,3 +5646,7 @@ body { font-size: 13.5px; }
 .topbar .brand-name small { font-size: 7px; }
 .brand-name { font-size: 13px; }
 .brand-name small { font-size: 8px; }
+
+/* Page Groupage — panneau « Nos formules » navy (titres en blanc) */
+.g-svc-panel .g-svc-grid { margin-top: 18px; }
+.g-svc-panel { margin-bottom: 2px; }

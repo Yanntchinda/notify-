@@ -1497,6 +1497,7 @@
       </section>
 
       <div class="container section">
+        <div class="groupage-how g-svc-panel">
         <p class="eyebrow">Nos formules</p>
         <h2 class="xh-h2">Trois façons de voyager</h2>
         <div class="g-svc-grid">
@@ -1539,6 +1540,7 @@
             </ul>
             <a class="g-svc-link" href="#/service/svc_groupage">Demander un devis ${icon('arrow-right', 16)}</a>
           </article>
+        </div>
         </div>
       </div>
 
