@@ -1512,6 +1512,25 @@
       </div>
 
       <div class="container section">
+        <p class="eyebrow">Nos conteneurs</p>
+        <h2 class="xh-h2">Le format qu’il vous faut</h2>
+        <div class="fleet-grid">
+          <figure class="fleet-card">
+            <img src="/img/containers/20ft.jpg" alt="Conteneur 20 pieds Travex" loading="lazy" />
+            <figcaption><b>Conteneur 20 pieds</b><span>33,2 m³ — 6,06 × 2,44 × 2,59 m</span></figcaption>
+          </figure>
+          <figure class="fleet-card">
+            <img src="/img/containers/40ft.jpg" alt="Conteneur 40 pieds Travex" loading="lazy" />
+            <figcaption><b>Conteneur 40 pieds</b><span>67,7 m³ — 12,19 × 2,44 × 2,59 m</span></figcaption>
+          </figure>
+          <figure class="fleet-card">
+            <img src="/img/containers/40ft-hc.jpg" alt="Conteneur 40 pieds High Cube Travex" loading="lazy" />
+            <figcaption><b>Conteneur 40 pieds High Cube</b><span>76,4 m³ — 12,19 × 2,44 × 2,90 m</span></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="container section">
         <div class="groupage-how">
         <p class="eyebrow">Comment ça marche</p>
         <h2 class="xh-h2">Trois étapes, sans complication</h2>

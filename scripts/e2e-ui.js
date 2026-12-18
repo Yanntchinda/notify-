@@ -239,6 +239,7 @@ async function main() {
   if (!/Conteneurs 20’ &amp; 40’|Conteneurs 20’ & 40’/.test(groupageHtml)) throw new Error('Argument « Conteneurs 20′ & 40′ » absent');
   if (!/Groupage \(LCL\)/.test(groupageHtml) || !/Conteneur complet \(FCL\)/.test(groupageHtml)) throw new Error('Arguments LCL/FCL absents');
   if (!/svc_groupage/.test(groupageHtml)) throw new Error('Lien « Demander un devis groupage » absent');
+  if (!/img\/containers\/20ft\.jpg/.test(groupageHtml) || !/img\/containers\/40ft\.jpg/.test(groupageHtml) || !/img\/containers\/40ft-hc\.jpg/.test(groupageHtml)) throw new Error('Images des conteneurs absentes de la page Groupage');
   if (!/bottomnav/.test(groupageHtml) || !/Groupage/.test(groupageHtml)) throw new Error('Onglet Groupage absent de la barre de navigation');
   console.log('✓ Page Groupage : publicité conteneurs à disposition (LCL/FCL) avec CTA devis');
 

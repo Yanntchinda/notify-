@@ -282,6 +282,14 @@ window.T = window.T || {};
     "Vos marchandises ont une place": "Your goods have a seat",
     "Devis sous 24 h ouvrées, du lundi au samedi.": "Quote within 24 business hours, Monday to Saturday.",
     "Nous contacter": "Contact us",
+    "Nos conteneurs": "Our containers",
+    "Le format qu’il vous faut": "The format you need",
+    "Conteneur 20 pieds": "20-ft container",
+    "33,2 m³ — 6,06 × 2,44 × 2,59 m": "33.2 m³ — 6.06 × 2.44 × 2.59 m",
+    "Conteneur 40 pieds": "40-ft container",
+    "67,7 m³ — 12,19 × 2,44 × 2,59 m": "67.7 m³ — 12.19 × 2.44 × 2.59 m",
+    "Conteneur 40 pieds High Cube": "40-ft High Cube container",
+    "76,4 m³ — 12,19 × 2,44 × 2,90 m": "76.4 m³ — 12.19 × 2.44 × 2.90 m",
   };
 
   const DE = {
@@ -545,6 +553,14 @@ window.T = window.T || {};
     "Vos marchandises ont une place": "Ihre Ware findet Platz",
     "Devis sous 24 h ouvrées, du lundi au samedi.": "Angebot innerhalb von 24 Werkstunden, Montag bis Samstag.",
     "Nous contacter": "Kontakt aufnehmen",
+    "Nos conteneurs": "Unsere Container",
+    "Le format qu’il vous faut": "Das passende Format",
+    "Conteneur 20 pieds": "20-Fuß-Container",
+    "33,2 m³ — 6,06 × 2,44 × 2,59 m": "33,2 m³ — 6,06 × 2,44 × 2,59 m",
+    "Conteneur 40 pieds": "40-Fuß-Container",
+    "67,7 m³ — 12,19 × 2,44 × 2,59 m": "67,7 m³ — 12,19 × 2,44 × 2,59 m",
+    "Conteneur 40 pieds High Cube": "40-Fuß-High-Cube-Container",
+    "76,4 m³ — 12,19 × 2,44 × 2,90 m": "76,4 m³ — 12,19 × 2,44 × 2,90 m",
   };
 
   const DICTS = { en: EN, de: DE };

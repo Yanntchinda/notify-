@@ -5497,3 +5497,33 @@ body { font-size: 13.5px; }
 .groupage-how .xh-step i { background: var(--gold); color: #06202e; }
 .groupage-how .xh-step b { color: #ffffff; }
 .groupage-how .xh-step span { color: rgba(255, 255, 255, 0.82); }
+
+/* ============================================================
+   Page Groupage — galerie « Nos conteneurs » (visuels produit)
+   ============================================================ */
+.fleet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+.fleet-card {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid #dfe6ee;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.fleet-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  background: #e6e9ee;
+}
+.fleet-card figcaption { padding: 10px 12px 12px; }
+.fleet-card b { display: block; font-size: 0.9rem; line-height: 1.25; }
+.fleet-card span { display: block; margin-top: 3px; font-size: 0.75rem; color: #5b6b82; }
+@media (max-width: 720px) {
+  .fleet-grid { grid-template-columns: 1fr; }
+}
