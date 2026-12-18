@@ -5846,3 +5846,13 @@ body { font-size: 13.5px; }
     var(--deep);
   }
 }
+
+/* ============================================================
+   Accueil & Groupage — augmentation de la police des sections
+   « Nos services · Comment ça marche · Pourquoi Travex »
+   (surcouche finale ciblée)
+   ============================================================ */
+.xh-page .xh-eyebrow { font-size: 12px; }
+.xh-page .xh-h2 { font-size: 1.1rem; line-height: 1.15; }
+.groupage-how .eyebrow { font-size: 12.5px; }
+.groupage-how .xh-h2 { font-size: 1.1rem; }
