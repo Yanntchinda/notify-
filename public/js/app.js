@@ -3080,7 +3080,7 @@
         <p class="form-hint">Images compressées recommandées (1600 × 900 px, JPEG ou WebP).</p>
       </div>
       <div class="field"><label for="sl-caption">Légende principale</label><input id="sl-caption" required value="${esc(slider ? slider.caption : '')}" placeholder="Votre véhicule, pris en charge jusqu’au port" /></div>
-      <div class="field"><label for="sl-sub">Sous-titre</label><input id="sl-sub" value="${esc(slider ? slider.sub : '')}" placeholder="Plus de 80 ports desservis" /></div>
+      <div class="field"><label for="sl-sub">Sous-titre</label><input id="sl-sub" value="${esc(slider ? slider.sub : '')}" placeholder="Tous les véhicules acceptés" /></div>
     </form>`;
     modal({
       title: slider ? 'Modifier l’image du slider' : 'Ajouter une image au slider',
