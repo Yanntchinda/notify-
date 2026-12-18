@@ -524,6 +524,45 @@
     start();
   }
 
+  /* Slider des 3 formules (page Groupage) : crossfade + flèches + points, auto 4,5 s */
+  function initSvcSlider() {
+    const root = document.getElementById('svc-slider');
+    if (!root) return;
+    const slides = $$('.svcslide', root);
+    const dots = $$('[data-svc-dot]', root);
+    if (!slides.length) return;
+    let index = 0;
+    let paused = false;
+
+    const show = (next) => {
+      index = (next + slides.length) % slides.length;
+      slides.forEach((slide, i) => slide.classList.toggle('active', i === index));
+      dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+    };
+    const start = () => {
+      if (state.sliderTimer) clearInterval(state.sliderTimer);
+      state.sliderTimer = setInterval(() => {
+        if (!paused) show(index + 1);
+      }, 4500);
+    };
+
+    const prev = $('[data-svc-prev]', root);
+    const next = $('[data-svc-next]', root);
+    if (prev) prev.addEventListener('click', () => { paused = false; show(index - 1); start(); });
+    if (next) next.addEventListener('click', () => { paused = false; show(index + 1); start(); });
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => { paused = false; show(Number(dot.dataset.svcDot)); start(); });
+    });
+    root.addEventListener('mouseenter', () => (paused = true));
+    root.addEventListener('mouseleave', () => (paused = false));
+    root.addEventListener('touchstart', () => (paused = true), { passive: true });
+    root.addEventListener('touchend', () => (paused = false), { passive: true });
+    root.addEventListener('focusin', () => (paused = true));
+    root.addEventListener('focusout', () => (paused = false));
+    if (state.sliderTimer) clearInterval(state.sliderTimer);
+    start();
+  }
+
   function renderHome() {
     const sliders = state.content.sliders || [];
     cleanupPage();
@@ -1497,10 +1536,21 @@
       </section>
 
       <div class="container section">
-        <div class="xh-cards">
-          <article class="xh-card"><span class="xh-ic">${icon('container', 26)}</span><div><b>Conteneurs 20’ &amp; 40’</b><span>Dry ou High Cube : chargés à votre adresse ou à notre dépôt, selon vos besoins.</span></div></article>
-          <article class="xh-card"><span class="xh-ic">${icon('box', 26)}</span><div><b>Groupage (LCL)</b><span>Vos lots partagent un conteneur : vous ne payez que l’espace réellement utilisé.</span></div></article>
-          <article class="xh-card"><span class="xh-ic">${icon('ship', 26)}</span><div><b>Conteneur complet (FCL)</b><span>Un conteneur entier dédié, scellé jusqu’au port d’arrivée.</span></div></article>
+        <div class="svcslider" id="svc-slider" aria-roledescription="carousel" aria-label="Nos services">
+          <div class="svcslider-viewport">
+            <div class="svcslide active" data-index="0"><span class="svcslide-ic">${icon('container', 34)}</span><b>Conteneurs 20’ &amp; 40’</b><p>Dry ou High Cube : chargés à votre adresse ou à notre dépôt, selon vos besoins.</p></div>
+            <div class="svcslide" data-index="1"><span class="svcslide-ic">${icon('box', 34)}</span><b>Groupage (LCL)</b><p>Vos lots partagent un conteneur : vous ne payez que l’espace réellement utilisé.</p></div>
+            <div class="svcslide" data-index="2"><span class="svcslide-ic">${icon('ship', 34)}</span><b>Conteneur complet (FCL)</b><p>Un conteneur entier dédié, scellé jusqu’au port d’arrivée.</p></div>
+          </div>
+          <div class="svcslider-nav">
+            <button class="svcslider-arrow" type="button" data-svc-prev aria-label="Service précédent">${icon('chevron-left', 20)}</button>
+            <div class="svcslider-dots">
+              <button class="svcdot active" type="button" data-svc-dot="0" aria-label="Conteneurs 20’ &amp; 40’"></button>
+              <button class="svcdot" type="button" data-svc-dot="1" aria-label="Groupage (LCL)"></button>
+              <button class="svcdot" type="button" data-svc-dot="2" aria-label="Conteneur complet (FCL)"></button>
+            </div>
+            <button class="svcslider-arrow" type="button" data-svc-next aria-label="Service suivant">${icon('chevron-right', 20)}</button>
+          </div>
         </div>
       </div>
 
@@ -1544,6 +1594,7 @@
       `,
       { active: 'groupage' }
     );
+    initSvcSlider();
   }
 
   function renderContact() {
