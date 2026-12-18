@@ -5717,3 +5717,13 @@ body { font-size: 13.5px; }
 .topbar .lang-switch-btn { color: rgba(255, 255, 255, 0.8) !important; }
 .topbar .lang-switch-btn:hover { color: #ffffff !important; background: rgba(255, 255, 255, 0.16) !important; }
 .topbar .lang-switch-btn.active { background: #ffffff !important; color: var(--primary) !important; }
+
+/* Sélecteur de langue : textes blancs, actif = cadre bleu + texte blanc */
+.lang-switch { border-color: rgba(255, 255, 255, 0.38); background: rgba(25, 25, 60, 0.28); }
+.lang-switch-btn { color: #ffffff; }
+.lang-switch-btn:hover { color: #ffffff; background: rgba(255, 255, 255, 0.2); }
+.lang-switch-btn.active {
+  background: #5046E5;
+  color: #ffffff;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.75);
+}
