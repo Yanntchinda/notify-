@@ -215,7 +215,7 @@
               <span class="brand-mark">${icon('ship', 24)}</span>
               <span class="brand-name">TRAVEX<small>Global Forwarding</small></span>
             </div>
-            <h1>Enlèvement vendeur<br />– Acheminement<br />au port de destination</h1>
+            <h1>Enlèvement vendeur – Acheminement au port de destination</h1>
           </div>
         </section>
         <section class="login-panel">

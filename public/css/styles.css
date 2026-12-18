@@ -5863,3 +5863,16 @@ body { font-size: 13.5px; }
    ============================================================ */
 .page-hero--image { padding: 46px 0 44px; }
 .page-hero--image + .container.section { padding-top: 12px; padding-bottom: 26px; }
+
+/* ============================================================
+   Connexion — titre sur l’image d’accueil en 12 px
+   (« Enlèvement vendeur – Acheminement au port de destination »)
+   ============================================================ */
+.login-hero h1 {
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  font-weight: 800;
+  margin: 10px 0 12px;
+  max-width: 320px;
+}
