@@ -4646,9 +4646,6 @@ a.info-value:hover {
 .xh-q:hover { border-color: var(--accent); background: #f7f7f7; }
 .xh-q b { font-size: 0.84rem; line-height: 1.2; }
 .xh-q .icon { color: var(--accent); }
-.xh-q-hot { background: #5046e5; border-color: var(--accent); color: #fff; }
-.xh-q-hot:hover { background: #4338ca; border-color: #4338ca; }
-.xh-q-hot .icon { color: #fff; }
 
 .xh-sec { padding: 40px 18px 0; }
 .xh-eyebrow {
@@ -4981,7 +4978,6 @@ a.info-value:hover {
 /* CTA « Prêt à expédier » : bouton clair posé sur le bandeau bleu nuit */
 .xh-btn-light { background: #ffffff; color: #3730a3; border-color: #ffffff; }
 .xh-btn-light:hover { background: #f7f7f7; border-color: #f7f7f7; }
-.xh-q-hot { border-color: #5046e5; }
 
 /* Corrections de contraste thème sombre */
 :root {
@@ -5074,7 +5070,7 @@ body { background: var(--bg); }
 .xh-band { color: var(--text); }
 
 /* ============================================================
-   Typographie titres & boutons : Manrope (grands titres Bold,
+   Typographie titres & boutons : Inter (grands titres Bold,
    sous-titres Medium, boutons SemiBold). Corps de texte & tableaux : Inter.
    ============================================================ */
 h1,
@@ -5191,13 +5187,6 @@ h2,
 .link-btn:hover { color: #4338ca; }
 
 /* Bouton d’accès principal du raccourci Cotation */
-.xh-q-hot,
-.xh-q-hot:hover {
-  background: #5046e5;
-  border-color: #5046e5;
-  color: #ffffff;
-}
-
 /* Badge « Shipping de véhicules » posé sur chaque glissière du slider */
 .xh-slide-kicker {
   display: inline-flex;
@@ -5218,7 +5207,7 @@ h2,
 }
 
 /* ============================================================
-   Réduction des titres & sous-titres — Manrope (large) :
+   Réduction des titres & sous-titres — Inter (large) :
    plus aucun caractère ne sort de son cadre.
    ============================================================ */
 h1,
@@ -5280,7 +5269,7 @@ h2,
 
 /* ============================================================
    Réduction globale de la police — surcouche finale (encore −10 %)
-   Manrope pour les titres ; Inter pour les textes & tableaux.
+   Inter partout (titres, textes, tableaux).
    ============================================================ */
 body { font-size: 14.5px; }
 
@@ -5372,7 +5361,7 @@ body { font-size: 13.5px; }
 
 /* ============================================================
    Sous-titres : réduction globale — surcouche finale
-   Tous les sous-titres (Manrope 400, #717277) et textes
+   Tous les sous-titres (Inter 400, #717277) et textes
    secondaires sont encore réduits. La bannière est exclue.
    ============================================================ */
 .xh-h2 { font-size: 0.92rem; }

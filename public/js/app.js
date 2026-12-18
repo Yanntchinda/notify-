@@ -535,7 +535,7 @@
         </section>
 
         <nav class="xh-quick" aria-label="Accès rapides">
-          <a class="xh-q xh-q-hot" href="#/roro">${icon('file-check', 26)}<b>Cotation</b></a>
+          <a class="xh-q" href="#/roro">${icon('file-check', 26)}<b>Cotation</b></a>
           <a class="xh-q" href="#/roro">${icon('truck', 26)}<b>Véhicules</b></a>
           <a class="xh-q" href="#/contact">${icon('chat', 26)}<b>Contact</b></a>
         </nav>
