@@ -4800,7 +4800,6 @@ a.info-value:hover {
   text-wrap: balance;
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
 }
-.xh-slide-sub { margin-top: 8px; font-size: 0.9rem; color: #D5DBE4; max-width: 46ch; }
 .xh-slide-cta { width: auto; min-height: 46px; padding: 0 20px; margin-top: 14px; }
 
 .xh-slider-controls {
@@ -5282,7 +5281,7 @@ body { font-size: 14.5px; }
 /* ============================================================
    Réduction encore — surcouche finale (encore −7 % environ)
    Les écritures de la bannière (hero/slider : .xh-slide-kicker,
-   .xh-slide-title, .xh-slide-sub, .xh-h1 de secours) NE sont PAS touchées.
+   .xh-slide-title, .xh-h1 de secours) NE sont PAS touchées.
    ============================================================ */
 body { font-size: 13.5px; }
 
