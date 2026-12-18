@@ -5869,10 +5869,10 @@ body { font-size: 13.5px; }
    (« Enlèvement vendeur – Acheminement au port de destination »)
    ============================================================ */
 .login-hero h1 {
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
   letter-spacing: 0.02em;
   font-weight: 800;
   margin: 10px 0 12px;
-  max-width: 320px;
+  max-width: 340px;
 }

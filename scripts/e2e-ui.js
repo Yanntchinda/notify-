@@ -221,7 +221,7 @@ async function main() {
   const homeHtml = vdoc.getElementById('app') ? vdoc.getElementById('app').innerHTML : vdoc.body.innerHTML;
   if (!/xh-slider|Expédiez votre véhicule de l’Europe vers l’Afrique/.test(homeHtml)) throw new Error('Slider (ou héro de secours) absent de l’accueil');
   if (/xh-slider/.test(homeHtml) && !/xh-slide(?!-)|xh-slide active/.test(homeHtml)) throw new Error('Le slider ne contient aucune glissière');
-  if (!/Demander une cotation/.test(homeHtml)) throw new Error('CTA « Demander une cotation » absent de l’accueil');
+  if (!/Obtenir une cotation/.test(homeHtml)) throw new Error('CTA « Obtenir une cotation » absent de l’accueil');
   if (!/Nos services/.test(homeHtml) || !/Trois étapes, sans complication/.test(homeHtml)) throw new Error('Sections « Nos services » / « Comment ça marche » absentes de l’accueil');
   if (!/Pourquoi Travex/.test(homeHtml) || !/À propos de Travex/.test(homeHtml)) throw new Error('Sections « Pourquoi Travex » / « À propos » absentes de l’accueil');
   if (/Qui sommes-nous|company-frame|Prochaines traversées|Questions fréquentes/.test(homeHtml)) throw new Error('Une ancienne section est encore visible sur l’accueil');
@@ -238,7 +238,7 @@ async function main() {
   if (!/Des conteneurs à votre disposition/.test(groupageHtml)) throw new Error('Page Groupage absente (titre héro)');
   if (!/Conteneurs 20’ &amp; 40’|Conteneurs 20’ & 40’/.test(groupageHtml)) throw new Error('Argument « Conteneurs 20′ & 40′ » absent');
   if (!/Groupage \(LCL\)/.test(groupageHtml) || !/Conteneur complet \(FCL\)/.test(groupageHtml)) throw new Error('Arguments LCL/FCL absents');
-  if (!/svc_groupage/.test(groupageHtml)) throw new Error('Lien « Demander une cotation groupage » absent');
+  if (!/svc_groupage/.test(groupageHtml)) throw new Error('Lien « Obtenir une cotation » (groupage) absent');
   if (!/img\/containers\/20ft\.jpg/.test(groupageHtml) || !/img\/containers\/40ft\.jpg/.test(groupageHtml) || !/img\/containers\/40ft-hc\.jpg/.test(groupageHtml)) throw new Error('Images des conteneurs absentes de la page Groupage');
   if (!/svc-slider/.test(groupageHtml)) throw new Error('Slider des services absent de la page Groupage');
   if (!/bottomnav/.test(groupageHtml) || !/Groupage/.test(groupageHtml)) throw new Error('Onglet Groupage absent de la barre de navigation');

@@ -392,7 +392,7 @@
             <div class="xh-slide-content">
               <h2 class="xh-slide-title">${esc(slider.caption)}</h2>
               ${slider.sub ? `<p class="xh-slide-sub">${esc(slider.sub)}</p>` : ''}
-              <a class="xh-btn xh-slide-cta" href="#/roro">Demander une cotation ${icon('arrow-right', 20)}</a>
+              <a class="xh-btn xh-slide-cta" href="#/roro">Obtenir une cotation ${icon('arrow-right', 20)}</a>
             </div>
           </div>`
           )
@@ -519,7 +519,7 @@
                   <p class="xh-tagline">Expédition maritime</p>
                   <h2 class="xh-h1">Expédiez votre véhicule de l’Europe vers l’Afrique</h2>
                   <p class="xh-lead">Voitures, 4x4, utilitaires et engins voyagent à bord de navires réguliers, du terminal le plus proche jusqu’à chez vous.</p>
-                  <a class="xh-btn" href="#/roro">Demander une cotation ${icon('arrow-right', 20)}</a>
+                  <a class="xh-btn" href="#/roro">Obtenir une cotation ${icon('arrow-right', 20)}</a>
                 </section>`
           }
       </header>
@@ -621,7 +621,7 @@
         <section class="xh-cta">
           <h2>Prêt à expédier votre véhicule ?</h2>
           <p>Notre équipe vous répond sous 24 h ouvrées, du lundi au samedi.</p>
-          <a class="xh-btn xh-btn-light" href="#/roro">Demander une cotation ${icon('arrow-right', 20)}</a>
+          <a class="xh-btn xh-btn-light" href="#/roro">Obtenir une cotation ${icon('arrow-right', 20)}</a>
         </section>
 
         <footer class="xh-foot"><b>TRAVEX</b> Global Forwarding<br /><a href="mailto:contact@travex.app">contact@travex.app</a></footer>
@@ -1483,7 +1483,7 @@
           <p class="eyebrow">Groupage &amp; conteneurs</p>
           <h1>Des conteneurs à votre disposition</h1>
           <p class="lead">Groupage (LCL) ou conteneur complet (FCL) : vos marchandises trouvent toujours une place — depuis Anvers et Hambourg, vers nos ports d’Afrique.</p>
-          <a class="btn btn-primary" href="#/service/svc_groupage">Demander une cotation groupage ${icon('arrow-right', 18)}</a>
+          <a class="btn btn-primary" href="#/service/svc_groupage">Obtenir une cotation ${icon('arrow-right', 18)}</a>
         </div>
       </section>
 
@@ -1540,7 +1540,7 @@
       <section class="xh-cta">
         <h2>Vos marchandises ont une place</h2>
         <p>Cotation sous 24 h ouvrées, du lundi au samedi.</p>
-        <a class="xh-btn" href="#/service/svc_groupage">Demander une cotation groupage ${icon('arrow-right', 20)}</a><br />
+        <a class="xh-btn" href="#/service/svc_groupage">Obtenir une cotation ${icon('arrow-right', 20)}</a><br />
         <a class="groupage-contact-link" href="#/contact">Nous contacter</a>
       </section>
       `,
@@ -1739,7 +1739,7 @@
                 <span class="service-icon">${esc(service.icon || '🚚')}</span>
                 <h3>${esc(service.name)}</h3>
                 <p>${esc(service.description)}</p>
-                <span class="link-arrow">Demander une cotation ${icon('arrow-right', 14)}</span>
+                <span class="link-arrow">Obtenir une cotation ${icon('arrow-right', 14)}</span>
               </a>`
             )
             .join('')}
@@ -2050,7 +2050,7 @@
         ${
           quotes.length
             ? `<div class="quote-history-list">${quotes.map(accountQuoteCard).join('')}</div>`
-            : emptyState('inbox', 'Aucune demande', 'Vous n’avez pas encore envoyé de demande de cotation.', '<a class="btn btn-primary" href="#/roro">Demander une cotation</a>')
+            : emptyState('inbox', 'Aucune demande', 'Vous n’avez pas encore envoyé de demande de cotation.', '<a class="btn btn-primary" href="#/roro">Obtenir une cotation</a>')
         }
       </div>`;
   }
