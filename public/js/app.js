@@ -205,42 +205,133 @@
     const adminMode = !!params.admin;
     if (adminMode) state.loginIntent = 'admin';
     document.getElementById('app').innerHTML = `
-      <div class="login-shell">
-        <section class="login-hero">
-          <img src="/img/login-hero.jpg" alt="" />
-          <div class="login-hero-overlay"></div>
-          <div class="login-lang">${langSwitchHtml()}</div>
-          <div class="login-hero-content">
-            <div class="brand brand-light">
-              <span class="brand-mark">${icon('ship', 24)}</span>
-              <span class="brand-name">TRAVEX<small>Global Forwarding</small></span>
-            </div>
-            <h1>Enlèvement vendeur – Acheminement au port de destination</h1>
+      <div class="lc">
+        <header class="lc-hero" id="lc-hero">
+          <img class="lc-photo" src="/img/login-hero.jpg" alt="" />
+          <div class="lc-hero-overlay"></div>
+          <div class="lc-top">
+            <div class="lc-logo"><b>TRAVE<i>X</i></b><span>GLOBAL FORWARDING</span></div>
+            ${langSwitchHtml()}
           </div>
-        </section>
-        <section class="login-panel">
-          <div class="login-card" id="login-card">
+        </header>
+
+        <main class="lc-body">
+          <section class="lc-screen${adminMode ? '' : ' on'}" id="lc-home" aria-label="Travex Global Forwarding">
+            <h1 class="lc-welcome">Bienvenue chez</h1>
+            <p class="lc-brand"><b>TRAVEX</b><span>GLOBAL FORWARDING</span></p>
+            <div class="lc-bar"></div>
+            <div class="lc-service">
+              ${icon('ship', 46)}
+              <div class="lc-sep" aria-hidden="true"></div>
+              <div>
+                <h2>Transport maritime de véhicules (Ro-Ro)</h2>
+                <p class="lc-route"><span>Allemagne · Suisse · Belgique · France (Alsace)</span> ${icon('arrow-right', 17)} <b>Afrique &amp; Moyen-Orient</b></p>
+              </div>
+            </div>
+            <p class="lc-door">Du lieu de prise en charge jusqu’au port de destination.</p>
+
+            <button class="lc-opt lc-opt--primary" id="btn-visitor" type="button">
+              ${icon('ship', 32)}<span class="lc-vl"></span>
+              <span class="lc-tx"><b>Continuer en tant que visiteur</b><small>Obtenir une cotation sans créer de compte</small></span>
+              ${icon('chevron-right', 21, 'lc-chev')}
+            </button>
+            <button class="lc-opt lc-opt--outline" type="button" data-lc-go="signup">
+              ${icon('user', 32)}<span class="lc-vl"></span>
+              <span class="lc-tx"><b>Créer un compte</b><small>S’inscrire pour accéder à son espace client</small></span>
+              ${icon('chevron-right', 21, 'lc-chev')}
+            </button>
+            <button class="lc-opt lc-opt--soft" type="button" data-lc-go="login">
+              ${icon('user', 32)}<span class="lc-vl"></span>
+              <span class="lc-tx"><b>Se connecter</b><small>Accéder à mon espace client</small></span>
+              ${icon('chevron-right', 21, 'lc-chev')}
+            </button>
+            <button class="lc-admin" id="btn-admin-access" type="button">${icon('lock', 12)}<span>Administration</span></button>
+          </section>
+
+          <section class="lc-screen${adminMode ? ' on' : ''}" id="lc-login" aria-label="Se connecter">
+            <button class="lc-back" type="button" data-lc-go="home">${icon('arrow-left', 18)}<span>Retour</span></button>
             ${
               adminMode
-                ? `
-            <div class="notice notice-warning">${icon('lock', 18)}<span>Cet espace est réservé à l’administrateur. Connectez-vous avec un compte administrateur.</span></div>
-            <form id="form-login" class="form">
-              <div class="field"><label for="login-identifier">E-mail ou téléphone</label><input id="login-identifier" name="identifier" type="text" required autocomplete="username" placeholder="vous@exemple.com" /></div>
-              <div class="field"><label for="login-password">Mot de passe</label><input id="login-password" name="password" type="password" required autocomplete="current-password" placeholder="Votre mot de passe" /></div>
-              <button class="btn btn-primary btn-block" type="submit">Se connecter</button>
-              <p class="form-hint"><button type="button" class="link-btn" id="btn-forgot">Mot de passe oublié ?</button></p>
-            </form>
-            <button class="login-admin-link" id="btn-back-visitor" type="button">${icon('arrow-left', 13)}<span>Retour aux visiteurs</span></button>`
-                : `
-            <button class="btn btn-visitor" id="btn-visitor" type="button">
-              ${icon('navigation', 20)}<span>Continuer en visiteur</span>
-            </button>
-            <p class="login-legal">Aucun compte n’est nécessaire pour demander une cotation.</p>
-            <button class="login-admin-link" id="btn-admin-access" type="button">${icon('lock', 13)}<span>Administration</span></button>`
+                ? `<div class="notice notice-warning">${icon('lock', 18)}<span>Cet espace est réservé à l’administrateur.</span></div>`
+                : ''
             }
-          </div>
-        </section>
+            <h2 class="lc-formtitle">Se connecter</h2>
+            <p class="lc-lead">Accédez à votre espace client Travex.</p>
+            <form id="form-login" novalidate>
+              <div class="lc-field"><label for="login-identifier">E-mail ou téléphone</label>
+                <div class="lc-inp"><input id="login-identifier" name="identifier" type="text" autocomplete="username" required placeholder="vous@exemple.com" /></div>
+              </div>
+              <div class="lc-field"><label for="login-password">Mot de passe</label>
+                <div class="lc-inp"><input id="login-password" name="password" type="password" autocomplete="current-password" required placeholder="••••••••" />
+                  <button type="button" class="lc-eye" data-eye="login-password" aria-label="Afficher">${icon('eye', 22)}</button>
+                </div>
+              </div>
+              <div class="lc-row"><label class="lc-chk"><input type="checkbox" id="remember" /><span>Se souvenir de moi</span></label>
+                <button type="button" class="lc-link" id="btn-forgot">Mot de passe oublié ?</button>
+              </div>
+              <button class="lc-btn" type="submit">Se connecter</button>
+            </form>
+            ${
+              adminMode
+                ? `<button class="lc-visitor-back" id="btn-back-visitor" type="button">${icon('arrow-left', 16)}<span>Continuer en visiteur</span></button>`
+                : `<p class="lc-switch"><span>Pas encore de compte ?</span> <button type="button" data-lc-go="signup">Créer un compte</button></p>`
+            }
+          </section>
+
+          <section class="lc-screen" id="lc-signup" aria-label="Créer un compte">
+            <button class="lc-back" type="button" data-lc-go="home">${icon('arrow-left', 18)}<span>Retour</span></button>
+            <h2 class="lc-formtitle">Créer un compte</h2>
+            <p class="lc-lead">Enregistrez vos références pour demander vos cotations plus vite.</p>
+            <form id="form-signup" novalidate>
+              <div class="lc-field"><label for="su-name">Nom complet</label>
+                <div class="lc-inp"><input id="su-name" name="name" type="text" autocomplete="name" required placeholder="Jean Dupont" /></div>
+              </div>
+              <div class="lc-field"><label for="su-email">Adresse e-mail</label>
+                <div class="lc-inp"><input id="su-email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="nom@exemple.com" /></div>
+              </div>
+              <div class="lc-field"><label for="su-phone">Téléphone / WhatsApp</label>
+                <div class="lc-inp"><input id="su-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+237 6XX XX XX XX" /></div>
+              </div>
+              <div class="lc-field"><label for="su-password">Mot de passe</label>
+                <div class="lc-inp"><input id="su-password" name="password" type="password" autocomplete="new-password" required placeholder="••••••••" />
+                  <button type="button" class="lc-eye" data-eye="su-password" aria-label="Afficher">${icon('eye', 22)}</button>
+                </div>
+              </div>
+              <button class="lc-btn" type="submit">Créer mon compte</button>
+            </form>
+            <p class="lc-switch"><span>Déjà un compte ?</span> <button type="button" data-lc-go="login">Se connecter</button></p>
+          </section>
+
+          <section class="lc-screen" id="lc-forgot" aria-label="Mot de passe oublié">
+            <button class="lc-back" type="button" data-lc-go="login">${icon('arrow-left', 18)}<span>Retour</span></button>
+            <h2 class="lc-formtitle">Mot de passe oublié</h2>
+            <p class="lc-lead">Indiquez l’e-mail ou le téléphone du compte. Un lien de réinitialisation vous sera envoyé.</p>
+            <form id="form-forgot" novalidate>
+              <div class="lc-field"><label for="fg-identifier">E-mail ou téléphone</label>
+                <div class="lc-inp"><input id="fg-identifier" name="identifier" type="text" required placeholder="vous@exemple.com" /></div>
+              </div>
+              <button class="lc-btn" type="submit">Envoyer le lien</button>
+            </form>
+            <p class="lc-formnote">Le lien expire au bout d’une heure.</p>
+          </section>
+        </main>
       </div>`;
+
+    const showScreen = (name) => {
+      document.querySelectorAll('.lc-screen').forEach((screen) => {
+        screen.classList.toggle('on', screen.id === `lc-${name}`);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    document.querySelectorAll('[data-lc-go]').forEach((button) => {
+      button.addEventListener('click', () => showScreen(button.dataset.lcGo));
+    });
+    document.querySelectorAll('.lc-eye').forEach((button) => {
+      button.addEventListener('click', () => {
+        const input = document.getElementById(button.dataset.eye);
+        if (input) input.type = input.type === 'password' ? 'text' : 'password';
+      });
+    });
 
     const visitorBtn = $('#btn-visitor');
     if (visitorBtn) {
@@ -256,7 +347,7 @@
     const backVisitor = $('#btn-back-visitor');
     if (backVisitor) backVisitor.addEventListener('click', () => navigate('#/login'));
     const forgotBtn = $('#btn-forgot');
-    if (forgotBtn) forgotBtn.addEventListener('click', renderForgotForm);
+    if (forgotBtn) forgotBtn.addEventListener('click', () => showScreen('forgot'));
     const loginForm = $('#form-login');
     if (loginForm) {
       loginForm.addEventListener('submit', async (event) => {
@@ -277,21 +368,35 @@
         }
       });
     }
-  }
-
-  function renderForgotForm() {
-    const card = document.getElementById('login-card');
-    if (!card) return;
-    card.innerHTML = `
-          <form id="form-forgot" class="form">
-            <p class="form-intro">Indiquez l’e-mail ou le téléphone du compte. Un lien de réinitialisation vous sera envoyé.</p>
-            <div class="field"><label for="fg-identifier">E-mail ou téléphone</label><input id="fg-identifier" name="identifier" type="text" required placeholder="vous@exemple.com" /></div>
-            <button class="btn btn-primary btn-block" type="submit">Envoyer le lien</button>
-            <p class="form-hint">Le lien expire au bout d’une heure.</p>
-          </form>
-          <button class="login-admin-link" id="btn-back-login" type="button">${icon('arrow-left', 13)}<span>Retour à la connexion</span></button>`;
-    const backLogin = $('#btn-back-login');
-    if (backLogin) backLogin.addEventListener('click', () => navigate('#/login?admin=1'));
+    const signupForm = $('#form-signup');
+    if (signupForm) {
+      signupForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const button = form.querySelector('[type="submit"]');
+        const name = $('#su-name').value.trim();
+        const email = $('#su-email').value.trim();
+        const phone = $('#su-phone').value.trim();
+        const password = $('#su-password').value;
+        if (name.length < 2) return toast('Entrez votre nom complet.', 'error');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return toast('Entrez une adresse e-mail valide.', 'error');
+        if (phone.replace(/\D/g, '').length < 8) return toast('Entrez un numéro de téléphone valide.', 'error');
+        if (password.length < 6) return toast('Le mot de passe doit contenir au moins 6 caractères.', 'error');
+        setLoading(button, true, 'Création…');
+        try {
+          const data = await T.api.post('/api/auth/register', { name, email, phone, password });
+          state.user = data.user;
+          state.visitor = false;
+          storageRemove('transit_visitor');
+          toast('Compte créé avec succès. Bienvenue !', 'success');
+          navigate('#/home');
+        } catch (err) {
+          toast(err.message, 'error');
+        } finally {
+          setLoading(button, false);
+        }
+      });
+    }
     const forgotForm = $('#form-forgot');
     if (forgotForm) {
       forgotForm.addEventListener('submit', async (event) => {
