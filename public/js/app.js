@@ -260,7 +260,7 @@
       <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 36l-3-8h46l-3 8"/><path d="M18 28v-8h22l6 8"/><path d="M26 20v-6h10v6"/><path d="M6 44c5 0 5 3 10 3s5-3 10 3 5-3 10-3 5 3 10 3 5-3 8-3"/></svg>
       <span class="tvx-sep"></span>
       <div>
-        <h2 data-i="service">Transport maritime de véhicules (Ro-Ro)</h2>
+        <h2 data-i="service">Transport maritime de véhicules</h2>
         <div class="tvx-route"><span data-i="from">Belgique · France · Allemagne</span>
           <svg viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h21M16 1l6 6-6 6"/></svg>
           <span data-i="to">Afrique &amp; Moyen-Orient</span></div>
