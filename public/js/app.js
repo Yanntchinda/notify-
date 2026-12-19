@@ -223,9 +223,9 @@
 
   <!-- Photos plein jour : camion avec voitures / navire Ro-Ro / conteneurs -->
   <section class="tvx-gallery" aria-hidden="true">
-    <figure><img src="/img/slider/slide4.jpg?v=162" alt="" onerror="this.style.display='none'"></figure>
-    <figure><img src="/img/slider/slide2.jpg?v=162" alt="" onerror="this.style.display='none'"></figure>
-    <figure><img src="/img/containers-port.jpg?v=162" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/slider/slide4.jpg?v=163" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/slider/slide2.jpg?v=163" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/containers-port.jpg?v=163" alt="" onerror="this.style.display='none'"></figure>
   </section>
 
   <!-- ACCUEIL -->
@@ -334,7 +334,7 @@
       : tvxMarkup;
 
     /* Composant fourni « Travex – Page de connexion » (isolé, #tvx-root) :
-       injecté tel quel puis chargé depuis /js/tvx-login.js?v=162 (exécution une fois). */
+       injecté tel quel puis chargé depuis /js/tvx-login.js?v=163 (exécution une fois). */
     let pendingUser = null;
     const bindComponent = () => {
       if (!window.TravexLogin) return;
@@ -407,7 +407,7 @@
        sont liés à l'écran courant, recréé à chaque rendu). */
     document.querySelectorAll('script[src*="/js/tvx-login.js"]').forEach((old) => old.remove());
     const componentScript = document.createElement('script');
-    componentScript.src = '/js/tvx-login.js?v=162';
+    componentScript.src = '/js/tvx-login.js?v=163';
     componentScript.onload = bindComponent;
     componentScript.onerror = bindComponent;
     document.body.appendChild(componentScript);
@@ -748,9 +748,9 @@
      Hambourg), calcule la distance et, si Travex doit déplacer le véhicule,
      la multiplie par le prix au kilomètre. Ni GPS, ni carte, ni sélecteur de pays. */
 
-  /* Enlèvement : forfait de 252 € couvrant le premier km, puis 0,60 € par km supplémentaire — même tarif partout, quel que soit le lieu du véhicule. */
-  const PORTAGE_PRICE_PER_KM = 0.6;
-  const PORTAGE_BASE_AMOUNT = 252;
+  /* Enlèvement : forfait de 227 € couvrant le premier km, puis 0,53 € par km supplémentaire — même tarif partout, quel que soit le lieu du véhicule. */
+  const PORTAGE_PRICE_PER_KM = 0.53;
+  const PORTAGE_BASE_AMOUNT = 227;
   const PORTAGE_INCLUDED_KM = 1;
   const PORTAGE_CURRENCY = 'EUR';
 
@@ -1237,7 +1237,7 @@
     const categoryWrap = document.getElementById('roro-categories');
 
     const fmtDim = (value) => (value == null || !Number.isFinite(value) ? null : String(Math.round(value * 10) / 10));
-    /* Montant complet : « 1 147,90 » ou « 835 » selon les centimes, français. */
+    /* Montant complet : « 1 115,80 » ou « 835 » selon les centimes, français. */
     const fmtEuroParts = (n) => Number(n).toLocaleString('fr-FR', { minimumFractionDigits: Number.isInteger(Number(n)) ? 0 : 2, maximumFractionDigits: 2 });
     const validate = () => {
       const dims = s.dimensions;
