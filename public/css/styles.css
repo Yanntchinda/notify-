@@ -5859,3 +5859,44 @@ body { font-size: 13.5px; }
 /* Connexion : supprime la bande bleue (fond navy global) au scroll */
 body.page-login{background:#f8f9fc;overscroll-behavior-y:none}
 body.page-login #tvx-root{background:#f8f9fc}
+
+/* Saisie assistée du champ « Où se trouve le véhicule ? » : propositions de villes */
+.city-suggest {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 40;
+  background: #1E3860;
+  border: 1.5px solid var(--paper-2);
+  border-radius: 12px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+.city-suggest-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.city-suggest-item svg {
+  flex: 0 0 auto;
+  color: var(--gold-300);
+}
+.city-suggest-item:hover,
+.city-suggest-item.is-active {
+  background: rgba(233, 237, 242, 0.12);
+}

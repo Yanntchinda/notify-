@@ -106,7 +106,23 @@ async function main() {
   if (!departureBlock || !departureBlock.hidden) throw new Error('Le bloc « Port de départ » doit être masqué en mode enlèvement');
   console.log('✓ Aucun port de départ affiché en mode enlèvement (retenu automatiquement)');
 
+  /* La saisie assistée propose des villes au fur et à mesure : « Liège » apparaît en tapant. */
   const address = vdoc.getElementById('roro-address');
+  address.value = '';
+  'Liège'.split('').forEach((ch) => {
+    address.value += ch;
+    address.dispatchEvent(new vwindow.Event('input', { bubbles: true }));
+  });
+  await wait(700);
+  const suggestions = Array.from(vdoc.querySelectorAll('.city-suggest-item'));
+  if (!suggestions.length) throw new Error('Aucune proposition de ville affichée pendant la saisie');
+  const liegeOption = suggestions.find((el) => /Li[eè]ge/i.test(el.textContent));
+  if (!liegeOption) throw new Error(`« Liège » absent des propositions : ${suggestions.map((el) => el.textContent).join(' | ')}`);
+  liegeOption.dispatchEvent(new vwindow.MouseEvent('mousedown', { bubbles: true, cancelable: true }));
+  await wait(400);
+  if (!/Li[eè]ge/.test(address.value)) throw new Error(`La ville n’a pas été renseignée après sélection : ${address.value}`);
+  if (vdoc.querySelector('.city-suggest')) throw new Error('La liste de propositions ne s’est pas refermée après sélection');
+  console.log('✓ Saisie assistée : « Liège » suggéré au fur et à mesure et sélectionnable');
   address.value = 'Liège, Belgique';
   address.dispatchEvent(new vwindow.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
   await wait(1400);

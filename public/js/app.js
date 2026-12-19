@@ -223,9 +223,9 @@
 
   <!-- Photos plein jour : camion avec voitures / navire Ro-Ro / conteneurs -->
   <section class="tvx-gallery" aria-hidden="true">
-    <figure><img src="/img/slider/slide4.jpg?v=168" alt="" onerror="this.style.display='none'"></figure>
-    <figure><img src="/img/slider/slide2.jpg?v=168" alt="" onerror="this.style.display='none'"></figure>
-    <figure><img src="/img/containers-port.jpg?v=168" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/slider/slide4.jpg?v=169" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/slider/slide2.jpg?v=169" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/containers-port.jpg?v=169" alt="" onerror="this.style.display='none'"></figure>
   </section>
 
   <!-- ACCUEIL -->
@@ -334,7 +334,7 @@
       : tvxMarkup;
 
     /* Composant fourni « Travex – Page de connexion » (isolé, #tvx-root) :
-       injecté tel quel puis chargé depuis /js/tvx-login.js?v=168 (exécution une fois). */
+       injecté tel quel puis chargé depuis /js/tvx-login.js?v=169 (exécution une fois). */
     let pendingUser = null;
     const bindComponent = () => {
       if (!window.TravexLogin) return;
@@ -407,7 +407,7 @@
        sont liés à l'écran courant, recréé à chaque rendu). */
     document.querySelectorAll('script[src*="/js/tvx-login.js"]').forEach((old) => old.remove());
     const componentScript = document.createElement('script');
-    componentScript.src = '/js/tvx-login.js?v=168';
+    componentScript.src = '/js/tvx-login.js?v=169';
     componentScript.onload = bindComponent;
     componentScript.onerror = bindComponent;
     document.body.appendChild(componentScript);
@@ -781,6 +781,91 @@
     };
   }
 
+  /* Saisie assistée du champ « Où se trouve le véhicule ? » : suggestions
+     locales (répertoire embarqué) pendant que l'utilisateur tape, clavier
+     et souris, aucune requête distante. */
+  function attachCitySuggest(inputEl, onPick) {
+    const host = inputEl.parentElement || inputEl;
+    if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+    let listEl = null;
+    let items = [];
+    let active = -1;
+    let requestId = 0;
+    const close = () => {
+      if (listEl) listEl.remove();
+      listEl = null;
+      items = [];
+      active = -1;
+    };
+    const highlight = () => {
+      if (!listEl) return;
+      Array.from(listEl.children).forEach((el, index) => el.classList.toggle('is-active', index === active));
+    };
+    const choose = (index) => {
+      const chosen = items[index];
+      if (!chosen) return;
+      inputEl.value = chosen.label;
+      close();
+      if (onPick) onPick(chosen);
+    };
+    const renderList = (suggestions) => {
+      close();
+      listEl = document.createElement('div');
+      listEl.className = 'city-suggest';
+      listEl.setAttribute('role', 'listbox');
+      listEl.setAttribute('aria-label', 'Propositions de villes');
+      items = suggestions;
+      suggestions.forEach((suggestion, index) => {
+        const option = document.createElement('button');
+        option.type = 'button';
+        option.className = 'city-suggest-item';
+        option.setAttribute('role', 'option');
+        option.innerHTML = `${icon('pin', 15)}<span>${esc(suggestion.label)}</span>`;
+        option.addEventListener('mousedown', (event) => {
+          event.preventDefault();
+          choose(index);
+        });
+        listEl.appendChild(option);
+      });
+      host.appendChild(listEl);
+    };
+    inputEl.addEventListener('input', () => {
+      const query = inputEl.value.trim();
+      if (query.length < 2) return close();
+      const current = ++requestId;
+      Promise.resolve(T.geo.suggest(query, 6))
+        .then((suggestions) => {
+          if (current !== requestId) return;
+          if (!Array.isArray(suggestions) || !suggestions.length) return close();
+          renderList(suggestions);
+        })
+        .catch(() => close());
+    });
+    /* Capture sur le conteneur : passe AVANT le gestionnaire Enter du widget. */
+    host.addEventListener(
+      'keydown',
+      (event) => {
+        if (event.target !== inputEl || !listEl) return;
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+          event.preventDefault();
+          event.stopPropagation();
+          const delta = event.key === 'ArrowDown' ? 1 : -1;
+          active = (active + delta + items.length) % items.length;
+          highlight();
+        } else if (event.key === 'Enter') {
+          event.preventDefault();
+          event.stopPropagation();
+          choose(active >= 0 ? active : 0);
+        } else if (event.key === 'Escape') {
+          event.stopPropagation();
+          close();
+        }
+      },
+      true
+    );
+    inputEl.addEventListener('blur', () => setTimeout(close, 150));
+  }
+
   function createPickupWidget(cfg) {
     let location = null;
     let port = null;
@@ -870,6 +955,10 @@
     };
 
     if (cfg.inputEl) {
+      attachCitySuggest(cfg.inputEl, () => {
+        if (timer) clearTimeout(timer);
+        compute();
+      });
       cfg.inputEl.addEventListener('input', schedule);
       cfg.inputEl.addEventListener('keydown', (event) => {
         if (event.key === 'Enter') {

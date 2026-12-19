@@ -160,6 +160,44 @@ window.T = window.T || {};
     };
   }
 
+  /* Propositions au fur et à mesure de la saisie : purement locales (répertoire
+     embarqué, 4 100 villes) — aucune requête réseau, fonctionne hors ligne. */
+  async function suggest(query, limit = 6) {
+    const data = await loadGazetteer();
+    if (!Array.isArray(data) || !data.length) return [];
+    const normalized = normalizeText(query);
+    if (normalized.length < 2) return [];
+    const parts = normalized.split(',');
+    const cityPart = (parts[0] || '').trim();
+    const countryPart = (parts[1] || '').trim();
+    if (!cityPart) return [];
+    const scored = [];
+    const seen = new Set();
+    for (const city of data) {
+      const name = normalizeText(city.n);
+      if (!name) continue;
+      let score = -1;
+      if (name === cityPart) score = 1000;
+      else if (name.startsWith(cityPart)) score = 700;
+      else if (name.includes(cityPart)) score = 400;
+      if (score < 0) continue;
+      const country = city.country || regionName(city.cc);
+      if (countryPart) {
+        const region = normalizeText(country);
+        if (region.includes(countryPart) || countryPart.includes(region) || normalizeText(city.cc) === countryPart) score += 250;
+        else score -= 400;
+      }
+      /* Déduplication par libellé (« Liège, Belgique » ne doit sortir qu'une fois). */
+      const label = `${city.n}, ${country || city.cc || ''}`.replace(/, ?$/, '');
+      const key = normalizeText(label);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      scored.push({ label, score, city: city.n, country: country || city.cc || '' });
+    }
+    scored.sort((a, b) => b.score - a.score || a.label.localeCompare(b.label, 'fr'));
+    return scored.slice(0, limit);
+  }
+
   /* Après un premier échec (403, proxy, réseau), on ne tente plus les services
      distants pendant la session : tout passe par le répertoire local. */
   let geoBlocked = false;
@@ -299,5 +337,5 @@ window.T = window.T || {};
   }
 
 
-  T.geo = { search, reverse, route, haversine, nearestPort };
+  T.geo = { search, reverse, route, haversine, nearestPort, suggest };
 })();
