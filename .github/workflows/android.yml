@@ -82,6 +82,7 @@ jobs:
       - name: Générer la clé de release si absente
         run: |
           if [ ! -f "$HOME/.android/travex-release.p12" ]; then
+            mkdir -p "$HOME/.android"
             keytool -genkeypair -v \
               -storetype PKCS12 \
               -keystore "$HOME/.android/travex-release.p12" \
