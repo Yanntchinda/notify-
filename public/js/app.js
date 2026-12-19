@@ -223,7 +223,7 @@
   </header>
 
   <section class="lgx-banner">
-    <img src="/img/login-hero.jpg?v=140" alt="Transport routier, Ro-Ro et conteneurs TRAVEX" onerror="this.style.display='none'; var fb=document.getElementById('hero-fallback'); if(fb){fb.style.display='grid';}" />
+    <img src="/img/login-hero.jpg?v=141" alt="Transport routier, Ro-Ro et conteneurs TRAVEX" onerror="this.style.display='none'; var fb=document.getElementById('hero-fallback'); if(fb){fb.style.display='grid';}" />
     <div id="hero-fallback" class="lgx-herofallback">
       <div style="background:#1e3a5f;">Transport<br>Routier</div>
       <div style="background:#0055ba;">Navire<br>Ro-Ro</div>
@@ -243,7 +243,7 @@
     <div class="lgx-content">
       <div class="lgx-feature">
         <div class="lgx-feature-icon">
-          <svg width="58" height="46" viewBox="0 0 64 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg width="34" height="28" viewBox="0 0 64 52" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M22 14H40V22H22V14Z" stroke="#121b28" stroke-width="3.2" stroke-linejoin="round"/>
             <path d="M27 7H35V14H27V7Z" stroke="#121b28" stroke-width="3.2" stroke-linejoin="round"/>
             <path d="M12 22H50L44 37H18L12 22Z" stroke="#121b28" stroke-width="3.2" stroke-linejoin="round"/>
@@ -257,55 +257,55 @@
         <div class="lgx-sep"></div>
         <div class="lgx-feature-text">
           <h2 data-i="featTitle">Solutions multimodales pour vos expéditions</h2>
-          <p data-i="featText">Véhicules, camions, engins (BTP / CTP), conteneurs complets (FCL) et marchandises en groupage (LCL)</p>
+          <p data-i="featText">Véhicules, camions, engins (BTP / CTP), conteneurs complets (FCL) et groupage (LCL)</p>
         </div>
       </div>
 
       <div class="lgx-card">
         <div class="lgx-iconbox">
-          <svg width="36" height="44" viewBox="0 0 36 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg width="22" height="28" viewBox="0 0 36 44" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M18 1C8.611 1 1 8.506 1 17.765C1 29.8 18 43 18 43C18 43 35 29.8 35 17.765C35 8.506 27.389 1 18 1Z" fill="#0072e5"/>
-            <circle cx="18" cy="17.5" r="6.8" fill="#eef2f6"/>
+            <circle cx="18" cy="17.5" r="6.8" fill="#f2f5f8"/>
           </svg>
         </div>
         <div class="lgx-sep"></div>
-        <p class="lgx-card-text"><strong data-i="info1">De la prise en charge du lieu où se trouve votre véhicule</strong> <span data-i="infoCountries">(Belgique, Allemagne, France, Suisse, etc.)</span><br /><strong data-i="info2">jusqu’au port d’arrivée.</strong></p>
+        <p class="lgx-card-text"><strong data-i="info1">De la prise en charge du véhicule</strong> <span data-i="infoCountries">(Belgique, Allemagne, France, Suisse, etc.)</span><br /><strong data-i="info2">jusqu’au port d’arrivée.</strong></p>
       </div>
 
       <button type="button" class="lgx-btn lgx-primary" data-act="guest">
         <div class="lgx-btnicon">
-          <svg width="42" height="36" viewBox="0 0 48 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M17 11H31V17H17V11Z" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round"/>
-            <path d="M21 5H27V11H21V5Z" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round"/>
-            <path d="M9 17H39L34 29H14L9 17Z" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round"/>
+          <svg width="26" height="22" viewBox="0 0 48 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17 11H31V17H17V11Z" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M21 5H27V11H21V5Z" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M9 17H39L34 29H14L9 17Z" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
             <path d="M6 34C9 31.5 12 31.5 15 34C18 36.5 21 36.5 24 34C27 31.5 30 31.5 33 34C36 36.5 39 36.5 42 34" stroke="#64b5f6" stroke-width="3" stroke-linecap="round"/>
           </svg>
         </div>
         <div class="lgx-btn-sep"></div>
         <div class="lgx-btn-content">
           <div class="lgx-btn-title" data-i="guest">Continuer en tant que visiteur</div>
-          <div class="lgx-btn-subtitle" data-i="guestSub">Obtenir une cotation instantanée sans créer de compte</div>
+          <div class="lgx-btn-subtitle" data-i="guestSub">Obtenir une cotation instantanée sans compte</div>
         </div>
         <div class="lgx-chevron">
           <svg width="16" height="24" viewBox="0 0 16 24" fill="none">
-            <path d="M3 3L12 12L3 21" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M3 3L12 12L3 21" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
       </button>
 
       <button type="button" class="lgx-btn lgx-outline" data-go="signup">
         <div class="lgx-btnicon">
-          <svg width="42" height="36" viewBox="0 0 48 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="19" cy="12" r="7" stroke="#121b28" stroke-width="2.8"/>
-            <path d="M6 33C6 26.5 11.8 22 19 22C26.2 22 32 26.5 32 33Z" stroke="#121b28" stroke-width="2.8" stroke-linejoin="round"/>
-            <line x1="36" y1="10" x2="36" y2="20" stroke="#121b28" stroke-width="2.8" stroke-linecap="round"/>
-            <line x1="31" y1="15" x2="41" y2="15" stroke="#121b28" stroke-width="2.8" stroke-linecap="round"/>
+          <svg width="26" height="22" viewBox="0 0 48 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="19" cy="12" r="7" stroke="#121b28" stroke-width="3"/>
+            <path d="M6 33C6 26.5 11.8 22 19 22C26.2 22 32 26.5 32 33Z" stroke="#121b28" stroke-width="3" stroke-linejoin="round"/>
+            <line x1="36" y1="10" x2="36" y2="20" stroke="#121b28" stroke-width="3" stroke-linecap="round"/>
+            <line x1="31" y1="15" x2="41" y2="15" stroke="#121b28" stroke-width="3" stroke-linecap="round"/>
           </svg>
         </div>
         <div class="lgx-btn-sep"></div>
         <div class="lgx-btn-content">
           <div class="lgx-btn-title" data-i="create">Créer un compte</div>
-          <div class="lgx-btn-subtitle" data-i="createSub">S’inscrire pour accéder à son espace client</div>
+          <div class="lgx-btn-subtitle" data-i="createSub">Accéder à son espace client</div>
         </div>
         <div class="lgx-chevron">
           <svg width="16" height="24" viewBox="0 0 16 24" fill="none">
@@ -316,9 +316,9 @@
 
       <button type="button" class="lgx-btn lgx-soft" data-go="login">
         <div class="lgx-btnicon">
-          <svg width="38" height="36" viewBox="0 0 44 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="22" cy="12" r="7" stroke="#121b28" stroke-width="2.8"/>
-            <path d="M9 33C9 26.5 14.8 22 22 22C29.2 22 35 26.5 35 33Z" stroke="#121b28" stroke-width="2.8" stroke-linejoin="round"/>
+          <svg width="24" height="22" viewBox="0 0 44 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="22" cy="12" r="7" stroke="#121b28" stroke-width="3"/>
+            <path d="M9 33C9 26.5 14.8 22 22 22C29.2 22 35 26.5 35 33Z" stroke="#121b28" stroke-width="3" stroke-linejoin="round"/>
           </svg>
         </div>
         <div class="lgx-btn-sep"></div>
@@ -375,7 +375,7 @@
       : tvxMarkup;
 
     /* Composant fourni « Travex – Page de connexion » (isolé, #tvx-root) :
-       injecté tel quel puis chargé depuis /js/tvx-login.js?v=140 (exécution une fois). */
+       injecté tel quel puis chargé depuis /js/tvx-login.js?v=141 (exécution une fois). */
     let pendingUser = null;
     const bindComponent = () => {
       if (!window.TravexLogin) return;
@@ -447,7 +447,7 @@
        sont liés à l'écran courant, recréé à chaque rendu). */
     document.querySelectorAll('script[src*="/js/tvx-login.js"]').forEach((old) => old.remove());
     const componentScript = document.createElement('script');
-    componentScript.src = '/js/tvx-login.js?v=140';
+    componentScript.src = '/js/tvx-login.js?v=141';
     componentScript.onload = bindComponent;
     componentScript.onerror = bindComponent;
     document.body.appendChild(componentScript);

@@ -1,7 +1,7 @@
 'use strict';
 
 /* Service worker minimal : coquille hors ligne, API toujours en réseau. */
-const CACHE = 'travex-shell-v140';
+const CACHE = 'travex-shell-v141';
 const SHELL = [
   '/',
   '/index.html',
@@ -15,7 +15,7 @@ const SHELL = [
   '/data/demo-content.json',
   '/img/icon.svg',
   '/img/groupage-hero.jpg',
-  '/js/tvx-login.js?v=140',
+  '/js/tvx-login.js?v=141',
   '/img/login-hero.jpg?v=139',
   '/manifest.webmanifest',
   '/vendor/fonts/inter.css',
