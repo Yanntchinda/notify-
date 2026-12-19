@@ -95,7 +95,7 @@
     try {
       localStorage.setItem(
         'transit_contact',
-        JSON.stringify({ name: contact.name || '', email: contact.email || '', phone: contact.phone || '' })
+        JSON.stringify({ name: contact.name || '', email: contact.email || '', phone: contact.phone || '', address: contact.address || '', recipientName: contact.recipientName || '', recipientPhone: contact.recipientPhone || '', recipientEmail: contact.recipientEmail || '', recipientAddress: contact.recipientAddress || '' })
       );
     } catch (err) {
       /* noop */
@@ -223,9 +223,9 @@
 
   <!-- Photos plein jour : camion avec voitures / navire Ro-Ro / conteneurs -->
   <section class="tvx-gallery" aria-hidden="true">
-    <figure><img src="/img/slider/slide4.jpg?v=165" alt="" onerror="this.style.display='none'"></figure>
-    <figure><img src="/img/slider/slide2.jpg?v=165" alt="" onerror="this.style.display='none'"></figure>
-    <figure><img src="/img/containers-port.jpg?v=165" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/slider/slide4.jpg?v=166" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/slider/slide2.jpg?v=166" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/containers-port.jpg?v=166" alt="" onerror="this.style.display='none'"></figure>
   </section>
 
   <!-- ACCUEIL -->
@@ -334,7 +334,7 @@
       : tvxMarkup;
 
     /* Composant fourni « Travex – Page de connexion » (isolé, #tvx-root) :
-       injecté tel quel puis chargé depuis /js/tvx-login.js?v=165 (exécution une fois). */
+       injecté tel quel puis chargé depuis /js/tvx-login.js?v=166 (exécution une fois). */
     let pendingUser = null;
     const bindComponent = () => {
       if (!window.TravexLogin) return;
@@ -407,7 +407,7 @@
        sont liés à l'écran courant, recréé à chaque rendu). */
     document.querySelectorAll('script[src*="/js/tvx-login.js"]').forEach((old) => old.remove());
     const componentScript = document.createElement('script');
-    componentScript.src = '/js/tvx-login.js?v=165';
+    componentScript.src = '/js/tvx-login.js?v=166';
     componentScript.onload = bindComponent;
     componentScript.onerror = bindComponent;
     document.body.appendChild(componentScript);
@@ -1181,9 +1181,18 @@
 
           <section class="card form-card" aria-labelledby="roro-step-contact">
             <h2 class="card-title" id="roro-step-contact">Vos coordonnées</h2>
+
+            <div class="divider"><span>Expéditeur</span></div>
             <div class="form-group"><label class="contact-label" for="roro-name">Nom complet <span class="required">*</span></label><input class="contact-input" id="roro-name" type="text" value="${esc(contact.name || '')}" placeholder="Votre nom" autocomplete="name" /></div>
             <div class="form-group"><label class="contact-label" for="roro-phone">Téléphone / WhatsApp <span class="required">*</span></label><input class="contact-input" id="roro-phone" type="tel" value="${esc(contact.phone || '')}" placeholder="+32 4 00 00 00 00" autocomplete="tel" /></div>
             <div class="form-group"><label class="contact-label" for="roro-email">E-mail ou téléphone <span class="required">*</span></label><input class="contact-input" id="roro-email" type="email" value="${esc(contact.email || '')}" placeholder="vous@exemple.com" autocomplete="email" /></div>
+            <div class="form-group"><label class="contact-label" for="roro-sender-address">Adresse de l’expéditeur <span class="required">*</span></label><input class="contact-input" id="roro-sender-address" type="text" value="${esc(contact.address || '')}" placeholder="Ex. Rue des Forges 12, 4100 Seraing, Belgique" autocomplete="street-address" /></div>
+
+            <div class="divider"><span>Destinataire du véhicule</span></div>
+            <div class="form-group"><label class="contact-label" for="roro-recipient-name">Nom du destinataire <span class="required">*</span></label><input class="contact-input" id="roro-recipient-name" type="text" value="${esc(contact.recipientName || '')}" placeholder="Nom complet" autocomplete="off" /></div>
+            <div class="form-group"><label class="contact-label" for="roro-recipient-phone">Téléphone / WhatsApp du destinataire <span class="required">*</span></label><input class="contact-input" id="roro-recipient-phone" type="tel" value="${esc(contact.recipientPhone || '')}" placeholder="+237 6 00 00 00 00" autocomplete="off" /></div>
+            <div class="form-group"><label class="contact-label" for="roro-recipient-email">E-mail du destinataire <span class="required">*</span></label><input class="contact-input" id="roro-recipient-email" type="email" value="${esc(contact.recipientEmail || '')}" placeholder="destinataire@exemple.com" autocomplete="off" /></div>
+            <div class="form-group"><label class="contact-label" for="roro-recipient-address">Adresse du destinataire <span class="required">*</span></label><input class="contact-input" id="roro-recipient-address" type="text" value="${esc(contact.recipientAddress || '')}" placeholder="Ex. Quartier Bonabéri, Douala, Cameroun" autocomplete="off" /></div>
           </section>
 
           <button class="btn btn-primary btn-block btn-lg" id="roro-submit" type="submit" disabled>Envoyer ma demande ${icon('send', 18)}</button>
@@ -1217,6 +1226,11 @@
     const nameInput = () => document.getElementById('roro-name');
     const phoneInput = () => document.getElementById('roro-phone');
     const emailInput = () => document.getElementById('roro-email');
+    const senderAddressInput = () => document.getElementById('roro-sender-address');
+    const recipientNameInput = () => document.getElementById('roro-recipient-name');
+    const recipientPhoneInput = () => document.getElementById('roro-recipient-phone');
+    const recipientEmailInput = () => document.getElementById('roro-recipient-email');
+    const recipientAddressInput = () => document.getElementById('roro-recipient-address');
 
     const departureSel = () => document.getElementById('roro-departure-port');
     const currentDepartureId = () => {
@@ -1252,7 +1266,12 @@
         !!(destinationSel && destinationSel.value) &&
         !!(nameInput() && nameInput().value.trim()) &&
         !!(phoneInput() && phoneInput().value.trim()) &&
-        !!(emailInput() && emailInput().value.trim());
+        !!(emailInput() && emailInput().value.trim()) &&
+        !!(senderAddressInput() && senderAddressInput().value.trim()) &&
+        !!(recipientNameInput() && recipientNameInput().value.trim()) &&
+        !!(recipientPhoneInput() && recipientPhoneInput().value.trim()) &&
+        !!(recipientEmailInput() && recipientEmailInput().value.trim()) &&
+        !!(recipientAddressInput() && recipientAddressInput().value.trim());
       if (submitBtn) submitBtn.disabled = !ok;
     };
     const refreshQuoteBox = () => {
@@ -1525,11 +1544,21 @@
         name: nameInput().value.trim(),
         phone: phoneInput().value.trim(),
         email: emailInput().value.trim(),
+        address: senderAddressInput() ? senderAddressInput().value.trim() : '',
+        recipientName: recipientNameInput() ? recipientNameInput().value.trim() : '',
+        recipientPhone: recipientPhoneInput() ? recipientPhoneInput().value.trim() : '',
+        recipientEmail: recipientEmailInput() ? recipientEmailInput().value.trim() : '',
+        recipientAddress: recipientAddressInput() ? recipientAddressInput().value.trim() : '',
         city: location ? location.city || (inputEl ? inputEl.value.trim() : '') : '',
         country: location ? location.country || '' : '',
       };
       if (!contact.name) return toast('Indiquez votre nom.', 'error');
       if (!contact.phone && !contact.email) return toast('Indiquez un téléphone ou un e-mail.', 'error');
+      if (!contact.address) return toast('Indiquez l’adresse de l’expéditeur.', 'error');
+      if (!contact.recipientName) return toast('Indiquez le nom du destinataire.', 'error');
+      if (!contact.recipientPhone) return toast('Indiquez le téléphone du destinataire.', 'error');
+      if (!contact.recipientEmail) return toast('Indiquez l’e-mail du destinataire.', 'error');
+      if (!contact.recipientAddress) return toast('Indiquez l’adresse du destinataire.', 'error');
 
       const isBigVan = s.category === 'bigvan';
       const estimate = isBigVan ? null : portageEstimate(distance);
@@ -2009,6 +2038,7 @@
   function quoteDetailsLines(quote) {
     const p = quote.payload || {};
     if (quote.type === 'roro') {
+      const c = quote.contact || {};
       const from = port(p.fromPortId);
       const to = port(p.toPortId);
       const v = p.vehicle || {};
@@ -2054,6 +2084,10 @@
         if (pk.amount != null) {
           lines.push(`<strong>Enlèvement estimé :</strong> ${fmtMoney(pk.amount, pk.currency)}`);
         }
+        if (c.address) lines.push(`<strong>Adresse de l’expéditeur :</strong> ${esc(c.address)}`);
+        if (c.recipientName) lines.push(`<strong>Destinataire :</strong> ${esc(c.recipientName)}`);
+        if (c.recipientPhone) lines.push(`<strong>Contact du destinataire :</strong> ${esc(c.recipientPhone)}${c.recipientEmail ? ` · ${esc(c.recipientEmail)}` : ''}`);
+        if (c.recipientAddress) lines.push(`<strong>Adresse du destinataire :</strong> ${esc(c.recipientAddress)}`);
       }
       return lines;
     }
@@ -2762,6 +2796,7 @@
             <div><dt>Nom</dt><dd>${esc(quote.contact.name)}</dd></div>
             <div><dt>Téléphone</dt><dd>${esc(quote.contact.phone || '—')}</dd></div>
             <div><dt>E-mail</dt><dd>${esc(quote.contact.email || '—')}</dd></div>
+            <div><dt>Adresse</dt><dd>${esc(quote.contact.address || '—')}</dd></div>
             <div><dt>Ville</dt><dd>${esc(quote.contact.city || '—')}${quote.contact.country ? `, ${esc(quote.contact.country)}` : ''}</dd></div>
             ${
               quote.contact.phone
@@ -2772,6 +2807,26 @@
             }
           </dl>
         </div>
+        ${
+          quote.contact && (quote.contact.recipientName || quote.contact.recipientPhone || quote.contact.recipientEmail || quote.contact.recipientAddress)
+            ? `<div class="qd-block">
+                <h4>Destinataire du véhicule</h4>
+                <dl class="detail-list">
+                  <div><dt>Nom</dt><dd>${esc(quote.contact.recipientName || '—')}</dd></div>
+                  <div><dt>Téléphone</dt><dd>${esc(quote.contact.recipientPhone || '—')}</dd></div>
+                  <div><dt>E-mail</dt><dd>${esc(quote.contact.recipientEmail || '—')}</dd></div>
+                  <div><dt>Adresse</dt><dd>${esc(quote.contact.recipientAddress || '—')}</dd></div>
+                  ${
+                    quote.contact.recipientPhone
+                      ? `<div><dt>WhatsApp</dt><dd><a href="https://wa.me/${encodeURIComponent(
+                          String(quote.contact.recipientPhone).replace(/[^\d]/g, '')
+                        )}" target="_blank" rel="noopener">${icon('whatsapp', 14)} Écrire</a></dd></div>`
+                      : ''
+                  }
+                </dl>
+              </div>`
+            : ''
+        }
         <div class="qd-block">
           <h4>Demande</h4>
           ${quoteDetailFields(quote)}

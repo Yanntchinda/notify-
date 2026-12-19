@@ -67,6 +67,10 @@ async function sendQuoteConfirmation(quote) {
          <strong>Récapitulatif</strong><br>
          Demande : ${escapeHtml(quote.number)}<br>
          Type : ${escapeHtml(typeLabel)}<br>
+         Adresse de l’expéditeur : ${escapeHtml(quote.contact.address || '—')}<br>
+         Destinataire : ${escapeHtml(quote.contact.recipientName || '—')}<br>
+         Contact destinataire : ${escapeHtml(quote.contact.recipientPhone || '—')}${quote.contact.recipientEmail ? ` / ${escapeHtml(quote.contact.recipientEmail)}` : ''}<br>
+         Adresse destinataire : ${escapeHtml(quote.contact.recipientAddress || '—')}<br>
          Statut : Reçue
        </div>`
     )
@@ -121,6 +125,11 @@ async function sendNewQuoteAlert(quote) {
        <div style="background:#F7F7F7;border-left:4px solid #365477;border-radius:8px;padding:14px 16px;margin:18px 0;font-size:14px;line-height:1.6">
          Téléphone : ${escapeHtml(quote.contact.phone || '—')}<br>
          E-mail : ${escapeHtml(quote.contact.email || '—')}<br>
+         Adresse de l’expéditeur : ${escapeHtml(quote.contact.address || '—')}<br>
+         Destinataire : ${escapeHtml(quote.contact.recipientName || '—')}<br>
+         Téléphone destinataire : ${escapeHtml(quote.contact.recipientPhone || '—')}<br>
+         E-mail destinataire : ${escapeHtml(quote.contact.recipientEmail || '—')}<br>
+         Adresse destinataire : ${escapeHtml(quote.contact.recipientAddress || '—')}<br>
          Demande : ${escapeHtml(quote.number)}
        </div>
        <p style="margin:0;font-size:13px;color:#717277">Connectez-vous à l’espace administrateur pour traiter cette demande.</p>`

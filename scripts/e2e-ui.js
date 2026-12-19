@@ -201,6 +201,11 @@ async function main() {
   vdoc.getElementById('roro-name').value = 'Utilisateur UI';
   vdoc.getElementById('roro-phone').value = '+237699000111';
   vdoc.getElementById('roro-email').value = 'ui.test@example.cm';
+  vdoc.getElementById('roro-sender-address').value = 'Rue des Forges 12, 4100 Seraing, Belgique';
+  vdoc.getElementById('roro-recipient-name').value = 'Awa Ngono';
+  vdoc.getElementById('roro-recipient-phone').value = '+237699887766';
+  vdoc.getElementById('roro-recipient-email').value = 'awa.ngono@example.cm';
+  vdoc.getElementById('roro-recipient-address').value = 'Quartier Bonabéri, Douala, Cameroun';
   await attachPhoto(vwindow, vdoc, wait);
   vdoc.getElementById('roro-form').dispatchEvent(new vwindow.Event('submit', { bubbles: true, cancelable: true }));
   await wait(2500);
@@ -208,6 +213,10 @@ async function main() {
   const confirmText = vdoc.querySelector('.confirm-card').textContent.replace(/\s+/g, ' ');
   noKm(confirmText, 'sur la page de confirmation');
   if (!/Enlèvement estimé : 270,65/.test(confirmText)) throw new Error('Estimation d’enlèvement absente de la confirmation');
+  if (!/Adresse de l’expéditeur : Rue des Forges 12/.test(confirmText)) throw new Error('Adresse de l’expéditeur absente de la confirmation');
+  if (!/Destinataire : Awa Ngono/.test(confirmText)) throw new Error('Destinataire absent de la confirmation');
+  if (!/Contact du destinataire : \+237 ?6? ?99 ?88 ?77 ?66 · awa.ngono@example.cm/.test(confirmText)) throw new Error('Contact du destinataire absent de la confirmation');
+  if (!/Adresse du destinataire : Quartier Bonabéri/.test(confirmText)) throw new Error('Adresse du destinataire absente de la confirmation');
   if (!/Port d'Anvers/.test(confirmText)) throw new Error('Port de départ absent de la confirmation');
   if (!/Destination : Cotonou \(Bénin\)/.test(confirmText)) throw new Error('Destination absente de la confirmation');
   if (!/Cotation estimée : 835/.test(confirmText)) throw new Error('Cotation estimée absente de la confirmation');
@@ -260,6 +269,12 @@ async function main() {
   dropoffDestination.dispatchEvent(new vwindow.Event('change', { bubbles: true }));
   vdoc.getElementById('roro-name').value = 'Dépôt Direct UI';
   vdoc.getElementById('roro-phone').value = '+32460000099';
+  vdoc.getElementById('roro-email').value = 'depot.direct@example.cm';
+  vdoc.getElementById('roro-sender-address').value = 'Chaussée de Namur 55, 4000 Liège, Belgique';
+  vdoc.getElementById('roro-recipient-name').value = 'Awa Ngono';
+  vdoc.getElementById('roro-recipient-phone').value = '+237699887766';
+  vdoc.getElementById('roro-recipient-email').value = 'awa.ngono@example.cm';
+  vdoc.getElementById('roro-recipient-address').value = 'Quartier Bonabéri, Douala, Cameroun';
   await attachPhoto(vwindow, vdoc, wait);
   vdoc.getElementById('roro-form').dispatchEvent(new vwindow.Event('submit', { bubbles: true, cancelable: true }));
   await wait(2200);

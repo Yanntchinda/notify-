@@ -72,7 +72,18 @@ async function main() {
   /* Cotations visiteur */
   const roro = await anonymous.post('/api/quotes', {
     type: 'roro',
-    contact: { name: 'API Test Roro', phone: '+237600000002', email: 'api.roro@example.cm', city: 'Yaoundé', country: 'Cameroun' },
+    contact: {
+      name: 'API Test Roro',
+      phone: '+237600000002',
+      email: 'api.roro@example.cm',
+      city: 'Yaoundé',
+      country: 'Cameroun',
+      address: 'Route de Bafoussam 12, Yaoundé',
+      recipientName: 'Awa Ngono',
+      recipientPhone: '+237699887766',
+      recipientEmail: 'awa.ngono@example.cm',
+      recipientAddress: 'Quartier Bonabéri, Douala',
+    },
     payload: {
       fromPortId: 'port_antwerp',
       vehicle: { brand: 'Toyota', model: 'Hilux', vin: 'API123', type: 'Pick-up', year: 2022 },
@@ -102,6 +113,11 @@ async function main() {
   assert(roro.status === 201 && /^RR-\d{4}-\d{4}$/.test(roro.data.number), `Cotation Expédition créée (${roro.data.number})`);
   assert(roro.data.quote.distance && roro.data.quote.distance.km === 247.4, 'Distance enregistrée avec la demande');
   assert(roro.data.quote.payload.pickup.amount === 270.65, 'Estimation d’enlèvement enregistrée avec la demande');
+  assert(roro.data.quote.contact.address === 'Route de Bafoussam 12, Yaoundé', 'Adresse expéditeur enregistrée avec la demande');
+  assert(roro.data.quote.contact.recipientName === 'Awa Ngono', 'Nom du destinataire enregistré avec la demande');
+  assert(roro.data.quote.contact.recipientPhone === '+237699887766', 'Contact du destinataire enregistré avec la demande');
+  assert(roro.data.quote.contact.recipientEmail === 'awa.ngono@example.cm', 'E-mail du destinataire enregistré avec la demande');
+  assert(roro.data.quote.contact.recipientAddress === 'Quartier Bonabéri, Douala', 'Adresse du destinataire enregistrée avec la demande');
 
   /* Un départ retenu depuis le slider de l’onglet Expédition voyage avec la demande. */
   const withDeparture = await anonymous.post('/api/quotes', {

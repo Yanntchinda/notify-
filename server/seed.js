@@ -135,7 +135,7 @@ function buildSeed() {
       id: 'q_seed_1',
       number: 'RR-2026-0001',
       type: 'roro',
-      contact: { name: 'Jean-Paul Mbarga', phone: '+32460112233', email: 'jp.mbarga@gmail.com', city: 'Seraing', country: 'Belgique' },
+      contact: { name: 'Jean-Paul Mbarga', phone: '+32460112233', email: 'jp.mbarga@gmail.com', city: 'Seraing', country: 'Belgique', address: 'Chaussée de la Sarte 45, 4100 Seraing, Belgique', recipientName: 'Awa Mbarga', recipientPhone: '+237655443322', recipientEmail: 'awa.mbarga@example.cm', recipientAddress: 'Quartier Bonabéri, Douala, Cameroun' },
       payload: {
         departureId: 'dep_atlantic',
         fromPortId: 'port_antwerp',
@@ -169,7 +169,7 @@ function buildSeed() {
       id: 'q_seed_2',
       number: 'CT-2026-0001',
       type: 'container',
-      contact: { name: 'Fatou Ndiaye', phone: '+221771234567', email: 'fatou.ndiaye@example.sn', city: 'Dakar', country: 'Sénégal' },
+      contact: { name: 'Fatou Ndiaye', phone: '+221771234567', email: 'fatou.ndiaye@example.sn', city: 'Dakar', country: 'Sénégal', address: 'Liberté 6, Dakar, Sénégal', recipientName: 'Moussa Ndiaye', recipientPhone: '+221765001122', recipientEmail: 'moussa.ndiaye@example.sn', recipientAddress: 'Quartier Liberté 6, Dakar, Sénégal' },
       payload: {
         containerId: 'c40hc',
         containerName: 'Conteneur 40 pieds High Cube',
@@ -190,7 +190,7 @@ function buildSeed() {
       id: 'q_seed_3',
       number: 'SV-2026-0001',
       type: 'service',
-      contact: { name: 'Kofi Mensah', phone: '+233244556677', email: 'kofi.mensah@example.gh', city: 'Tema', country: 'Ghana' },
+      contact: { name: 'Kofi Mensah', phone: '+233244556677', email: 'kofi.mensah@example.gh', city: 'Tema', country: 'Ghana', address: 'Tema Community 1, Ghana', recipientName: 'Kofi Mensah (lui-même)', recipientPhone: '+233244556677', recipientEmail: 'kofi.mensah@example.gh', recipientAddress: 'Tema Community 1, Ghana' },
       payload: {
         serviceId: 'svc_dedouanement',
         serviceName: 'Dédouanement & transit',
@@ -209,7 +209,7 @@ function buildSeed() {
       id: 'q_seed_4',
       number: 'RR-2026-0002',
       type: 'roro',
-      contact: { name: 'Awa Ngono', phone: '+237699887766', email: 'client@transit.app', city: 'Namur', country: 'Belgique' },
+      contact: { name: 'Awa Ngono', phone: '+237699887766', email: 'client@transit.app', city: 'Namur', country: 'Belgique', address: 'Rue Basse Marcelle 27, 5100 Wépion, Namur, Belgique', recipientName: 'Serge Ngono', recipientPhone: '+237698112233', recipientEmail: 'serge.ngono@example.cm', recipientAddress: 'Bonabéri, Douala, Cameroun' },
       payload: {
         departureId: 'dep_atlantic',
         fromPortId: 'port_antwerp',
@@ -264,7 +264,7 @@ function buildSeed() {
       id: 'q_seed_6',
       number: 'RR-2026-0003',
       type: 'roro',
-      contact: { name: 'Ibrahim Sow', phone: '+224621234567', email: 'ibrahim.sow@example.gn', city: 'Essen', country: 'Allemagne' },
+      contact: { name: 'Ibrahim Sow', phone: '+224621234567', email: 'ibrahim.sow@example.gn', city: 'Essen', country: 'Allemagne', address: 'Rüttenscheider Straße 12, 45128 Essen, Allemagne', recipientName: 'Mamadou Sow', recipientPhone: '+224620334455', recipientEmail: 'mamadou.sow@example.gn', recipientAddress: 'Quartier Dixinn, Conakry, Guinée' },
       payload: {
         departureId: 'dep_elbe',
         fromPortId: 'port_hamburg',

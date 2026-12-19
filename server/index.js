@@ -478,9 +478,15 @@ app.post('/api/quotes', (req, res) => {
   contact.phone = db.normalizePhone(contact.phone);
   contact.city = str(contact.city, 80);
   contact.country = str(contact.country, 80);
+  contact.address = str(contact.address, 200);
+  contact.recipientName = str(contact.recipientName, 80);
+  contact.recipientPhone = db.normalizePhone(contact.recipientPhone);
+  contact.recipientEmail = db.normalizeEmail(contact.recipientEmail);
+  contact.recipientAddress = str(contact.recipientAddress, 200);
   if (!contact.name) return bad(res, 'Le nom est obligatoire');
   if (!contact.email && !contact.phone) return bad(res, 'Indiquez un e-mail ou un numéro de téléphone');
   if (contact.email && !isEmail(contact.email)) return bad(res, 'Adresse e-mail invalide');
+  if (contact.recipientEmail && !isEmail(contact.recipientEmail)) return bad(res, 'Adresse e-mail du destinataire invalide');
 
   const payload = db.cleanObject(req.body.payload);
   if (type === 'roro') {
