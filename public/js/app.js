@@ -328,7 +328,7 @@
       : tvxMarkup;
 
     /* Composant fourni « Travex – Page de connexion » (isolé, #tvx-root) :
-       injecté tel quel puis chargé depuis /js/tvx-login.js (exécution une fois). */
+       injecté tel quel puis chargé depuis /js/tvx-login.js?v=137 (exécution une fois). */
     let pendingUser = null;
     const bindComponent = () => {
       if (!window.TravexLogin) return;
@@ -399,9 +399,9 @@
     };
     /* Une seule charge du composant : on retire les anciennes balises (les handlers
        sont liés à l'écran courant, recréé à chaque rendu). */
-    document.querySelectorAll('script[src$="/js/tvx-login.js"]').forEach((old) => old.remove());
+    document.querySelectorAll('script[src*="/js/tvx-login.js"]').forEach((old) => old.remove());
     const componentScript = document.createElement('script');
-    componentScript.src = '/js/tvx-login.js';
+    componentScript.src = '/js/tvx-login.js?v=137';
     componentScript.onload = bindComponent;
     componentScript.onerror = bindComponent;
     document.body.appendChild(componentScript);
