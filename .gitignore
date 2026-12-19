@@ -1,0 +1,30 @@
+node_modules/
+data/db.json
+data/db.json.tmp
+public/uploads/*
+!public/uploads/.gitkeep
+backups/
+.env
+.env.local
+.DS_Store
+*.log
+
+# Application Android (Capacitor) — fichiers générés
+www/
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+android/.gradle/
+android/local.properties
+android/app/build/
+android/build/
+artifacts/
+
+# Application iOS (Capacitor) — fichiers générés
+ios/App/App/public/
+ios/App/App/capacitor.config.json
+ios/App/App/config.xml
+ios/App/Pods/
+ios/App/build/
+ios/App/build-device/
+ios/DerivedData/

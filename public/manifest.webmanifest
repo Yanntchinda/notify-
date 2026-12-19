@@ -1,0 +1,32 @@
+{
+  "name": "Travex Global Forwarding",
+  "short_name": "Travex",
+  "description": "Expédition de véhicules depuis Anvers, Hambourg ou Marseille — distance et enlèvement calculés automatiquement.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#172B4D",
+  "theme_color": "#172B4D",
+  "icons": [
+    {
+      "src": "/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/img/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "appId": "cm.travex.app",
+  "appName": "Travex Global Forwarding",
+  "webDir": "www",
+  "androidScheme": "https"
+}

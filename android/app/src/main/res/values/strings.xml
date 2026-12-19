@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Travex Global Forwarding</string>
+    <string name="title_activity_main">Travex Global Forwarding</string>
+    <string name="package_name">cm.travex.app</string>
+    <string name="custom_url_scheme">cm.travex.app</string>
+</resources>
