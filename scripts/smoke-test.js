@@ -31,9 +31,9 @@ async function main() {
 
   const app = () => window.document.getElementById('app');
   console.log('Title:', window.document.title);
-  console.log('Login rendered:', /login-shell/.test(app().innerHTML), /Continuer en visiteur/.test(app().innerHTML));
+  console.log('Login rendered:', /id="tvx-root"/.test(app().innerHTML), /Continuer en tant que visiteur/.test(app().innerHTML));
 
-  const visitor = window.document.getElementById('btn-visitor');
+  const visitor = window.document.querySelector('[data-act="guest"]');
   if (!visitor) throw new Error('Bouton visiteur introuvable');
   visitor.click();
   await new Promise((resolve) => setTimeout(resolve, 800));

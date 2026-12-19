@@ -52,7 +52,7 @@ async function main() {
   const vwindow = visitorDom.window;
   await wait(2000);
   const vdoc = vwindow.document;
-  vdoc.getElementById('btn-visitor').click();
+  vdoc.querySelector('[data-act="guest"]').click();
   await wait(500);
 
   vwindow.location.hash = '#/roro';

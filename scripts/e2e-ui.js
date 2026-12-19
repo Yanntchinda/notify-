@@ -86,7 +86,7 @@ async function main() {
   const vwindow = visitorDom.window;
   const vdoc = vwindow.document;
   await wait(1800);
-  vdoc.getElementById('btn-visitor').click();
+  vdoc.querySelector('[data-act="guest"]').click();
   await wait(500);
   vwindow.location.hash = '#/roro';
   await wait(900);
@@ -280,7 +280,7 @@ async function main() {
   const cwindow = contactDom.window;
   const cdoc = cwindow.document;
   await wait(1800);
-  cdoc.getElementById('btn-visitor').click();
+  cdoc.querySelector('[data-act="guest"]').click();
   await wait(500);
   cwindow.location.hash = '#/contact';
   await wait(900);
@@ -318,9 +318,9 @@ async function main() {
   await wait(1800);
   awindow.location.hash = '#/login?admin=1';
   await wait(900);
-  adoc.getElementById('login-identifier').value = 'admin@transit.app';
-  adoc.getElementById('login-password').value = 'admin123';
-  adoc.getElementById('form-login').dispatchEvent(new awindow.Event('submit', { bubbles: true, cancelable: true }));
+  adoc.querySelector('[data-f="lEmail"]').value = 'admin@transit.app';
+  adoc.querySelector('[data-f="lPass"]').value = 'admin123';
+  adoc.querySelector('[data-form="login"]').dispatchEvent(new awindow.Event('submit', { bubbles: true, cancelable: true }));
   await wait(1600);
   awindow.location.hash = '#/admin/quotes';
   await wait(1000);
@@ -357,9 +357,9 @@ async function main() {
   await wait(1800);
   accwindow.location.hash = '#/login?admin=1';
   await wait(900);
-  accdoc.getElementById('login-identifier').value = 'client@transit.app';
-  accdoc.getElementById('login-password').value = 'client123';
-  accdoc.getElementById('form-login').dispatchEvent(new accwindow.Event('submit', { bubbles: true, cancelable: true }));
+  accdoc.querySelector('[data-f="lEmail"]').value = 'client@transit.app';
+  accdoc.querySelector('[data-f="lPass"]').value = 'client123';
+  accdoc.querySelector('[data-form="login"]').dispatchEvent(new accwindow.Event('submit', { bubbles: true, cancelable: true }));
   await wait(1600);
   accwindow.location.hash = '#/account';
   await wait(1200);

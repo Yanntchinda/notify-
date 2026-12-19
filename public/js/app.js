@@ -204,228 +204,226 @@
     cleanupPage();
     const adminMode = !!params.admin;
     if (adminMode) state.loginIntent = 'admin';
-    document.getElementById('app').innerHTML = `
-      <div class="lc">
-        <header class="lc-hero" id="lc-hero">
-          <img class="lc-photo" src="/img/login-hero.jpg" alt="" />
-          <div class="lc-hero-overlay"></div>
-          <div class="lc-top">
-            <div class="lc-logo"><b>TRAVE<i>X</i></b><span>GLOBAL FORWARDING</span></div>
-            ${langSwitchHtml()}
-          </div>
-        </header>
+    const tvxMarkup = `
+<div id="tvx-root">
 
-        <main class="lc-body">
-          <section class="lc-screen${adminMode ? '' : ' on'}" id="lc-home" aria-label="Travex Global Forwarding">
-            <h1 class="lc-welcome">Bienvenue chez</h1>
-            <p class="lc-brand"><b>TRAVEX</b><span>GLOBAL FORWARDING</span></p>
-            <div class="lc-bar"></div>
-            <div class="lc-service">
-              ${icon('ship', 46)}
-              <div class="lc-sep" aria-hidden="true"></div>
-              <div>
-                <h2>Transport maritime de véhicules (Ro-Ro)</h2>
-                <p class="lc-route"><span>Allemagne · Suisse · Belgique · France (Alsace)</span> ${icon('arrow-right', 17)} <b>Afrique &amp; Moyen-Orient</b></p>
-              </div>
-            </div>
-            <p class="lc-door">Du lieu de prise en charge jusqu’au port de destination.</p>
+  <header class="tvx-hero" data-tvx="hero">
+    <img class="tvx-photo" data-tvx="photo" alt="">
+    <svg class="tvx-scene" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="tvx-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6aa8e6"/><stop offset="1" stop-color="#d6e8f8"/></linearGradient>
+        <linearGradient id="tvx-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e9fc9"/><stop offset="1" stop-color="#4b7fae"/></linearGradient>
+      </defs>
+      <rect width="480" height="300" fill="url(#tvx-sky)"/>
+      <g fill="#fff" opacity=".75"><ellipse cx="90" cy="70" rx="48" ry="11"/><ellipse cx="130" cy="62" rx="32" ry="9"/><ellipse cx="400" cy="120" rx="44" ry="10"/></g>
+      <rect y="165" width="480" height="40" fill="url(#tvx-sea)"/>
+      <g stroke="#1b4f9c" stroke-width="3" fill="none"><path d="M215 170V95l36-30v30M215 95h60M240 170V95"/><path d="M300 170v-40l22-18v18"/></g>
+      <g>
+        <path d="M290 100h200v90c0 10-8 18-18 18H300z" fill="#fff"/>
+        <path d="M300 118h60v-12h40v12h80v-20H300z" fill="#e6edf6"/>
+        <path d="M285 128h205v70c0 12-9 22-22 22H300c-12 0-15-10-15-22z" fill="#0a3a8f"/>
+        <rect x="350" y="135" width="95" height="55" rx="5" fill="#3b2a12"/>
+        <rect x="355" y="140" width="85" height="45" rx="3" fill="#f2b84b" opacity=".85"/>
+        <path d="M300 210h195l-30 4H330z" fill="#8a1f2b"/>
+      </g>
+      <path d="M255 215l95-30 6 14-90 28z" fill="#9aa3ad"/>
+      <path d="M265 218l85-27" stroke="#f2c230" stroke-width="3" stroke-dasharray="8 6"/>
+      <path d="M0 205h480v100H0z" fill="#b7bcc3"/>
+      <path d="M0 232h480" stroke="#f2c230" stroke-width="3" stroke-dasharray="14 10"/>
+      <g transform="translate(272 168)"><path d="M0 24l6-14 12-8h34l12 8 6 14v10H0z" fill="#f4f6f8" stroke="#9aa3ad" stroke-width="1"/><rect x="14" y="6" width="38" height="12" rx="3" fill="#6d7f93"/><circle cx="14" cy="36" r="7" fill="#222"/><circle cx="52" cy="36" r="7" fill="#222"/></g>
+      <g transform="translate(18 100)">
+        <rect x="0" y="40" width="150" height="6" fill="#4b5563"/><rect x="0" y="82" width="150" height="6" fill="#4b5563"/>
+        <g stroke="#4b5563" stroke-width="3"><path d="M5 40v50M75 40v50M145 40v50"/></g>
+        <g fill="#cfd5dc" stroke="#7c8794"><rect x="8" y="22" width="40" height="18" rx="6"/><rect x="58" y="22" width="40" height="18" rx="6"/><rect x="104" y="64" width="38" height="18" rx="6"/><rect x="8" y="64" width="40" height="18" rx="6"/></g>
+        <path d="M150 38h42l12 14v44h-54z" fill="#fff" stroke="#c7ced8"/><path d="M156 44h30l8 10h-38z" fill="#2c3e57"/>
+        <text x="158" y="78" font-size="11" font-weight="900" font-style="italic" fill="#0a3a8f" font-family="Arial">TRAVEX</text>
+        <rect x="0" y="94" width="200" height="8" fill="#555"/>
+        <g fill="#1c1c1c"><circle cx="30" cy="106" r="9"/><circle cx="52" cy="106" r="9"/><circle cx="74" cy="106" r="9"/><circle cx="178" cy="106" r="10"/></g>
+      </g>
+    </svg>
+    <div class="tvx-top">
+      <div class="tvx-logo"><b>TRAVE<i>X</i></b><span>GLOBAL FORWARDING</span></div>
+      <div class="tvx-lang" data-tvx="lang">
+        <button type="button" data-l="de">DE</button><button type="button" data-l="en">EN</button><button type="button" data-l="fr" class="tvx-on">FR</button>
+      </div>
+    </div>
+  </header>
 
-            <button class="lc-opt lc-opt--primary" id="btn-visitor" type="button">
-              ${icon('ship', 32)}<span class="lc-vl"></span>
-              <span class="lc-tx"><b>Continuer en tant que visiteur</b><small>Obtenir une cotation sans créer de compte</small></span>
-              ${icon('chevron-right', 21, 'lc-chev')}
-            </button>
-            <button class="lc-opt lc-opt--outline" type="button" data-lc-go="signup">
-              ${icon('user', 32)}<span class="lc-vl"></span>
-              <span class="lc-tx"><b>Créer un compte</b><small>S’inscrire pour accéder à son espace client</small></span>
-              ${icon('chevron-right', 21, 'lc-chev')}
-            </button>
-            <button class="lc-opt lc-opt--soft" type="button" data-lc-go="login">
-              ${icon('user', 32)}<span class="lc-vl"></span>
-              <span class="lc-tx"><b>Se connecter</b><small>Accéder à mon espace client</small></span>
-              ${icon('chevron-right', 21, 'lc-chev')}
-            </button>
-            <button class="lc-admin" id="btn-admin-access" type="button">${icon('lock', 12)}<span>Administration</span></button>
-          </section>
+  <!-- ACCUEIL -->
+  <section class="tvx-screen tvx-on" data-screen="welcome">
+    <div class="tvx-welcome">
+      <h1 data-i="welcome">Bienvenue chez</h1>
+      <div class="tvx-brand"><b>TRAVEX</b><span>GLOBAL FORWARDING</span></div>
+      <span class="tvx-bar"></span>
+    </div>
+    <div class="tvx-service">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 36l-3-8h46l-3 8"/><path d="M18 28v-8h22l6 8"/><path d="M26 20v-6h10v6"/><path d="M6 44c5 0 5 3 10 3s5-3 10 3 5-3 10-3 5 3 10 3 5-3 8-3"/></svg>
+      <span class="tvx-sep"></span>
+      <div>
+        <h2 data-i="service">Transport maritime de véhicules (Ro-Ro)</h2>
+        <div class="tvx-route"><span data-i="from">Belgique · France · Allemagne</span>
+          <svg viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h21M16 1l6 6-6 6"/></svg>
+          <span data-i="to">Afrique &amp; Moyen-Orient</span></div>
+      </div>
+    </div>
+    <p class="tvx-sub" data-i="door">Du lieu de prise en charge jusqu’au port de destination.</p>
 
-          <section class="lc-screen${adminMode ? ' on' : ''}" id="lc-login" aria-label="Se connecter">
-            <button class="lc-back" type="button" data-lc-go="home">${icon('arrow-left', 18)}<span>Retour</span></button>
-            ${
-              adminMode
-                ? `<div class="notice notice-warning">${icon('lock', 18)}<span>Cet espace est réservé à l’administrateur.</span></div>`
-                : ''
-            }
-            <h2 class="lc-formtitle">Se connecter</h2>
-            <p class="lc-lead">Accédez à votre espace client Travex.</p>
-            <form id="form-login" novalidate>
-              <div class="lc-field"><label for="login-identifier">E-mail ou téléphone</label>
-                <div class="lc-inp"><input id="login-identifier" name="identifier" type="text" autocomplete="username" required placeholder="vous@exemple.com" /></div>
-              </div>
-              <div class="lc-field"><label for="login-password">Mot de passe</label>
-                <div class="lc-inp"><input id="login-password" name="password" type="password" autocomplete="current-password" required placeholder="••••••••" />
-                  <button type="button" class="lc-eye" data-eye="login-password" aria-label="Afficher">${icon('eye', 22)}</button>
-                </div>
-              </div>
-              <div class="lc-row"><label class="lc-chk"><input type="checkbox" id="remember" /><span>Se souvenir de moi</span></label>
-                <button type="button" class="lc-link" id="btn-forgot">Mot de passe oublié ?</button>
-              </div>
-              <button class="lc-btn" type="submit">Se connecter</button>
-            </form>
-            ${
-              adminMode
-                ? `<button class="lc-visitor-back" id="btn-back-visitor" type="button">${icon('arrow-left', 16)}<span>Continuer en visiteur</span></button>`
-                : `<p class="lc-switch"><span>Pas encore de compte ?</span> <button type="button" data-lc-go="signup">Créer un compte</button></p>`
-            }
-          </section>
+    <button type="button" class="tvx-opt tvx-primary" data-act="guest">
+      <svg class="tvx-ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 36l-3-8h46l-3 8"/><path d="M18 28v-8h22l6 8"/><path d="M26 20v-6h10v6"/><path d="M6 46c5 0 5 3 10 3s5-3 10 3 5-3 10-3 5 3 10 3 5-3 8-3"/></svg>
+      <span class="tvx-vl"></span>
+      <span class="tvx-tx"><b data-i="guest">Continuer en tant que visiteur</b><small data-i="guestSub">Obtenir une cotation sans créer de compte</small></span>
+      <svg class="tvx-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"/></svg>
+    </button>
+    <button type="button" class="tvx-opt tvx-outline" data-go="signup">
+      <svg class="tvx-ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="26" cy="20" r="10"/><path d="M6 54c0-11 9-18 20-18s20 7 20 18z"/><path d="M50 14v14M43 21h14"/></svg>
+      <span class="tvx-vl"></span>
+      <span class="tvx-tx"><b data-i="create">Créer un compte</b><small data-i="createSub">S’inscrire pour accéder à son espace client</small></span>
+      <svg class="tvx-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"/></svg>
+    </button>
+    <button type="button" class="tvx-opt tvx-soft" data-go="login">
+      <svg class="tvx-ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="20" r="11"/><path d="M10 56c0-12 10-19 22-19s22 7 22 19z"/></svg>
+      <span class="tvx-vl"></span>
+      <span class="tvx-tx"><b data-i="login">Se connecter</b><small data-i="loginSub">Accéder à mon espace client</small></span>
+      <svg class="tvx-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"/></svg>
+    </button>
+      <button type="button" class="tvx-admin" id="btn-admin-access">${icon('lock', 12)}<span>Administration</span></button>
+  </section>
 
-          <section class="lc-screen" id="lc-signup" aria-label="Créer un compte">
-            <button class="lc-back" type="button" data-lc-go="home">${icon('arrow-left', 18)}<span>Retour</span></button>
-            <h2 class="lc-formtitle">Créer un compte</h2>
-            <p class="lc-lead">Enregistrez vos références pour demander vos cotations plus vite.</p>
-            <form id="form-signup" novalidate>
-              <div class="lc-field"><label for="su-name">Nom complet</label>
-                <div class="lc-inp"><input id="su-name" name="name" type="text" autocomplete="name" required placeholder="Jean Dupont" /></div>
-              </div>
-              <div class="lc-field"><label for="su-email">Adresse e-mail</label>
-                <div class="lc-inp"><input id="su-email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="nom@exemple.com" /></div>
-              </div>
-              <div class="lc-field"><label for="su-phone">Téléphone / WhatsApp</label>
-                <div class="lc-inp"><input id="su-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+237 6XX XX XX XX" /></div>
-              </div>
-              <div class="lc-field"><label for="su-password">Mot de passe</label>
-                <div class="lc-inp"><input id="su-password" name="password" type="password" autocomplete="new-password" required placeholder="••••••••" />
-                  <button type="button" class="lc-eye" data-eye="su-password" aria-label="Afficher">${icon('eye', 22)}</button>
-                </div>
-              </div>
-              <button class="lc-btn" type="submit">Créer mon compte</button>
-            </form>
-            <p class="lc-switch"><span>Déjà un compte ?</span> <button type="button" data-lc-go="login">Se connecter</button></p>
-          </section>
+  <!-- CONNEXION -->
+  <section class="tvx-screen" data-screen="login">
+    <form class="tvx-form" data-form="login" novalidate>
+      <button type="button" class="tvx-back" data-go="welcome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg><span data-i="back">Retour</span></button>
+      <h2 data-i="login">Se connecter</h2>
+      <p class="tvx-lead" data-i="loginLead">Accédez à votre espace client Travex.</p>
+      <div class="tvx-msg" data-msg="login"></div>
+      <div class="tvx-field"><label data-i="email">Adresse e-mail</label><div class="tvx-inp"><input data-f="lEmail" type="email" autocomplete="email" inputmode="email" placeholder="nom@exemple.com"></div></div>
+      <div class="tvx-field"><label data-i="password">Mot de passe</label><div class="tvx-inp"><input data-f="lPass" type="password" autocomplete="current-password" placeholder="••••••••"><button type="button" class="tvx-eye" data-eye="lPass" aria-label="Afficher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+      <div class="tvx-row"><label class="tvx-chk"><input type="checkbox" data-f="remember"><span data-i="remember">Se souvenir de moi</span></label><a href="#" data-act="forgot" data-i="forgot">Mot de passe oublié ?</a></div>
+      <button class="tvx-btn" type="submit" data-i="loginBtn">Se connecter</button>
+      <p class="tvx-switch"><span data-i="noAcc">Pas encore de compte ?</span> <button type="button" data-go="signup" data-i="create">Créer un compte</button></p>
+    </form>
+  </section>
 
-          <section class="lc-screen" id="lc-forgot" aria-label="Mot de passe oublié">
-            <button class="lc-back" type="button" data-lc-go="login">${icon('arrow-left', 18)}<span>Retour</span></button>
-            <h2 class="lc-formtitle">Mot de passe oublié</h2>
-            <p class="lc-lead">Indiquez l’e-mail ou le téléphone du compte. Un lien de réinitialisation vous sera envoyé.</p>
-            <form id="form-forgot" novalidate>
-              <div class="lc-field"><label for="fg-identifier">E-mail ou téléphone</label>
-                <div class="lc-inp"><input id="fg-identifier" name="identifier" type="text" required placeholder="vous@exemple.com" /></div>
-              </div>
-              <button class="lc-btn" type="submit">Envoyer le lien</button>
-            </form>
-            <p class="lc-formnote">Le lien expire au bout d’une heure.</p>
-          </section>
-        </main>
-      </div>`;
+  <!-- INSCRIPTION -->
+  <section class="tvx-screen" data-screen="signup">
+    <form class="tvx-form" data-form="signup" novalidate>
+      <button type="button" class="tvx-back" data-go="welcome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg><span data-i="back">Retour</span></button>
+      <h2 data-i="create">Créer un compte</h2>
+      <p class="tvx-lead" data-i="signupLead">Enregistrez vos références pour demander vos cotations plus vite.</p>
+      <div class="tvx-msg" data-msg="signup"></div>
+      <div class="tvx-field"><label data-i="name">Nom complet</label><div class="tvx-inp"><input data-f="sName" type="text" autocomplete="name" placeholder="Jean Dupont"></div></div>
+      <div class="tvx-field"><label data-i="email">Adresse e-mail</label><div class="tvx-inp"><input data-f="sEmail" type="email" autocomplete="email" inputmode="email" placeholder="nom@exemple.com"></div></div>
+      <div class="tvx-field"><label data-i="phone">Téléphone / WhatsApp</label><div class="tvx-inp"><input data-f="sPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+237 6XX XX XX XX"></div></div>
+      <div class="tvx-field"><label data-i="password">Mot de passe</label><div class="tvx-inp"><input data-f="sPass" type="password" autocomplete="new-password" placeholder="••••••••"><button type="button" class="tvx-eye" data-eye="sPass" aria-label="Afficher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+      <button class="tvx-btn" type="submit" data-i="signupBtn">Créer mon compte</button>
+      <p class="tvx-switch"><span data-i="haveAcc">Déjà un compte ?</span> <button type="button" data-go="login" data-i="login">Se connecter</button></p>
+    </form>
+  </section>
 
-    const showScreen = (name) => {
-      document.querySelectorAll('.lc-screen').forEach((screen) => {
-        screen.classList.toggle('on', screen.id === `lc-${name}`);
+  <div class="tvx-toast" data-tvx="toast"></div>
+</div>`;
+    document.getElementById('app').innerHTML = adminMode
+      ? tvxMarkup.replace('class="tvx-screen tvx-on" data-screen="welcome"', 'class="tvx-screen" data-screen="welcome"')
+          .replace('class="tvx-screen" data-screen="login"', 'class="tvx-screen tvx-on" data-screen="login"')
+      : tvxMarkup;
+
+    /* Composant fourni « Travex – Page de connexion » (isolé, #tvx-root) :
+       injecté tel quel puis chargé depuis /js/tvx-login.js (exécution une fois). */
+    let pendingUser = null;
+    const bindComponent = () => {
+      if (!window.TravexLogin) return;
+      /* Synchronise le composant sur la langue de l'application */
+      try {
+        const appLang = localStorage.getItem('transit_lang');
+        if (appLang && typeof window.TravexLogin.setLang === 'function') window.TravexLogin.setLang(appLang);
+      } catch (_) { /* stockage indisponible */ }
+      window.TravexLogin.config({
+        onGuest: () => {
+          state.visitor = true;
+          storageSet('transit_visitor', '1');
+          navigate('#/home');
+        },
+        onLogin: async (email, password) => {
+          try {
+            const data = await T.api.post('/api/auth/login', { identifier: email, password });
+            pendingUser = data.user;
+            return { ok: true };
+          } catch (err) {
+            return { ok: false, error: err.message };
+          }
+        },
+        onSignup: async (d) => {
+          try {
+            const data = await T.api.post('/api/auth/register', {
+              name: d.name,
+              email: d.email,
+              phone: d.phone,
+              password: d.pass,
+            });
+            pendingUser = data.user;
+            return { ok: true };
+          } catch (err) {
+            return { ok: false, error: err.message };
+          }
+        },
+        onReset: async (email) => {
+          try {
+            await T.api.post('/api/auth/forgot', { identifier: email });
+          } catch (err) { /* réponse générique volontairement */ }
+          return { ok: true };
+        },
+        onSuccess: (mode) => {
+          if (mode === 'guest') return;
+          const user = pendingUser;
+          if (!user) return navigate('#/home');
+          state.user = user;
+          state.visitor = false;
+          storageRemove('transit_visitor');
+          toast(`Bienvenue, ${String(user.name || '').split(' ')[0]} !`, 'success');
+          const intent = state.loginIntent;
+          state.loginIntent = null;
+          if (user.role === 'admin') navigate('#/admin');
+          else if (intent === 'account') navigate('#/account');
+          else navigate('#/home');
+        },
       });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      /* La langue choisie dans le composant vaut pour toute l'application (rechargement) */
+      document.querySelectorAll('#tvx-root [data-tvx="lang"] button').forEach((button) => {
+        button.addEventListener('click', () => {
+          const lang = button.getAttribute('data-l');
+          try { localStorage.setItem('travex_lang', lang); } catch (_) { /* indisponible */ }
+          if (T.i18n && typeof T.i18n.set === 'function') T.i18n.set(lang); /* enregistre transit_lang et recharge */
+        });
+      });
     };
-    document.querySelectorAll('[data-lc-go]').forEach((button) => {
-      button.addEventListener('click', () => showScreen(button.dataset.lcGo));
-    });
-    document.querySelectorAll('.lc-eye').forEach((button) => {
-      button.addEventListener('click', () => {
-        const input = document.getElementById(button.dataset.eye);
-        if (input) input.type = input.type === 'password' ? 'text' : 'password';
-      });
-    });
+    /* Une seule charge du composant : on retire les anciennes balises (les handlers
+       sont liés à l'écran courant, recréé à chaque rendu). */
+    document.querySelectorAll('script[src$="/js/tvx-login.js"]').forEach((old) => old.remove());
+    const componentScript = document.createElement('script');
+    componentScript.src = '/js/tvx-login.js';
+    componentScript.onload = bindComponent;
+    componentScript.onerror = bindComponent;
+    document.body.appendChild(componentScript);
 
-    const visitorBtn = $('#btn-visitor');
-    if (visitorBtn) {
-      visitorBtn.addEventListener('click', () => {
-        state.visitor = true;
-        storageSet('transit_visitor', '1');
-        toast('Vous continuez en visiteur. Aucun compte n’est nécessaire.', 'success');
-        navigate('#/home');
-      });
+    if (adminMode) {
+      document.querySelectorAll('#tvx-root .tvx-back').forEach((btn) => { btn.hidden = true; });
+      const loginScreen = document.querySelector('#tvx-root [data-screen="login"]');
+      const backBtn = loginScreen ? loginScreen.querySelector('.tvx-back') : null;
+      if (backBtn) {
+        backBtn.insertAdjacentHTML(
+          'afterend',
+          `<div class="notice notice-warning">${icon('lock', 18)}<span>Cet espace est réservé à l’administrateur.</span></div>`
+        );
+      }
+      const signupSwitch = loginScreen ? loginScreen.querySelector('.tvx-switch') : null;
+      if (signupSwitch) {
+        signupSwitch.outerHTML = `<button type="button" class="tvx-admin" id="btn-back-visitor">${icon('arrow-left', 13)}<span>Continuer en visiteur</span></button>`;
+      }
     }
     const adminAccess = $('#btn-admin-access');
     if (adminAccess) adminAccess.addEventListener('click', () => navigate('#/login?admin=1'));
     const backVisitor = $('#btn-back-visitor');
     if (backVisitor) backVisitor.addEventListener('click', () => navigate('#/login'));
-    const forgotBtn = $('#btn-forgot');
-    if (forgotBtn) forgotBtn.addEventListener('click', () => showScreen('forgot'));
-    const loginForm = $('#form-login');
-    if (loginForm) {
-      loginForm.addEventListener('submit', async (event) => {
-        event.preventDefault();
-        const form = event.currentTarget;
-        const button = form.querySelector('[type="submit"]');
-        setLoading(button, true, 'Connexion…');
-        try {
-          const data = await T.api.post('/api/auth/login', {
-            identifier: $('#login-identifier').value.trim(),
-            password: $('#login-password').value,
-          });
-          handleLoginSuccess(data.user);
-        } catch (err) {
-          toast(err.message, 'error');
-        } finally {
-          setLoading(button, false);
-        }
-      });
-    }
-    const signupForm = $('#form-signup');
-    if (signupForm) {
-      signupForm.addEventListener('submit', async (event) => {
-        event.preventDefault();
-        const form = event.currentTarget;
-        const button = form.querySelector('[type="submit"]');
-        const name = $('#su-name').value.trim();
-        const email = $('#su-email').value.trim();
-        const phone = $('#su-phone').value.trim();
-        const password = $('#su-password').value;
-        if (name.length < 2) return toast('Entrez votre nom complet.', 'error');
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return toast('Entrez une adresse e-mail valide.', 'error');
-        if (phone.replace(/\D/g, '').length < 8) return toast('Entrez un numéro de téléphone valide.', 'error');
-        if (password.length < 6) return toast('Le mot de passe doit contenir au moins 6 caractères.', 'error');
-        setLoading(button, true, 'Création…');
-        try {
-          const data = await T.api.post('/api/auth/register', { name, email, phone, password });
-          state.user = data.user;
-          state.visitor = false;
-          storageRemove('transit_visitor');
-          toast('Compte créé avec succès. Bienvenue !', 'success');
-          navigate('#/home');
-        } catch (err) {
-          toast(err.message, 'error');
-        } finally {
-          setLoading(button, false);
-        }
-      });
-    }
-    const forgotForm = $('#form-forgot');
-    if (forgotForm) {
-      forgotForm.addEventListener('submit', async (event) => {
-        event.preventDefault();
-        const form = event.currentTarget;
-        const button = form.querySelector('[type="submit"]');
-        setLoading(button, true, 'Envoi…');
-        try {
-          const data = await T.api.post('/api/auth/forgot', { identifier: $('#fg-identifier').value.trim() });
-          form.innerHTML = `<div class="notice notice-success">${icon('check', 18)}<span>${esc(data.message)}</span></div>`;
-        } catch (err) {
-          toast(err.message, 'error');
-        } finally {
-          setLoading(button, false);
-        }
-      });
-    }
-  }
-
-  function handleLoginSuccess(user) {
-    state.user = user;
-    state.visitor = false;
-    storageRemove('transit_visitor');
-    const intent = state.loginIntent;
-    state.loginIntent = null;
-    toast(`Bienvenue, ${user.name.split(' ')[0]} !`, 'success');
-    if (user.role === 'admin') navigate('#/admin');
-    else if (intent === 'account') navigate('#/account');
-    else navigate('#/home');
   }
 
   function renderReset(params) {

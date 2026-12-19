@@ -273,7 +273,7 @@ async function main() {
   check('bundle Supabase chargé', typeof window.supabase?.createClient === 'function');
   check('couche API détectée', window.T?.apiSupabase?.configured() === true);
   check('page d’accueil rendue', app && app.innerHTML.length > 500, app ? '' : 'app vide');
-  const visitorButton = window.document.getElementById('btn-visitor');
+  const visitorButton = window.document.querySelector('[data-act="guest"]');
   if (visitorButton) visitorButton.click();
   await new Promise((resolve) => setTimeout(resolve, 1500));
   /* Design Accueil actuel : la section « Prochaines traversées » affiche les
