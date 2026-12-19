@@ -5743,14 +5743,14 @@ body { font-size: 13.5px; }
 #tvx-root div,#tvx-root section,#tvx-root header,#tvx-root form,#tvx-root p,#tvx-root h1,#tvx-root h2,#tvx-root label,#tvx-root span,#tvx-root b,#tvx-root small{font-family:inherit}
 
 /* ============================================================
-   Écran d’accueil/connexion — maquette travex-accueil.html, intro/pickup/boutons très réduits (v156)
+   Écran d’accueil/connexion — maquette travex-accueil.html, logo droit, galerie plein jour (v158)
    ============================================================ */
 
 /* HEADER */
 #tvx-root .tvx-header{display:flex;align-items:center;justify-content:space-between;padding:8px 14px 10px;background:var(--tvx-bg)}
 #tvx-root .tvx-logo{display:flex;flex-direction:column;line-height:1}
-#tvx-root .tvx-logo b{display:block;font-size:17px;font-weight:900;font-style:italic;letter-spacing:-.8px;color:var(--tvx-navy)}
-#tvx-root .tvx-logo b i{color:var(--tvx-blue);font-style:italic}
+#tvx-root .tvx-logo b{display:block;font-size:17px;font-weight:900;font-style:normal;letter-spacing:-.8px;color:var(--tvx-navy)}
+#tvx-root .tvx-logo b i{color:var(--tvx-blue);font-style:normal}
 #tvx-root .tvx-logo small{display:block;font-size:6.5px;letter-spacing:2.4px;margin-top:3px;color:#243252;font-weight:500}
 #tvx-root .tvx-header-sep{width:2px;height:38px;background:var(--tvx-navy);margin:0 12px;flex:none}
 #tvx-root .tvx-lang{display:flex;align-items:center;flex:1;max-width:122px;height:32px;border:1.5px solid #cfd6e4;border-radius:18px;background:#fff;overflow:hidden}
