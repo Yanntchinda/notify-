@@ -271,7 +271,7 @@
     <button type="button" class="tvx-opt tvx-primary" data-act="guest">
       <svg class="tvx-ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 36l-3-8h46l-3 8"/><path d="M18 28v-8h22l6 8"/><path d="M26 20v-6h10v6"/><path d="M6 46c5 0 5 3 10 3s5-3 10 3 5-3 10-3 5 3 10 3 5-3 8-3"/></svg>
       <span class="tvx-vl"></span>
-      <span class="tvx-tx"><b data-i="guest">Continuer en tant que visiteur</b><small data-i="guestSub">Obtenir une cotation sans créer de compte</small></span>
+      <span class="tvx-tx"><b data-i="guest">Continuer en tant que visiteur</b><small data-i="guestSub">Obtenir une cotation instantanée sans créer de compte</small></span>
       <svg class="tvx-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"/></svg>
     </button>
     <button type="button" class="tvx-opt tvx-outline" data-go="signup">
@@ -328,7 +328,7 @@
       : tvxMarkup;
 
     /* Composant fourni « Travex – Page de connexion » (isolé, #tvx-root) :
-       injecté tel quel puis chargé depuis /js/tvx-login.js?v=137 (exécution une fois). */
+       injecté tel quel puis chargé depuis /js/tvx-login.js?v=138 (exécution une fois). */
     let pendingUser = null;
     const bindComponent = () => {
       if (!window.TravexLogin) return;
@@ -401,7 +401,7 @@
        sont liés à l'écran courant, recréé à chaque rendu). */
     document.querySelectorAll('script[src*="/js/tvx-login.js"]').forEach((old) => old.remove());
     const componentScript = document.createElement('script');
-    componentScript.src = '/js/tvx-login.js?v=137';
+    componentScript.src = '/js/tvx-login.js?v=138';
     componentScript.onload = bindComponent;
     componentScript.onerror = bindComponent;
     document.body.appendChild(componentScript);
