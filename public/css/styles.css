@@ -5886,7 +5886,8 @@ body.page-login #tvx-root{background:#f8f9fc}
   background: transparent;
   border: none;
   border-radius: 8px;
-  color: var(--text);
+  /* Fond bleu : texte blanc explicite (la surcouche finale du thème pose --text en bleu nuit). */
+  color: #FFFFFF;
   font-family: var(--font);
   font-size: 14px;
   text-align: left;
@@ -5894,9 +5895,9 @@ body.page-login #tvx-root{background:#f8f9fc}
 }
 .city-suggest-item svg {
   flex: 0 0 auto;
-  color: var(--gold-300);
+  color: #DDE4EC;
 }
 .city-suggest-item:hover,
 .city-suggest-item.is-active {
-  background: rgba(233, 237, 242, 0.12);
+  background: rgba(255, 255, 255, 0.14);
 }
