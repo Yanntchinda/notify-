@@ -42,7 +42,7 @@
   --radius-sm: 10px;
   --shadow: none;
   --shadow-lg: none;
-  --font: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif; /* police de la page de connexion, partout (titres inclus) */
 }
 
 * {
