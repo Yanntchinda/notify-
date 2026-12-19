@@ -5731,9 +5731,10 @@ body { font-size: 13.5px; }
 .xh-page .xh-stat--zone b { font-size: clamp(0.5rem, 2.4vw, 0.66rem); line-height: 1.15; }
 
 #tvx-root{
-  --tvx-blue:#0a3a8f;--tvx-blue-d:#072a6b;--tvx-blue-l:#1d63e0;--tvx-ink:#0d2147;--tvx-grey:#4a5568;--tvx-line:#d7e0f0;--tvx-soft:#e9eef7;
+  --tvx-blue-d:#072a6b;--tvx-blue-l:#1d63e0;--tvx-ink:#0d2147;--tvx-grey:#4a5568;--tvx-line:#d7e0f0;--tvx-soft:#e9eef7;
+  --tvx-navy:#0f1b33;--tvx-blue:#1a6fe0;--tvx-blue-dark:#0b5bd3;--tvx-blue-soft:#d6e6fb;--tvx-grey-soft:#eef1f6;--tvx-bg:#f8f9fc;
   display:flex;flex-direction:column;flex-wrap:nowrap;position:relative;overflow:hidden;
-  width:100%;max-width:480px;min-height:100vh;margin:0 auto;background:#fff;color:var(--tvx-ink);
+  width:100%;max-width:430px;min-height:100vh;margin:0 auto;background:var(--tvx-bg);color:var(--tvx-ink);
   font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.3;text-align:left;
   box-shadow:0 0 40px rgba(10,58,143,.15);-webkit-tap-highlight-color:transparent;
 }
@@ -5741,55 +5742,74 @@ body { font-size: 13.5px; }
 #tvx-root *{margin:0;padding:0;float:none;letter-spacing:normal;text-transform:none;text-shadow:none;position:static;border:0;background:none;min-width:0}
 #tvx-root div,#tvx-root section,#tvx-root header,#tvx-root form,#tvx-root p,#tvx-root h1,#tvx-root h2,#tvx-root label,#tvx-root span,#tvx-root b,#tvx-root small{font-family:inherit}
 
-/* HERO */
-#tvx-root .tvx-hero{display:block;position:relative;flex:none;width:100%;height:300px;overflow:hidden;background:linear-gradient(#7fb4ea,#cfe3f7 70%)}
-#tvx-root .tvx-hero svg.tvx-scene{position:absolute;inset:0;width:100%;height:100%;display:block}
-#tvx-root .tvx-hero img.tvx-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
-#tvx-root .tvx-hero.tvx-has-photo img.tvx-photo{display:block}
-#tvx-root .tvx-hero.tvx-has-photo svg.tvx-scene{display:none}
-#tvx-root .tvx-hero.tvx-has-photo{height:auto;aspect-ratio:1199/740}
-#tvx-root .tvx-hero.tvx-has-photo::after{display:none}
-#tvx-root .tvx-hero::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-60px;height:110px;background:#fff;border-radius:50% 50% 0 0/100% 100% 0 0}
-#tvx-root .tvx-top{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;flex-direction:row;justify-content:space-between;align-items:flex-start;padding:14px 16px 0}
-#tvx-root .tvx-logo{display:block;line-height:1}
-#tvx-root .tvx-logo b{display:block;font-size:34px;font-style:italic;font-weight:900;letter-spacing:-1px;color:var(--tvx-blue);text-shadow:0 1px 0 rgba(255,255,255,.6)}
-#tvx-root .tvx-logo b i{color:var(--tvx-blue-l);font-style:italic}
-#tvx-root .tvx-logo span{display:block;font-size:12px;font-style:italic;font-weight:700;letter-spacing:1.4px;color:#33405a;margin-top:2px}
-#tvx-root .tvx-lang{display:flex;flex-direction:row;background:#fff;border-radius:999px;padding:3px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
-#tvx-root .tvx-lang button{font:700 13px "Segoe UI",system-ui,sans-serif;color:var(--tvx-blue);background:transparent;padding:7px 13px;border-radius:999px;cursor:pointer;width:auto;height:auto}
-#tvx-root .tvx-lang button.tvx-on{background:var(--tvx-blue);color:#fff}
+/* ============================================================
+   Écran d’accueil/connexion — maquette travex-accueil.html (v149)
+   ============================================================ */
+
+/* HEADER */
+#tvx-root .tvx-header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 18px;background:var(--tvx-bg)}
+#tvx-root .tvx-logo{display:flex;flex-direction:column;line-height:1}
+#tvx-root .tvx-logo b{display:block;font-size:34px;font-weight:900;font-style:italic;letter-spacing:-1.5px;color:var(--tvx-navy)}
+#tvx-root .tvx-logo b i{color:var(--tvx-blue);font-style:italic}
+#tvx-root .tvx-logo small{display:block;font-size:9.5px;letter-spacing:4.2px;margin-top:6px;color:#243252;font-weight:500}
+#tvx-root .tvx-header-sep{width:2px;height:68px;background:var(--tvx-navy);margin:0 14px;flex:none}
+#tvx-root .tvx-lang{display:flex;align-items:center;flex:1;max-width:178px;height:52px;border:1.5px solid #cfd6e4;border-radius:30px;background:#fff;overflow:hidden}
+#tvx-root .tvx-lang button{flex:1;height:100%;border:0;background:transparent;font:700 17px "Segoe UI",system-ui,sans-serif;color:var(--tvx-navy);cursor:pointer;border-radius:30px;width:auto;padding:0}
+#tvx-root .tvx-lang button.tvx-on{background:var(--tvx-navy);color:#fff}
+
+/* GALERIE (3 photos) */
+#tvx-root .tvx-gallery{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;height:182px;overflow:hidden;background:#dfe4ec}
+#tvx-root .tvx-gallery figure{position:relative;overflow:hidden;margin:0}
+#tvx-root .tvx-gallery figure:nth-child(1){background:linear-gradient(#b9c6d6,#e8edf3 55%,#8c97a6)}
+#tvx-root .tvx-gallery figure:nth-child(2){background:linear-gradient(#cfd7e0,#8e9aa9 60%,#2c2f35)}
+#tvx-root .tvx-gallery figure:nth-child(3){background:linear-gradient(#cfdcea,#5b7fa6 55%,#c0463a)}
+#tvx-root .tvx-gallery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 
 /* ECRANS (toujours empilés verticalement) */
 #tvx-root .tvx-screen{display:none;flex:none;width:100%;padding:0 18px 28px;animation:tvx-in .35s ease}
 #tvx-root .tvx-screen.tvx-on{display:block}
 @keyframes tvx-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-#tvx-root .tvx-welcome{display:block;text-align:center;margin-top:-4px}
-#tvx-root .tvx-welcome h1{display:block;font-size:25px;font-weight:800;color:var(--tvx-blue-d);line-height:1.15}
-#tvx-root .tvx-brand{display:flex;flex-direction:row;justify-content:center;align-items:baseline;gap:6px;margin-top:4px;flex-wrap:wrap}
-#tvx-root .tvx-brand b{font-size:34px;font-style:italic;font-weight:900;color:var(--tvx-blue);letter-spacing:-1px}
-#tvx-root .tvx-brand span{font-size:25px;font-weight:800;color:#3a4150}
-#tvx-root .tvx-bar{display:block;width:64px;height:5px;border-radius:9px;background:var(--tvx-blue-l);margin:12px auto 18px}
+#tvx-root .tvx-screen[data-screen="welcome"]{padding:0 0 28px}
 
-#tvx-root .tvx-service{display:flex;flex-direction:row;align-items:center;gap:14px;text-align:left;margin-bottom:8px}
-#tvx-root .tvx-service>svg{flex:0 0 54px;width:54px;height:54px;color:var(--tvx-blue);display:block}
-#tvx-root .tvx-sep{display:block;flex:none;width:1px;align-self:stretch;background:#b8c3d9}
-#tvx-root .tvx-service h2{display:block;font-size:18px;font-weight:800;color:var(--tvx-blue-d);line-height:1.2}
-#tvx-root .tvx-route{display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:5px;font-size:13.5px;color:var(--tvx-ink);margin-top:3px;font-weight:500}
-#tvx-root .tvx-route svg{width:22px;height:14px;color:var(--tvx-blue-l);display:block}
-#tvx-root .tvx-sub{display:block;font-size:13.5px;color:var(--tvx-grey);margin:6px 0 20px;text-align:center}
+/* BIENVENUE */
+#tvx-root .tvx-welcome{display:block;text-align:center;padding:26px 20px 8px}
+#tvx-root .tvx-welcome p{font-size:28px;font-weight:300;color:#1d2a44;letter-spacing:-.3px}
+#tvx-root .tvx-big{display:block;font-size:56px;font-weight:900;letter-spacing:-3px;line-height:1;margin-top:2px;color:var(--tvx-navy)}
+#tvx-root .tvx-big span{color:var(--tvx-blue)}
+#tvx-root .tvx-subtitle{display:block;font-size:15.5px;font-weight:600;letter-spacing:6.2px;margin-top:12px;color:var(--tvx-navy);text-align:center}
+#tvx-root .tvx-bar{display:block;width:62px;height:5px;border-radius:3px;background:var(--tvx-blue);margin:20px auto 22px}
+
+/* INTRO (solutions multimodales) */
+#tvx-root .tvx-intro{display:flex;flex-direction:row;align-items:center;padding:0 16px 22px}
+#tvx-root .tvx-intro>svg{width:84px;height:auto;flex:none;display:block}
+#tvx-root .tvx-vsep{display:block;flex:none;width:2px;align-self:stretch;background:var(--tvx-navy);margin:0 14px}
+#tvx-root .tvx-intro h1{display:block;font-size:23px;line-height:1.14;font-weight:800;letter-spacing:-.3px;color:var(--tvx-navy)}
+#tvx-root .tvx-intro p{display:block;font-size:15.5px;line-height:1.35;margin-top:7px;color:var(--tvx-navy)}
+
+/* BANDEAU PRISE EN CHARGE */
+#tvx-root .tvx-pickup{display:flex;flex-direction:row;align-items:center;margin:0 12px 22px;padding:16px 14px;background:var(--tvx-grey-soft);border-radius:30px}
+#tvx-root .tvx-pickup>svg{width:48px;height:48px;flex:none;margin:0 6px 0 8px;display:block}
+#tvx-root .tvx-pickup .tvx-vsep{margin:0 12px;height:68px;align-self:center}
+#tvx-root .tvx-pickup p{display:block;font-size:15.5px;line-height:1.3;color:var(--tvx-navy)}
+#tvx-root .tvx-pickup p b{font-weight:800}
 
 /* BOUTONS */
-#tvx-root .tvx-opt{display:flex;flex-direction:row;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;border-radius:999px;padding:14px 20px 14px 18px;margin-bottom:14px;transition:transform .15s;height:auto;font-family:inherit}
-#tvx-root .tvx-opt:active{transform:scale(.98)}
-#tvx-root .tvx-opt .tvx-ic{flex:0 0 38px;width:38px;height:38px;display:block}
-#tvx-root .tvx-opt .tvx-vl{display:block;flex:none;width:1px;align-self:stretch;background:currentColor;opacity:.35}
-#tvx-root .tvx-opt .tvx-tx{display:block;flex:1}
-#tvx-root .tvx-opt .tvx-tx b{display:block;font-size:19px;font-weight:800;line-height:1.15}
-#tvx-root .tvx-opt .tvx-tx small{display:block;font-size:13.5px;margin-top:2px;opacity:.95}
-#tvx-root .tvx-opt .tvx-chev{flex:0 0 22px;width:22px;height:22px;display:block}
-#tvx-root .tvx-opt.tvx-primary{background:linear-gradient(180deg,#0e4aa8,#082f77);color:#fff;box-shadow:0 8px 18px rgba(8,47,119,.35)}
-#tvx-root .tvx-opt.tvx-outline{background:#fff;color:var(--tvx-blue-d);border:2px solid var(--tvx-blue)}
-#tvx-root .tvx-opt.tvx-soft{background:var(--tvx-soft);color:var(--tvx-blue-d)}
+#tvx-root .tvx-actions{display:flex;flex-direction:column;gap:20px;padding:0 12px}
+#tvx-root .tvx-btn2{display:flex;flex-direction:row;align-items:center;width:100%;text-align:left;cursor:pointer;border-radius:44px;padding:14px 22px 14px 20px;min-height:98px;color:var(--tvx-navy);text-decoration:none;transition:transform .15s ease;font-family:inherit}
+#tvx-root .tvx-btn2:active{transform:scale(.985)}
+#tvx-root .tvx-btn2 .tvx-ico{width:56px;height:56px;flex:none;display:grid;place-items:center}
+#tvx-root .tvx-btn2 .tvx-ico svg{width:100%;height:100%;display:block}
+#tvx-root .tvx-btn2 .tvx-vsep{background:currentColor;opacity:.85;height:64px;align-self:center;margin:0 16px 0 12px;width:2px}
+#tvx-root .tvx-btn2 .tvx-txt{display:block;flex:1}
+#tvx-root .tvx-btn2 .tvx-txt b{display:block;font-size:22px;font-weight:800;line-height:1.1;letter-spacing:-.3px}
+#tvx-root .tvx-btn2 .tvx-txt span{display:block;font-size:17px;line-height:1.2;margin-top:4px;font-weight:400}
+#tvx-root .tvx-btn2 .tvx-chev{width:30px;height:30px;flex:none;margin-left:8px;display:block}
+#tvx-root .tvx-btn2.tvx-primary{background:linear-gradient(180deg,#0a68e0,#0a56c4);color:#fff;border:0;box-shadow:0 6px 14px rgba(10,86,196,.28);min-height:142px}
+#tvx-root .tvx-btn2.tvx-outline{background:#fff;border:2px solid #111a2e;min-height:136px}
+#tvx-root .tvx-btn2.tvx-soft{background:var(--tvx-blue-soft);border:0;min-height:128px}
+#tvx-root .tvx-btn2.tvx-soft .tvx-txt b{font-size:23px}
+#tvx-root .tvx-btn2.tvx-soft .tvx-txt span{font-size:16.5px}
+#tvx-root .tvx-btn2:focus-visible,#tvx-root .tvx-lang button:focus-visible,#tvx-root .tvx-admin:focus-visible{outline:3px solid var(--tvx-blue);outline-offset:2px}
 
 /* FORMULAIRES */
 #tvx-root .tvx-form{display:block;padding-top:6px}
@@ -5818,9 +5838,13 @@ body { font-size: 13.5px; }
 #tvx-root .tvx-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(30px);background:var(--tvx-blue-d);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:2147483000;max-width:90%;text-align:center}
 #tvx-root .tvx-toast.tvx-show{opacity:1;transform:translateX(-50%)}
 @media (max-width:380px){
-  #tvx-root .tvx-hero{height:260px}#tvx-root .tvx-welcome h1{font-size:22px}
-  #tvx-root .tvx-brand b{font-size:30px}#tvx-root .tvx-brand span{font-size:22px}
-  #tvx-root .tvx-opt .tvx-tx b{font-size:17px}#tvx-root .tvx-service h2{font-size:16px}
+  #tvx-root .tvx-gallery{height:150px}
+  #tvx-root .tvx-welcome .tvx-big{font-size:46px}
+  #tvx-root .tvx-welcome p{font-size:24px}
+  #tvx-root .tvx-intro h1{font-size:20px}
+  #tvx-root .tvx-intro p{font-size:14px}
+  #tvx-root .tvx-btn2 .tvx-txt b{font-size:18px}
+  #tvx-root .tvx-btn2 .tvx-txt span{font-size:15px}
 }
 
 /* Connexion — bouton « Administration » discret (sous la maquette, hors tvx-root) */
