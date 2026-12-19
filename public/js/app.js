@@ -121,6 +121,7 @@
   }
 
   function cleanupPage() {
+    document.body.classList.remove('login-route');
     if (state.sliderTimer) {
       clearInterval(state.sliderTimer);
       state.sliderTimer = null;
@@ -202,91 +203,132 @@
 
   function renderLogin(params = {}) {
     cleanupPage();
+    document.body.classList.add('login-route');
     const adminMode = !!params.admin;
     if (adminMode) state.loginIntent = 'admin';
     const tvxMarkup = `
 <div id="tvx-root">
-
-  <header class="tvx-hero" data-tvx="hero">
-    <img class="tvx-photo" data-tvx="photo" alt="">
-    <svg class="tvx-scene" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="tvx-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6aa8e6"/><stop offset="1" stop-color="#d6e8f8"/></linearGradient>
-        <linearGradient id="tvx-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e9fc9"/><stop offset="1" stop-color="#4b7fae"/></linearGradient>
-      </defs>
-      <rect width="480" height="300" fill="url(#tvx-sky)"/>
-      <g fill="#fff" opacity=".75"><ellipse cx="90" cy="70" rx="48" ry="11"/><ellipse cx="130" cy="62" rx="32" ry="9"/><ellipse cx="400" cy="120" rx="44" ry="10"/></g>
-      <rect y="165" width="480" height="40" fill="url(#tvx-sea)"/>
-      <g stroke="#1b4f9c" stroke-width="3" fill="none"><path d="M215 170V95l36-30v30M215 95h60M240 170V95"/><path d="M300 170v-40l22-18v18"/></g>
-      <g>
-        <path d="M290 100h200v90c0 10-8 18-18 18H300z" fill="#fff"/>
-        <path d="M300 118h60v-12h40v12h80v-20H300z" fill="#e6edf6"/>
-        <path d="M285 128h205v70c0 12-9 22-22 22H300c-12 0-15-10-15-22z" fill="#0a3a8f"/>
-        <rect x="350" y="135" width="95" height="55" rx="5" fill="#3b2a12"/>
-        <rect x="355" y="140" width="85" height="45" rx="3" fill="#f2b84b" opacity=".85"/>
-        <path d="M300 210h195l-30 4H330z" fill="#8a1f2b"/>
-      </g>
-      <path d="M255 215l95-30 6 14-90 28z" fill="#9aa3ad"/>
-      <path d="M265 218l85-27" stroke="#f2c230" stroke-width="3" stroke-dasharray="8 6"/>
-      <path d="M0 205h480v100H0z" fill="#b7bcc3"/>
-      <path d="M0 232h480" stroke="#f2c230" stroke-width="3" stroke-dasharray="14 10"/>
-      <g transform="translate(272 168)"><path d="M0 24l6-14 12-8h34l12 8 6 14v10H0z" fill="#f4f6f8" stroke="#9aa3ad" stroke-width="1"/><rect x="14" y="6" width="38" height="12" rx="3" fill="#6d7f93"/><circle cx="14" cy="36" r="7" fill="#222"/><circle cx="52" cy="36" r="7" fill="#222"/></g>
-      <g transform="translate(18 100)">
-        <rect x="0" y="40" width="150" height="6" fill="#4b5563"/><rect x="0" y="82" width="150" height="6" fill="#4b5563"/>
-        <g stroke="#4b5563" stroke-width="3"><path d="M5 40v50M75 40v50M145 40v50"/></g>
-        <g fill="#cfd5dc" stroke="#7c8794"><rect x="8" y="22" width="40" height="18" rx="6"/><rect x="58" y="22" width="40" height="18" rx="6"/><rect x="104" y="64" width="38" height="18" rx="6"/><rect x="8" y="64" width="40" height="18" rx="6"/></g>
-        <path d="M150 38h42l12 14v44h-54z" fill="#fff" stroke="#c7ced8"/><path d="M156 44h30l8 10h-38z" fill="#2c3e57"/>
-        <text x="158" y="78" font-size="11" font-weight="900" font-style="italic" fill="#0a3a8f" font-family="Arial">TRAVEX</text>
-        <rect x="0" y="94" width="200" height="8" fill="#555"/>
-        <g fill="#1c1c1c"><circle cx="30" cy="106" r="9"/><circle cx="52" cy="106" r="9"/><circle cx="74" cy="106" r="9"/><circle cx="178" cy="106" r="10"/></g>
-      </g>
-    </svg>
-    <div class="tvx-top">
-      <div class="tvx-logo"><b>TRAVE<i>X</i></b><span>GLOBAL FORWARDING</span></div>
-      <div class="tvx-lang" data-tvx="lang">
-        <button type="button" data-l="de">DE</button><button type="button" data-l="en">EN</button><button type="button" data-l="fr" class="tvx-on">FR</button>
-      </div>
+  <header class="lgx-header">
+    <div class="lgx-logo">
+      <div class="lgx-brand">TRAVE<span>X</span></div>
+      <div class="lgx-tagline">Global Forwarding</div>
+    </div>
+    <div class="lgx-divider"></div>
+    <div class="lgx-lang" data-tvx="lang" role="group" aria-label="Choisir la langue">
+      <button type="button" class="lgx-langbtn" data-l="de">DE</button>
+      <button type="button" class="lgx-langbtn" data-l="en">EN</button>
+      <div class="lgx-langsep"></div>
+      <button type="button" class="lgx-langbtn" data-l="fr">FR</button>
     </div>
   </header>
 
+  <section class="lgx-banner">
+    <img src="/img/login-hero.jpg?v=139" alt="Transport routier, maritime Ro-Ro et port à conteneurs TRAVEX" />
+  </section>
+
   <!-- ACCUEIL -->
   <section class="tvx-screen tvx-on" data-screen="welcome">
-    <div class="tvx-welcome">
-      <h1 data-i="welcome">Bienvenue chez</h1>
-      <div class="tvx-brand"><b>TRAVEX</b><span>GLOBAL FORWARDING</span></div>
-      <span class="tvx-bar"></span>
+    <div class="lgx-welcome">
+      <p class="lgx-welcome-text" data-i="welcome">Bienvenue chez</p>
+      <h1 class="lgx-brand-big">TRAVE<span>X</span></h1>
+      <p class="lgx-tagline-big">Global Forwarding</p>
+      <div class="lgx-bar"></div>
     </div>
-    <div class="tvx-service">
-      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 36l-3-8h46l-3 8"/><path d="M18 28v-8h22l6 8"/><path d="M26 20v-6h10v6"/><path d="M6 44c5 0 5 3 10 3s5-3 10 3 5-3 10-3 5 3 10 3 5-3 8-3"/></svg>
-      <span class="tvx-sep"></span>
-      <div>
-        <h2 data-i="service">Transport maritime de véhicules</h2>
-        <div class="tvx-route"><span data-i="from">Belgique · France · Allemagne</span>
-          <svg viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h21M16 1l6 6-6 6"/></svg>
-          <span data-i="to">Afrique &amp; Moyen-Orient</span></div>
-      </div>
-    </div>
-    <p class="tvx-sub" data-i="door">Du lieu de prise en charge jusqu’au port de destination.</p>
 
-    <button type="button" class="tvx-opt tvx-primary" data-act="guest">
-      <svg class="tvx-ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 36l-3-8h46l-3 8"/><path d="M18 28v-8h22l6 8"/><path d="M26 20v-6h10v6"/><path d="M6 46c5 0 5 3 10 3s5-3 10 3 5-3 10-3 5 3 10 3 5-3 8-3"/></svg>
-      <span class="tvx-vl"></span>
-      <span class="tvx-tx"><b data-i="guest">Continuer en tant que visiteur</b><small data-i="guestSub">Obtenir une cotation instantanée sans créer de compte</small></span>
-      <svg class="tvx-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"/></svg>
-    </button>
-    <button type="button" class="tvx-opt tvx-outline" data-go="signup">
-      <svg class="tvx-ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="26" cy="20" r="10"/><path d="M6 54c0-11 9-18 20-18s20 7 20 18z"/><path d="M50 14v14M43 21h14"/></svg>
-      <span class="tvx-vl"></span>
-      <span class="tvx-tx"><b data-i="create">Créer un compte</b><small data-i="createSub">S’inscrire pour accéder à son espace client</small></span>
-      <svg class="tvx-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"/></svg>
-    </button>
-    <button type="button" class="tvx-opt tvx-soft" data-go="login">
-      <svg class="tvx-ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="20" r="11"/><path d="M10 56c0-12 10-19 22-19s22 7 22 19z"/></svg>
-      <span class="tvx-vl"></span>
-      <span class="tvx-tx"><b data-i="login">Se connecter</b><small data-i="loginSub">Accéder à mon espace client</small></span>
-      <svg class="tvx-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"/></svg>
-    </button>
+    <div class="lgx-content">
+      <div class="lgx-feature">
+        <div class="lgx-feature-icon">
+          <svg width="58" height="46" viewBox="0 0 64 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 14H40V22H22V14Z" stroke="#121b28" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M27 7H35V14H27V7Z" stroke="#121b28" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M12 22H50L44 37H18L12 22Z" stroke="#121b28" stroke-width="3.2" stroke-linejoin="round"/>
+            <rect x="33" y="31" width="23" height="10" rx="1.5" fill="#ffffff" stroke="#121b28" stroke-width="3"/>
+            <line x1="39" y1="31" x2="39" y2="41" stroke="#121b28" stroke-width="2.5"/>
+            <line x1="45" y1="31" x2="45" y2="41" stroke="#121b28" stroke-width="2.5"/>
+            <line x1="51" y1="31" x2="51" y2="41" stroke="#121b28" stroke-width="2.5"/>
+            <path d="M4 44C7.5 41 11 41 14.5 44C18 47 21.5 47 25 44C28.5 41 32 41 35.5 44" stroke="#0072e5" stroke-width="3.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="lgx-sep"></div>
+        <div class="lgx-feature-text">
+          <h2 data-i="featTitle">Solutions multimodales pour vos expéditions</h2>
+          <p data-i="featText">Véhicules, camions, engins (BTP / CTP), conteneurs complets (FCL) et marchandises en groupage (LCL)</p>
+        </div>
+      </div>
+
+      <div class="lgx-card">
+        <div class="lgx-iconbox">
+          <svg width="36" height="44" viewBox="0 0 36 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 1C8.611 1 1 8.506 1 17.765C1 29.8 18 43 18 43C18 43 35 29.8 35 17.765C35 8.506 27.389 1 18 1Z" fill="#0072e5"/>
+            <circle cx="18" cy="17.5" r="6.8" fill="#eef2f6"/>
+          </svg>
+        </div>
+        <div class="lgx-sep"></div>
+        <p class="lgx-card-text"><strong data-i="info1">De la prise en charge du lieu où se trouve votre véhicule</strong> <span data-i="infoCountries">(Belgique, Allemagne, France, Suisse, etc.)</span><br /><strong data-i="info2">jusqu’au port d’arrivée.</strong></p>
+      </div>
+
+      <button type="button" class="lgx-btn lgx-primary" data-act="guest">
+        <div class="lgx-btnicon">
+          <svg width="42" height="36" viewBox="0 0 48 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17 11H31V17H17V11Z" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round"/>
+            <path d="M21 5H27V11H21V5Z" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round"/>
+            <path d="M9 17H39L34 29H14L9 17Z" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round"/>
+            <path d="M6 34C9 31.5 12 31.5 15 34C18 36.5 21 36.5 24 34C27 31.5 30 31.5 33 34C36 36.5 39 36.5 42 34" stroke="#64b5f6" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="lgx-btn-sep"></div>
+        <div class="lgx-btn-content">
+          <div class="lgx-btn-title" data-i="guest">Continuer en tant que visiteur</div>
+          <div class="lgx-btn-subtitle" data-i="guestSub">Obtenir une cotation instantanée sans créer de compte</div>
+        </div>
+        <div class="lgx-chevron">
+          <svg width="16" height="24" viewBox="0 0 16 24" fill="none">
+            <path d="M3 3L12 12L3 21" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </button>
+
+      <button type="button" class="lgx-btn lgx-outline" data-go="signup">
+        <div class="lgx-btnicon">
+          <svg width="42" height="36" viewBox="0 0 48 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="19" cy="12" r="7" stroke="#121b28" stroke-width="2.8"/>
+            <path d="M6 33C6 26.5 11.8 22 19 22C26.2 22 32 26.5 32 33Z" stroke="#121b28" stroke-width="2.8" stroke-linejoin="round"/>
+            <line x1="36" y1="10" x2="36" y2="20" stroke="#121b28" stroke-width="2.8" stroke-linecap="round"/>
+            <line x1="31" y1="15" x2="41" y2="15" stroke="#121b28" stroke-width="2.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="lgx-btn-sep"></div>
+        <div class="lgx-btn-content">
+          <div class="lgx-btn-title" data-i="create">Créer un compte</div>
+          <div class="lgx-btn-subtitle" data-i="createSub">S’inscrire pour accéder à son espace client</div>
+        </div>
+        <div class="lgx-chevron">
+          <svg width="16" height="24" viewBox="0 0 16 24" fill="none">
+            <path d="M3 3L12 12L3 21" stroke="#121b28" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </button>
+
+      <button type="button" class="lgx-btn lgx-soft" data-go="login">
+        <div class="lgx-btnicon">
+          <svg width="38" height="36" viewBox="0 0 44 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="22" cy="12" r="7" stroke="#121b28" stroke-width="2.8"/>
+            <path d="M9 33C9 26.5 14.8 22 22 22C29.2 22 35 26.5 35 33Z" stroke="#121b28" stroke-width="2.8" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="lgx-btn-sep"></div>
+        <div class="lgx-btn-content">
+          <div class="lgx-btn-title" data-i="login">Se connecter</div>
+          <div class="lgx-btn-subtitle" data-i="loginSub">Accéder à mon espace client</div>
+        </div>
+        <div class="lgx-chevron">
+          <svg width="16" height="24" viewBox="0 0 16 24" fill="none">
+            <path d="M3 3L12 12L3 21" stroke="#121b28" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </button>
       <button type="button" class="tvx-admin" id="btn-admin-access">${icon('lock', 12)}<span>Administration</span></button>
+    </div>
   </section>
 
   <!-- CONNEXION -->
@@ -328,7 +370,7 @@
       : tvxMarkup;
 
     /* Composant fourni « Travex – Page de connexion » (isolé, #tvx-root) :
-       injecté tel quel puis chargé depuis /js/tvx-login.js?v=138 (exécution une fois). */
+       injecté tel quel puis chargé depuis /js/tvx-login.js?v=139 (exécution une fois). */
     let pendingUser = null;
     const bindComponent = () => {
       if (!window.TravexLogin) return;
@@ -338,7 +380,6 @@
         if (appLang && typeof window.TravexLogin.setLang === 'function') window.TravexLogin.setLang(appLang);
       } catch (_) { /* stockage indisponible */ }
       window.TravexLogin.config({
-        heroImage: '/img/login-hero.jpg?v=136',
         onGuest: () => {
           state.visitor = true;
           storageSet('transit_visitor', '1');
@@ -401,7 +442,7 @@
        sont liés à l'écran courant, recréé à chaque rendu). */
     document.querySelectorAll('script[src*="/js/tvx-login.js"]').forEach((old) => old.remove());
     const componentScript = document.createElement('script');
-    componentScript.src = '/js/tvx-login.js?v=138';
+    componentScript.src = '/js/tvx-login.js?v=139';
     componentScript.onload = bindComponent;
     componentScript.onerror = bindComponent;
     document.body.appendChild(componentScript);
