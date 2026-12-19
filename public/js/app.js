@@ -223,7 +223,7 @@
   </header>
 
   <section class="lgx-banner">
-    <img src="/img/login-hero.jpg?v=143" alt="Transport routier, Ro-Ro et conteneurs TRAVEX" onerror="this.style.display='none'; var fb=document.getElementById('hero-fallback'); if(fb){fb.style.display='grid';}" />
+    <img src="/img/login-hero.jpg?v=144" alt="Transport routier, Ro-Ro et conteneurs TRAVEX" onerror="this.style.display='none'; var fb=document.getElementById('hero-fallback'); if(fb){fb.style.display='grid';}" />
     <div id="hero-fallback" class="lgx-herofallback">
       <div style="background:#1e3a5f;">Transport<br>Routier</div>
       <div style="background:#0055ba;">Navire<br>Ro-Ro</div>
@@ -256,7 +256,7 @@
         </div>
         <div class="lgx-sep"></div>
         <div class="lgx-feature-text">
-          <h2 data-i="featTitle">Solutions multimodales pour vos expéditions</h2>
+          <h2 data-i="featTitle">Solutions multimodales<br>pour vos expéditions</h2>
           <p data-i="featText">Véhicules, camions, engins (BTP / CTP), conteneurs complets (FCL) et groupage (LCL)</p>
         </div>
       </div>
@@ -284,10 +284,10 @@
         <div class="lgx-btn-sep"></div>
         <div class="lgx-btn-content">
           <div class="lgx-btn-title" data-i="guest">Continuer en tant que visiteur</div>
-          <div class="lgx-btn-subtitle" data-i="guestSub">Obtenir une cotation instantanée sans compte</div>
+          <div class="lgx-btn-subtitle" data-i="guestSub">Obtenir une cotation sans compte</div>
         </div>
         <div class="lgx-chevron">
-          <svg width="16" height="24" viewBox="0 0 16 24" fill="none">
+          <svg width="10" height="16" viewBox="0 0 16 24" fill="none">
             <path d="M3 3L12 12L3 21" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
@@ -308,8 +308,8 @@
           <div class="lgx-btn-subtitle" data-i="createSub">Accéder à son espace client</div>
         </div>
         <div class="lgx-chevron">
-          <svg width="16" height="24" viewBox="0 0 16 24" fill="none">
-            <path d="M3 3L12 12L3 21" stroke="#121b28" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <svg width="10" height="16" viewBox="0 0 16 24" fill="none">
+            <path d="M3 3L12 12L3 21" stroke="#121b28" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
       </button>
@@ -327,8 +327,8 @@
           <div class="lgx-btn-subtitle" data-i="loginSub">Accéder à mon espace client</div>
         </div>
         <div class="lgx-chevron">
-          <svg width="16" height="24" viewBox="0 0 16 24" fill="none">
-            <path d="M3 3L12 12L3 21" stroke="#121b28" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <svg width="10" height="16" viewBox="0 0 16 24" fill="none">
+            <path d="M3 3L12 12L3 21" stroke="#121b28" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
       </button>
@@ -383,7 +383,7 @@
       : tvxMarkup;
 
     /* Composant fourni « Travex – Page de connexion » (isolé, #tvx-root) :
-       injecté tel quel puis chargé depuis /js/tvx-login.js?v=143 (exécution une fois). */
+       injecté tel quel puis chargé depuis /js/tvx-login.js?v=144 (exécution une fois). */
     let pendingUser = null;
     const bindComponent = () => {
       if (!window.TravexLogin) return;
@@ -455,7 +455,7 @@
        sont liés à l'écran courant, recréé à chaque rendu). */
     document.querySelectorAll('script[src*="/js/tvx-login.js"]').forEach((old) => old.remove());
     const componentScript = document.createElement('script');
-    componentScript.src = '/js/tvx-login.js?v=143';
+    componentScript.src = '/js/tvx-login.js?v=144';
     componentScript.onload = bindComponent;
     componentScript.onerror = bindComponent;
     document.body.appendChild(componentScript);
