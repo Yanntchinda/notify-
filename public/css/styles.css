@@ -5776,20 +5776,14 @@ body { font-size: 13.5px; }
 #tvx-root .tvx-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(30px);background:var(--tvx-blue-d);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:2147483000;max-width:90%;text-align:center}
 #tvx-root .tvx-toast.tvx-show{opacity:1;transform:translateX(-50%)}
 
-/* Connexion — bouton « Administration » discret (sous la maquette, hors tvx-root) */
-.tvx-admin {
-  display: flex; align-items: center; gap: 6px; margin: 16px auto 0;
-  padding: 6px 14px; border: 0; background: transparent; color: #7C8794; cursor: pointer;
-  font-size: 10px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.65;
-}
-.tvx-admin:hover { color: #0a3a8f; opacity: 1; }
 /* ============================================================
    Connexion — maquette « exactement ceux-ci » v3 (compacte Android, navy #121b28 / bleu #006be0)
    Police Montserrat auto-hébergée ; bloc isolé (préfixe lgx-)
    ============================================================ */
 body.login-route { background: #e2e8f0; }
-#tvx-root { max-width: 412px; min-height: 100vh; padding-bottom: 18px; background: #ffffff; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif; }
+#tvx-root { max-width: 412px; min-height: 100vh; padding-bottom: 16px; background: #ffffff; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif; }
 #tvx-root .tvx-screen[data-screen="welcome"] { padding: 0; }
+#tvx-root .tvx-screen.tvx-on[data-screen="welcome"] { display: flex; flex-direction: column; flex: 1; }
 
 .lgx-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background-color: #ffffff; }
 .lgx-logo { display: flex; flex-direction: column; line-height: 1; flex-shrink: 0; }
@@ -5797,15 +5791,15 @@ body.login-route { background: #e2e8f0; }
 .lgx-brand span { color: #006be0; }
 .lgx-tagline { font-size: 6.5px; font-weight: 700; letter-spacing: 1.5px; color: #121b28; margin-top: 2px; text-transform: uppercase; }
 .lgx-divider { width: 1px; height: 24px; background-color: #121b28; margin: 0 8px; opacity: 0.35; flex-shrink: 0; }
-.lgx-lang { display: flex; align-items: center; border: 1px solid #cbd5e1; border-radius: 999px; padding: 2px; background-color: #ffffff; height: 26px; flex-shrink: 0; }
-.lgx-langbtn { border: none; background: transparent; color: #121b28; font-family: inherit; font-size: 10px; font-weight: 700; padding: 0 9px; height: 100%; border-radius: 999px; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+.lgx-lang { display: flex; align-items: center; border: 1px solid #cbd5e1; border-radius: 999px; padding: 2px; height: 26px; flex-shrink: 0; }
+.lgx-langbtn { border: none; background: transparent; color: #121b28; font-family: inherit; font-size: 10px; font-weight: 700; padding: 0 9px; height: 100%; border-radius: 999px; cursor: pointer; }
 .lgx-langbtn.tvx-on { background-color: #121b28; color: #ffffff; }
 .lgx-langsep { width: 1px; height: 12px; background-color: #cbd5e1; }
 
 .lgx-banner { width: 100%; height: 132px; position: relative; overflow: hidden; background-color: #cbd5e1; flex-shrink: 0; }
 .lgx-banner img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; display: block; user-select: none; -webkit-user-drag: none; }
 .lgx-herofallback { width: 100%; height: 100%; display: none; grid-template-columns: repeat(3, 1fr); gap: 2px; background: #ffffff; }
-.lgx-herofallback div { display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: #ffffff; text-align: center; }
+.lgx-herofallback div { display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: #ffffff; text-align: center; padding: 6px; }
 
 .lgx-welcome { text-align: center; padding: 14px 16px 8px; background: #ffffff; }
 .lgx-welcome-text { font-size: 13px; font-weight: 500; color: #334155; margin-bottom: 1px; }
@@ -5814,7 +5808,7 @@ body.login-route { background: #e2e8f0; }
 .lgx-tagline-big { font-size: 9.5px; font-weight: 600; letter-spacing: 2.2px; color: #121b28; margin-top: 3px; text-transform: uppercase; }
 .lgx-bar { width: 40px; height: 3px; background-color: #006be0; border-radius: 999px; margin: 10px auto 2px; }
 
-.lgx-content { padding: 6px 14px 0; display: flex; flex-direction: column; gap: 10px; background: #ffffff; }
+.lgx-content { padding: 6px 14px 0; display: flex; flex-direction: column; gap: 10px; background: #ffffff; flex: 1; }
 .lgx-feature { display: flex; align-items: center; gap: 10px; padding: 2px 4px; }
 .lgx-feature-icon { width: 36px; min-width: 36px; display: flex; align-items: center; justify-content: center; }
 .lgx-sep { width: 1.2px; align-self: stretch; background-color: #cbd5e1; margin: 2px 0; flex-shrink: 0; }
@@ -5837,10 +5831,13 @@ body.login-route { background: #e2e8f0; }
 .lgx-chevron { display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .lgx-primary { background: linear-gradient(90deg, #0072e5 0%, #0055ba 100%); color: #ffffff; box-shadow: 0 3px 10px rgba(0, 96, 200, 0.2); }
 .lgx-primary .lgx-btn-sep { background-color: rgba(255, 255, 255, 0.45); }
-.lgx-primary .lgx-btn-subtitle { color: rgba(255, 255, 255, 0.9); }
+.lgx-primary .lgx-btn-subtitle { color: rgba(255, 255, 255, 0.92); }
 .lgx-outline { background-color: #ffffff; border: 1.3px solid #121b28; color: #121b28; }
 .lgx-outline .lgx-btn-sep { background-color: #cbd5e1; }
 .lgx-outline .lgx-btn-subtitle { color: #334155; }
 .lgx-soft { background-color: #e8f2fc; color: #121b28; }
 .lgx-soft .lgx-btn-sep { background-color: #bfd7f2; }
 .lgx-soft .lgx-btn-subtitle { color: #334155; }
+.lgx-adminfooter { text-align: center; padding: 14px 16px 4px; margin-top: auto; }
+.lgx-adminlink { font-family: inherit; font-size: 11px; font-weight: 600; color: #64748b; letter-spacing: 0.3px; display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 999px; border: 0; background: transparent; cursor: pointer; }
+.lgx-adminlink:hover { color: #121b28; background: #f2f5f8; }

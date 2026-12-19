@@ -223,7 +223,7 @@
   </header>
 
   <section class="lgx-banner">
-    <img src="/img/login-hero.jpg?v=141" alt="Transport routier, Ro-Ro et conteneurs TRAVEX" onerror="this.style.display='none'; var fb=document.getElementById('hero-fallback'); if(fb){fb.style.display='grid';}" />
+    <img src="/img/login-hero.jpg?v=142" alt="Transport routier, Ro-Ro et conteneurs TRAVEX" onerror="this.style.display='none'; var fb=document.getElementById('hero-fallback'); if(fb){fb.style.display='grid';}" />
     <div id="hero-fallback" class="lgx-herofallback">
       <div style="background:#1e3a5f;">Transport<br>Routier</div>
       <div style="background:#0055ba;">Navire<br>Ro-Ro</div>
@@ -332,8 +332,16 @@
           </svg>
         </div>
       </button>
-      <button type="button" class="tvx-admin" id="btn-admin-access">${icon('lock', 12)}<span>Administration</span></button>
     </div>
+    <footer class="lgx-adminfooter">
+      <button type="button" class="lgx-adminlink" id="btn-admin-access">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span>Administration</span>
+      </button>
+    </footer>
   </section>
 
   <!-- CONNEXION -->
@@ -375,7 +383,7 @@
       : tvxMarkup;
 
     /* Composant fourni « Travex – Page de connexion » (isolé, #tvx-root) :
-       injecté tel quel puis chargé depuis /js/tvx-login.js?v=141 (exécution une fois). */
+       injecté tel quel puis chargé depuis /js/tvx-login.js?v=142 (exécution une fois). */
     let pendingUser = null;
     const bindComponent = () => {
       if (!window.TravexLogin) return;
@@ -447,7 +455,7 @@
        sont liés à l'écran courant, recréé à chaque rendu). */
     document.querySelectorAll('script[src*="/js/tvx-login.js"]').forEach((old) => old.remove());
     const componentScript = document.createElement('script');
-    componentScript.src = '/js/tvx-login.js?v=141';
+    componentScript.src = '/js/tvx-login.js?v=142';
     componentScript.onload = bindComponent;
     componentScript.onerror = bindComponent;
     document.body.appendChild(componentScript);

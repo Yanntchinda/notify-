@@ -628,7 +628,7 @@ window.T = window.T || {};
     'Afrique & Moyen-Orient': 'Afrika & Naher Osten',
     'Du lieu de prise en charge jusqu’au port de destination.': 'Vom Abholort bis zum Zielhafen.',
     'Continuer en tant que visiteur': 'Als Gast fortfahren',
-    'Obtenir une cotation instantanée sans compte': 'Sofort ein Angebot ohne Konto anfordern',
+    'Obtenir une cotation instantanée sans compte': 'Sofortangebot ohne Konto anfordern',
     'Accéder à son espace client': 'Zugang zum Kundenbereich',
     'Accéder à mon espace client': 'Zu meinem Kundenbereich',
     'Accédez à votre espace client Travex.': 'Greifen Sie auf Ihren Travex-Kundenbereich zu.',
