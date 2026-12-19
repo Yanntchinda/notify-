@@ -198,6 +198,17 @@ async function main() {
   vdoc.getElementById('roro-brand').value = 'Toyota';
   vdoc.getElementById('roro-model').value = 'Land Cruiser';
   vdoc.getElementById('roro-year').value = '2020';
+  if (vdoc.getElementById('roro-name')) throw new Error('Le bloc « Vos coordonnées » doit avoir disparu de l’étape 1');
+  if (vdoc.querySelector('a[href="#/roro/coordonnees"]')) throw new Error('La page des coordonnées ne doit pas être liée depuis la navigation');
+  await attachPhoto(vwindow, vdoc, wait);
+  const nextBtn = vdoc.getElementById('roro-next');
+  if (!nextBtn) throw new Error('Le bouton « Votre expédition » est absent de l’étape 1');
+  if (nextBtn.disabled) throw new Error('Le bouton « Votre expédition » devrait être actif');
+  if (!/Votre expédition/.test(nextBtn.textContent)) throw new Error('Le bouton ne porte pas le libellé « Votre expédition »');
+  nextBtn.click();
+  await wait(800);
+  if (!vdoc.getElementById('roro-contact-form')) throw new Error('La page cachée des coordonnées devrait s’afficher');
+  if (!/Envoyer ma commande/.test(vdoc.getElementById('roro-submit').textContent)) throw new Error('Le bouton final doit s’appeler « Envoyer ma commande »');
   vdoc.getElementById('roro-name').value = 'Utilisateur UI';
   vdoc.getElementById('roro-phone').value = '+237699000111';
   vdoc.getElementById('roro-email').value = 'ui.test@example.cm';
@@ -206,8 +217,13 @@ async function main() {
   vdoc.getElementById('roro-recipient-phone').value = '+237699887766';
   vdoc.getElementById('roro-recipient-email').value = 'awa.ngono@example.cm';
   vdoc.getElementById('roro-recipient-address').value = 'Quartier Bonabéri, Douala, Cameroun';
-  await attachPhoto(vwindow, vdoc, wait);
-  vdoc.getElementById('roro-form').dispatchEvent(new vwindow.Event('submit', { bubbles: true, cancelable: true }));
+  const hiddenSubmit = vdoc.getElementById('roro-submit');
+  ['roro-name', 'roro-phone', 'roro-email', 'roro-sender-address', 'roro-recipient-name', 'roro-recipient-phone', 'roro-recipient-email', 'roro-recipient-address'].forEach((id) => {
+    vdoc.getElementById(id).dispatchEvent(new vwindow.Event('input', { bubbles: true }));
+  });
+  await wait(150);
+  if (hiddenSubmit.disabled) throw new Error('Le bouton « Envoyer ma commande » devrait être actif avec tous les champs remplis');
+  vdoc.getElementById('roro-contact-form').dispatchEvent(new vwindow.Event('submit', { bubbles: true, cancelable: true }));
   await wait(2500);
   if (!vdoc.querySelector('.confirm-card')) throw new Error('Confirmation Expédition absente');
   const confirmText = vdoc.querySelector('.confirm-card').textContent.replace(/\s+/g, ' ');
@@ -262,11 +278,25 @@ async function main() {
   vdoc.querySelector('input[name="roro-mode"][value="dropoff"]').dispatchEvent(new vwindow.Event('change', { bubbles: true }));
   await wait(400);
   if (!vdoc.getElementById('roro-pickup').hidden) throw new Error('Le formulaire de dépôt direct est incomplet');
+  setDim('roro-length', '4.9');
+  setDim('roro-width', '1.8');
+  setDim('roro-height', '1.6');
+  await wait(150);
   vdoc.getElementById('roro-brand').value = 'Mercedes';
   vdoc.getElementById('roro-model').value = 'Sprinter';
+  vdoc.getElementById('roro-year').value = '2021';
+  ['roro-brand', 'roro-model', 'roro-year'].forEach((id) => {
+    vdoc.getElementById(id).dispatchEvent(new vwindow.Event('input', { bubbles: true }));
+  });
   const dropoffDestination = vdoc.getElementById('roro-destination');
   dropoffDestination.value = 'port_douala';
   dropoffDestination.dispatchEvent(new vwindow.Event('change', { bubbles: true }));
+  await attachPhoto(vwindow, vdoc, wait);
+  const nextBtnDrop = vdoc.getElementById('roro-next');
+  if (!nextBtnDrop) throw new Error('Le bouton « Votre expédition » est absent (dépôt direct)');
+  nextBtnDrop.click();
+  await wait(800);
+  if (!vdoc.getElementById('roro-contact-form')) throw new Error('La page cachée des coordonnées devrait s’afficher (dépôt direct)');
   vdoc.getElementById('roro-name').value = 'Dépôt Direct UI';
   vdoc.getElementById('roro-phone').value = '+32460000099';
   vdoc.getElementById('roro-email').value = 'depot.direct@example.cm';
@@ -275,8 +305,10 @@ async function main() {
   vdoc.getElementById('roro-recipient-phone').value = '+237699887766';
   vdoc.getElementById('roro-recipient-email').value = 'awa.ngono@example.cm';
   vdoc.getElementById('roro-recipient-address').value = 'Quartier Bonabéri, Douala, Cameroun';
-  await attachPhoto(vwindow, vdoc, wait);
-  vdoc.getElementById('roro-form').dispatchEvent(new vwindow.Event('submit', { bubbles: true, cancelable: true }));
+  ['roro-name', 'roro-phone', 'roro-email', 'roro-sender-address', 'roro-recipient-name', 'roro-recipient-phone', 'roro-recipient-email', 'roro-recipient-address'].forEach((id) => {
+    vdoc.getElementById(id).dispatchEvent(new vwindow.Event('input', { bubbles: true }));
+  });
+  vdoc.getElementById('roro-contact-form').dispatchEvent(new vwindow.Event('submit', { bubbles: true, cancelable: true }));
   await wait(2200);
   const dropoffConfirm = vdoc.querySelector('.confirm-card');
   if (!dropoffConfirm) throw new Error('Confirmation absente pour la demande en dépôt direct');
