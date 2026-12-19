@@ -5902,24 +5902,10 @@ body { font-size: 13.5px; }
   .lc > .lc-hero, .lc > .lc-body { max-width: 480px; }
   .lc { box-shadow: 0 0 46px rgba(23, 43, 77, 0.18); }
 }
-/* Bureau : image à GAUCHE, texte à DROITE */
-@media (min-width: 960px) {
-  .lc {
-    display: grid;
-    grid-template-columns: 1.08fr 0.92fr;
-    align-items: stretch;
-    justify-content: stretch;
-    background: #ffffff;
-  }
-  .lc > .lc-hero { height: auto; min-height: 100vh; max-width: none; }
-  .lc-photo { object-position: center 30%; }
-  .lc-hero::after { display: none; }
-  .lc > .lc-body {
-    max-width: none; min-height: 100vh; background: #ffffff;
-    display: flex; flex-direction: column; justify-content: center;
-    padding: 40px 48px;
-  }
-  .lc-screen { width: 100%; max-width: 460px; margin: 0 auto; }
+/* Bureau : texte EN DESSOUS de l’image (comme l’ancienne version), colonne centrée */
+@media (min-width: 481px) {
+  .lc > .lc-hero, .lc > .lc-body { max-width: 480px; margin-left: auto; margin-right: auto; }
+  .lc { box-shadow: 0 0 46px rgba(23, 43, 77, 0.18); }
 }
 
 /* ---------- HERO ---------- */
