@@ -5898,10 +5898,28 @@ body { font-size: 13.5px; }
    ============================================================ */
 .lc { min-height: 100vh; background: #DFE7F0; display: flex; justify-content: center; }
 .lc > .lc-body, .lc > .lc-hero { width: 100%; max-width: 480px; }
-@media (min-width: 481px) {
-  .lc { align-items: stretch; }
+@media (min-width: 481px) and (max-width: 959px) {
   .lc > .lc-hero, .lc > .lc-body { max-width: 480px; }
   .lc { box-shadow: 0 0 46px rgba(23, 43, 77, 0.18); }
+}
+/* Bureau : image à GAUCHE, texte à DROITE */
+@media (min-width: 960px) {
+  .lc {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    align-items: stretch;
+    justify-content: stretch;
+    background: #ffffff;
+  }
+  .lc > .lc-hero { height: auto; min-height: 100vh; max-width: none; }
+  .lc-photo { object-position: center 30%; }
+  .lc-hero::after { display: none; }
+  .lc > .lc-body {
+    max-width: none; min-height: 100vh; background: #ffffff;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 40px 48px;
+  }
+  .lc-screen { width: 100%; max-width: 460px; margin: 0 auto; }
 }
 
 /* ---------- HERO ---------- */
