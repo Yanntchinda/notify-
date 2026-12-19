@@ -5743,7 +5743,7 @@ body { font-size: 13.5px; }
 #tvx-root div,#tvx-root section,#tvx-root header,#tvx-root form,#tvx-root p,#tvx-root h1,#tvx-root h2,#tvx-root label,#tvx-root span,#tvx-root b,#tvx-root small{font-family:inherit}
 
 /* ============================================================
-   Écran d’accueil/connexion — maquette travex-accueil.html, header très compact (v154)
+   Écran d’accueil/connexion — maquette travex-accueil.html, intro/pickup/boutons encore réduits (v155)
    ============================================================ */
 
 /* HEADER */
@@ -5781,16 +5781,16 @@ body { font-size: 13.5px; }
 
 /* INTRO (solutions multimodales) */
 #tvx-root .tvx-intro{display:flex;flex-direction:row;align-items:center;padding:0 16px 18px}
-#tvx-root .tvx-intro>svg{width:66px;height:auto;flex:none;display:block}
+#tvx-root .tvx-intro>svg{width:56px;height:auto;flex:none;display:block}
 #tvx-root .tvx-vsep{display:block;flex:none;width:2px;align-self:stretch;background:var(--tvx-navy);margin:0 14px}
-#tvx-root .tvx-intro h1{display:block;font-size:18px;line-height:1.18;font-weight:800;letter-spacing:-.2px;color:var(--tvx-navy)}
-#tvx-root .tvx-intro p{display:block;font-size:13px;line-height:1.35;margin-top:6px;color:var(--tvx-navy)}
+#tvx-root .tvx-intro h1{display:block;font-size:15px;line-height:1.2;font-weight:800;letter-spacing:-.2px;color:var(--tvx-navy)}
+#tvx-root .tvx-intro p{display:block;font-size:11px;line-height:1.35;margin-top:5px;color:var(--tvx-navy)}
 
 /* BANDEAU PRISE EN CHARGE */
 #tvx-root .tvx-pickup{display:flex;flex-direction:row;align-items:center;margin:0 12px 18px;padding:12px 14px;background:var(--tvx-grey-soft);border-radius:26px}
-#tvx-root .tvx-pickup>svg{width:40px;height:40px;flex:none;margin:0 4px 0 6px;display:block}
+#tvx-root .tvx-pickup>svg{width:34px;height:34px;flex:none;margin:0 4px 0 6px;display:block}
 #tvx-root .tvx-pickup .tvx-vsep{margin:0 10px;height:56px;align-self:center}
-#tvx-root .tvx-pickup p{display:block;font-size:13px;line-height:1.32;color:var(--tvx-navy)}
+#tvx-root .tvx-pickup p{display:block;font-size:11px;line-height:1.32;color:var(--tvx-navy)}
 #tvx-root .tvx-pickup p b{font-weight:800}
 
 /* BOUTONS */
@@ -5801,14 +5801,14 @@ body { font-size: 13.5px; }
 #tvx-root .tvx-btn2 .tvx-ico svg{width:100%;height:100%;display:block}
 #tvx-root .tvx-btn2 .tvx-vsep{background:currentColor;opacity:.85;height:40px;align-self:center;margin:0 13px 0 11px;width:2px}
 #tvx-root .tvx-btn2 .tvx-txt{display:block;flex:1}
-#tvx-root .tvx-btn2 .tvx-txt b{display:block;font-size:17px;font-weight:800;line-height:1.12;letter-spacing:-.2px}
-#tvx-root .tvx-btn2 .tvx-txt span{display:block;font-size:13.5px;line-height:1.2;margin-top:3px;font-weight:400}
+#tvx-root .tvx-btn2 .tvx-txt b{display:block;font-size:15px;font-weight:800;line-height:1.12;letter-spacing:-.2px}
+#tvx-root .tvx-btn2 .tvx-txt span{display:block;font-size:12px;line-height:1.2;margin-top:3px;font-weight:400}
 #tvx-root .tvx-btn2 .tvx-chev{width:26px;height:26px;flex:none;margin-left:6px;display:block}
 #tvx-root .tvx-btn2.tvx-primary{background:linear-gradient(180deg,#0a68e0,#0a56c4);color:#fff;border:0;box-shadow:0 6px 14px rgba(10,86,196,.28);min-height:78px}
 #tvx-root .tvx-btn2.tvx-outline{background:#fff;border:2px solid #111a2e;min-height:72px}
 #tvx-root .tvx-btn2.tvx-soft{background:var(--tvx-blue-soft);border:0;min-height:66px}
-#tvx-root .tvx-btn2.tvx-soft .tvx-txt b{font-size:18px}
-#tvx-root .tvx-btn2.tvx-soft .tvx-txt span{font-size:14px}
+#tvx-root .tvx-btn2.tvx-soft .tvx-txt b{font-size:16px}
+#tvx-root .tvx-btn2.tvx-soft .tvx-txt span{font-size:12.5px}
 #tvx-root .tvx-btn2:focus-visible,#tvx-root .tvx-lang button:focus-visible,#tvx-root .tvx-admin:focus-visible{outline:3px solid var(--tvx-blue);outline-offset:2px}
 
 /* FORMULAIRES */

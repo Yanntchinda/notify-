@@ -218,9 +218,9 @@
 
   <!-- Photos (maquette : images/camion-transport-voitures.jpg, images/navire-roro.jpg, images/conteneurs-port.jpg) -->
   <section class="tvx-gallery" aria-hidden="true">
-    <figure><img src="/img/slider/slide4.jpg?v=154" alt="" onerror="this.style.display='none'"></figure>
-    <figure><img src="/img/interfaces/roro.jpg?v=154" alt="" onerror="this.style.display='none'"></figure>
-    <figure><img src="/img/groupage-hero.jpg?v=154" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/slider/slide4.jpg?v=155" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/interfaces/roro.jpg?v=155" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/groupage-hero.jpg?v=155" alt="" onerror="this.style.display='none'"></figure>
   </section>
 
   <!-- ACCUEIL -->
@@ -329,7 +329,7 @@
       : tvxMarkup;
 
     /* Composant fourni « Travex – Page de connexion » (isolé, #tvx-root) :
-       injecté tel quel puis chargé depuis /js/tvx-login.js?v=154 (exécution une fois). */
+       injecté tel quel puis chargé depuis /js/tvx-login.js?v=155 (exécution une fois). */
     let pendingUser = null;
     const bindComponent = () => {
       if (!window.TravexLogin) return;
@@ -402,7 +402,7 @@
        sont liés à l'écran courant, recréé à chaque rendu). */
     document.querySelectorAll('script[src*="/js/tvx-login.js"]').forEach((old) => old.remove());
     const componentScript = document.createElement('script');
-    componentScript.src = '/js/tvx-login.js?v=154';
+    componentScript.src = '/js/tvx-login.js?v=155';
     componentScript.onload = bindComponent;
     componentScript.onerror = bindComponent;
     document.body.appendChild(componentScript);
