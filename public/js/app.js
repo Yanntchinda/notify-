@@ -223,7 +223,7 @@
   </header>
 
   <section class="lgx-banner">
-    <img src="/img/login-hero.jpg?v=145" alt="Transport routier, Ro-Ro et conteneurs TRAVEX" onerror="this.style.display='none'; var fb=document.getElementById('hero-fallback'); if(fb){fb.style.display='grid';}" />
+    <img src="/img/login-hero.jpg?v=146" alt="Transport routier, Ro-Ro et conteneurs TRAVEX" onerror="this.style.display='none'; var fb=document.getElementById('hero-fallback'); if(fb){fb.style.display='grid';}" />
     <div id="hero-fallback" class="lgx-herofallback">
       <div style="background:#1e3a5f;">Transport<br>Routier</div>
       <div style="background:#0055ba;">Navire<br>Ro-Ro</div>
@@ -383,7 +383,7 @@
       : tvxMarkup;
 
     /* Composant fourni « Travex – Page de connexion » (isolé, #tvx-root) :
-       injecté tel quel puis chargé depuis /js/tvx-login.js?v=145 (exécution une fois). */
+       injecté tel quel puis chargé depuis /js/tvx-login.js?v=146 (exécution une fois). */
     let pendingUser = null;
     const bindComponent = () => {
       if (!window.TravexLogin) return;
@@ -455,7 +455,7 @@
        sont liés à l'écran courant, recréé à chaque rendu). */
     document.querySelectorAll('script[src*="/js/tvx-login.js"]').forEach((old) => old.remove());
     const componentScript = document.createElement('script');
-    componentScript.src = '/js/tvx-login.js?v=145';
+    componentScript.src = '/js/tvx-login.js?v=146';
     componentScript.onload = bindComponent;
     componentScript.onerror = bindComponent;
     document.body.appendChild(componentScript);
