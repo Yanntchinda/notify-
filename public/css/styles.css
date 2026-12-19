@@ -4928,8 +4928,8 @@ body { background: var(--bg); }
 .xh-band { color: var(--text); }
 
 /* ============================================================
-   Typographie titres & boutons : Inter (grands titres Bold,
-   sous-titres Medium, boutons SemiBold). Corps de texte & tableaux : Inter.
+   Typographie titres & boutons : pile de la page de connexion (titres Bold,
+   sous-titres Medium, boutons SemiBold). Corps de texte & tableaux : même pile.
    ============================================================ */
 h1,
 .xh-h1,
@@ -5046,7 +5046,7 @@ h2,
 
 /* Bouton d’accès principal du raccourci Cotation */
 /* ============================================================
-   Réduction des titres & sous-titres — Inter (large) :
+   Réduction des titres & sous-titres — pile de la page de connexion (large) :
    plus aucun caractère ne sort de son cadre.
    ============================================================ */
 h1,
@@ -5108,7 +5108,7 @@ h2,
 
 /* ============================================================
    Réduction globale de la police — surcouche finale (encore −10 %)
-   Inter partout (titres, textes, tableaux).
+   Pile de la page de connexion partout (titres, textes, tableaux).
    ============================================================ */
 body { font-size: 14.5px; }
 
@@ -5200,7 +5200,7 @@ body { font-size: 13.5px; }
 
 /* ============================================================
    Sous-titres : réduction globale — surcouche finale
-   Tous les sous-titres (Inter 400, #8B9AAF) et textes
+   Tous les sous-titres (400, #8B9AAF) et textes
    secondaires sont encore réduits. La bannière est exclue.
    ============================================================ */
 .xh-h2 { font-size: 0.92rem; }
@@ -5417,11 +5417,11 @@ body { font-size: 13.5px; }
    DESIGN SYSTEM — surcouche finale
    Palette fournie : Principal #172B4D, Secondaire #365477,
    Texte secondaire #8B9AAF, Fond #E9EDF2, Cartes #FFFFFF.
-   Typo Inter partout · rayons 16px.
+   Pile de la page de connexion partout · rayons 16px.
    ============================================================ */
 :root {
   /* Tokens (fournis tels quels) */
-  --font-primary: 'Inter', sans-serif;
+  --font-primary: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif; /* police de la page de connexion, partout */
   --primary: #172B4D;
   --secondary: #365477;
   --text-primary: #172B4D;
@@ -5438,7 +5438,7 @@ body { font-size: 13.5px; }
   --primary-light: #A9B7C8;
 }
 :root {
-  /* Typographie : Inter partout */
+  /* Typographie : pile de la page de connexion partout */
   --font: var(--font-primary);
   /* Surfaces */
   --bg: var(--background-secondary);
