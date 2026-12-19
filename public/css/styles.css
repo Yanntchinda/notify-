@@ -5743,18 +5743,18 @@ body { font-size: 13.5px; }
 #tvx-root div,#tvx-root section,#tvx-root header,#tvx-root form,#tvx-root p,#tvx-root h1,#tvx-root h2,#tvx-root label,#tvx-root span,#tvx-root b,#tvx-root small{font-family:inherit}
 
 /* ============================================================
-   Écran d’accueil/connexion — maquette travex-accueil.html, header compacté comme le reste (v153)
+   Écran d’accueil/connexion — maquette travex-accueil.html, header très compact (v154)
    ============================================================ */
 
 /* HEADER */
-#tvx-root .tvx-header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 12px;background:var(--tvx-bg)}
+#tvx-root .tvx-header{display:flex;align-items:center;justify-content:space-between;padding:8px 14px 10px;background:var(--tvx-bg)}
 #tvx-root .tvx-logo{display:flex;flex-direction:column;line-height:1}
-#tvx-root .tvx-logo b{display:block;font-size:23px;font-weight:900;font-style:italic;letter-spacing:-1px;color:var(--tvx-navy)}
+#tvx-root .tvx-logo b{display:block;font-size:17px;font-weight:900;font-style:italic;letter-spacing:-.8px;color:var(--tvx-navy)}
 #tvx-root .tvx-logo b i{color:var(--tvx-blue);font-style:italic}
-#tvx-root .tvx-logo small{display:block;font-size:7.5px;letter-spacing:3px;margin-top:4px;color:#243252;font-weight:500}
-#tvx-root .tvx-header-sep{width:2px;height:48px;background:var(--tvx-navy);margin:0 12px;flex:none}
-#tvx-root .tvx-lang{display:flex;align-items:center;flex:1;max-width:140px;height:38px;border:1.5px solid #cfd6e4;border-radius:22px;background:#fff;overflow:hidden}
-#tvx-root .tvx-lang button{flex:1;height:100%;border:0;background:transparent;font:700 13px "Segoe UI",system-ui,sans-serif;color:var(--tvx-navy);cursor:pointer;border-radius:22px;width:auto;padding:0}
+#tvx-root .tvx-logo small{display:block;font-size:6.5px;letter-spacing:2.4px;margin-top:3px;color:#243252;font-weight:500}
+#tvx-root .tvx-header-sep{width:2px;height:38px;background:var(--tvx-navy);margin:0 12px;flex:none}
+#tvx-root .tvx-lang{display:flex;align-items:center;flex:1;max-width:122px;height:32px;border:1.5px solid #cfd6e4;border-radius:18px;background:#fff;overflow:hidden}
+#tvx-root .tvx-lang button{flex:1;height:100%;border:0;background:transparent;font:700 11px "Segoe UI",system-ui,sans-serif;color:var(--tvx-navy);cursor:pointer;border-radius:18px;width:auto;padding:0}
 #tvx-root .tvx-lang button.tvx-on{background:var(--tvx-navy);color:#fff}
 
 /* GALERIE (3 photos) */
