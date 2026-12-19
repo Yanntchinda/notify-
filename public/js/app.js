@@ -338,7 +338,7 @@
         if (appLang && typeof window.TravexLogin.setLang === 'function') window.TravexLogin.setLang(appLang);
       } catch (_) { /* stockage indisponible */ }
       window.TravexLogin.config({
-        heroImage: '/img/login-hero.jpg',
+        heroImage: '/img/login-hero.jpg?v=136',
         onGuest: () => {
           state.visitor = true;
           storageSet('transit_visitor', '1');
