@@ -336,6 +336,250 @@ window.T = window.T || {};
     'Afficher': 'Show',
     'Cet espace est réservé à l’administrateur.': 'This area is reserved for the administrator.',
     'Cet espace est réservé à l’administrateur. Connectez-vous avec un compte administrateur.': 'This area is reserved for the administrator. Log in with an admin account.',
+
+    /* --- Complément v171 — chaînes visibles non traduites --- */
+    ' · déposé au terminal': ' · dropped at the terminal',
+    '(à confirmer par Travex)': '(to be confirmed by Travex)',
+    'À confirmer avec le client': 'To confirm with the client',
+    'À traiter': 'To process',
+    'à vol d’oiseau': 'as the crow flies',
+    'Abidjan (Côte d’Ivoire)': 'Abidjan (Ivory Coast)',
+    'Acceptée': 'Accepted',
+    'Adresse de l’expéditeur': 'Sender’s address',
+    'Adresse de l’expéditeur :': 'Sender’s address:',
+    'Ajouter une image au slider': 'Add an image to the slider',
+    'Ajoutez une photo du véhicule.': 'Add a photo of the vehicle.',
+    'Anglais (bientôt disponible)': 'English (coming soon)',
+    'Aperçu du véhicule': 'Vehicle preview',
+    'Aucun départ': 'No departure',
+    'Aucun port de départ disponible': 'No departure port available',
+    'Aucun véhicule': 'No vehicles',
+    'Aucune demande ne correspond à ces filtres.': 'No request matches these filters.',
+    'Aucune notification': 'No notifications',
+    'Banjul (Gambie)': 'Banjul (Gambia)',
+    'Bata (Guinée équatoriale)': 'Bata (Equatorial Guinea)',
+    'Catégorie :': 'Category:',
+    'Casablanca (Maroc)': 'Casablanca (Morocco)',
+    'Cette action est définitive.': 'This action is final.',
+    'Cette référence sera retirée de votre compte.': 'This reference will be removed from your account.',
+    'Compte activé.': 'Account activated.',
+    'Compte désactivé.': 'Account deactivated.',
+    'Compte supprimé.': 'Account deleted.',
+    'Conakry (Guinée)': 'Conakry (Guinea)',
+    'Conakry (Transit) (Guinée)': 'Conakry (Transit) (Guinea)',
+    'Coordonnées': 'Contact details',
+    'Coordonnées remplies.': 'Details filled in.',
+    'Cotation envoyée': 'Quote sent',
+    'Cotation estimée client': 'Client-estimated quote',
+    'Cotation estimée totale (expédition + enlèvement)': 'Estimated total (shipping + pickup)',
+    'Cotonou (Bénin)': 'Cotonou (Benin)',
+    'Cotation client': 'Client quote',
+    'Créez un premier départ.': 'Create your first departure.',
+    'Dakar (Sénégal)': 'Dakar (Senegal)',
+    'Dakar (Transit) (Sénégal)': 'Dakar (Transit) (Senegal)',
+    'Date souhaitée': 'Preferred date',
+    'Date souhaitée :': 'Preferred date:',
+    'Déchargement': 'Discharge',
+    'Déconnecté.': 'Signed out.',
+    'Dédouanement, transport routier, assurance cargo ou groupage : demandez votre cotation pour chaque service.': 'Customs clearance, road transport, cargo insurance or groupage: request a quote for each service.',
+    'Demande': 'Request',
+    'Demande enregistrée': 'Request saved',
+    'Demandes récentes': 'Recent requests',
+    'demande(s) trouvée(s)': 'request(s) found',
+    'départ(s) enregistré(s)': 'departure(s) registered',
+    'aujourd’hui': 'today',
+    'Départ enregistré.': 'Departure saved.',
+    'Départ retenu': 'Departure selected',
+    'Départ retenu :': 'Departure selected:',
+    'Départ supprimé.': 'Departure deleted.',
+    'Départ effectué': 'Departure completed',
+    'Départ régulier Belgique → Gabon': 'Regular departure Belgium → Gabon',
+    'Départs': 'Departures',
+    'Départs actifs': 'Active departures',
+    'Départs d’expédition': 'Shipping departures',
+    'Expédition régulière': 'Regular shipping',
+    'Tous véhicules, utilitaires et remorques': 'All vehicles, vans and trailers',
+    'Voitures, 4x4 et engins': 'Cars, 4x4s and machinery',
+    'Voitures, motos et engins': 'Cars, motorcycles and machinery',
+    'Véhicules et machinerie légère': 'Vehicles and light machinery',
+    'Véhicules et marchandises roulantes': 'Vehicles and rolling cargo',
+    'Véhicules et matériel roulant': 'Vehicles and rolling equipment',
+    'Véhicules particuliers et 4x4': 'Passenger cars and 4x4s',
+    'Déposé par le client au terminal': 'Drop-off by the client at the terminal',
+    'Désactivé': 'Deactivated',
+    'Destinataire du véhicule': 'Vehicle recipient',
+    'Détail de la demande': 'Request details',
+    'Détails': 'Details',
+    'Douala (Cameroun)': 'Douala (Cameroon)',
+    'En cours': 'In progress',
+    'Enregistrer': 'Save',
+    'Enregistrez un véhicule pour pré-remplir vos prochaines demandes.': 'Save a vehicle to pre-fill your next requests.',
+    'Étape 1 sur 2 — véhicule, acheminement et destination. À l’étape suivante, vos coordonnées pour l’envoi de la commande.': 'Step 1 of 2 — vehicle, delivery and destination. Next step: your contact details to send the order.',
+    'Étape 1 sur 2 — véhicule, acheminement et destination. Cliquez sur « Votre expédition » pour saisir vos coordonnées et envoyer votre commande.': 'Step 1 of 2 — vehicle, delivery and destination. Click “Your shipment” to enter your contact details and send your order.',
+    'État': 'Status',
+    'État :': 'Status:',
+    'Ex. Quartier Bonabéri, Douala, Cameroun': 'e.g. Bonabéri District, Douala, Cameroon',
+    'Expéditeur': 'Sender',
+    'Expéditeur et destinataire du véhicule — nécessaires pour la livraison et les documents d’export.': 'Vehicle sender and recipient — required for delivery and export documents.',
+    'Expédition de véhicules, d’Europe vers l’Afrique': 'Vehicle shipping, from Europe to Africa',
+    'Fermé': 'Closed',
+    'Français': 'French',
+    'Freetown (Sierra Leone)': 'Freetown (Sierra Leone)',
+    'Géolocalisation indisponible.': 'Geolocation unavailable.',
+    'Icône': 'Icon',
+    'Il disparaîtra de la page « Autres services ».': 'It will disappear from the “Other services” page.',
+    'Image enregistrée.': 'Image saved.',
+    'Image supprimée.': 'Image deleted.',
+    'Images compressées recommandées (1600 × 900 px, JPEG ou WebP).': 'Compressed images recommended (1600 × 900 px, JPEG or WebP).',
+    'Impossible de charger les données de l’application. Vérifiez que le serveur est démarré.': 'Unable to load the application data. Check that the server is running.',
+    'Impossible de récupérer votre position.': 'Unable to get your position.',
+    'Indiquez l’adresse de l’expéditeur.': 'Enter the sender’s address.',
+    'Indiquez la marque et le modèle du véhicule.': 'Enter the vehicle make and model.',
+    'Indiquez la ville du véhicule.': 'Enter the vehicle’s city.',
+    'Indiquez le téléphone du destinataire.': 'Enter the recipient’s phone number.',
+    'Indiquez un téléphone ou un e-mail.': 'Enter a phone number or an email.',
+    'Indiquez votre nom.': 'Enter your name.',
+    'Itinéraire détaillé indisponible : distance estimée à vol d’oiseau': 'Detailed route unavailable: distance estimated as the crow flies',
+    'itinéraire routier': 'road route',
+    'L’application nécessite JavaScript pour fonctionner.': 'This application requires JavaScript.',
+    'Le catalogue des ports est vide : prévenez votre agence.': 'The port catalogue is empty — contact your agency.',
+    'Le port de départ est retenu, le prix est calculé.': 'The departure port is selected, the price is calculated.',
+    'Légende principale': 'Main caption',
+    'Les départs utilisant ce port devront être modifiés.': 'Departures using this port will need to be changed.',
+    'Les nouvelles demandes apparaîtront ici.': 'New requests will appear here.',
+    'Lagos (Nigeria)': 'Lagos (Nigeria)',
+    'Libreville (Gabon)': 'Libreville (Gabon)',
+    'Lomé (Togo)': 'Lomé (Togo)',
+    'Luanda (Angola)': 'Luanda (Angola)',
+    'Malabo (Guinée équatoriale)': 'Malabo (Equatorial Guinea)',
+    'Monrovia (Libéria)': 'Monrovia (Liberia)',
+    'Modifier l’image du slider': 'Edit the slider image',
+    'Modifier le départ': 'Edit the departure',
+    'Modifier le port': 'Edit the port',
+    'Modifier le service': 'Edit the service',
+    'Nouakchott (Mauritanie)': 'Nouakchott (Mauritania)',
+    'Nouveau départ': 'New departure',
+    'Numéro copié.': 'Number copied.',
+    'Pointe-Noire (Congo)': 'Pointe-Noire (Congo)',
+    'Port d’arrivée': 'Arrival port',
+    'Port de déchargement': 'Discharge port',
+    'Port enregistré.': 'Port saved.',
+    'Port et départ :': 'Port and departure:',
+    'Port supprimé.': 'Port deleted.',
+    'port à confirmer': 'port to be confirmed',
+    'port de ': 'port of ',
+    'enlèvement': 'pickup',
+    'déposé au terminal': 'dropped at the terminal',
+    'Notifications marquées comme lues.': 'Notifications marked as read.',
+    'Mes véhicules': 'My vehicles',
+    'Références': 'References',
+    'Membre depuis ': 'Member since ',
+    'Bienvenue, ': 'Welcome, ',
+    'Réponse à votre demande ': 'Response to your request ',
+    'Aller à l’image ': 'Go to image ',
+    'Réponse du prestataire': 'Response from the provider',
+    'Réponse au client': 'Your reply',
+    'Réponse envoyée au client.': 'Reply sent to the client.',
+    'Réponse rapide': 'Quick reply',
+    'Prix proposé': 'Proposed price',
+    'Profil mis à jour.': 'Profile updated.',
+    'Quantité': 'Quantity',
+    'Recherche de la ville du véhicule…': 'Searching the vehicle’s city…',
+    'Reçue': 'Received',
+    'Référence sélectionnée. Complétez votre demande.': 'Reference selected. Complete your request.',
+    'Refusée': 'Declined',
+    'Retour': 'Back',
+    'Retour au site': 'Back to the website',
+    'Remplacer': 'Replace',
+    'Réinitialiser': 'Reset',
+    'Rôle': 'Role',
+    'Rôle mis à jour.': 'Role updated.',
+    'Sans légende': 'No caption',
+    'Sélectionnez une destination.': 'Please select a destination.',
+    'Service enregistré.': 'Service saved.',
+    'service(s) proposés': 'service(s) offered',
+    'Service précédent': 'Previous service',
+    'Service supprimé.': 'Service deleted.',
+    'Suivi de véhicule': 'Vehicle tracking',
+    'Supprimer ce compte ?': 'Delete this account?',
+    'Supprimer ce départ ?': 'Delete this departure?',
+    'Supprimer ce port ?': 'Delete this port?',
+    'Supprimer ce service ?': 'Delete this service?',
+    'Supprimer ce véhicule ?': 'Delete this vehicle?',
+    'Supprimer cette image ?': 'Delete this image?',
+    'Tableau de bord': 'Dashboard',
+    'Takoradi (Ghana)': 'Takoradi (Ghana)',
+    'Tema (Ghana)': 'Tema (Ghana)',
+    'Téléphone / WhatsApp du destinataire': 'Recipient’s phone / WhatsApp',
+    'Travex Global Forwarding — expédition maritime de véhicules de l’Europe vers l’Afrique': 'Travex Global Forwarding — vehicle shipping by sea from Europe to Africa',
+    'Traversées directes vers l’Afrique': 'Direct sailings to Africa',
+    'Afrique de l’Ouest et centrale desservies chaque semaine': 'West and Central Africa served every week',
+    'Véhicule :': 'Vehicle:',
+    'Véhicule enregistré.': 'Vehicle saved.',
+    'Véhicule supprimé.': 'Vehicle deleted.',
+    'Véhicules et engins': 'Vehicles and machinery',
+    'Votre expédition': 'Your shipment',
+    'Votre expédition — étape 2 sur 2': 'Your shipment — step 2 of 2',
+    'Votre véhicule et votre destination d’abord.': 'Your vehicle and your destination first.',
+    'Votre véhicule, vos références': 'Your vehicle, your references',
+    'Vous déposez le véhicule au terminal': 'You drop the vehicle off at the terminal',
+    'Vous êtes déconnecté.': 'You have been signed out.',
+    'Vous n’avez pas encore envoyé de demande de cotation.': 'You haven’t sent a quote request yet.',
+    'et c’est tout': 'and that’s it',
+    'ou téléphone': 'or phone',
+    'Inconnu': 'Unknown',
+    'Ouvert': 'Open',
+    'Complet': 'Full',
+    'Parti': 'Departed',
+    'Conteneur': 'Container',
+    'Autre service': 'Other service',
+    'Cotation pour un Land Cruiser 2019, Anvers → Douala, départ du 5 décembre. Le prix inclut l’enlèvement à Seraing (227,00 € + 0,43 € × 101,5 km = 270,65 €), le fret maritime et les formalités portuaires.': 'Quote for a 2019 Land Cruiser, Antwerp → Douala, departure on 5 December. The price includes pickup in Seraing (227.00 € + 0.43 € × 101.5 km = 270.65 €), sea freight and port formalities.',
+    'Cotation confirmée pour le Hilux 2021, départ du 5 décembre. Vous déposez le véhicule au terminal d’Anvers avant le 1er décembre : aucun frais d’enlèvement.': 'Quote confirmed for the 2021 Hilux, departure on 5 December. Drop the vehicle at the Antwerp terminal before 1 December: no collection fee.',
+    'Nous n’avons plus de 20 pieds d’occasion disponibles avant janvier. Nous vous proposons un 20 pieds neuf ou un 40 pieds.': 'We no longer have any 20-ft used containers available before January. We can offer you a new 20-ft or a 40-ft container.',
+    'Voitures, 4x4, utilitaires et engins — départs réguliers d’Anvers et Hambourg': 'Cars, 4x4s, vans and machinery — regular sailings from Antwerp and Hamburg',
+    'Vos véhicules chargés au port': 'Your vehicles loaded at the port',
+    'Voitures et pick-up embarqués directement à bord des navires': 'Cars and pick-ups loaded straight aboard the vessels',
+    'Enlèvement vendeur – Acheminement au port': 'Seller pickup — delivery to the port',
+    'Cotation d’expédition vers nos ports d’Afrique en moins de 24 h': 'Shipping quote to our African ports in under 24 h',
+    'Un accompagnement de bout en bout': 'End-to-end support',
+    'Enlèvement à votre ville et expédition jusqu’aux ports d’Afrique': 'Pickup in your city and shipping to the African ports',
+    'Déconnexion': 'Sign out',
+    'Gérer': 'Manage',
+    'Désactiver': 'Deactivate',
+    'Tous les onglets': 'All tabs',
+    'Tous les statuts': 'All statuses',
+    'Le format qu’il vous faut': 'The format you need',
+    'Nos conteneurs': 'Our containers',
+    'Aucun compte requis.': 'No account required.',
+    'Tous les services': 'All services',
+    'Envoyer mon message': 'Send my message',
+    'Horaires de réponse': 'Response times',
+    'Aucun compte requis. Nous vous répondons sous 24 h ouvrées.': 'No account required. We reply within 24 business hours.',
+    'Distance jusqu’au port :': 'Distance to the port:',
+    'Votre cotation a été acceptée.': 'Your quote has been accepted.',
+    'Acheminement :': 'Pickup:',
+    'Destinataire :': 'Recipient:',
+    'Contact du destinataire :': 'Recipient’s contact:',
+    'Adresse du destinataire :': 'Recipient’s address:',
+    'Conteneur :': 'Container:',
+    'Livraison :': 'Delivery:',
+    'Usage :': 'Usage:',
+    'Service :': 'Service:',
+    'Lieu :': 'Location:',
+    'Neuf': 'New',
+    'Occasion': 'Used',
+    'à vous confirmer par Travex': 'to be confirmed by Travex',
+    'Envoyer la réponse': 'Send the reply',
+    'Écrire': 'Write',
+    'Enlèvement de votre véhicule et acheminement jusqu’au port, partout en Afrique de l’Ouest et du Centre.': 'Pickup and delivery of your vehicle to the port, everywhere in West and Central Africa.',
+    'Catégorie': 'Category',
+    'Téléphone': 'Phone',
+    '24 port(s) — coordonnées GPS exactes': '24 port(s) — exact GPS coordinates',
+    'Envoyer le lien': 'Send the link',
+    'Réponse de test UI.': 'UI test reply.',
+    'Déposé par le client au terminal': 'Drop-off by the client at the terminal',
+    'Distance véhicule → port': 'Vehicle → port distance',
+    'vous déposez le véhicule au terminal': 'you drop the vehicle off at the terminal',
   };
 
   const DE = {
@@ -653,22 +897,306 @@ window.T = window.T || {};
     'Afficher': 'Anzeigen',
     'Cet espace est réservé à l’administrateur.': 'Dieser Bereich ist für den Administrator reserviert.',
     'Cet espace est réservé à l’administrateur. Connectez-vous avec un compte administrateur.': 'Dieser Bereich ist für den Administrator reserviert. Melden Sie sich mit einem Admin-Konto an.',
+
+    /* --- Ergänzung v171 — sichtbare, bisher unübersetzte Zeichenketten --- */
+    ' · déposé au terminal': ' · am Terminal abgegeben',
+    '(à confirmer par Travex)': '(wird von Travex bestätigt)',
+    'À confirmer avec le client': 'Mit dem Kunden zu bestätigen',
+    'À traiter': 'Zu bearbeiten',
+    'à vol d’oiseau': 'Luftlinie',
+    'Abidjan (Côte d’Ivoire)': 'Abidjan (Elfenbeinküste)',
+    'Acceptée': 'Akzeptiert',
+    'Adresse de l’expéditeur': 'Absenderadresse',
+    'Adresse de l’expéditeur :': 'Absenderadresse:',
+    'Ajouter une image au slider': 'Bild zum Slider hinzufügen',
+    'Ajoutez une photo du véhicule.': 'Fügen Sie ein Fahrzeugfoto hinzu.',
+    'Anglais (bientôt disponible)': 'Englisch (bald verfügbar)',
+    'Aperçu du véhicule': 'Fahrzeugvorschau',
+    'Aucun départ': 'Keine Abfahrt',
+    'Aucun port de départ disponible': 'Kein Abfahrtshafen verfügbar',
+    'Aucun véhicule': 'Keine Fahrzeuge',
+    'Aucune demande ne correspond à ces filtres.': 'Keine Anfrage entspricht diesen Filtern.',
+    'Aucune notification': 'Keine Benachrichtigungen',
+    'Banjul (Gambie)': 'Banjul (Gambia)',
+    'Bata (Guinée équatoriale)': 'Bata (Äquatorialguinea)',
+    'Catégorie :': 'Kategorie:',
+    'Casablanca (Maroc)': 'Casablanca (Marokko)',
+    'Cette action est définitive.': 'Diese Aktion ist endgültig.',
+    'Cette référence sera retirée de votre compte.': 'Diese Referenz wird aus Ihrem Konto entfernt.',
+    'Compte activé.': 'Konto aktiviert.',
+    'Compte désactivé.': 'Konto deaktiviert.',
+    'Compte supprimé.': 'Konto gelöscht.',
+    'Conakry (Guinée)': 'Conakry (Guinea)',
+    'Conakry (Transit) (Guinée)': 'Conakry (Transit) (Guinea)',
+    'Coordonnées': 'Kontaktangaben',
+    'Coordonnées remplies.': 'Angaben ausgefüllt.',
+    'Cotation envoyée': 'Angebot gesendet',
+    'Cotation estimée client': 'Kundenschätzangebot',
+    'Cotation estimée totale (expédition + enlèvement)': 'Geschätzte Gesamtsumme (Versand + Abholung)',
+    'Cotonou (Bénin)': 'Cotonou (Benin)',
+    'Cotation client': 'Kundenangebot',
+    'Créez un premier départ.': 'Legen Sie Ihre erste Abfahrt an.',
+    'Dakar (Sénégal)': 'Dakar (Senegal)',
+    'Dakar (Transit) (Sénégal)': 'Dakar (Transit) (Senegal)',
+    'Date souhaitée': 'Wunschdatum',
+    'Date souhaitée :': 'Wunschdatum:',
+    'Déchargement': 'Entladung',
+    'Déconnecté.': 'Abgemeldet.',
+    'Dédouanement, transport routier, assurance cargo ou groupage : demandez votre cotation pour chaque service.': 'Zollabfertigung, Straßentransport, Cargo-Versicherung oder Sammelladung: fordern Sie für jede Leistung ein Angebot an.',
+    'Demande': 'Anfrage',
+    'Demande enregistrée': 'Anfrage gespeichert',
+    'Demandes récentes': 'Letzte Anfragen',
+    'demande(s) trouvée(s)': 'Anfrage(n) gefunden',
+    'départ(s) enregistré(s)': 'Abfahrt(en) gespeichert',
+    'aujourd’hui': 'heute',
+    'Départ enregistré.': 'Abfahrt gespeichert.',
+    'Départ retenu': 'Abfahrt gewählt',
+    'Départ retenu :': 'Abfahrt gewählt:',
+    'Départ supprimé.': 'Abfahrt gelöscht.',
+    'Départ effectué': 'Abfahrt durchgeführt',
+    'Départ régulier Belgique → Gabon': 'Regelmäßige Abfahrt Belgien → Gabun',
+    'Départs': 'Abfahrten',
+    'Départs actifs': 'Aktive Abfahrten',
+    'Départs d’expédition': 'Versandabfahrten',
+    'Expédition régulière': 'Regelmäßiger Versand',
+    'Tous véhicules, utilitaires et remorques': 'Alle Fahrzeuge, Nutzfahrzeuge und Anhänger',
+    'Voitures, 4x4 et engins': 'Pkw, 4x4 und Maschinen',
+    'Voitures, motos et engins': 'Pkw, Motorräder und Maschinen',
+    'Véhicules et machinerie légère': 'Fahrzeuge und leichte Maschinen',
+    'Véhicules et marchandises roulantes': 'Fahrzeuge und rollende Ladungen',
+    'Véhicules et matériel roulant': 'Fahrzeuge und fahrbares Material',
+    'Véhicules particuliers et 4x4': 'Pkw und 4x4',
+    'Déposé par le client au terminal': 'Vom Kunden am Terminal abgegeben',
+    'Désactivé': 'Deaktiviert',
+    'Destinataire du véhicule': 'Fahrzeug-Empfänger',
+    'Détail de la demande': 'Anfragedetails',
+    'Détails': 'Details',
+    'Douala (Cameroun)': 'Douala (Kamerun)',
+    'En cours': 'In Bearbeitung',
+    'Enregistrer': 'Speichern',
+    'Enregistrez un véhicule pour pré-remplir vos prochaines demandes.': 'Speichern Sie ein Fahrzeug, um Ihre nächsten Anfragen vorzubefüllen.',
+    'Étape 1 sur 2 — véhicule, acheminement et destination. À l’étape suivante, vos coordonnées pour l’envoi de la commande.': 'Schritt 1 von 2 — Fahrzeug, Anlieferung und Ziel. Nächster Schritt: Ihre Kontaktangaben, um den Auftrag zu senden.',
+    'Étape 1 sur 2 — véhicule, acheminement et destination. Cliquez sur « Votre expédition » pour saisir vos coordonnées et envoyer votre commande.': 'Schritt 1 von 2 — Fahrzeug, Anlieferung und Ziel. Klicken Sie auf „Ihr Versand“, um Ihre Kontaktangaben einzugeben und den Auftrag zu senden.',
+    'État': 'Status',
+    'État :': 'Status:',
+    'Ex. Quartier Bonabéri, Douala, Cameroun': 'z. B. Stadtteil Bonabéri, Douala, Kamerun',
+    'Expéditeur': 'Absender',
+    'Expéditeur et destinataire du véhicule — nécessaires pour la livraison et les documents d’export.': 'Fahrzeug-Absender und -Empfänger — erforderlich für Lieferung und Exportdokumente.',
+    'Expédition de véhicules, d’Europe vers l’Afrique': 'Fahrzeugversand von Europa nach Afrika',
+    'Fermé': 'Geschlossen',
+    'Français': 'Französisch',
+    'Freetown (Sierra Leone)': 'Freetown (Sierra Leone)',
+    'Géolocalisation indisponible.': 'Standortermittlung nicht verfügbar.',
+    'Icône': 'Symbol',
+    'Il disparaîtra de la page « Autres services ».': 'Sie verschwindet von der Seite „Weitere Leistungen“.',
+    'Image enregistrée.': 'Bild gespeichert.',
+    'Image supprimée.': 'Bild gelöscht.',
+    'Images compressées recommandées (1600 × 900 px, JPEG ou WebP).': 'Komprimierte Bilder empfohlen (1600 × 900 px, JPEG oder WebP).',
+    'Impossible de charger les données de l’application. Vérifiez que le serveur est démarré.': 'Die Anwendungsdaten konnten nicht geladen werden. Prüfen Sie, ob der Server läuft.',
+    'Impossible de récupérer votre position.': 'Ihr Standort konnte nicht ermittelt werden.',
+    'Indiquez l’adresse de l’expéditeur.': 'Geben Sie die Absenderadresse an.',
+    'Indiquez la marque et le modèle du véhicule.': 'Geben Sie Marke und Modell des Fahrzeugs an.',
+    'Indiquez la ville du véhicule.': 'Geben Sie die Stadt des Fahrzeugs an.',
+    'Indiquez le téléphone du destinataire.': 'Geben Sie die Telefonnummer des Empfängers an.',
+    'Indiquez un téléphone ou un e-mail.': 'Geben Sie Telefonnummer oder E-Mail an.',
+    'Indiquez votre nom.': 'Geben Sie Ihren Namen an.',
+    'Itinéraire détaillé indisponible : distance estimée à vol d’oiseau': 'Detaillierte Route nicht verfügbar: Distanz als Luftlinie geschätzt',
+    'itinéraire routier': 'Straßenroute',
+    'L’application nécessite JavaScript pour fonctionner.': 'Diese Anwendung benötigt JavaScript.',
+    'Le catalogue des ports est vide : prévenez votre agence.': 'Der Hafenkatalog ist leer — benachrichtigen Sie Ihre Agentur.',
+    'Le port de départ est retenu, le prix est calculé.': 'Abfahrtshafen gewählt, Preis wird berechnet.',
+    'Légende principale': 'Hauptuntertitel',
+    'Les départs utilisant ce port devront être modifiés.': 'Abfahrten über diesen Hafen müssen geändert werden.',
+    'Les nouvelles demandes apparaîtront ici.': 'Neue Anfragen erscheinen hier.',
+    'Lagos (Nigeria)': 'Lagos (Nigeria)',
+    'Libreville (Gabon)': 'Libreville (Gabun)',
+    'Lomé (Togo)': 'Lomé (Togo)',
+    'Luanda (Angola)': 'Luanda (Angola)',
+    'Malabo (Guinée équatoriale)': 'Malabo (Äquatorialguinea)',
+    'Monrovia (Libéria)': 'Monrovia (Liberia)',
+    'Modifier l’image du slider': 'Slider-Bild bearbeiten',
+    'Modifier le départ': 'Abfahrt bearbeiten',
+    'Modifier le port': 'Hafen bearbeiten',
+    'Modifier le service': 'Leistung bearbeiten',
+    'Nouakchott (Mauritanie)': 'Nouakchott (Mauretanien)',
+    'Nouveau départ': 'Neue Abfahrt',
+    'Numéro copié.': 'Nummer kopiert.',
+    'Pointe-Noire (Congo)': 'Pointe-Noire (Kongo)',
+    'Port d’arrivée': 'Zielhafen',
+    'Port de déchargement': 'Entladehafen',
+    'Port enregistré.': 'Hafen gespeichert.',
+    'Port et départ :': 'Hafen und Abfahrt:',
+    'Port supprimé.': 'Hafen gelöscht.',
+    'port à confirmer': 'Hafen noch zu bestätigen',
+    'port de ': 'Hafen ',
+    'enlèvement': 'Abholung',
+    'déposé au terminal': 'am Terminal abgegeben',
+    'Notifications marquées comme lues.': 'Benachrichtigungen als gelesen markiert.',
+    'Mes véhicules': 'Meine Fahrzeuge',
+    'Références': 'Referenzen',
+    'Membre depuis ': 'Mitglied seit ',
+    'Bienvenue, ': 'Willkommen, ',
+    'Réponse à votre demande ': 'Antwort auf Ihre Anfrage ',
+    'Aller à l’image ': 'Zu Bild ',
+    'Réponse du prestataire': 'Antwort des Anbieters',
+    'Réponse au client': 'Ihre Antwort',
+    'Réponse envoyée au client.': 'Antwort an den Kunden gesendet.',
+    'Réponse rapide': 'Schnelle Antwort',
+    'Prix proposé': 'Vorgeschlagener Preis',
+    'Profil mis à jour.': 'Profil aktualisiert.',
+    'Quantité': 'Menge',
+    'Recherche de la ville du véhicule…': 'Fahrzeugstandort wird gesucht…',
+    'Reçue': 'Eingegangen',
+    'Référence sélectionnée. Complétez votre demande.': 'Referenz ausgewählt. Vervollständigen Sie Ihre Anfrage.',
+    'Refusée': 'Abgelehnt',
+    'Retour': 'Zurück',
+    'Retour au site': 'Zurück zur Website',
+    'Remplacer': 'Ersetzen',
+    'Réinitialiser': 'Zurücksetzen',
+    'Rôle': 'Rolle',
+    'Rôle mis à jour.': 'Rolle aktualisiert.',
+    'Sans légende': 'Ohne Untertitel',
+    'Sélectionnez une destination.': 'Wählen Sie ein Ziel aus.',
+    'Service enregistré.': 'Leistung gespeichert.',
+    'service(s) proposés': 'Leistung(en) angeboten',
+    'Service précédent': 'Vorherige Leistung',
+    'Service supprimé.': 'Leistung gelöscht.',
+    'Suivi de véhicule': 'Fahrzeugverfolgung',
+    'Supprimer ce compte ?': 'Dieses Konto löschen?',
+    'Supprimer ce départ ?': 'Diese Abfahrt löschen?',
+    'Supprimer ce port ?': 'Diesen Hafen löschen?',
+    'Supprimer ce service ?': 'Diese Leistung löschen?',
+    'Supprimer ce véhicule ?': 'Dieses Fahrzeug löschen?',
+    'Supprimer cette image ?': 'Dieses Bild löschen?',
+    'Tableau de bord': 'Übersicht',
+    'Takoradi (Ghana)': 'Takoradi (Ghana)',
+    'Tema (Ghana)': 'Tema (Ghana)',
+    'Téléphone / WhatsApp du destinataire': 'Telefon / WhatsApp des Empfängers',
+    'Travex Global Forwarding — expédition maritime de véhicules de l’Europe vers l’Afrique': 'Travex Global Forwarding — Seeversand von Fahrzeugen von Europa nach Afrika',
+    'Traversées directes vers l’Afrique': 'Direkte Überfahrten nach Afrika',
+    'Afrique de l’Ouest et centrale desservies chaque semaine': 'West- und Zentralafrika jede Woche angefahren',
+    'Véhicule :': 'Fahrzeug:',
+    'Véhicule enregistré.': 'Fahrzeug gespeichert.',
+    'Véhicule supprimé.': 'Fahrzeug gelöscht.',
+    'Véhicules et engins': 'Fahrzeuge und Maschinen',
+    'Votre expédition': 'Ihr Versand',
+    'Votre expédition — étape 2 sur 2': 'Ihr Versand — Schritt 2 von 2',
+    'Votre véhicule et votre destination d’abord.': 'Zuerst Ihr Fahrzeug und Ihr Ziel.',
+    'Votre véhicule, vos références': 'Ihr Fahrzeug, Ihre Daten',
+    'Vous déposez le véhicule au terminal': 'Sie geben das Fahrzeug am Terminal ab',
+    'Vous êtes déconnecté.': 'Sie wurden abgemeldet.',
+    'Vous n’avez pas encore envoyé de demande de cotation.': 'Sie haben noch keine Angebotsanfrage gesendet.',
+    'et c’est tout': 'und das war’s',
+    'ou téléphone': 'oder Telefon',
+    'Inconnu': 'Unbekannt',
+    'Ouvert': 'Offen',
+    'Complet': 'Voll',
+    'Parti': 'Abgefahren',
+    'Conteneur': 'Container',
+    'Autre service': 'Weitere Leistung',
+    'Cotation pour un Land Cruiser 2019, Anvers → Douala, départ du 5 décembre. Le prix inclut l’enlèvement à Seraing (227,00 € + 0,43 € × 101,5 km = 270,65 €), le fret maritime et les formalités portuaires.': 'Angebot für einen Land Cruiser 2019, Antwerpen → Douala, Abfahrt am 5. Dezember. Der Preis enthält die Abholung in Seraing (227,00 € + 0,43 € × 101,5 km = 270,65 €), den Seetransport und die Hafenformalitäten.',
+    'Cotation confirmée pour le Hilux 2021, départ du 5 décembre. Vous déposez le véhicule au terminal d’Anvers avant le 1er décembre : aucun frais d’enlèvement.': 'Angebot bestätigt für den Hilux 2021, Abfahrt am 5. Dezember. Sie geben das Fahrzeug vor dem 1. Dezember am Terminal Antwerpen ab: keine Abholgebühr.',
+    'Nous n’avons plus de 20 pieds d’occasion disponibles avant janvier. Nous vous proposons un 20 pieds neuf ou un 40 pieds.': 'Wir haben bis Januar keine gebrauchten 20-Fuß-Container mehr. Wir können Ihnen einen neuen 20-Fuß- oder einen 40-Fuß-Container anbieten.',
+    'Voitures, 4x4, utilitaires et engins — départs réguliers d’Anvers et Hambourg': 'Pkw, 4x4, Nutzfahrzeuge und Maschinen — regelmäßige Abfahrten ab Antwerpen und Hamburg',
+    'Vos véhicules chargés au port': 'Ihre Fahrzeuge am Hafen verladen',
+    'Voitures et pick-up embarqués directement à bord des navires': 'Pkw und Pick-ups direkt an Bord verladen',
+    'Enlèvement vendeur – Acheminement au port': 'Abholung beim Verkäufer – Transport zum Hafen',
+    'Cotation d’expédition vers nos ports d’Afrique en moins de 24 h': 'Frachtangebot für unsere afrikanischen Häfen in unter 24 h',
+    'Un accompagnement de bout en bout': 'Rundum-Begleitung',
+    'Enlèvement à votre ville et expédition jusqu’aux ports d’Afrique': 'Abholung in Ihrer Stadt und Versand bis zu den afrikanischen Häfen',
+    'Déconnexion': 'Abmelden',
+    'Gérer': 'Verwalten',
+    'Désactiver': 'Deaktivieren',
+    'Tous les onglets': 'Alle Tabs',
+    'Tous les statuts': 'Alle Status',
+    'Le format qu’il vous faut': 'Das Format, das Sie brauchen',
+    'Nos conteneurs': 'Unsere Container',
+    'Aucun compte requis.': 'Kein Konto erforderlich.',
+    'Tous les services': 'Alle Leistungen',
+    'Envoyer mon message': 'Meine Nachricht senden',
+    'Horaires de réponse': 'Antwortzeiten',
+    'Aucun compte requis. Nous vous répondons sous 24 h ouvrées.': 'Kein Konto erforderlich. Wir antworten innerhalb von 24 Arbeitsstunden.',
+    'Distance jusqu’au port :': 'Distanz zum Hafen:',
+    'Votre cotation a été acceptée.': 'Ihr Angebot wurde angenommen.',
+    'Acheminement :': 'Abholung:',
+    'Destinataire :': 'Empfänger:',
+    'Contact du destinataire :': 'Empfänger-Kontakt:',
+    'Adresse du destinataire :': 'Empfängeradresse:',
+    'Conteneur :': 'Container:',
+    'Livraison :': 'Lieferung:',
+    'Usage :': 'Nutzung:',
+    'Service :': 'Leistung:',
+    'Lieu :': 'Ort:',
+    'Neuf': 'Neu',
+    'Occasion': 'Gebraucht',
+    'à vous confirmer par Travex': 'wird von Travex bestätigt',
+    'Envoyer la réponse': 'Antwort senden',
+    'Écrire': 'Schreiben',
+    'Enlèvement de votre véhicule et acheminement jusqu’au port, partout en Afrique de l’Ouest et du Centre.': 'Abholung und Transport Ihres Fahrzeugs zum Hafen, überall in West- und Zentralafrika.',
+    'Catégorie': 'Kategorie',
+    'Téléphone': 'Telefon',
+    '24 port(s) — coordonnées GPS exactes': '24 Häfen — genaue GPS-Koordinaten',
+    'Envoyer le lien': 'Link senden',
+    'Réponse de test UI.': 'UI-Testantwort.',
+    'Déposé par le client au terminal': 'Vom Kunden am Terminal abgegeben',
+    'Distance véhicule → port': 'Distanz Fahrzeug → Hafen',
+    'vous déposez le véhicule au terminal': 'Sie geben das Fahrzeug am Terminal ab',
   };
 
   const DICTS = { en: EN, de: DE };
+
+  /* Clés triées de la plus longue à la plus courte pour la passe de sous-chaîne.
+     Substitution bornée par des limites de mots pour ne pas casser les pluriels
+     (« Départs » ne doit pas devenir « Departures » via « Départ »). */
+  const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const WORD = 'A-Za-zÀ-ÖØ-öø-ÿ0-9_';
+  const SUBSTRING_KEYS = {};
+  for (const lang of Object.keys(DICTS)) {
+    /* Cherche des correspondances indépendantes des espaces de fin : les clés
+       « préfixes » (avec espace final, utilisées pour l’assemblage explicite)
+       doivent aussi se déclencher au fil du texte. On dédouble en version
+       élaguée, la plus longue l’emporte. */
+    const byTrimmed = new Map();
+    for (const key of Object.keys(DICTS[lang])) {
+      if (!/[A-Za-zÀ-ÖØ-öø-ÿ]/.test(key)) continue;
+      const trimmed = key.trim();
+      if (trimmed.length < 9) continue;
+      const prev = byTrimmed.get(trimmed);
+      if (!prev || key.length > prev.length) byTrimmed.set(trimmed, key);
+    }
+    SUBSTRING_KEYS[lang] = [...byTrimmed.entries()]
+      .map(([trimmed, original]) => ({
+        key: trimmed,
+        regex: new RegExp('(^|[^' + WORD + '])' + escapeRegExp(trimmed) + '(?=$|[^' + WORD + '])', 'g'),
+        value: DICTS[lang][original],
+      }))
+      .sort((a, b) => b.key.length - a.key.length);
+  }
 
   function isTranslatable(text) {
     return /[A-Za-zÀ-ÖØ-öø-ÿ«]/.test(text);
   }
 
-  function translateTextNode(node, dict) {
+  function translateTextNode(node, dict, lang) {
     const original = node.nodeValue;
     if (!original) return;
     const trimmed = original.trim();
     if (!trimmed || !isTranslatable(trimmed)) return;
     const hit = dict[trimmed];
-    if (!hit || hit === trimmed) return;
-    node.nodeValue = original.replace(trimmed, hit);
+    if (hit && hit !== trimmed) {
+      node.nodeValue = original.replace(trimmed, hit);
+      return;
+    }
+    /* Passe de sous-chaîne : un nœud peut contenir une phrase française
+       imbriquée dans d’autres mots (libellés composés, phrases coupées par des
+       balises). On substitue la clé la plus longue d’abord. */
+    let out = original;
+    for (const item of SUBSTRING_KEYS[lang] || []) {
+      if (item.value === item.key) continue;
+      item.regex.lastIndex = 0;
+      if (item.regex.test(out)) out = out.replace(item.regex, '$1' + item.value);
+    }
+    if (out !== original) node.nodeValue = out;
   }
 
   function translateAttributes(element, dict) {
@@ -688,16 +1216,24 @@ window.T = window.T || {};
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     const textNodes = [];
     while (walker.nextNode()) textNodes.push(walker.currentNode);
-    textNodes.forEach((node) => translateTextNode(node, dict));
+    textNodes.forEach((node) => translateTextNode(node, dict, locale));
     if (root.nodeType === 1) translateAttributes(root, dict);
     const elements = root.querySelectorAll ? root.querySelectorAll('*') : [];
     elements.forEach((el) => translateAttributes(el, dict));
   }
 
+  /* Mettre à jour le titre de la page selon la langue active. */
+  function syncTitle() {
+    try {
+      const translated = (DICTS[locale] && DICTS[locale][document.title.trim()]) || null;
+      if (translated) document.title = translated;
+    } catch (_) { /* titre inchangé */ }
+  }
+
   let applying = false;
   function observe() {
-    const app = document.getElementById('app');
-    if (!app) return;
+    const targets = ['app', 'toasts', 'modal-root'].map((id) => document.getElementById(id)).filter(Boolean);
+    if (!targets.length) return;
     const observer = new MutationObserver((mutations) => {
       if (locale === 'fr' || applying) return;
       applying = true;
@@ -705,18 +1241,21 @@ window.T = window.T || {};
         for (const mutation of mutations) {
           mutation.addedNodes.forEach((node) => {
             if (node.nodeType === 1) translateSubtree(node);
-            else if (node.nodeType === 3) translateTextNode(node, DICTS[locale]);
+            else if (node.nodeType === 3) translateTextNode(node, DICTS[locale], locale);
           });
           if (mutation.type === 'characterData' && mutation.target) {
-            translateTextNode(mutation.target, DICTS[locale]);
+            translateTextNode(mutation.target, DICTS[locale], locale);
           }
         }
       } finally {
         applying = false;
       }
     });
-    observer.observe(app, { childList: true, subtree: true, characterData: true });
-    translateSubtree(app);
+    for (const target of targets) {
+      observer.observe(target, { childList: true, subtree: true, characterData: true });
+      translateSubtree(target);
+    }
+    syncTitle();
   }
 
   T.i18n = {
@@ -729,6 +1268,7 @@ window.T = window.T || {};
       locale = lang;
       try { localStorage.setItem(STORAGE_KEY, lang); } catch (_) { /* stockage indisponible */ }
       document.documentElement.lang = lang;
+      syncTitle();
       window.location.reload();
     },
     t(key) { return DICTS[locale] && DICTS[locale][key] ? DICTS[locale][key] : key; },

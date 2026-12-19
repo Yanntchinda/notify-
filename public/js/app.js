@@ -223,9 +223,9 @@
 
   <!-- Photos plein jour : camion porte-voitures vers le port / navire Ro-Ro au déchargement / terminal conteneurs -->
   <section class="tvx-gallery" aria-hidden="true">
-    <figure><img src="/img/login/vehicule.jpg?v=171" alt="" onerror="this.style.display='none'"></figure>
-    <figure><img src="/img/login/roro.jpg?v=171" alt="" onerror="this.style.display='none'"></figure>
-    <figure><img src="/img/login/conteneurs.jpg?v=171" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/login/vehicule.jpg?v=172" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/login/roro.jpg?v=172" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/login/conteneurs.jpg?v=172" alt="" onerror="this.style.display='none'"></figure>
   </section>
 
   <!-- ACCUEIL -->
@@ -334,7 +334,7 @@
       : tvxMarkup;
 
     /* Composant fourni « Travex – Page de connexion » (isolé, #tvx-root) :
-       injecté tel quel puis chargé depuis /js/tvx-login.js?v=171 (exécution une fois). */
+       injecté tel quel puis chargé depuis /js/tvx-login.js?v=172 (exécution une fois). */
     let pendingUser = null;
     const bindComponent = () => {
       if (!window.TravexLogin) return;
@@ -407,7 +407,7 @@
        sont liés à l'écran courant, recréé à chaque rendu). */
     document.querySelectorAll('script[src*="/js/tvx-login.js"]').forEach((old) => old.remove());
     const componentScript = document.createElement('script');
-    componentScript.src = '/js/tvx-login.js?v=171';
+    componentScript.src = '/js/tvx-login.js?v=172';
     componentScript.onload = bindComponent;
     componentScript.onerror = bindComponent;
     document.body.appendChild(componentScript);
@@ -497,11 +497,11 @@
           .map(
             (slider, index) => `
           <div class="xh-slide ${index === 0 ? 'active' : ''}" data-index="${index}">
-            <img src="${esc(slider.src)}" alt="${esc(slider.caption)}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
+            <img src="${esc(slider.src)}" alt="${esc(T.i18n.t(slider.caption))}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
             <div class="xh-slide-overlay"></div>
             <div class="xh-slide-content">
-              <h2 class="xh-slide-title">${esc(slider.caption)}</h2>
-              ${slider.sub ? `<p class="xh-slide-sub">${esc(slider.sub)}</p>` : ''}
+              <h2 class="xh-slide-title">${esc(T.i18n.t(slider.caption))}</h2>
+              ${slider.sub ? `<p class="xh-slide-sub">${esc(T.i18n.t(slider.sub))}</p>` : ''}
               <a class="xh-btn xh-slide-cta" href="#/roro">Obtenir une cotation ${icon('arrow-right', 20)}</a>
             </div>
           </div>`
@@ -513,7 +513,7 @@
           ${sliders
             .map(
               (_, index) =>
-                `<button class="xh-dot ${index === 0 ? 'active' : ''}" type="button" data-dot="${index}" aria-label="Aller à l’image ${index + 1}"></button>`
+                `<button class="xh-dot ${index === 0 ? 'active' : ''}" type="button" data-dot="${index}" aria-label="${esc(T.i18n.t('Aller à l’image ') + (index + 1))}"></button>`
             )
             .join('')}
         </div>
@@ -759,8 +759,11 @@
     return state.content.ports.filter((p) => p.role !== 'discharge');
   }
 
+  const intlTag = () => (T.ui && T.ui.intlTag ? T.ui.intlTag() : 'fr-FR');
+  const L = (key) => (window.T && T.i18n ? T.i18n.t(key) : key);
+
   function fmtMoney(value, currency) {
-    return new Intl.NumberFormat('fr-FR', {
+    return new Intl.NumberFormat(intlTag(), {
       style: 'currency',
       currency: currency || PORTAGE_CURRENCY,
       minimumFractionDigits: 2,
@@ -1318,7 +1321,7 @@
 
     const fmtDim = (value) => (value == null || !Number.isFinite(value) ? null : String(Math.round(value * 10) / 10));
     /* Montant complet : « 1 105,65 » ou « 835 » selon les centimes, français. */
-    const fmtEuroParts = (n) => Number(n).toLocaleString('fr-FR', { minimumFractionDigits: Number.isInteger(Number(n)) ? 0 : 2, maximumFractionDigits: 2 });
+    const fmtEuroParts = (n) => Number(n).toLocaleString(intlTag(), { minimumFractionDigits: Number.isInteger(Number(n)) ? 0 : 2, maximumFractionDigits: 2 });
     const validate = () => {
       const dims = s.dimensions;
       const mode = currentMode();
@@ -2241,10 +2244,10 @@
       }
       if (p.destinationName) lines.push(`<strong>Destination :</strong> ${esc(p.destinationName)}`);
       if (p.quoteMode === 'sur-devis') lines.push('<strong>Cotation :</strong> sur demande — Travex vous répond sous 24 h ouvrées');
-      if (p.roroRate != null) lines.push(`<strong>Cotation estimée :</strong> ${esc(Number(p.roroRate).toLocaleString('fr-FR'))} € TTC <small>(à confirmer par Travex)</small>`);
+      if (p.roroRate != null) lines.push(`<strong>Cotation estimée :</strong> ${esc(Number(p.roroRate).toLocaleString(intlTag()))} € TTC <small>(à confirmer par Travex)</small>`);
       if (p.roroRate != null && pk.mode !== 'dropoff' && pk.amount != null) {
         const total = Math.round((Number(p.roroRate) + Number(pk.amount)) * 100) / 100;
-        lines.push(`<strong>Cotation estimée totale (expédition + enlèvement) :</strong> ${esc(total.toLocaleString('fr-FR', { minimumFractionDigits: Number.isInteger(total) ? 0 : 2, maximumFractionDigits: 2 }))} € TTC <small>(à confirmer par Travex)</small>`);
+        lines.push(`<strong>Cotation estimée totale (expédition + enlèvement) :</strong> ${esc(total.toLocaleString(intlTag(), { minimumFractionDigits: Number.isInteger(total) ? 0 : 2, maximumFractionDigits: 2 }))} € TTC <small>(à confirmer par Travex)</small>`);
       }
       if (p.photo) {
         lines.push(`<strong>Photo :</strong> <a class="inline-link" href="${esc(p.photo)}" target="_blank" rel="noopener">voir la photo en grand</a><img class="quote-photo" src="${esc(p.photo)}" alt="Photo du véhicule" loading="lazy" />`);
@@ -2796,11 +2799,11 @@
       const from = port(p.fromPortId);
       const v = p.vehicle || {};
       const pk = p.pickup || {};
-      const origin = from ? `port de ${from.city || from.name}` : 'port à confirmer';
+      const origin = from ? `${L('port de ')}${from.city || from.name}` : L('port à confirmer');
       const sailing = p.ship ? `${p.ship} · ` : '';
-      return `${sailing}${[v.brand, v.model].filter(Boolean).join(' ') || 'Véhicule'} · ${origin}${
+      return `${sailing}${[v.brand, v.model].filter(Boolean).join(' ') || L('Véhicule')} · ${origin}${
         quote.distance ? ` · ${fmtNumber(quote.distance.km, 0)} km` : ''
-      }${pk.amount != null ? ` · enlèvement ${fmtMoney(pk.amount, pk.currency)}` : pk.mode === 'dropoff' ? ' · déposé au terminal' : ''}`;
+      }${pk.amount != null ? ` · ${L('enlèvement')} ${fmtMoney(pk.amount, pk.currency)}` : pk.mode === 'dropoff' ? ` · ${L('déposé au terminal')}` : ''}`;
     }
     if (quote.type === 'container') {
       return `${p.quantity || 1} × ${p.containerName || ''} · ${p.delivery ? p.delivery.city : ''}`;
@@ -2940,10 +2943,10 @@
           const rows = [];
           rows.push(`<div><dt>Catégorie</dt><dd>${esc(adminCat || '—')}${hasDims ? ` · ${esc(dimText)} m` : ''}</dd></div>`);
           if (p.destinationName) rows.push(`<div><dt>Destination</dt><dd>${esc(p.destinationName)}</dd></div>`);
-          if (p.roroRate != null) rows.push(`<div><dt>Cotation estimée client</dt><dd>${esc(Number(p.roroRate).toLocaleString('fr-FR'))} € TTC</dd></div>`);
+          if (p.roroRate != null) rows.push(`<div><dt>Cotation estimée client</dt><dd>${esc(Number(p.roroRate).toLocaleString(intlTag()))} € TTC</dd></div>`);
           if (p.roroRate != null && pk.mode !== 'dropoff' && pk.amount != null) {
             const total = Math.round((Number(p.roroRate) + Number(pk.amount)) * 100) / 100;
-            rows.push(`<div><dt>Cotation estimée totale (expédition + enlèvement)</dt><dd>${esc(total.toLocaleString('fr-FR', { minimumFractionDigits: Number.isInteger(total) ? 0 : 2, maximumFractionDigits: 2 }))} € TTC</dd></div>`);
+            rows.push(`<div><dt>Cotation estimée totale (expédition + enlèvement)</dt><dd>${esc(total.toLocaleString(intlTag(), { minimumFractionDigits: Number.isInteger(total) ? 0 : 2, maximumFractionDigits: 2 }))} € TTC</dd></div>`);
           }
           if (p.photo) rows.push(`<div><dt>Photo</dt><dd><a href="${esc(p.photo)}" target="_blank" rel="noopener"><img class="quote-photo" src="${esc(p.photo)}" alt="Photo du véhicule" loading="lazy" /></a></dd></div>`);
           return rows.join('');

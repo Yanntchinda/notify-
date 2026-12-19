@@ -95,35 +95,42 @@ window.T = window.T || {};
 
   function statusPill(status) {
     const meta = QUOTE_STATUS[status] || { label: status || 'Inconnu', cls: 'received' };
-    return `<span class="status-pill status-${meta.cls}"><span class="dot"></span>${esc(meta.label)}</span>`;
+    return `<span class="status-pill status-${meta.cls}"><span class="dot"></span>${esc(t(meta.label))}</span>`;
   }
 
   function departurePill(status) {
     const meta = DEPARTURE_STATUS[status] || { label: status || 'Ouvert', cls: 'open' };
-    return `<span class="status-pill status-${meta.cls}"><span class="dot"></span>${esc(meta.label)}</span>`;
+    return `<span class="status-pill status-${meta.cls}"><span class="dot"></span>${esc(t(meta.label))}</span>`;
   }
 
   function typeBadge(type) {
     const meta = QUOTE_TYPE[type] || { label: type, cls: 'service', icon: 'grid' };
-    return `<span class="type-badge type-${meta.cls}">${icon(meta.icon, 14)}${esc(meta.label)}</span>`;
+    return `<span class="type-badge type-${meta.cls}">${icon(meta.icon, 14)}${esc(t(meta.label))}</span>`;
   }
 
   function fmtDate(value, withYear = true) {
     if (!value) return '—';
     const date = new Date(String(value).length === 10 ? `${value}T12:00:00Z` : value);
     if (Number.isNaN(date.getTime())) return '—';
-    return date.toLocaleDateString('fr-FR', {
+    return date.toLocaleDateString(intlTag(), {
       day: '2-digit',
       month: 'short',
       year: withYear ? 'numeric' : undefined,
     });
   }
 
+  /* Balise Intl selon la langue active de l’application (fr par défaut). */
+  function intlTag() {
+    const lang = (window.T && T.i18n && T.i18n.locale) || 'fr';
+    return lang === 'fr' ? 'fr-FR' : lang === 'de' ? 'de-DE' : 'en-GB';
+  }
+  const t = (key) => (window.T && T.i18n ? T.i18n.t(key) : key);
+
   function fmtDateTime(value) {
     if (!value) return '—';
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return '—';
-    return `${date.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' })} · ${date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}`;
+    return `${date.toLocaleDateString(intlTag(), { day: '2-digit', month: 'short', year: 'numeric' })} · ${date.toLocaleTimeString(intlTag(), { hour: '2-digit', minute: '2-digit' })}`;
   }
 
   function initials(name) {
@@ -147,7 +154,7 @@ window.T = window.T || {};
 
   function fmtNumber(value, digits = 1) {
     if (value == null || Number.isNaN(Number(value))) return '—';
-    return new Intl.NumberFormat('fr-FR', { maximumFractionDigits: digits }).format(Number(value));
+    return new Intl.NumberFormat(intlTag(), { maximumFractionDigits: digits }).format(Number(value));
   }
 
   function toast(message, type = 'info') {
@@ -283,6 +290,7 @@ window.T = window.T || {};
   T.ui = {
     esc,
     icon,
+    intlTag,
     statusPill,
     departurePill,
     typeBadge,
