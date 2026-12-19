@@ -71,6 +71,7 @@ Conventions **à-plat intégral — aucune ombre portée nulle part** (cartes, b
 - **Autres services** : 4 services avec page de cotation dédiée.
 - **Confirmation** : numéro de demande généré (`RR-2026-0001`, `CT-2026-0001`, `SV-2026-0001`), récapitulatif, copie du numéro, lien WhatsApp de confirmation.
 - **Compte client** : historique des demandes et statuts, références véhicules réutilisables, profil, mot de passe, langue. Les demandes envoyées en visiteur avec le même e-mail ou téléphone sont rattachées automatiquement à la création du compte.
+- **Mode hors ligne complet (simulation, sans backend)** : quand aucun serveur ni base Supabase n'est accessible — typiquement l'APK installée sans secrets, premier lancement hors réseau — l'application **traite tout en local**, dans la page elle-même : cotation expédition, confirmation, historique client, connexion et espace client, back-office administrateur, contact. Les données sont persistées sur l'appareil (`localStorage`) et l'écran affiche un bref bandeau « Mode hors ligne ». Comptes pré-provisionnés identiques à la démo (`admin@transit.app / admin123`, `client@transit.app / client123`) ; contenu et départs chargent depuis le fichier embarqué `demo-content.json` ; la photo du véhicule est conservée dans le navigateur (jamais téléversée). ⚠️ Simulation uniquement : rien n'est synchronisé, la réinstallation ou l'effacement des données du site remet à zéro. Pour une mise en production, configurez Supabase (secrets CI) comme indiqué plus bas.
 
 ### Espace administrateur
 
@@ -237,7 +238,7 @@ L'application est empaquetée avec **Capacitor** : l'APK ouvre l'application dan
 
    Lien direct : onglet **Actions** → dernière exécution **Android APK** → **Artifacts** → `transit-apk`.
 
-> ⚠️ Tant que les secrets `SUPABASE_URL` et `SUPABASE_ANON_KEY` ne sont pas renseignés, l'application installée affiche « Base de données non configurée » et **les demandes de devis ne peuvent pas être enregistrées**. Ajoutez les secrets, relancez « Android APK » (onglet Actions → Run workflow, ou poussez un commit), puis téléchargez le nouvel APK.
+> ℹ️ Tant que les secrets `SUPABASE_URL` et `SUPABASE_ANON_KEY` ne sont pas renseignés, l'application installée fonctionne en **mode local (simulation)** : l'accueil, la cotation (enregistrement sur l'appareil), le connexion et l'administration marchent hors ligne, mais **aucune donnée n'est partagée ni synchronisée** — c'est un jeu de démonstration confiné à chaque téléphone. Ajoutez les secrets, relancez « Android APK » (onglet Actions → Run workflow, ou poussez un commit), puis téléchargez le nouvel APK pour obtenir une application branchée sur la base de production.
 
 #### Construire l'APK sur sa machine
 

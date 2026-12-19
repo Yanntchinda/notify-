@@ -18,10 +18,17 @@ T.api = {
       }
       return await T.api.rest(method, url, body);
     } catch (err) {
-      /* Aucune base joignable : on affiche le contenu de démonstration embarqué
-         pour que l'application reste présentable (APK, hors ligne, première
-         installation). Les demandes de cotation échouent : un message
-         clair le signale. */
+      /* Serveur / API injoignables (application installée sans backend, premier
+         lancement hors réseau) : tout est traité en local, dans localStorage —
+         cotations, comptes, back-office inclus (simulation). */
+      if (err && err.code === 'API_UNREACHABLE' && window.T && T.localApi) {
+        try {
+          return await T.localApi.request(method, url, body);
+        } catch (localErr) {
+          throw localErr;
+        }
+      }
+      /* Dernier recours historique : le contenu de démonstration embarqué. */
       if (method === 'GET' && url === '/api/content') {
         const demo = await T.api.demoContent();
         if (demo) return demo;
@@ -58,11 +65,13 @@ T.api = {
     try {
       response = await fetch(target, options);
     } catch (err) {
-      throw new Error(
+      const unreachable = new Error(
         window.APP_CONFIG
           ? 'Base de données non configurée : renseignez supabaseUrl et supabaseAnonKey dans public/js/config.js.'
           : 'Connexion impossible. Vérifiez votre accès à Internet.'
       );
+      unreachable.code = 'API_UNREACHABLE';
+      throw unreachable;
     }
     let data = null;
     try {
@@ -74,11 +83,13 @@ T.api = {
        manquant dans l'application installée) est une erreur : sans ça, on
        renverrait null et l'interface planterait. */
     if (data === null) {
-      throw new Error(
+      const unreachable = new Error(
         window.APP_CONFIG
           ? 'Base de données non configurée : renseignez supabaseUrl et supabaseAnonKey dans public/js/config.js.'
           : 'API indisponible. Lancez « npm start » ou configurez Supabase.'
       );
+      unreachable.code = 'API_UNREACHABLE';
+      throw unreachable;
     }
     if (!response.ok || (data && data.ok === false)) {
       const message = (data && data.message) || `Erreur ${response.status}`;
