@@ -5854,3 +5854,8 @@ body { font-size: 13.5px; }
   font-size: 9px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.65;
 }
 .tvx-admin:hover { color: #0a3a8f; opacity: 1; }
+
+
+/* Connexion : supprime la bande bleue (fond navy global) au scroll */
+body.page-login{background:#f8f9fc;overscroll-behavior-y:none}
+body.page-login #tvx-root{background:#f8f9fc}

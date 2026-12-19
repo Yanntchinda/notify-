@@ -127,6 +127,8 @@
     }
     closeModal();
     state.roroWidget = null;
+    document.body.classList.remove('page-login');
+    try { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', '#172B4D'); } catch (_) { /* indisponible */ }
   }
 
   /* -------------------------------- Shell -------------------------------- */
@@ -204,6 +206,9 @@
     cleanupPage();
     const adminMode = !!params.admin;
     if (adminMode) state.loginIntent = 'admin';
+    /* Page de connexion : fond clair (pas de bande bleue au scroll, meta thème clair) */
+    document.body.classList.add('page-login');
+    try { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', '#f8f9fc'); } catch (_) { /* indisponible */ }
     const tvxMarkup = `
 <div id="tvx-root">
 
@@ -216,11 +221,11 @@
     </div>
   </header>
 
-  <!-- Photos (maquette : images/camion-transport-voitures.jpg, images/navire-roro.jpg, images/conteneurs-port.jpg) -->
+  <!-- Photos plein jour : camion avec voitures / navire Ro-Ro / conteneurs -->
   <section class="tvx-gallery" aria-hidden="true">
-    <figure><img src="/img/slider/slide4.jpg?v=156" alt="" onerror="this.style.display='none'"></figure>
-    <figure><img src="/img/interfaces/roro.jpg?v=156" alt="" onerror="this.style.display='none'"></figure>
-    <figure><img src="/img/groupage-hero.jpg?v=156" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/slider/slide4.jpg?v=157" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/slider/slide2.jpg?v=157" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/containers-port.jpg?v=157" alt="" onerror="this.style.display='none'"></figure>
   </section>
 
   <!-- ACCUEIL -->
@@ -329,7 +334,7 @@
       : tvxMarkup;
 
     /* Composant fourni « Travex – Page de connexion » (isolé, #tvx-root) :
-       injecté tel quel puis chargé depuis /js/tvx-login.js?v=156 (exécution une fois). */
+       injecté tel quel puis chargé depuis /js/tvx-login.js?v=157 (exécution une fois). */
     let pendingUser = null;
     const bindComponent = () => {
       if (!window.TravexLogin) return;
@@ -402,7 +407,7 @@
        sont liés à l'écran courant, recréé à chaque rendu). */
     document.querySelectorAll('script[src*="/js/tvx-login.js"]').forEach((old) => old.remove());
     const componentScript = document.createElement('script');
-    componentScript.src = '/js/tvx-login.js?v=156';
+    componentScript.src = '/js/tvx-login.js?v=157';
     componentScript.onload = bindComponent;
     componentScript.onerror = bindComponent;
     document.body.appendChild(componentScript);
