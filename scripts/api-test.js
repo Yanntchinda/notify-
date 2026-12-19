@@ -86,8 +86,8 @@ async function main() {
         automatic: true,
         distanceKm: 102.5,
         distanceMode: 'road',
-        pricePerKm: 0.47,
-        amount: 274.71,
+        pricePerKm: 0.43,
+        amount: 270.65,
         currency: 'EUR',
       },
     },
@@ -101,7 +101,7 @@ async function main() {
   });
   assert(roro.status === 201 && /^RR-\d{4}-\d{4}$/.test(roro.data.number), `Cotation Expédition créée (${roro.data.number})`);
   assert(roro.data.quote.distance && roro.data.quote.distance.km === 247.4, 'Distance enregistrée avec la demande');
-  assert(roro.data.quote.payload.pickup.amount === 274.71, 'Estimation d’enlèvement enregistrée avec la demande');
+  assert(roro.data.quote.payload.pickup.amount === 270.65, 'Estimation d’enlèvement enregistrée avec la demande');
 
   /* Un départ retenu depuis le slider de l’onglet Expédition voyage avec la demande. */
   const withDeparture = await anonymous.post('/api/quotes', {
