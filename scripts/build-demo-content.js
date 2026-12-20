@@ -18,7 +18,8 @@ const data = require(path.join(ROOT, 'server', 'db')).load();
 
 const content = {
   sliders: data.sliders.slice().sort((a, b) => (a.order || 0) - (b.order || 0)),
-  departures: data.departures.filter((d) => d.status !== 'departed'),
+  /* Ignorer les départs créés par les tests UI automatiques (MV UI Test). */
+  departures: data.departures.filter((d) => d.status !== 'departed' && !/^MV UI Test\b/.test(String(d.ship || ''))),
   ports: data.ports,
   containers: data.containers.filter((c) => c.active !== false),
   services: data.services.filter((s) => s.active !== false),
