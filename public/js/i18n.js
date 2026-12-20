@@ -610,6 +610,8 @@ window.T = window.T || {};
     'Allemagne · Suisse · Belgique · France (Alsace) vers Afrique et Moyen-Orient': 'Germany · Switzerland · Belgium · France (Alsace) to Africa and the Middle East',
     'Expédition de véhicules, vers Europe to Africa': 'Vehicle shipping, from Europe to Africa',
     'Cars, 4x4s, vans and machinery — regular sailings from Antwerp and Hambourg': 'Cars, 4x4s, vans and machinery — regular sailings from Antwerp and Hamburg',
+    'Votre véhicule, notre engagement !': 'Your vehicle, our commitment!',
+    'De l’enlèvement chez le vendeur jusqu’au port d’arrivée de votre choix, TRAVEX s’occupe de tout. Obtenez votre cotation et passez commande en quelques clics !': 'From pickup at the seller’s premises to the arrival port of your choice, TRAVEX handles everything. Get your quote and place your order in just a few clicks!',
   };
 
   const DE = {
@@ -1201,6 +1203,8 @@ window.T = window.T || {};
     'Allemagne · Suisse · Belgique · France (Alsace) vers Afrique et Moyen-Orient': 'Deutschland · Schweiz · Belgien · Frankreich (Elsass) nach Afrika und Nahost',
     'Expédition de véhicules, vers Europe to Africa': 'Fahrzeugversand von Europa nach Afrika',
     'Cars, 4x4s, vans and machinery — regular sailings from Antwerp and Hambourg': 'Pkw, 4x4, Nutzfahrzeuge und Maschinen — regelmäßige Abfahrten ab Antwerpen und Hamburg',
+    'Votre véhicule, notre engagement !': 'Ihr Fahrzeug, unser Versprechen!',
+    'De l’enlèvement chez le vendeur jusqu’au port d’arrivée de votre choix, TRAVEX s’occupe de tout. Obtenez votre cotation et passez commande en quelques clics !': 'Von der Abholung beim Verkäufer bis zum Zielhafen Ihrer Wahl – TRAVEX kümmert sich um alles. Holen Sie sich Ihr Angebot und bestellen Sie mit wenigen Klicks!',
   };
 
   const DICTS = { en: EN, de: DE };
