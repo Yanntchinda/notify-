@@ -223,9 +223,9 @@
 
   <!-- Photos plein jour : camion porte-voitures vers le port / navire Ro-Ro au déchargement / terminal conteneurs -->
   <section class="tvx-gallery" aria-hidden="true">
-    <figure><img src="/img/login/vehicule.jpg?v=186" alt="" onerror="this.style.display='none'"></figure>
-    <figure><img src="/img/login/roro.jpg?v=186" alt="" onerror="this.style.display='none'"></figure>
-    <figure><img src="/img/login/conteneurs.jpg?v=186" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/login/vehicule.jpg?v=187" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/login/roro.jpg?v=187" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/login/conteneurs.jpg?v=187" alt="" onerror="this.style.display='none'"></figure>
   </section>
 
   <!-- ACCUEIL -->
@@ -334,7 +334,7 @@
       : tvxMarkup;
 
     /* Composant fourni « Travex – Page de connexion » (isolé, #tvx-root) :
-       injecté tel quel puis chargé depuis /js/tvx-login.js?v=186 (exécution une fois). */
+       injecté tel quel puis chargé depuis /js/tvx-login.js?v=187 (exécution une fois). */
     let pendingUser = null;
     const bindComponent = () => {
       if (!window.TravexLogin) return;
@@ -407,7 +407,7 @@
        sont liés à l'écran courant, recréé à chaque rendu). */
     document.querySelectorAll('script[src*="/js/tvx-login.js"]').forEach((old) => old.remove());
     const componentScript = document.createElement('script');
-    componentScript.src = '/js/tvx-login.js?v=186';
+    componentScript.src = '/js/tvx-login.js?v=187';
     componentScript.onload = bindComponent;
     componentScript.onerror = bindComponent;
     document.body.appendChild(componentScript);
@@ -1663,7 +1663,7 @@
 
             <div class="divider"><span>Expéditeur</span></div>
             <div class="form-group"><label class="contact-label" for="roro-name">Nom complet <span class="required">*</span></label><input class="contact-input" id="roro-name" type="text" value="${esc(contact.name || '')}" placeholder="Votre nom" autocomplete="name" /></div>
-            <div class="form-group"><label class="contact-label" for="roro-phone">Téléphone / WhatsApp <span class="required">*</span></label><input class="contact-input" id="roro-phone" type="tel" value="${esc(contact.phone || '')}" placeholder="+32 4 00 00 00 00" autocomplete="tel" /></div>
+            <div class="form-group"><label class="contact-label" for="roro-phone">Téléphone / WhatsApp <span class="required">*</span></label><input class="contact-input" id="roro-phone" type="tel" value="${esc(contact.phone || '')}" placeholder="+49 176 50618495" autocomplete="tel" /></div>
             <div class="form-group"><label class="contact-label" for="roro-email">E-mail ou téléphone <span class="required">*</span></label><input class="contact-input" id="roro-email" type="email" value="${esc(contact.email || '')}" placeholder="vous@exemple.com" autocomplete="email" /></div>
             <div class="form-group"><label class="contact-label" for="roro-sender-address">Adresse de l’expéditeur <span class="required">*</span></label><input class="contact-input" id="roro-sender-address" type="text" value="${esc(contact.address || '')}" placeholder="Ex. Rue des Forges 12, 4100 Seraing, Belgique" autocomplete="street-address" /></div>
 
@@ -1891,7 +1891,7 @@
       </section>
 
       <div class="container quick-contact">
-        <a class="quick-card" href="https://wa.me/32400000000" target="_blank" rel="noopener">
+        <a class="quick-card" href="https://wa.me/4917650618495" target="_blank" rel="noopener">
           <span class="quick-icon quick-icon-wa">${icon('whatsapp', 24)}</span>
           <span class="quick-title">WhatsApp</span>
           <span class="quick-sub">Réponse rapide</span>
@@ -1938,11 +1938,11 @@
         <div class="card info-card">
           <div class="info-row">
             <span class="info-icon">${icon('pin', 20)}</span>
-            <span class="info-text"><span class="info-label">Siège social</span><span class="info-value">Anvers, Belgique</span></span>
+            <span class="info-text"><span class="info-label">Siège social</span><span class="info-value">Im Brünnel 2, 77871 Renchen, Allemagne</span></span>
           </div>
           <div class="info-row">
             <span class="info-icon">${icon('phone', 20)}</span>
-            <span class="info-text"><span class="info-label">Téléphone / WhatsApp</span><a class="info-value" href="tel:+32400000000">+32 4 00 00 00 00</a></span>
+            <span class="info-text"><span class="info-label">Téléphone / WhatsApp</span><a class="info-value" href="tel:+4917650618495">+49 176 50618495</a></span>
           </div>
         </div>
         <div class="hours-card">

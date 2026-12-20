@@ -91,10 +91,10 @@ function buildSeed() {
 
   const sliders = [
     { id: 'slide4', src: '/img/slider/slide-camion.jpg', caption: 'Votre véhicule, notre engagement !', sub: 'De l’enlèvement chez le vendeur jusqu’au port d’arrivée de votre choix, TRAVEX s’occupe de tout. Obtenez votre cotation et passez commande en quelques clics !', order: 1 },
-    { id: 'slide6', src: '/img/slider/slide-partenaires.jpg?v=186', caption: 'Nos partenaires', sub: 'Des compagnies maritimes de confiance', order: 2 },
-    { id: 'slide7', src: '/img/slider/slide-conteneur.jpg?v=186', caption: 'Besoin d’un conteneur ?', sub: '20’, 40’, High Cube, Reefer ou NOR. Indiquez votre adresse de chargement et recevez votre cotation personnalisée sous 24 heures avec TRAVEX !', order: 3 },
-    { id: 'slide8', src: '/img/slider/slide-groupage.jpg?v=186', caption: 'Groupage maritime en conteneur vers Douala !', sub: 'Expédiez vos cartons, meubles et marchandises diverses à partir de 700 €/m³, avec un transit de seulement 14 jours. Faites confiance à TRAVEX !', order: 4 },
-    { id: 'slide9', src: '/img/slider/slide-fret-aerien.jpg?v=186', caption: 'Fret aérien – Douala ⇄ Europe !', sub: 'Vos enveloppes, petits colis et bagages accompagnés acheminés dans les deux sens, avec des départs réguliers tous les 2 jours. TRAVEX, votre liaison aérienne entre Douala et l’Europe !', order: 5 },
+    { id: 'slide6', src: '/img/slider/slide-partenaires.jpg?v=187', caption: 'Nos partenaires', sub: 'Des compagnies maritimes de confiance', order: 2 },
+    { id: 'slide7', src: '/img/slider/slide-conteneur.jpg?v=187', caption: 'Besoin d’un conteneur ?', sub: '20’, 40’, High Cube, Reefer ou NOR. Indiquez votre adresse de chargement et recevez votre cotation personnalisée sous 24 heures avec TRAVEX !', order: 3 },
+    { id: 'slide8', src: '/img/slider/slide-groupage.jpg?v=187', caption: 'Groupage maritime en conteneur vers Douala !', sub: 'Expédiez vos cartons, meubles et marchandises diverses à partir de 700 €/m³, avec un transit de seulement 14 jours. Faites confiance à TRAVEX !', order: 4 },
+    { id: 'slide9', src: '/img/slider/slide-fret-aerien.jpg?v=187', caption: 'Fret aérien – Douala ⇄ Europe !', sub: 'Vos enveloppes, petits colis et bagages accompagnés acheminés dans les deux sens, avec des départs réguliers tous les 2 jours. TRAVEX, votre liaison aérienne entre Douala et l’Europe !', order: 5 },
   ];
 
   const users = [
