@@ -91,9 +91,9 @@ function buildSeed() {
 
   const sliders = [
     { id: 'slide4', src: '/img/slider/slide-camion.jpg', caption: 'Votre véhicule, notre engagement !', sub: 'De l’enlèvement chez le vendeur jusqu’au port d’arrivée de votre choix, TRAVEX s’occupe de tout. Obtenez votre cotation et passez commande en quelques clics !', order: 1 },
-    { id: 'slide6', src: '/img/slider/slide-partenaires.jpg?v=179', caption: 'Nos partenaires', sub: 'Des compagnies maritimes de confiance', order: 2 },
-    { id: 'slide7', src: '/img/slider/slide-conteneur.jpg?v=179', caption: 'Besoin d’un conteneur ?', sub: '20’, 40’, High Cube, Reefer ou NOR. Indiquez votre adresse de chargement et recevez votre cotation personnalisée sous 24 heures avec TRAVEX !', order: 3 },
-    { id: 'slide3', src: '/img/slider/slide3.jpg', caption: 'Traversées directes vers l’Afrique', sub: 'Afrique de l’Ouest et centrale desservies chaque semaine', order: 4 },
+    { id: 'slide6', src: '/img/slider/slide-partenaires.jpg?v=180', caption: 'Nos partenaires', sub: 'Des compagnies maritimes de confiance', order: 2 },
+    { id: 'slide7', src: '/img/slider/slide-conteneur.jpg?v=180', caption: 'Besoin d’un conteneur ?', sub: '20’, 40’, High Cube, Reefer ou NOR. Indiquez votre adresse de chargement et recevez votre cotation personnalisée sous 24 heures avec TRAVEX !', order: 3 },
+    { id: 'slide8', src: '/img/slider/slide-groupage.jpg?v=180', caption: 'Groupage maritime en conteneur vers Douala !', sub: 'Expédiez vos cartons, meubles et marchandises diverses à partir de 700 €/m³, avec un transit de seulement 14 jours. Faites confiance à TRAVEX !', order: 4 },
     { id: 'slide5', src: '/img/slider/slide5.jpg', caption: 'Un accompagnement de bout en bout', sub: 'Enlèvement à votre ville et expédition jusqu’aux ports d’Afrique', order: 5 },
   ];
 
