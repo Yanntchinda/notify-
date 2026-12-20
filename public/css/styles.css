@@ -4,7 +4,7 @@
   font-style: normal;
   font-weight: 300;
   font-display: swap;
-  src: url('/fonts/inter-latin-300.woff2?v=192') format('woff2');
+  src: url('/fonts/inter-latin-300.woff2?v=193') format('woff2');
   unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2103, U+2122, U+2191, U+2193, U+2212;
 }
 @font-face {
@@ -12,7 +12,7 @@
   font-style: normal;
   font-weight: 300;
   font-display: swap;
-  src: url('/fonts/inter-latin-ext-300.woff2?v=192') format('woff2');
+  src: url('/fonts/inter-latin-ext-300.woff2?v=193') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
@@ -20,7 +20,7 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('/fonts/inter-latin-700.woff2?v=192') format('woff2');
+  src: url('/fonts/inter-latin-700.woff2?v=193') format('woff2');
   unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2103, U+2122, U+2191, U+2193, U+2212;
 }
 @font-face {
@@ -28,7 +28,7 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('/fonts/inter-latin-ext-700.woff2?v=192') format('woff2');
+  src: url('/fonts/inter-latin-ext-700.woff2?v=193') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
@@ -4615,7 +4615,7 @@ a.info-value:hover {
 .xh-slide-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(23, 43, 77,0.22) 0%, rgba(23, 43, 77,0.48) 45%, rgba(23, 43, 77,0.95) 100%);
+  background: linear-gradient(180deg, rgba(23, 43, 77,0.34) 0%, rgba(23, 43, 77,0.58) 45%, rgba(23, 43, 77,0.96) 100%);
 }
 .xh-slide-content {
   position: absolute;
@@ -5064,7 +5064,7 @@ body { font-size: 14.5px; }
 .confirm-card h1 { font-size: clamp(19px, 4.1vw, 25px); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .auth-card h1 { font-size: 18px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .xh-h1 { font-size: clamp(1.34rem, 6.4vw, 1.72rem); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.xh-slide-title { font-size: clamp(0.94rem, 4vw, 1.24rem); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-slide-title { font-size: clamp(1.14rem, 5vw, 1.48rem); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* Sous-titres */
 .xh-h2 { font-size: 1.16rem; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
@@ -5588,7 +5588,7 @@ body { font-size: 13.5px; font-weight: 300; font-family: 'Inter','Segoe UI',syst
 /* Bannière : sous-titre « réassurance » (court, en blanc) */
 .xh-slide-sub {
   margin: 6px 0 0;
-  font-size: 0.76rem;
+  font-size: 0.85rem;
   font-weight: 300;
   letter-spacing: 0.02em;
   color: #ffffff;
