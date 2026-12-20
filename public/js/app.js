@@ -223,9 +223,9 @@
 
   <!-- Photos plein jour : camion porte-voitures vers le port / navire Ro-Ro au déchargement / terminal conteneurs -->
   <section class="tvx-gallery" aria-hidden="true">
-    <figure><img src="/img/login/vehicule.jpg?v=185" alt="" onerror="this.style.display='none'"></figure>
-    <figure><img src="/img/login/roro.jpg?v=185" alt="" onerror="this.style.display='none'"></figure>
-    <figure><img src="/img/login/conteneurs.jpg?v=185" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/login/vehicule.jpg?v=186" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/login/roro.jpg?v=186" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/login/conteneurs.jpg?v=186" alt="" onerror="this.style.display='none'"></figure>
   </section>
 
   <!-- ACCUEIL -->
@@ -334,7 +334,7 @@
       : tvxMarkup;
 
     /* Composant fourni « Travex – Page de connexion » (isolé, #tvx-root) :
-       injecté tel quel puis chargé depuis /js/tvx-login.js?v=185 (exécution une fois). */
+       injecté tel quel puis chargé depuis /js/tvx-login.js?v=186 (exécution une fois). */
     let pendingUser = null;
     const bindComponent = () => {
       if (!window.TravexLogin) return;
@@ -407,7 +407,7 @@
        sont liés à l'écran courant, recréé à chaque rendu). */
     document.querySelectorAll('script[src*="/js/tvx-login.js"]').forEach((old) => old.remove());
     const componentScript = document.createElement('script');
-    componentScript.src = '/js/tvx-login.js?v=185';
+    componentScript.src = '/js/tvx-login.js?v=186';
     componentScript.onload = bindComponent;
     componentScript.onerror = bindComponent;
     document.body.appendChild(componentScript);
@@ -1947,9 +1947,7 @@
         </div>
         <div class="hours-card">
           <h3>${icon('clock', 18)} Horaires de réponse</h3>
-          <div class="hours-row"><span class="day">Lundi – Vendredi</span><span class="time">08:00 – 18:00</span></div>
-          <div class="hours-row"><span class="day">Samedi</span><span class="time">09:00 – 13:00</span></div>
-          <div class="hours-row"><span class="day">Dimanche</span><span class="time">Fermé</span></div>
+          <div class="hours-row"><span class="day">Lundi – dimanche</span><span class="time">08:00 – 18:00</span></div>
           <span class="response-badge">${icon('check', 12)} Réponse sous 24 h ouvrées</span>
         </div>
       </section>
