@@ -223,9 +223,9 @@
 
   <!-- Photos plein jour : camion porte-voitures vers le port / navire Ro-Ro au déchargement / terminal conteneurs -->
   <section class="tvx-gallery" aria-hidden="true">
-    <figure><img src="/img/login/vehicule.jpg?v=187" alt="" onerror="this.style.display='none'"></figure>
-    <figure><img src="/img/login/roro.jpg?v=187" alt="" onerror="this.style.display='none'"></figure>
-    <figure><img src="/img/login/conteneurs.jpg?v=187" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/login/vehicule.jpg?v=188" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/login/roro.jpg?v=188" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/login/conteneurs.jpg?v=188" alt="" onerror="this.style.display='none'"></figure>
   </section>
 
   <!-- ACCUEIL -->
@@ -334,7 +334,7 @@
       : tvxMarkup;
 
     /* Composant fourni « Travex – Page de connexion » (isolé, #tvx-root) :
-       injecté tel quel puis chargé depuis /js/tvx-login.js?v=187 (exécution une fois). */
+       injecté tel quel puis chargé depuis /js/tvx-login.js?v=188 (exécution une fois). */
     let pendingUser = null;
     const bindComponent = () => {
       if (!window.TravexLogin) return;
@@ -407,7 +407,7 @@
        sont liés à l'écran courant, recréé à chaque rendu). */
     document.querySelectorAll('script[src*="/js/tvx-login.js"]').forEach((old) => old.remove());
     const componentScript = document.createElement('script');
-    componentScript.src = '/js/tvx-login.js?v=187';
+    componentScript.src = '/js/tvx-login.js?v=188';
     componentScript.onload = bindComponent;
     componentScript.onerror = bindComponent;
     document.body.appendChild(componentScript);
@@ -735,7 +735,7 @@
           <a class="xh-btn xh-btn-light" href="#/roro">Obtenir une cotation ${icon('arrow-right', 20)}</a>
         </section>
 
-        <footer class="xh-foot"><b>TRAVEX</b> Global Forwarding<br /><a href="mailto:contact@travex.app">contact@travex.app</a></footer>
+        <footer class="xh-foot"><b>TRAVEX</b> Global Forwarding<br /><a href="mailto:info@travex-global-forwarding.com">info@travex-global-forwarding.com</a></footer>
       </div>
       `,
       { active: 'home', topbar: false }
@@ -1896,10 +1896,10 @@
           <span class="quick-title">WhatsApp</span>
           <span class="quick-sub">Réponse rapide</span>
         </a>
-        <a class="quick-card" href="mailto:contact@travex.app">
+        <a class="quick-card" href="mailto:info@travex-global-forwarding.com">
           <span class="quick-icon quick-icon-mail">${icon('mail', 24)}</span>
           <span class="quick-title">E-mail</span>
-          <span class="quick-sub">contact@travex.app</span>
+          <span class="quick-sub">info@travex-global-forwarding.com</span>
         </a>
       </div>
 
