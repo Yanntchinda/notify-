@@ -1,3 +1,21 @@
+/* ===== Inter Light — titres, sous-titres et CTA (auto-hébergé, hors-ligne OK) ===== */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('/fonts/inter-latin-300.woff2?v=183') format('woff2');
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2103, U+2122, U+2191, U+2193, U+2212;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('/fonts/inter-latin-ext-300.woff2?v=183') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
 /* ============================================================
    Travex Global Forwarding — réservation et expédition maritime
    Mobile first · Français
@@ -95,8 +113,7 @@ h3,
 h4 {
   margin: 0;
   line-height: 1.2;
-  letter-spacing: -0.015em;
-}
+  letter-spacing: -0.015em; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 p {
   margin: 0;
@@ -194,110 +211,90 @@ ul {
   border-radius: 12px;
   padding: 11px 18px;
   font-size: 14.5px;
-  font-weight: 700;
+  font-weight: 300;
   line-height: 1.2;
   transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, color 0.15s ease;
-  white-space: nowrap;
-}
+  white-space: nowrap; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn:active {
-  transform: translateY(1px);
-}
+  transform: translateY(1px); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn:disabled {
   opacity: 0.55;
-  cursor: not-allowed;
-}
+  cursor: not-allowed; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-primary {
   background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
   color: #fff;
-  box-shadow: 0 8px 20px rgba(54, 84, 119,0.24);
-}
+  box-shadow: 0 8px 20px rgba(54, 84, 119,0.24); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-primary:hover {
-  box-shadow: 0 10px 26px rgba(54, 84, 119,0.34);
-}
+  box-shadow: 0 10px 26px rgba(54, 84, 119,0.34); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-secondary {
   background: var(--paper);
-  color: var(--blue-dark);
-}
+  color: var(--blue-dark); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-secondary:hover {
-  background: var(--paper);
-}
+  background: var(--paper); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-outline {
   background: var(--surface);
   border-color: var(--line);
-  color: var(--text);
-}
+  color: var(--text); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-outline:hover {
   border-color: #B8C2CF;
-  background: var(--paper);
-}
+  background: var(--paper); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-ghost {
   background: transparent;
-  color: var(--muted);
-}
+  color: var(--muted); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-ghost:hover {
   background: var(--paper);
-  color: var(--text);
-}
+  color: var(--text); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-danger {
   background: var(--danger);
-  color: #fff;
-}
+  color: #fff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-danger-ghost {
   background: #fde8e8;
-  color: var(--danger);
-}
+  color: var(--danger); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-amber {
   background: var(--amber);
   color: var(--ink);
-  box-shadow: 0 8px 22px rgba(23, 43, 77,0.35);
-}
+  box-shadow: 0 8px 22px rgba(23, 43, 77,0.35); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-glass {
   background: rgba(255, 255, 255, 0.14);
   border-color: rgba(255, 255, 255, 0.4);
   color: #fff;
-  backdrop-filter: blur(8px);
-}
+  backdrop-filter: blur(8px); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-glass:hover {
-  background: rgba(255, 255, 255, 0.24);
-}
+  background: rgba(255, 255, 255, 0.24); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 
 .btn-sm {
   padding: 8px 13px;
   font-size: 13px;
-  border-radius: 10px;
-}
+  border-radius: 10px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-xs {
   padding: 6px 10px;
   font-size: 12px;
   border-radius: 9px;
-  gap: 5px;
-}
+  gap: 5px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-lg {
   padding: 14px 20px;
-  font-size: 15.5px;
-}
+  font-size: 15.5px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-block {
-  width: 100%;
-}
+  width: 100%; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .icon-btn {
   display: inline-flex;
@@ -324,8 +321,7 @@ ul {
 
 .btn-icon-danger:hover {
   background: #fde8e8;
-  color: var(--danger);
-}
+  color: var(--danger); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .link-btn {
   border: none;
@@ -385,8 +381,7 @@ ul {
 .btn-primary .spinner,
 .btn-amber .spinner {
   border-color: rgba(255, 255, 255, 0.35);
-  border-top-color: #fff;
-}
+  border-top-color: #fff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 @keyframes spin {
   to {
@@ -634,8 +629,7 @@ ul {
 
 .auth-card h1 {
   font-size: 24px;
-  margin-bottom: 8px;
-}
+  margin-bottom: 8px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .auth-card .link-arrow {
   margin-top: 22px;
@@ -767,8 +761,7 @@ ul {
   width: auto;
   justify-content: center;
   padding-left: 22px;
-  padding-right: 22px;
-}
+  padding-right: 22px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .slider-controls {
   position: absolute;
@@ -845,10 +838,9 @@ ul {
 
 .hero-fallback h1 {
   font-size: clamp(32px, 6vw, 56px);
-  font-weight: 900;
+  font-weight: 300;
   letter-spacing: -0.035em;
-  max-width: 700px;
-}
+  max-width: 700px; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .hero-fallback p {
   color: rgba(255, 255, 255, 0.75);
@@ -884,10 +876,9 @@ ul {
 
 .page-hero h1 {
   font-size: clamp(27px, 5.4vw, 44px);
-  font-weight: 900;
+  font-weight: 300;
   letter-spacing: -0.03em;
-  max-width: 720px;
-}
+  max-width: 720px; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .page-hero .eyebrow {
   color: var(--amber);
@@ -903,8 +894,7 @@ ul {
 }
 
 .page-hero-small h1 {
-  font-size: clamp(25px, 4.6vw, 36px);
-}
+  font-size: clamp(25px, 4.6vw, 36px); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .page-grid {
   display: grid;
@@ -944,12 +934,10 @@ ul {
   align-items: center;
   gap: 8px;
   font-size: 17px;
-  font-weight: 800;
-}
+  font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .card-head h3 {
-  font-size: 15px;
-}
+  font-size: 15px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .card-head p {
   color: var(--muted);
@@ -980,8 +968,7 @@ ul {
   align-items: center;
   gap: 8px;
   font-size: 17px;
-  font-weight: 800;
-}
+  font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .panel-head p {
   color: var(--muted);
@@ -999,9 +986,8 @@ ul {
 
 .section-head h2 {
   font-size: clamp(22px, 4vw, 28px);
-  font-weight: 900;
-  letter-spacing: -0.025em;
-}
+  font-weight: 300;
+  letter-spacing: -0.025em; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .section-head .link-arrow {
   flex: none;
@@ -1416,8 +1402,7 @@ ul {
 
 .service-card h3 {
   font-size: 16.5px;
-  font-weight: 800;
-}
+  font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .service-card p {
   color: var(--muted);
@@ -1467,9 +1452,8 @@ ul {
 
 .cta-inner h2 {
   font-size: 24px;
-  font-weight: 900;
-  letter-spacing: -0.025em;
-}
+  font-weight: 300;
+  letter-spacing: -0.025em; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .cta-inner p {
   color: rgba(255, 255, 255, 0.72);
@@ -1513,10 +1497,9 @@ ul {
 
 .confirm-card h1 {
   font-size: clamp(26px, 5vw, 34px);
-  font-weight: 900;
+  font-weight: 300;
   letter-spacing: -0.03em;
-  margin: 6px 0 10px;
-}
+  margin: 6px 0 10px; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .confirm-card .lead {
   margin: 0 auto;
@@ -1774,8 +1757,7 @@ ul {
 
 .reference-form h4 {
   font-size: 14px;
-  font-weight: 800;
-}
+  font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .profile-grid {
   display: grid;
@@ -1939,13 +1921,11 @@ ul {
 }
 
 .admin-sidebar .btn-ghost {
-  color: rgba(255, 255, 255, 0.7);
-}
+  color: rgba(255, 255, 255, 0.7); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .admin-sidebar .btn-ghost:hover {
   background: rgba(255, 255, 255, 0.08);
-  color: #fff;
-}
+  color: #fff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .admin-main {
   flex: 1;
@@ -2261,12 +2241,11 @@ ul {
   align-items: center;
   gap: 6px;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 300;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--muted);
-  margin-bottom: 9px;
-}
+  margin-bottom: 9px; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .detail-list {
   display: flex;
@@ -2305,8 +2284,7 @@ ul {
   align-items: center;
   gap: 6px;
   font-size: 14px;
-  font-weight: 800;
-}
+  font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .respond-actions {
   display: flex;
@@ -2493,8 +2471,7 @@ ul {
 
 .admin-service-card h3 {
   font-size: 14px;
-  font-weight: 800;
-}
+  font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .admin-service-card p {
   font-size: 12px;
@@ -2567,8 +2544,7 @@ ul {
 
 .modal-head h2 {
   font-size: 17px;
-  font-weight: 800;
-}
+  font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .modal-body {
   padding: 18px;
@@ -2659,8 +2635,7 @@ ul {
 
 .empty-state h3 {
   font-size: 16px;
-  color: var(--text);
-}
+  color: var(--text); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .empty-state p {
   font-size: 13px;
@@ -2669,8 +2644,7 @@ ul {
 
 .empty-state .btn,
 .empty-state .link-arrow {
-  margin-top: 8px;
-}
+  margin-top: 8px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .loading-block {
   display: flex;
@@ -2694,8 +2668,7 @@ ul {
 
 @media (max-width: 420px) {
   .topbar-actions .btn span {
-    display: none;
-  }
+    display: none; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
   .brand-name small {
     display: none;
   }
@@ -2718,11 +2691,9 @@ ul {
     white-space: normal;
   }
   .cta-actions .btn {
-    width: 100%;
-  }
+    width: 100%; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
   .confirm-actions .btn {
-    width: 100%;
-  }
+    width: 100%; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
   .field-grid.three {
     grid-template-columns: 1fr;
   }
@@ -3061,8 +3032,8 @@ html {
 
 /* ---------- Boutons : à-plat total, zéro ombre ---------------------------- */
 .btn {
-  font-family: var(--font);
-  font-weight: 800;
+  font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  font-weight: 300;
   border-radius: var(--radius-sm);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -3070,68 +3041,53 @@ html {
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 .btn:active {
-  transform: translateY(1px);
-}
+  transform: translateY(1px); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-primary {
   background: var(--gold);
   border: 2px solid var(--deep);
-  color: var(--ink);
-}
+  color: var(--ink); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-primary:hover {
   background: #DDE4EC;
   border-color: var(--line-strong);
-  color: var(--ink);
-}
+  color: var(--ink); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-primary:active {
-  background: #365477;
-}
+  background: #365477; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-primary::after {
-  content: none;
-}
+  content: none; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-amber {
   background: var(--deep);
   border: 2px solid var(--deep);
-  color: var(--gold);
-}
+  color: var(--gold); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-amber:hover {
   background: var(--deep-700);
   border-color: var(--deep-700);
-  color: #DDE4EC;
-}
+  color: #DDE4EC; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-glass {
   background: rgba(255, 255, 255, 0.14);
   border: 2px solid rgba(255, 255, 255, 0.55);
-  color: #ffffff;
-}
+  color: #ffffff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-glass:hover {
   background: var(--surface);
   border-color: var(--line);
-  color: var(--ink);
-}
+  color: var(--ink); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-outline {
   border: 2px solid var(--deep);
   color: var(--ink);
-  background: transparent;
-}
+  background: transparent; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-outline:hover {
   background: var(--deep);
-  color: var(--gold);
-}
+  color: var(--gold); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-ghost {
-  color: var(--muted);
-}
+  color: var(--muted); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-ghost:hover {
   background: #E9EDF2;
-  color: var(--ink);
-}
+  color: var(--ink); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-sm {
-  font-size: 11.5px;
-}
+  font-size: 11.5px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-lg {
   font-size: 15px;
   padding-left: 26px;
-  padding-right: 26px;
-}
+  padding-right: 26px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .link-arrow {
   font-family: var(--font);
   font-size: 11px;
@@ -3197,8 +3153,7 @@ html {
   max-width: 60ch;
 }
 .slide-actions .btn-primary {
-  font-size: 13px;
-}
+  font-size: 13px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .slide.active img {
   animation: kenburns 12s ease forwards;
 }
@@ -3273,11 +3228,10 @@ html {
   margin-bottom: clamp(26px, 4.2vh, 44px);
 }
 .hero-fallback h1 {
-  font-weight: 900;
+  font-weight: 300;
   text-transform: uppercase;
   letter-spacing: -0.015em;
-  color: #ffffff;
-}
+  color: #ffffff; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .hero-fallback p {
   color: #D5DBE4;
 }
@@ -3303,12 +3257,11 @@ html {
   background: var(--gold);
 }
 .page-hero h1 {
-  font-weight: 900;
+  font-weight: 300;
   text-transform: uppercase;
   letter-spacing: -0.015em;
   color: #ffffff;
-  font-size: clamp(26px, 4.6vw, 42px);
-}
+  font-size: clamp(26px, 4.6vw, 42px); font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .page-hero .eyebrow {
   color: var(--gold);
 }
@@ -3316,8 +3269,7 @@ html {
   background: var(--gold);
 }
 .page-hero-small h1 {
-  font-size: clamp(22px, 3.8vw, 34px);
-}
+  font-size: clamp(22px, 3.8vw, 34px); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* ---------- Cartes & coque de formulaire : blanc, hairline, zéro ombre ------ */
 .card,
@@ -3431,9 +3383,9 @@ html {
   content: none;
 }
 .cta-inner h2 {
-  font-family: var(--font);
+  font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
   font-style: normal;
-  font-weight: 900;
+  font-weight: 300;
   text-transform: uppercase;
   letter-spacing: -0.01em;
   font-size: clamp(24px, 4.2vw, 38px);
@@ -3445,8 +3397,7 @@ html {
   color: #D5DBE4;
 }
 .cta-band .btn-glass {
-  border-radius: var(--radius-sm);
-}
+  border-radius: var(--radius-sm); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* ---------- Services -------------------------------------------------------- */
 .service-card {
@@ -3467,8 +3418,8 @@ html {
   border: none;
 }
 .service-card h3 {
-  font-family: var(--font);
-  font-weight: 800;
+  font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  font-weight: 300;
   color: var(--ink);
 }
 
@@ -3490,11 +3441,10 @@ html {
   box-shadow: none;
 }
 .confirm-card h1 {
-  font-weight: 900;
+  font-weight: 300;
   text-transform: uppercase;
   letter-spacing: -0.015em;
-  color: var(--ink);
-}
+  color: var(--ink); font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .quote-ref {
   border: 2px dashed var(--gold-dark);
   background: var(--gold-bg);
@@ -3519,8 +3469,8 @@ html {
   border: none;
 }
 .empty-state h3 {
-  font-family: var(--font);
-  font-weight: 800;
+  font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  font-weight: 300;
   color: var(--ink);
 }
 .loading-block .spinner-lg {
@@ -3634,8 +3584,7 @@ html {
 .section-subtitle {
   color: var(--muted);
   font-size: 13.5px;
-  margin: 0 0 16px;
-}
+  margin: 0 0 16px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* --- Accueil : le contenu défile, la nav reste visible --- */
 .view {
@@ -3829,15 +3778,12 @@ html {
   border-color: transparent;
   color: var(--ink);
   padding: 7px 11px;
-  font-size: 12px;
-}
+  font-size: 12px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .roro-photo-actions .btn:hover {
-  background: var(--surface);
-}
+  background: var(--surface); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .roro-photo-actions .btn:disabled {
   opacity: 0.6;
-  cursor: wait;
-}
+  cursor: wait; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* ----- Estimation temps réel ----- */
 .roro-quote {
@@ -3913,10 +3859,9 @@ html {
 .contact-intro h1 {
   font-size: 25px;
   line-height: 1.3;
-  font-weight: 800;
+  font-weight: 300;
   letter-spacing: -0.01em;
-  margin: 0 0 8px;
-}
+  margin: 0 0 8px; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .contact-intro p {
   font-size: 13.5px;
   color: #B8C2CF;
@@ -3975,8 +3920,7 @@ html {
   font-size: 11px;
   color: var(--muted);
   line-height: 1.35;
-  word-break: break-word;
-}
+  word-break: break-word; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* --- Formulaire --- */
 .contact-section {
@@ -4145,13 +4089,12 @@ a.info-value:hover {
 }
 .hours-card h3 {
   font-size: 15.5px;
-  font-weight: 800;
+  font-weight: 300;
   margin: 0 0 12px;
   display: flex;
   align-items: center;
   gap: 8px;
-  position: relative;
-}
+  position: relative; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .hours-row {
   display: flex;
   justify-content: space-between;
@@ -4223,8 +4166,7 @@ a.info-value:hover {
 }
 .success-overlay h2 {
   font-size: 24px;
-  margin: 0 0 12px;
-}
+  margin: 0 0 12px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .success-overlay p {
   font-size: 14px;
   color: #B8C2CF;
@@ -4248,8 +4190,7 @@ a.info-value:hover {
     grid-template-columns: 1fr;
   }
   .contact-intro h1 {
-    font-size: 22px;
-  }
+    font-size: 22px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 }
 /* ----- Acheminement : options de livraison (mockup) ----- */
 .delivery-options {
@@ -4452,11 +4393,10 @@ a.info-value:hover {
   margin-top: 12px;
   font-size: clamp(1.95rem, 8.8vw, 2.45rem);
   line-height: 1.05;
-  font-weight: 800;
+  font-weight: 300;
   letter-spacing: -0.01em;
   color: #fff;
-  text-wrap: balance;
-}
+  text-wrap: balance; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .xh-lead { margin-top: 14px; font-size: 1.05rem; color: #D5DBE4; max-width: none; }
 
@@ -4472,18 +4412,17 @@ a.info-value:hover {
   background: #172B4D;
   color: #fff;
   font: inherit;
-  font-weight: 700;
+  font-weight: 300;
   font-size: 1rem;
   text-decoration: none;
   border: 2px solid #172B4D;
   cursor: pointer;
   width: 100%;
-  transition: background 0.15s, border-color 0.15s;
-}
+  transition: background 0.15s, border-color 0.15s; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
-.xh-btn:hover { background: #365477; border-color: #365477; }
-.xh-btn-light { background: var(--surface); color: #172B4D; border-color: #fff; }
-.xh-btn-light:hover { background: #E9EDF2; border-color: #E9EDF2; }
+.xh-btn:hover { background: #365477; border-color: #365477; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-btn-light { background: var(--surface); color: #172B4D; border-color: #fff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-btn-light:hover { background: #E9EDF2; border-color: #E9EDF2; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .xh-ship { display: block; width: 100%; height: auto; margin-top: 22px; }
 
 .xh-stats { margin-top: -30px; position: relative; z-index: 2; padding: 0 18px; }
@@ -4539,11 +4478,10 @@ a.info-value:hover {
   margin-top: 6px;
   font-size: 1.65rem;
   line-height: 1.1;
-  font-weight: 800;
+  font-weight: 300;
   letter-spacing: -0.01em;
   color: var(--heading);
-  text-wrap: balance;
-}
+  text-wrap: balance; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .xh-intro { margin-top: 10px; color: #8B9AAF; }
 
 .xh-cards { display: grid; gap: 12px; margin-top: 18px; }
@@ -4568,7 +4506,7 @@ a.info-value:hover {
 .xh-w b { display: block; margin-top: 10px; font-size: 1rem; line-height: 1.2; }
 .xh-w span { display: block; margin-top: 4px; font-size: 0.88rem; line-height: 1.4; color: #8B9AAF; }
 
-.xh-about .xh-h2 { font-size: 1.5rem; }
+.xh-about .xh-h2 { font-size: 1.5rem; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .xh-t { margin-top: 12px; color: #8B9AAF; }
 .xh-lane {
   display: grid;
@@ -4614,9 +4552,9 @@ a.info-value:hover {
 .xh-partner small { font-weight: 600; color: #8B9AAF; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; flex: none; }
 
 .xh-cta { margin-top: 40px; background: #172B4D; color: #fff; padding: 30px 18px; }
-.xh-cta h2 { font-size: 1.55rem; line-height: 1.1; font-weight: 800; color: #fff; }
+.xh-cta h2 { font-size: 1.55rem; line-height: 1.1; font-weight: 300; color: #fff; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .xh-cta p { margin-top: 8px; color: #D5DBE4; }
-.xh-cta .xh-btn { margin-top: 20px; }
+.xh-cta .xh-btn { margin-top: 20px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .xh-foot { background: #172B4D; color: #C6CDD7; padding: 22px 18px; font-size: 0.85rem; }
 .xh-foot b { color: #fff; letter-spacing: 0.08em; }
@@ -4673,12 +4611,11 @@ a.info-value:hover {
 .xh-slide-title {
   font-size: clamp(1.25rem, 5.2vw, 1.7rem);
   line-height: 1.12;
-  font-weight: 800;
+  font-weight: 300;
   letter-spacing: -0.01em;
   color: #fff;
   text-wrap: balance;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
-}
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35); font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .xh-slide-cta { width: auto; min-height: 46px; padding: 0 20px; margin-top: 14px; }
 
 .xh-slider-controls {
@@ -4791,16 +4728,16 @@ a.info-value:hover {
 
 /* Boutons / badges sur turquoise : encre bleu nuit */
 .btn-primary, .btn-primary:hover, .service-icon, .confirm-icon, .empty-state .icon,
-.data-table thead th, .nav-badge { color: #ffffff; }
-.btn-primary { background: var(--gold); border: 2px solid var(--gold); }
-.btn-primary:hover { background: #DDE4EC; border-color: #DDE4EC; }
-.btn-amber { background: var(--gold); border-color: var(--gold); color: #ffffff; }
-.btn-amber:hover { background: var(--gold-dark); border-color: var(--gold-dark); color: #ffffff; }
-.btn-outline { color: var(--ink); border-color: var(--line-strong); background: transparent; }
-.btn-outline:hover { background: #E9EDF2; border-color: #B8C2CF; color: #fff; }
-.btn-glass:hover { background: rgba(255, 255, 255, 0.3); border-color: rgba(255, 255, 255, 0.6); color: #fff; }
-.btn-secondary { color: var(--ink); }
-.btn-ghost:hover { background: #E9EDF2; color: #fff; }
+.data-table thead th, .nav-badge { color: #ffffff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.btn-primary { background: var(--gold); border: 2px solid var(--gold); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.btn-primary:hover { background: #DDE4EC; border-color: #DDE4EC; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.btn-amber { background: var(--gold); border-color: var(--gold); color: #ffffff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.btn-amber:hover { background: var(--gold-dark); border-color: var(--gold-dark); color: #ffffff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.btn-outline { color: var(--ink); border-color: var(--line-strong); background: transparent; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.btn-outline:hover { background: #E9EDF2; border-color: #B8C2CF; color: #fff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.btn-glass:hover { background: rgba(255, 255, 255, 0.3); border-color: rgba(255, 255, 255, 0.6); color: #fff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.btn-secondary { color: var(--ink); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.btn-ghost:hover { background: #E9EDF2; color: #fff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .confirm-icon { border-color: #ffffff; }
 
 /* Barre supérieure (couche « blanche » re-peinte en sombre) */
@@ -4848,8 +4785,8 @@ a.info-value:hover {
 .roro-category.is-active .roro-category-name { color: var(--gold-dark); }
 
 /* CTA « Prêt à expédier » : bouton clair posé sur le bandeau bleu nuit */
-.xh-btn-light { background: #ffffff; color: #172B4D; border-color: #ffffff; }
-.xh-btn-light:hover { background: #E9EDF2; border-color: #E9EDF2; }
+.xh-btn-light { background: #ffffff; color: #172B4D; border-color: #ffffff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-btn-light:hover { background: #E9EDF2; border-color: #E9EDF2; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* Corrections de contraste thème sombre */
 :root {
@@ -4898,18 +4835,18 @@ body { background: var(--bg); }
 .xh-ic { background: #E9EDF2; }
 .xh-q:hover { background: #E9EDF2; border-color: var(--accent); }
 .xh-cta { background: var(--gold); color: #ffffff; }
-.xh-cta h2 { color: #ffffff; }
+.xh-cta h2 { color: #ffffff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .xh-cta p { color: #172B4D; }
-.xh-cta .xh-btn { background: #ffffff; border-color: #ffffff; color: #DDE4EC; }
-.xh-cta .xh-btn:hover { background: #365477; border-color: #365477; }
+.xh-cta .xh-btn { background: #ffffff; border-color: #ffffff; color: #DDE4EC; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-cta .xh-btn:hover { background: #365477; border-color: #365477; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .xh-foot { background: #172B4D; border-top: 4px solid var(--gold); }
 
 /* Barre supérieure blanche */
 /* Boutons et survols sur fond clair */
-.btn-outline { color: #172B4D; border-color: #D5DBE4; background: #ffffff; }
-.btn-outline:hover { background: #E9EDF2; border-color: #B9C2CE; color: #172B4D; }
-.btn-secondary { color: #172B4D; background: #ffffff; }
-.btn-ghost:hover { background: #E9EDF2; color: #172B4D; }
+.btn-outline { color: #172B4D; border-color: #D5DBE4; background: #ffffff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.btn-outline:hover { background: #E9EDF2; border-color: #B9C2CE; color: #172B4D; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.btn-secondary { color: #172B4D; background: #ffffff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.btn-ghost:hover { background: #E9EDF2; color: #172B4D; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* Administration : coquille claire */
 .admin-shell { background: #D5DBE4; }
@@ -4918,7 +4855,7 @@ body { background: var(--bg); }
 
 /* Page d’erreur sur fond bleu */
 .error-page .empty-state { color: #D5DBE4; }
-.error-page .empty-state h3 { color: #E4E9EF; }
+.error-page .empty-state h3 { color: #E4E9EF; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 #app > .loading-block { color: #D5DBE4; }
 
 /* Barres de défilement sur le bleu adouci */
@@ -4934,8 +4871,8 @@ body { background: var(--bg); }
 h1,
 .xh-h1,
 .xh-slide-title {
-  font-family: var(--font);
-  font-weight: 700;
+  font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  font-weight: 300;
   letter-spacing: -0.02em;
   line-height: 1.12;
 }
@@ -4943,27 +4880,23 @@ h1,
 .xh-h1 {
   font-size: clamp(1.95rem, 8.8vw, 2.45rem);
   line-height: 1.12;
-  color: #ffffff;
-}
+  color: #ffffff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .contact-intro h1,
 .page-hero h1,
 .auth-card h1,
 .confirm-card h1,
 .xh-slide-title {
-  font-weight: 700;
+  font-weight: 300;
   letter-spacing: -0.015em;
-  line-height: 1.18;
-}
+  line-height: 1.18; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .xh-slide-title {
   font-size: clamp(1.35rem, 5.6vw, 1.9rem);
-  line-height: 1.15;
-}
+  line-height: 1.15; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .contact-intro h1 {
-  font-size: 26px;
-}
+  font-size: 26px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 h2,
 .xh-h2,
@@ -4971,13 +4904,13 @@ h2,
 .card-title,
 .panel-head h3,
 .empty-state h3 {
-  font-family: var(--font);
-  font-weight: 400;
+  font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  font-weight: 300;
   letter-spacing: 0.005em;
 }
 
-.xh-h2 { font-size: 1.6rem; }
-.xh-about .xh-h2 { font-size: 1.45rem; }
+.xh-h2 { font-size: 1.6rem; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-about .xh-h2 { font-size: 1.45rem; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn,
 .xh-btn,
@@ -4987,8 +4920,8 @@ h2,
 .upload-btn,
 .lang-switch-btn,
 .subject-chip {
-  font-family: var(--font);
-  font-weight: 600;
+  font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  font-weight: 300;
 }
 
 /* ============================================================
@@ -5005,8 +4938,7 @@ h2,
 /* Grand titre sur surfaces claires (textes blancs conservés sur fond bleu nuit) */
 .auth-card h1,
 .confirm-card h1 {
-  color: #172B4D;
-}
+  color: #172B4D; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* Sous-titres : sections, cartes, panneaux (sur surfaces claires) */
 h2,
@@ -5015,31 +4947,27 @@ h2,
 .panel-head h2,
 .panel-head h3,
 .page-head h2 {
-  color: #8B9AAF;
-}
+  color: #8B9AAF; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
-.xh-slide-title { color: #ffffff; }
-.xh-cta h2 { color: #172B4D; }
+.xh-slide-title { color: #ffffff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-cta h2 { color: #172B4D; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* Boutons pleins principaux */
 .btn-primary,
 .xh-btn {
   background: #172B4D;
   border-color: #172B4D;
-  color: #ffffff;
-}
+  color: #ffffff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-primary {
   background-image: none;
-  box-shadow: 0 8px 20px rgba(23, 43, 77,0.28);
-}
+  box-shadow: 0 8px 20px rgba(23, 43, 77,0.28); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-primary:hover,
 .xh-btn:hover {
   background: #365477;
   border-color: #365477;
-  box-shadow: 0 10px 26px rgba(23, 43, 77,0.34);
-}
+  box-shadow: 0 10px 26px rgba(23, 43, 77,0.34); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .link-btn { color: #172B4D; }
 .link-btn:hover { color: #365477; }
@@ -5056,51 +4984,41 @@ h2,
 .xh-h2,
 .xh-cta h2,
 .card-title {
-  overflow-wrap: break-word;
-}
+  overflow-wrap: break-word; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .page-hero h1 {
   font-size: clamp(22px, 4.4vw, 33px);
   line-height: 1.2;
-  letter-spacing: -0.01em;
-}
+  letter-spacing: -0.01em; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .contact-intro h1 {
   font-size: 21px;
-  line-height: 1.25;
-}
+  line-height: 1.25; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .confirm-card h1 {
-  font-size: clamp(22px, 4.6vw, 29px);
-}
+  font-size: clamp(22px, 4.6vw, 29px); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .auth-card h1 {
-  font-size: 21px;
-}
+  font-size: 21px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .xh-h1 {
   font-size: clamp(1.55rem, 7.4vw, 2rem);
-  line-height: 1.18;
-}
+  line-height: 1.18; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .xh-slide-title {
   font-size: clamp(1.08rem, 4.6vw, 1.42rem);
-  line-height: 1.22;
-}
+  line-height: 1.22; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .xh-h2 {
   font-size: 1.32rem;
-  line-height: 1.2;
-}
+  line-height: 1.2; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .xh-about .xh-h2 {
-  font-size: 1.22rem;
-}
+  font-size: 1.22rem; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .xh-cta h2 {
   font-size: 1.28rem;
-  line-height: 1.2;
-}
+  line-height: 1.2; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .card-title {
   font-size: 16px;
@@ -5121,24 +5039,23 @@ body { font-size: 14.5px; }
 .filters input,
 .filters select { font-size: 13.5px; }
 
-.btn { font-size: 13px; }
+.btn { font-size: 13px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* Grands titres */
 .page-hero h1 {
-  font-size: clamp(19px, 4vw, 28px);
-}
-.contact-intro h1 { font-size: 18px; }
-.confirm-card h1 { font-size: clamp(19px, 4.1vw, 25px); }
-.auth-card h1 { font-size: 18px; }
-.xh-h1 { font-size: clamp(1.34rem, 6.4vw, 1.72rem); }
-.xh-slide-title { font-size: clamp(0.94rem, 4vw, 1.24rem); }
+  font-size: clamp(19px, 4vw, 28px); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.contact-intro h1 { font-size: 18px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.confirm-card h1 { font-size: clamp(19px, 4.1vw, 25px); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.auth-card h1 { font-size: 18px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-h1 { font-size: clamp(1.34rem, 6.4vw, 1.72rem); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-slide-title { font-size: clamp(0.94rem, 4vw, 1.24rem); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* Sous-titres */
-.xh-h2 { font-size: 1.16rem; }
-.xh-about .xh-h2 { font-size: 1.08rem; }
-.xh-cta h2 { font-size: 1.13rem; }
+.xh-h2 { font-size: 1.16rem; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-about .xh-h2 { font-size: 1.08rem; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-cta h2 { font-size: 1.13rem; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .card-title { font-size: 14.5px; }
-.section-subtitle { font-size: 12px; }
+.section-subtitle { font-size: 12px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* Tableaux */
 .data-table { font-size: 11.5px; }
@@ -5156,7 +5073,7 @@ body { font-size: 14.5px; }
    Les écritures de la bannière (hero/slider : .xh-slide-kicker,
    .xh-slide-title, .xh-h1 de secours) NE sont PAS touchées.
    ============================================================ */
-body { font-size: 13.5px; }
+body { font-size: 13.5px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .lead { font-size: 13px; }
 
@@ -5167,20 +5084,20 @@ body { font-size: 13.5px; }
 .filters input,
 .filters select { font-size: 12.5px; }
 
-.btn { font-size: 12px; }
+.btn { font-size: 12px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* Grands titres hors bannière */
-.page-hero h1 { font-size: clamp(17px, 3.6vw, 25px); }
-.contact-intro h1 { font-size: 16.5px; }
-.confirm-card h1 { font-size: clamp(17px, 3.6vw, 22px); }
-.auth-card h1 { font-size: 16.5px; }
+.page-hero h1 { font-size: clamp(17px, 3.6vw, 25px); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.contact-intro h1 { font-size: 16.5px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.confirm-card h1 { font-size: clamp(17px, 3.6vw, 22px); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.auth-card h1 { font-size: 16.5px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* Sous-titres */
-.xh-h2 { font-size: 1.05rem; }
-.xh-about .xh-h2 { font-size: 0.98rem; }
-.xh-cta h2 { font-size: 1.02rem; }
+.xh-h2 { font-size: 1.05rem; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-about .xh-h2 { font-size: 0.98rem; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-cta h2 { font-size: 1.02rem; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .card-title { font-size: 13px; }
-.section-subtitle { font-size: 11px; }
+.section-subtitle { font-size: 11px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* Tableaux */
 .data-table { font-size: 10.5px; }
@@ -5203,15 +5120,15 @@ body { font-size: 13.5px; }
    Tous les sous-titres (400, #8B9AAF) et textes
    secondaires sont encore réduits. La bannière est exclue.
    ============================================================ */
-.xh-h2 { font-size: 0.92rem; }
-.xh-about .xh-h2 { font-size: 0.86rem; }
-.xh-cta h2 { font-size: 0.9rem; }
+.xh-h2 { font-size: 0.92rem; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-about .xh-h2 { font-size: 0.86rem; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-cta h2 { font-size: 0.9rem; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .card-title { font-size: 11.5px; }
-.section-subtitle { font-size: 10px; }
+.section-subtitle { font-size: 10px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .panel-head h2,
-.panel-head h3 { font-size: 14.5px; }
+.panel-head h3 { font-size: 14.5px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .panel-head p { font-size: 11.5px; }
-.empty-state h3 { font-size: 13.5px; }
+.empty-state h3 { font-size: 13.5px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .empty-state p { font-size: 11.5px; }
 .lead { font-size: 11.5px; }
 .xh-t,
@@ -5220,7 +5137,7 @@ body { font-size: 13.5px; }
 /* ============================================================
    Page publicitaire Groupage — petites retouches
    ============================================================ */
-.page-hero .btn { margin-top: 18px; }
+.page-hero .btn { margin-top: 18px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .groupage-contact-link {
   display: inline-block;
   margin-top: 12px;
@@ -5241,7 +5158,7 @@ body { font-size: 13.5px; }
 }
 .groupage-how .eyebrow { color: #ffffff; }
 .groupage-how .eyebrow::before { background: var(--gold); }
-.groupage-how .xh-h2 { color: #ffffff; }
+.groupage-how .xh-h2 { color: #ffffff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .groupage-how .xh-step {
   background: rgba(255, 255, 255, 0.07);
   border-color: rgba(255, 255, 255, 0.2);
@@ -5285,12 +5202,12 @@ body { font-size: 13.5px; }
    (bannière/hero/slider EXCLUS : .xh-top, .xh-slide-*, .xh-h1, .xh-tagline, .xh-lead)
    Portée stricte : .xh-page (ne touche pas les autres pages)
    ============================================================ */
-.xh-page .xh-stat b { font-size: clamp(0.66rem, 3vw, 0.8rem); }
+.xh-page .xh-stat b { font-size: clamp(0.66rem, 3vw, 0.8rem); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .xh-page .xh-stat span { font-size: 0.55rem; }
 .xh-page .xh-q b { font-size: 0.62rem; }
 .xh-page .xh-eyebrow { font-size: 9px; }
-.xh-page .xh-h2 { font-size: 0.78rem; }
-.xh-page .xh-about .xh-h2 { font-size: 0.72rem; }
+.xh-page .xh-h2 { font-size: 0.78rem; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-page .xh-about .xh-h2 { font-size: 0.72rem; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .xh-page .xh-card b { font-size: 0.88rem; }
 .xh-page .xh-card span { font-size: 0.68rem; }
 .xh-page .xh-step i { font-size: 0.75rem; }
@@ -5303,9 +5220,9 @@ body { font-size: 13.5px; }
 .xh-page .xh-end span { font-size: 0.66rem; }
 .xh-page .xh-partner b { font-size: 0.8rem; }
 .xh-page .xh-partner small { font-size: 0.6rem; }
-.xh-page .xh-cta h2 { font-size: 0.78rem; }
+.xh-page .xh-cta h2 { font-size: 0.78rem; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .xh-page .xh-cta p { font-size: 0.68rem; }
-.xh-page .xh-btn { font-size: 10.5px; }
+.xh-page .xh-btn { font-size: 10.5px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .xh-page .xh-foot { font-size: 0.7rem; }
 
 
@@ -5485,10 +5402,10 @@ body { font-size: 13.5px; }
 
 /* Bandeau CTA : dégradé de marque, textes blancs */
 .xh-cta { background: linear-gradient(160deg, var(--primary) 0%, var(--secondary) 100%); color: #ffffff; }
-.xh-cta h2 { color: #ffffff; }
+.xh-cta h2 { color: #ffffff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .xh-cta p { color: #E8ECF2; }
-.xh-cta .xh-btn { background: #ffffff; color: var(--primary); border-color: #ffffff; }
-.xh-cta .xh-btn:hover { background: #E8ECF2; border-color: #E8ECF2; color: var(--primary-hover); }
+.xh-cta .xh-btn { background: #ffffff; color: var(--primary); border-color: #ffffff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-cta .xh-btn:hover { background: #E8ECF2; border-color: #E8ECF2; color: var(--primary-hover); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .groupage-contact-link { color: #ffffff; }
 .groupage-contact-link:hover { color: var(--primary-tint); }
 
@@ -5502,7 +5419,7 @@ body { font-size: 13.5px; }
 .svcdot.active { background: #ffffff; }
 .groupage-how .xh-step i { background: #ffffff; color: var(--primary); }
 .brand-mark { background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); }
-.btn-amber { color: #ffffff; }
+.btn-amber { color: #ffffff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* Bannière : bouton « Demander une cotation » réduit */
 .xh-hero .xh-btn,
@@ -5512,8 +5429,7 @@ body { font-size: 13.5px; }
   padding: 0 12px;
   margin-top: 12px;
   font-size: 0.72rem;
-  gap: 6px;
-}
+  gap: 6px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* ============================================================
    En-tête public (.topbar) : chrome violet de marque,
@@ -5657,12 +5573,11 @@ body { font-size: 13.5px; }
 .xh-slide-sub {
   margin: 6px 0 0;
   font-size: 0.76rem;
-  font-weight: 700;
+  font-weight: 300;
   letter-spacing: 0.02em;
   color: #ffffff;
   max-width: 46ch;
-  text-shadow: 0 1px 6px rgba(23, 43, 77, 0.55);
-}
+  text-shadow: 0 1px 6px rgba(23, 43, 77, 0.55); font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* ============================================================
    Page Groupage — bannière avec image de fond (port à conteneurs)
@@ -5676,19 +5591,17 @@ body { font-size: 13.5px; }
 }
 .page-hero--image::after { display: none; }
 .page-hero--image .eyebrow { color: #ffffff; }
-.page-hero--image h1 { color: #ffffff; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35); }
+.page-hero--image h1 { color: #ffffff; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .page-hero--image .lead { color: rgba(255, 255, 255, 0.92); text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4); }
 .page-hero--image .btn-primary {
   background: #ffffff;
   border-color: #ffffff;
   color: var(--primary);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-}
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .page-hero--image .btn-primary:hover {
   background: #ECEFF4;
   border-color: #ECEFF4;
-  color: var(--primary-hover);
-}
+  color: var(--primary-hover); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 @media (max-width: 560px) {
   .page-hero--image { background:
     linear-gradient(180deg, rgba(16, 30, 51, 0.82) 0%, rgba(23, 43, 77, 0.66) 60%, rgba(23, 43, 77, 0.78) 100%),
@@ -5703,9 +5616,9 @@ body { font-size: 13.5px; }
    (surcouche finale ciblée)
    ============================================================ */
 .xh-page .xh-eyebrow { font-size: 12px; }
-.xh-page .xh-h2 { font-size: 1.1rem; line-height: 1.15; }
+.xh-page .xh-h2 { font-size: 1.1rem; line-height: 1.15; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .groupage-how .eyebrow { font-size: 12.5px; }
-.groupage-how .xh-h2 { font-size: 1.1rem; }
+.groupage-how .xh-h2 { font-size: 1.1rem; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* ============================================================
    Page Groupage — resserre l’espace entre la bannière image et
@@ -5740,7 +5653,7 @@ body { font-size: 13.5px; }
 }
 #tvx-root,#tvx-root *{box-sizing:border-box}
 #tvx-root *{margin:0;padding:0;float:none;letter-spacing:normal;text-transform:none;text-shadow:none;position:static;border:0;background:none;min-width:0}
-#tvx-root div,#tvx-root section,#tvx-root header,#tvx-root form,#tvx-root p,#tvx-root h1,#tvx-root h2,#tvx-root label,#tvx-root span,#tvx-root b,#tvx-root small{font-family:inherit}
+#tvx-root div,#tvx-root section,#tvx-root header,#tvx-root form,#tvx-root p,#tvx-root h1,#tvx-root h2,#tvx-root label,#tvx-root span,#tvx-root b,#tvx-root small{font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif; font-weight: 300;}
 
 /* ============================================================
    Écran d’accueil/connexion — maquette travex-accueil.html, logo droit, galerie plein jour (v158)
@@ -5776,14 +5689,14 @@ body { font-size: 13.5px; }
 #tvx-root .tvx-welcome p{font-size:20px;font-weight:300;color:#1d2a44;letter-spacing:-.2px}
 #tvx-root .tvx-big{display:block;font-size:40px;font-weight:900;letter-spacing:-2.2px;line-height:1;margin-top:2px;color:var(--tvx-navy)}
 #tvx-root .tvx-big span{color:var(--tvx-blue)}
-#tvx-root .tvx-subtitle{display:block;font-size:12px;font-weight:600;letter-spacing:4.8px;margin-top:10px;color:var(--tvx-navy);text-align:center}
+#tvx-root .tvx-subtitle{display:block;font-size:12px;font-weight: 300;letter-spacing:4.8px;margin-top:10px;color:var(--tvx-navy);text-align:center; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 #tvx-root .tvx-bar{display:block;width:52px;height:4px;border-radius:3px;background:var(--tvx-blue);margin:14px auto 18px}
 
 /* INTRO (solutions multimodales) */
 #tvx-root .tvx-intro{display:flex;flex-direction:row;align-items:center;padding:0 16px 18px}
 #tvx-root .tvx-intro>svg{width:48px;height:auto;flex:none;display:block}
 #tvx-root .tvx-vsep{display:block;flex:none;width:2px;align-self:stretch;background:var(--tvx-navy);margin:0 14px}
-#tvx-root .tvx-intro h1{display:block;font-size:13px;line-height:1.2;font-weight:800;letter-spacing:-.2px;color:var(--tvx-navy)}
+#tvx-root .tvx-intro h1{display:block;font-size:13px;line-height:1.2;font-weight: 300;letter-spacing:-.2px;color:var(--tvx-navy); font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 #tvx-root .tvx-intro p{display:block;font-size:9.5px;line-height:1.35;margin-top:4px;color:var(--tvx-navy)}
 
 /* BANDEAU PRISE EN CHARGE */
@@ -5815,7 +5728,7 @@ body { font-size: 13.5px; }
 #tvx-root .tvx-form{display:block;padding-top:6px}
 #tvx-root .tvx-back{display:inline-flex;flex-direction:row;align-items:center;gap:6px;color:var(--tvx-blue);font:700 14px "Segoe UI",system-ui,sans-serif;cursor:pointer;margin-bottom:10px;padding:6px 0;width:auto}
 #tvx-root .tvx-back svg{width:18px;height:18px;display:block}
-#tvx-root .tvx-form h2{display:block;font-size:26px;font-weight:800;color:var(--tvx-blue-d)}
+#tvx-root .tvx-form h2{display:block;font-size:26px;font-weight: 300;color:var(--tvx-blue-d); font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 #tvx-root .tvx-form p.tvx-lead{display:block;color:var(--tvx-grey);font-size:14px;margin:4px 0 18px}
 #tvx-root .tvx-field{display:block;margin-bottom:14px}
 #tvx-root .tvx-field label{display:block;font-size:13px;font-weight:700;color:var(--tvx-ink);margin-bottom:6px}
@@ -5841,7 +5754,7 @@ body { font-size: 13.5px; }
   #tvx-root .tvx-gallery{height:150px}
   #tvx-root .tvx-welcome .tvx-big{font-size:34px}
   #tvx-root .tvx-welcome p{font-size:18px}
-  #tvx-root .tvx-intro h1{font-size:16px}
+  #tvx-root .tvx-intro h1{font-size:16px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
   #tvx-root .tvx-intro p{font-size:12px}
   #tvx-root .tvx-btn2 .tvx-txt b{font-size:15.5px}
   #tvx-root .tvx-btn2 .tvx-txt span{font-size:12.5px}
