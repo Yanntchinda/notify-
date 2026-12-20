@@ -9,16 +9,16 @@
     },
     {
       "id": "slide6",
-      "src": "/img/slider/slide-partenaires.jpg?v=178",
+      "src": "/img/slider/slide-partenaires.jpg?v=179",
       "caption": "Nos partenaires",
       "sub": "Des compagnies maritimes de confiance",
       "order": 2
     },
     {
-      "id": "slide2",
-      "src": "/img/slider/slide2.jpg",
-      "caption": "Vos véhicules chargés au port",
-      "sub": "Voitures et pick-up embarqués directement à bord des navires",
+      "id": "slide7",
+      "src": "/img/slider/slide-conteneur.jpg?v=179",
+      "caption": "Besoin d’un conteneur ?",
+      "sub": "20’, 40’, High Cube, Reefer ou NOR. Indiquez votre adresse de chargement et recevez votre cotation personnalisée sous 24 heures avec TRAVEX !",
       "order": 3
     },
     {

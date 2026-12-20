@@ -611,6 +611,8 @@ window.T = window.T || {};
     'Expédition de véhicules, vers Europe to Africa': 'Vehicle shipping, from Europe to Africa',
     'Cars, 4x4s, vans and machinery — regular sailings from Antwerp and Hambourg': 'Cars, 4x4s, vans and machinery — regular sailings from Antwerp and Hamburg',
     'Votre véhicule, notre engagement !': 'Your vehicle, our commitment!',
+    'Besoin d’un conteneur ?': 'Need a container?',
+    '20’, 40’, High Cube, Reefer ou NOR. Indiquez votre adresse de chargement et recevez votre cotation personnalisée sous 24 heures avec TRAVEX !': '20’, 40’, High Cube, reefer or NOR. Share your loading address and receive your personalized quote within 24 hours with TRAVEX!',
     'De l’enlèvement chez le vendeur jusqu’au port d’arrivée de votre choix, TRAVEX s’occupe de tout. Obtenez votre cotation et passez commande en quelques clics !': 'From pickup at the seller’s premises to the arrival port of your choice, TRAVEX handles everything. Get your quote and place your order in just a few clicks!',
   };
 
@@ -1204,6 +1206,8 @@ window.T = window.T || {};
     'Expédition de véhicules, vers Europe to Africa': 'Fahrzeugversand von Europa nach Afrika',
     'Cars, 4x4s, vans and machinery — regular sailings from Antwerp and Hambourg': 'Pkw, 4x4, Nutzfahrzeuge und Maschinen — regelmäßige Abfahrten ab Antwerpen und Hamburg',
     'Votre véhicule, notre engagement !': 'Ihr Fahrzeug, unser Versprechen!',
+    'Besoin d’un conteneur ?': 'Sie brauchen einen Container?',
+    '20’, 40’, High Cube, Reefer ou NOR. Indiquez votre adresse de chargement et recevez votre cotation personnalisée sous 24 heures avec TRAVEX !': '20’, 40’, High Cube, Reefer oder NOR. Nennen Sie uns Ihre Beladeadresse und erhalten Sie innerhalb von 24 Stunden Ihr individuelles Angebot von TRAVEX!',
     'De l’enlèvement chez le vendeur jusqu’au port d’arrivée de votre choix, TRAVEX s’occupe de tout. Obtenez votre cotation et passez commande en quelques clics !': 'Von der Abholung beim Verkäufer bis zum Zielhafen Ihrer Wahl – TRAVEX kümmert sich um alles. Holen Sie sich Ihr Angebot und bestellen Sie mit wenigen Klicks!',
   };
 
