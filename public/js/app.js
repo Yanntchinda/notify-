@@ -223,9 +223,9 @@
 
   <!-- Photos plein jour : camion porte-voitures vers le port / navire Ro-Ro au déchargement / terminal conteneurs -->
   <section class="tvx-gallery" aria-hidden="true">
-    <figure><img src="/img/login/vehicule.jpg?v=184" alt="" onerror="this.style.display='none'"></figure>
-    <figure><img src="/img/login/roro.jpg?v=184" alt="" onerror="this.style.display='none'"></figure>
-    <figure><img src="/img/login/conteneurs.jpg?v=184" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/login/vehicule.jpg?v=185" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/login/roro.jpg?v=185" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/login/conteneurs.jpg?v=185" alt="" onerror="this.style.display='none'"></figure>
   </section>
 
   <!-- ACCUEIL -->
@@ -334,7 +334,7 @@
       : tvxMarkup;
 
     /* Composant fourni « Travex – Page de connexion » (isolé, #tvx-root) :
-       injecté tel quel puis chargé depuis /js/tvx-login.js?v=184 (exécution une fois). */
+       injecté tel quel puis chargé depuis /js/tvx-login.js?v=185 (exécution une fois). */
     let pendingUser = null;
     const bindComponent = () => {
       if (!window.TravexLogin) return;
@@ -407,7 +407,7 @@
        sont liés à l'écran courant, recréé à chaque rendu). */
     document.querySelectorAll('script[src*="/js/tvx-login.js"]').forEach((old) => old.remove());
     const componentScript = document.createElement('script');
-    componentScript.src = '/js/tvx-login.js?v=184';
+    componentScript.src = '/js/tvx-login.js?v=185';
     componentScript.onload = bindComponent;
     componentScript.onerror = bindComponent;
     document.body.appendChild(componentScript);
@@ -731,7 +731,7 @@
 
         <section class="xh-cta">
           <h2>Prêt à expédier votre véhicule ?</h2>
-          <p>Notre équipe vous répond sous 24 h ouvrées, du lundi au samedi.</p>
+          <p>Notre équipe vous répond sous 24 h de lundi à dimanche.</p>
           <a class="xh-btn xh-btn-light" href="#/roro">Obtenir une cotation ${icon('arrow-right', 20)}</a>
         </section>
 
@@ -1886,7 +1886,7 @@
       <section class="contact-intro">
         <div class="container">
           <h1>Parlons de votre projet</h1>
-          <p>Notre équipe vous répond sous 24 h ouvrées, du lundi au samedi.</p>
+          <p>Notre équipe vous répond sous 24 h de lundi à dimanche.</p>
         </div>
       </section>
 
