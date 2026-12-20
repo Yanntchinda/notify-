@@ -8,10 +8,10 @@
       "order": 1
     },
     {
-      "id": "slide1",
-      "src": "/img/slider/slide1.jpg",
-      "caption": "Expédition de véhicules, d’Europe vers l’Afrique",
-      "sub": "Voitures, 4x4, utilitaires et engins — départs réguliers d’Anvers et Hambourg",
+      "id": "slide6",
+      "src": "/img/slider/slide-partenaires.jpg",
+      "caption": "Nos partenaires",
+      "sub": "Des compagnies maritimes de confiance",
       "order": 2
     },
     {

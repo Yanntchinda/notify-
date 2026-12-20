@@ -91,7 +91,7 @@ function buildSeed() {
 
   const sliders = [
     { id: 'slide4', src: '/img/slider/slide-camion.jpg', caption: 'Votre véhicule, notre engagement !', sub: 'De l’enlèvement chez le vendeur jusqu’au port d’arrivée de votre choix, TRAVEX s’occupe de tout. Obtenez votre cotation et passez commande en quelques clics !', order: 1 },
-    { id: 'slide1', src: '/img/slider/slide1.jpg', caption: 'Expédition de véhicules, d’Europe vers l’Afrique', sub: 'Voitures, 4x4, utilitaires et engins — départs réguliers d’Anvers et Hambourg', order: 2 },
+    { id: 'slide6', src: '/img/slider/slide-partenaires.jpg', caption: 'Nos partenaires', sub: 'Des compagnies maritimes de confiance', order: 2 },
     { id: 'slide2', src: '/img/slider/slide2.jpg', caption: 'Vos véhicules chargés au port', sub: 'Voitures et pick-up embarqués directement à bord des navires', order: 3 },
     { id: 'slide3', src: '/img/slider/slide3.jpg', caption: 'Traversées directes vers l’Afrique', sub: 'Afrique de l’Ouest et centrale desservies chaque semaine', order: 4 },
     { id: 'slide5', src: '/img/slider/slide5.jpg', caption: 'Un accompagnement de bout en bout', sub: 'Enlèvement à votre ville et expédition jusqu’aux ports d’Afrique', order: 5 },
