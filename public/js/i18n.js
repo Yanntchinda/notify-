@@ -614,6 +614,8 @@ window.T = window.T || {};
     'Besoin d’un conteneur ?': 'Need a container?',
     'Groupage maritime en conteneur vers Douala !': 'Sea container groupage to Douala!',
     'Expédiez vos cartons, meubles et marchandises diverses à partir de 700 €/m³, avec un transit de seulement 14 jours. Faites confiance à TRAVEX !': 'Ship your boxes, furniture and general cargo from €700/m³, with a transit time of only 14 days. Trust TRAVEX!',
+    'Fret aérien – Douala ⇄ Europe !': 'Air freight – Douala ⇄ Europe!',
+    'Vos enveloppes, petits colis et bagages accompagnés acheminés dans les deux sens, avec des départs réguliers tous les 2 jours. TRAVEX, votre liaison aérienne entre Douala et l’Europe !': 'Your envelopes, small parcels and accompanied baggage, shipped both ways, with regular departures every 2 days. TRAVEX, your air link between Douala and Europe!',
     '20’, 40’, High Cube, Reefer ou NOR. Indiquez votre adresse de chargement et recevez votre cotation personnalisée sous 24 heures avec TRAVEX !': '20’, 40’, High Cube, reefer or NOR. Share your loading address and receive your personalized quote within 24 hours with TRAVEX!',
     'De l’enlèvement chez le vendeur jusqu’au port d’arrivée de votre choix, TRAVEX s’occupe de tout. Obtenez votre cotation et passez commande en quelques clics !': 'From pickup at the seller’s premises to the arrival port of your choice, TRAVEX handles everything. Get your quote and place your order in just a few clicks!',
   };
@@ -1211,6 +1213,8 @@ window.T = window.T || {};
     'Besoin d’un conteneur ?': 'Sie brauchen einen Container?',
     'Groupage maritime en conteneur vers Douala !': 'Sammelcontainer per Seefracht nach Douala!',
     'Expédiez vos cartons, meubles et marchandises diverses à partir de 700 €/m³, avec un transit de seulement 14 jours. Faites confiance à TRAVEX !': 'Verschicken Sie Kartons, Möbel und Stückgut ab 700 €/m³ – mit einer Transitzeit von nur 14 Tagen. Vertrauen Sie auf TRAVEX!',
+    'Fret aérien – Douala ⇄ Europe !': 'Luftfracht – Douala ⇄ Europa!',
+    'Vos enveloppes, petits colis et bagages accompagnés acheminés dans les deux sens, avec des départs réguliers tous les 2 jours. TRAVEX, votre liaison aérienne entre Douala et l’Europe !': 'Ihre Umschläge, Kleinpakete und begleitetes Gepäck – in beide Richtungen, mit regelmäßigen Abflügen alle 2 Tage. TRAVEX, Ihre Luftbrücke zwischen Douala und Europa!',
     '20’, 40’, High Cube, Reefer ou NOR. Indiquez votre adresse de chargement et recevez votre cotation personnalisée sous 24 heures avec TRAVEX !': '20’, 40’, High Cube, Reefer oder NOR. Nennen Sie uns Ihre Beladeadresse und erhalten Sie innerhalb von 24 Stunden Ihr individuelles Angebot von TRAVEX!',
     'De l’enlèvement chez le vendeur jusqu’au port d’arrivée de votre choix, TRAVEX s’occupe de tout. Obtenez votre cotation et passez commande en quelques clics !': 'Von der Abholung beim Verkäufer bis zum Zielhafen Ihrer Wahl – TRAVEX kümmert sich um alles. Holen Sie sich Ihr Angebot und bestellen Sie mit wenigen Klicks!',
   };
