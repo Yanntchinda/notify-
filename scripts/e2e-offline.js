@@ -47,6 +47,7 @@ async function createOfflineDom() {
     virtualConsole,
     beforeParse(window) {
       window.scrollTo = () => {};
+      try { window.localStorage.setItem('transit_lang', 'fr'); } catch (_) { /* noop */ }
       window.HTMLElement.prototype.scrollIntoView = () => {};
       const json = (data, status = 200) =>
         new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json' } });

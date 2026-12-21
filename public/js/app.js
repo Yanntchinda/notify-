@@ -135,11 +135,11 @@
   /* -------------------------------- Shell -------------------------------- */
 
   function langSwitchHtml() {
-    const cur = (window.T && T.i18n && T.i18n.locale) || 'fr';
+    const cur = (window.T && T.i18n && T.i18n.locale) || 'de';
     const labels = [
-      { code: 'fr', label: 'FR' },
-      { code: 'en', label: 'EN' },
       { code: 'de', label: 'DE' },
+      { code: 'en', label: 'EN' },
+      { code: 'fr', label: 'FR' },
     ];
     return `<nav class="lang-switch" aria-label="${esc((window.T && T.i18n && T.i18n.t('Langue')) || 'Langue')}">${labels
       .map(({ code, label }) => `<button type="button" class="lang-switch-btn${code === cur ? ' active' : ''}" data-lang="${code}" aria-pressed="${code === cur}">${label}</button>`)
@@ -218,15 +218,15 @@
     <div class="tvx-logo"><b>TRAVE<i>X</i></b><small>GLOBAL FORWARDING</small></div>
     <div class="tvx-header-sep"></div>
     <div class="tvx-lang" data-tvx="lang" role="group" aria-label="Langue">
-      <button type="button" data-l="de">DE</button><button type="button" data-l="en">EN</button><button type="button" data-l="fr" class="tvx-on">FR</button>
+      <button type="button" data-l="de" class="tvx-on">DE</button><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button>
     </div>
   </header>
 
   <!-- Photos plein jour : camion porte-voitures vers le port / navire Ro-Ro au déchargement / terminal conteneurs -->
   <section class="tvx-gallery" aria-hidden="true">
-    <figure><img src="/img/login/vehicule.jpg?v=202" alt="" onerror="this.style.display='none'"></figure>
-    <figure><img src="/img/login/roro.jpg?v=202" alt="" onerror="this.style.display='none'"></figure>
-    <figure><img src="/img/login/conteneurs.jpg?v=202" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/login/vehicule.jpg?v=203" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/login/roro.jpg?v=203" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/login/conteneurs.jpg?v=203" alt="" onerror="this.style.display='none'"></figure>
   </section>
 
   <!-- ACCUEIL -->
@@ -335,13 +335,13 @@
       : tvxMarkup;
 
     /* Composant fourni « Travex – Page de connexion » (isolé, #tvx-root) :
-       injecté tel quel puis chargé depuis /js/tvx-login.js?v=202 (exécution une fois). */
+       injecté tel quel puis chargé depuis /js/tvx-login.js?v=203 (exécution une fois). */
     let pendingUser = null;
     const bindComponent = () => {
       if (!window.TravexLogin) return;
       /* Synchronise le composant sur la langue de l'application */
       try {
-        const appLang = localStorage.getItem('transit_lang');
+        const appLang = localStorage.getItem('transit_lang') || (window.T && T.i18n && T.i18n.locale) || 'de';
         if (appLang && typeof window.TravexLogin.setLang === 'function') window.TravexLogin.setLang(appLang);
       } catch (_) { /* stockage indisponible */ }
       window.TravexLogin.config({
@@ -408,7 +408,7 @@
        sont liés à l'écran courant, recréé à chaque rendu). */
     document.querySelectorAll('script[src*="/js/tvx-login.js"]').forEach((old) => old.remove());
     const componentScript = document.createElement('script');
-    componentScript.src = '/js/tvx-login.js?v=202';
+    componentScript.src = '/js/tvx-login.js?v=203';
     componentScript.onload = bindComponent;
     componentScript.onerror = bindComponent;
     document.body.appendChild(componentScript);

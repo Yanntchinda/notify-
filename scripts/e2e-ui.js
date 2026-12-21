@@ -24,6 +24,7 @@ async function createDom() {
     virtualConsole,
     beforeParse(window) {
       window.scrollTo = () => {};
+      try { window.localStorage.setItem('transit_lang', 'fr'); } catch (_) { /* noop */ }
       window.HTMLElement.prototype.scrollIntoView = () => {};
       let cookie = '';
       const json = (data) =>

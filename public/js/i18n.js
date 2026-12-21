@@ -6,8 +6,8 @@ window.T = window.T || {};
 
 (function () {
   const STORAGE_KEY = 'transit_lang';
-  const SUPPORTED = ['fr', 'en', 'de'];
-  let locale = 'fr';
+  const SUPPORTED = ['de', 'en', 'fr'];
+  let locale = 'de';
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (SUPPORTED.includes(stored)) locale = stored;
@@ -1403,8 +1403,8 @@ window.T = window.T || {};
   T.i18n = {
     get locale() { return locale; },
     supported: SUPPORTED,
-    labels: { fr: 'FR', en: 'EN', de: 'DE' },
-    names: { fr: 'Français', en: 'English', de: 'Deutsch' },
+    labels: { de: 'DE', en: 'EN', fr: 'FR' },
+    names: { de: 'Deutsch', en: 'English', fr: 'Français' },
     set(lang) {
       if (!SUPPORTED.includes(lang) || lang === locale) return;
       locale = lang;
