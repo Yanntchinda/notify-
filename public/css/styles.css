@@ -4,7 +4,7 @@
   font-style: normal;
   font-weight: 300;
   font-display: swap;
-  src: url('/fonts/inter-latin-300.woff2?v=194') format('woff2');
+  src: url('/fonts/inter-latin-300.woff2?v=195') format('woff2');
   unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2103, U+2122, U+2191, U+2193, U+2212;
 }
 @font-face {
@@ -12,7 +12,7 @@
   font-style: normal;
   font-weight: 300;
   font-display: swap;
-  src: url('/fonts/inter-latin-ext-300.woff2?v=194') format('woff2');
+  src: url('/fonts/inter-latin-ext-300.woff2?v=195') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
@@ -20,7 +20,7 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('/fonts/inter-latin-700.woff2?v=194') format('woff2');
+  src: url('/fonts/inter-latin-700.woff2?v=195') format('woff2');
   unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2103, U+2122, U+2191, U+2193, U+2212;
 }
 @font-face {
@@ -28,8 +28,37 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('/fonts/inter-latin-ext-700.woff2?v=194') format('woff2');
+  src: url('/fonts/inter-latin-ext-700.woff2?v=195') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ===== Bricolage Grotesque — titres (auto-hébergé, hors-ligne OK) ===== */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 200 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url('/fonts/bricolage-grotesque-latin.woff2?v=195') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ===== Manrope — corps de texte (auto-hébergé, hors-ligne OK) ===== */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/manrope-latin.woff2?v=195') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/manrope-latin-ext.woff2?v=195') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 /* ============================================================
@@ -558,23 +587,28 @@ ul {
 }
 
 /* ------------------------------ Bottom nav ----------------------------- */
+/* Barre flottante de la maquette « Nouvelle interface mobile » :
+   pilule blanche, Accueil actif vert foncé + lime. */
 
 .bottomnav {
   position: fixed;
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: 0;
+  left: 16px;
+  right: 16px;
+  margin: 0 auto;
+  bottom: calc(16px + env(safe-area-inset-bottom));
   z-index: 70;
-  width: 100%;
-  max-width: 480px;
+  width: auto;
+  max-width: 390px;
   display: flex;
   justify-content: space-around;
   align-items: center;
-  height: calc(75px + env(safe-area-inset-bottom));
-  padding-bottom: env(safe-area-inset-bottom);
-  background: var(--paper);
-  box-shadow: 0 -5px 20px rgba(16, 24, 40,0.08);
-  border-radius: 25px 25px 0 0;
+  height: 68px;
+  padding: 0 8px calc(0px);
+  padding-bottom: 0;
+  background: #ffffff;
+  box-shadow: 0 8px 28px rgba(15, 61, 50, 0.18);
+  border: none;
+  border-radius: 28px;
 }
 
 .nav-item {
@@ -582,43 +616,35 @@ ul {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  flex: 1;
+  gap: 3px;
+  flex: none;
+  width: 74px;
+  height: 52px;
   min-width: 0;
-  height: 100%;
-  padding: 6px 4px;
-  border-radius: 0;
-  color: #667085;
-  font-size: 10px;
-  font-weight: 600;
+  padding: 0;
+  border-radius: 20px;
+  background: transparent;
+  color: #55655E;
+  font-size: 11px;
+  font-weight: 700;
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease;
   position: relative;
 }
 
 .nav-item.active {
-  color: var(--ink);
-  background: transparent;
+  background: #0F3D32;
+  color: #C8F560;
 }
 
 .nav-item .icon {
   flex: none;
-  width: 24px;
-  height: 24px;
+  width: 21px;
+  height: 21px;
 }
 
 .nav-item.active .icon {
-  transform: translateY(-2px);
-}
-
-.nav-item.active::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  width: 25px;
-  height: 3px;
-  background: var(--gold);
-  border-radius: 0 0 3px 3px;
+  transform: none;
 }
 
 
@@ -5869,3 +5895,403 @@ body { background: var(--bg); }
 .xh-foot { background: #0B1220; color: #C7CDD6; }
 .xh-foot b, .xh-foot a { color: #FFFFFF; }
 .xh-foot { border-top-color: transparent; }
+
+/* ============================================================
+   ACCUEIL « NOUVELLE INTERFACE MOBILE » — maquette Travex (v195)
+   Polices : Bricolage Grotesque (titres) · Manrope (corps)
+   Fond #EEF1EC · vert profond #0F3D32 · lime #C8F560 · gris #55655E
+   ============================================================ */
+body.page-home { background: #EEF1EC; }
+
+.nx-home {
+  max-width: 422px; /* 390px + 2×16px de marges, comme la maquette */
+  margin: 0 auto;
+  padding: 0 16px;
+  color: #0D1F1A;
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.nx-home *, .nx-home *::before, .nx-home *::after { box-sizing: border-box; }
+
+/* En-tête : marque + sélecteur de langue */
+.nx-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 4px 16px;
+}
+.nx-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+.nx-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  background: #0F3D32;
+  color: #C8F560;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+}
+.nx-word {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  font-family: 'Bricolage Grotesque', sans-serif;
+}
+.nx-word b { font-size: 20px; font-weight: 800; letter-spacing: .04em; }
+.nx-word small {
+  font-family: 'Manrope', sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .24em;
+  color: #55655E;
+  margin-top: 3px;
+}
+.nx-home .lang-switch {
+  display: flex;
+  background: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 3px;
+  gap: 0;
+}
+.nx-home .lang-switch-btn {
+  padding: 9px 12px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #55655E;
+  font-family: 'Manrope', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.nx-home .lang-switch-btn:not(:first-child) { padding: 9px 9px; }
+.nx-home .lang-switch-btn:hover { background: #EEF1EC; color: #0F3D32; }
+.nx-home .lang-switch-btn.active { background: #0F3D32; color: #C8F560; }
+
+/* Carte héro vert profond */
+.nx-hero {
+  background: #0F3D32;
+  border-radius: 34px;
+  padding: 26px 18px 18px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.nx-ship {
+  position: absolute;
+  right: -24px;
+  top: 10px;
+  width: 230px;
+  height: 104px;
+  opacity: .55;
+  pointer-events: none;
+}
+.nx-badge {
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #1B5446;
+  color: #C8F560;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  margin-top: 56px;
+}
+.nx-h1 {
+  margin: 14px 0 10px;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 39px;
+  line-height: 1.02;
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+.nx-h1 span { color: #C8F560; }
+.nx-lead {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #CFE0D8;
+}
+
+/* Cartes blanches génériques */
+.nx-card {
+  background: #fff;
+  border-radius: 26px;
+  padding: 18px;
+  box-sizing: border-box;
+}
+
+/* Cotation express */
+.nx-express { color: #0D1F1A; padding: 16px; }
+.nx-card-title {
+  margin: 0;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+}
+.nx-field {
+  display: block;
+  margin-top: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #55655E;
+}
+.nx-field select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  height: 48px;
+  border: 1px solid #D9DFD8;
+  border-radius: 14px;
+  background: #F6F8F5;
+  padding: 0 12px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #0D1F1A;
+}
+.nx-go {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 14px;
+  min-height: 52px;
+  border: none;
+  border-radius: 16px;
+  background: #C8F560;
+  color: #0D1F1A;
+  font-family: 'Manrope', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: filter .15s ease, transform .15s ease;
+}
+.nx-go:hover { filter: brightness(1.04); }
+.nx-go:active { transform: scale(.99); }
+
+/* Chiffres clés */
+.nx-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+  text-align: center;
+}
+.nx-stat {
+  background: #fff;
+  border-radius: 26px;
+  padding: 14px 4px;
+  box-sizing: border-box;
+}
+.nx-stat b {
+  display: block;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+}
+.nx-stat span {
+  display: block;
+  font-size: 11px;
+  color: #55655E;
+  margin-top: 2px;
+}
+
+/* Eyebrow + titres de section */
+.nx-kicker {
+  margin: 36px 4px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #55655E;
+}
+.nx-kicker--in { margin: 0 0 14px; }
+.nx-h2 {
+  margin: 0 4px 14px;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 28px;
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+
+/* Services */
+.nx-services {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.nx-svc {
+  display: block;
+  background: #fff;
+  border-radius: 26px;
+  padding: 18px;
+  box-sizing: border-box;
+  color: #0D1F1A;
+  text-decoration: none;
+}
+.nx-svc--wide { grid-column: span 2; }
+.nx-svc--lime { background: #C8F560; }
+.nx-svc--lime .nx-p { color: #2C3D35; }
+.nx-svc--dark { background: #0F3D32; color: #fff; }
+.nx-svc--dark .nx-p { color: #CFE0D8; }
+.nx-svc--dark .nx-ic { background: #C8F560; color: #0F3D32; }
+.nx-ic {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: #0F3D32;
+  color: #C8F560;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nx-t {
+  display: block;
+  margin: 12px 0 6px;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.nx-p {
+  display: block;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #55655E;
+}
+.nx-p b { color: inherit; }
+.nx-svc--dark .nx-p b { color: #C8F560; }
+
+/* Étapes */
+.nx-steps {
+  background: #fff;
+  border-radius: 26px;
+  display: flex;
+  gap: 8px;
+  padding: 20px 14px;
+  box-sizing: border-box;
+}
+.nx-step { flex: 1; min-width: 0; }
+.nx-num {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #0F3D32;
+  color: #C8F560;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+}
+.nx-num--lime { background: #C8F560; color: #0D1F1A; }
+.nx-t2 {
+  display: block;
+  margin: 12px 0 6px;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.nx-p2 {
+  display: block;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #55655E;
+}
+
+/* Pourquoi Travex */
+.nx-why {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.nx-why-item { padding: 16px; }
+.nx-why-item b {
+  display: block;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+}
+.nx-why-item span {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #55655E;
+}
+
+/* Compagnies de confiance */
+.nx-partners { margin-top: 36px; padding: 22px 18px 14px; }
+.nx-pill {
+  display: inline-block;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: #EEF1EC;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 0 6px 8px 0;
+}
+
+/* CTA lime final */
+.nx-cta {
+  margin-top: 12px;
+  border-radius: 34px;
+  background: #C8F560;
+  padding: 28px 22px;
+  box-sizing: border-box;
+}
+.nx-cta h2 {
+  margin: 0;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 32px;
+  line-height: 1.04;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  color: #0D1F1A;
+}
+.nx-cta p {
+  margin: 10px 0 20px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #2C3D35;
+}
+.nx-cta-go {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  border-radius: 16px;
+  background: #0F3D32;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: filter .15s ease;
+}
+.nx-cta-go:hover { filter: brightness(1.08); }
+.nx-cta-mail {
+  display: block;
+  margin-top: 16px;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  color: #0D1F1A;
+  text-decoration: none;
+}
+.nx-cta-mail:hover { text-decoration: underline; }
+

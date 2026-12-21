@@ -260,17 +260,16 @@ async function main() {
   vwindow.location.hash = '#/home';
   await wait(700);
   const homeHtml = vdoc.getElementById('app') ? vdoc.getElementById('app').innerHTML : vdoc.body.innerHTML;
-  if (!/xh-slider|Expédiez votre véhicule de l’Europe vers l’Afrique/.test(homeHtml)) throw new Error('Slider (ou héro de secours) absent de l’accueil');
-  if (/xh-slider/.test(homeHtml) && !/xh-slide(?!-)|xh-slide active/.test(homeHtml)) throw new Error('Le slider ne contient aucune glissière');
+  if (!/nx-home/.test(homeHtml) || !/Cotation express/.test(homeHtml)) throw new Error('Nouvelle page d’accueil (maquette « Nouvelle interface mobile ») absente');
   if (!/Obtenir une cotation/.test(homeHtml)) throw new Error('CTA « Obtenir une cotation » absent de l’accueil');
-  if (!/Nos services/.test(homeHtml) || !/Trois étapes, sans complication/.test(homeHtml)) throw new Error('Sections « Nos services » / « Comment ça marche » absentes de l’accueil');
-  if (!/Pourquoi Travex/.test(homeHtml) || !/À propos de Travex/.test(homeHtml)) throw new Error('Sections « Pourquoi Travex » / « À propos » absentes de l’accueil');
-  if (/Qui sommes-nous|company-frame|Prochaines traversées|Questions fréquentes/.test(homeHtml)) throw new Error('Une ancienne section est encore visible sur l’accueil');
-  if (!/Nos partenaires/.test(homeHtml)) throw new Error('Section « Nos partenaires » absente de l’accueil');
-  for (const logo of ['africa-express-line.jpg', 'sallaum-lines.webp', 'grimaldi-lines.png', 'cma-cgm.jpg', 'msc.jpg']) {
-    if (!homeHtml.includes(logo)) throw new Error(`Logo partenaire absent de l’accueil : ${logo}`);
+  if (!/Un transport simple et sécurisé/.test(homeHtml) || !/Trois étapes, sans complication/.test(homeHtml)) throw new Error('Sections « Nos services » / « Comment ça marche » absentes de l’accueil');
+  if (!/Pourquoi Travex/.test(homeHtml) || !/Ce qui fait la différence/.test(homeHtml)) throw new Error('Section « Pourquoi Travex » absente de l’accueil');
+  if (!/Des compagnies de confiance/.test(homeHtml)) throw new Error('Section « Des compagnies de confiance » absente de l’accueil');
+  for (const name of ['Africa Express Line', 'Sallaum Lines', 'Grimaldi Lines', 'CMA CGM', 'MSC', 'Hapag-Lloyd']) {
+    if (!homeHtml.includes(name)) throw new Error(`Compagnie absente de l’accueil : ${name}`);
   }
-  console.log('✓ Accueil : maquette TRAVEX (hero, chiffres, services, étapes, pourquoi, partenaires)');
+  if (/À propos de Travex|hero-slider|xh-slider|xh-quick|xh-brand/.test(homeHtml)) throw new Error('Une ancienne section est encore visible sur l’accueil');
+  console.log('✓ Accueil : maquette « Nouvelle interface mobile » (héro, cotation express, chiffres, services, étapes, pourquoi, compagnies)');
 
   /* --------- Page publicitaire : Groupage & conteneurs --------- */
   vwindow.location.hash = '#/groupage';

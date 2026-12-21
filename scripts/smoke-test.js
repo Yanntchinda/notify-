@@ -38,7 +38,7 @@ async function main() {
   visitor.click();
   await new Promise((resolve) => setTimeout(resolve, 800));
   console.log('Hash after visitor:', window.location.hash);
-  console.log('Home rendered:', /hero-slider|hero-fallback/.test(app().innerHTML));
+  console.log('Home rendered:', /nx-home/.test(app().innerHTML));
   if (/Prochains départs|departure-card/.test(app().innerHTML)) throw new Error('La section « Prochains départs » est encore présente sur l’accueil');
   console.log('Section « Prochains départs » absente : OK');
   console.log('Slides:', window.document.querySelectorAll('.slide').length);
