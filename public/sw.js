@@ -1,7 +1,7 @@
 'use strict';
 
 /* Service worker minimal : coquille hors ligne, API toujours en réseau. */
-const CACHE = 'travex-shell-v205';
+const CACHE = 'travex-shell-v206';
 const SHELL = [
   '/',
   '/index.html',
@@ -15,27 +15,27 @@ const SHELL = [
   '/data/gazetteer.json',
   '/data/demo-content.json',
   '/img/icon.svg',
-  '/fonts/bricolage-grotesque-latin.woff2?v=205',
-  '/fonts/manrope-latin.woff2?v=205',
-  '/fonts/manrope-latin-ext.woff2?v=205',
+  '/fonts/bricolage-grotesque-latin.woff2?v=206',
+  '/fonts/manrope-latin.woff2?v=206',
+  '/fonts/manrope-latin-ext.woff2?v=206',
   '/img/groupage-hero.jpg',
-  '/js/tvx-login.js?v=205',
-  '/img/slider/slide4.jpg?v=205',
-  '/img/slider/slide-camion.jpg?v=205',
-  '/img/slider/slide-partenaires.jpg?v=205',
-  '/img/slider/slide-conteneur.jpg?v=205',
-  '/img/slider/slide-groupage.jpg?v=205',
-  '/img/slider/slide-fret-aerien.jpg?v=205',
-  '/img/containers-port.jpg?v=205',
+  '/js/tvx-login.js?v=206',
+  '/img/slider/slide4.jpg?v=206',
+  '/img/slider/slide-camion.jpg?v=206',
+  '/img/slider/slide-partenaires.jpg?v=206',
+  '/img/slider/slide-conteneur.jpg?v=206',
+  '/img/slider/slide-groupage.jpg?v=206',
+  '/img/slider/slide-fret-aerien.jpg?v=206',
+  '/img/containers-port.jpg?v=206',
   '/img/partners/africa-express-line.jpg',
   '/img/partners/sallaum-lines.webp',
   '/img/partners/grimaldi-lines.png',
   '/img/partners/cma-cgm.jpg',
   '/img/partners/msc.jpg',
   '/img/partners/hapag-lloyd.png',
-  '/img/login/vehicule.jpg?v=205',
-  '/img/login/roro.jpg?v=205',
-  '/img/login/conteneurs.jpg?v=205',
+  '/img/login/vehicule.jpg?v=206',
+  '/img/login/roro.jpg?v=206',
+  '/img/login/conteneurs.jpg?v=206',
   '/manifest.webmanifest',
 ];
 
