@@ -224,9 +224,9 @@
 
   <!-- Photos plein jour : camion porte-voitures vers le port / navire Ro-Ro au déchargement / terminal conteneurs -->
   <section class="tvx-gallery" aria-hidden="true">
-    <figure><img src="/img/login/vehicule.jpg?v=196" alt="" onerror="this.style.display='none'"></figure>
-    <figure><img src="/img/login/roro.jpg?v=196" alt="" onerror="this.style.display='none'"></figure>
-    <figure><img src="/img/login/conteneurs.jpg?v=196" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/login/vehicule.jpg?v=197" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/login/roro.jpg?v=197" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/login/conteneurs.jpg?v=197" alt="" onerror="this.style.display='none'"></figure>
   </section>
 
   <!-- ACCUEIL -->
@@ -335,7 +335,7 @@
       : tvxMarkup;
 
     /* Composant fourni « Travex – Page de connexion » (isolé, #tvx-root) :
-       injecté tel quel puis chargé depuis /js/tvx-login.js?v=196 (exécution une fois). */
+       injecté tel quel puis chargé depuis /js/tvx-login.js?v=197 (exécution une fois). */
     let pendingUser = null;
     const bindComponent = () => {
       if (!window.TravexLogin) return;
@@ -408,7 +408,7 @@
        sont liés à l'écran courant, recréé à chaque rendu). */
     document.querySelectorAll('script[src*="/js/tvx-login.js"]').forEach((old) => old.remove());
     const componentScript = document.createElement('script');
-    componentScript.src = '/js/tvx-login.js?v=196';
+    componentScript.src = '/js/tvx-login.js?v=197';
     componentScript.onload = bindComponent;
     componentScript.onerror = bindComponent;
     document.body.appendChild(componentScript);
@@ -485,6 +485,16 @@
      « Cotation express » pré-remplissant le formulaire RoRo, 3 chiffres clés, services,
      étapes, « Ce qui fait la différence », compagnies de confiance, CTA lime.
      Polices Bricolage Grotesque + Manrope. */
+  /* Compagnies de confiance — logos affichés sur l'accueil (comme avant la v195). */
+  const HOME_PARTNERS = [
+    { name: 'Africa Express Line', logo: '/img/partners/africa-express-line.jpg' },
+    { name: 'Sallaum Lines', logo: '/img/partners/sallaum-lines.webp' },
+    { name: 'Grimaldi Lines', logo: '/img/partners/grimaldi-lines.png' },
+    { name: 'CMA CGM', logo: '/img/partners/cma-cgm.jpg' },
+    { name: 'MSC', logo: '/img/partners/msc.jpg' },
+    { name: 'Hapag-Lloyd', logo: '/img/partners/hapag-lloyd.png' },
+  ];
+
   function sliderHtml(sliders) {
     return `<section class="xh-slider" id="hero-slider" aria-roledescription="carousel" aria-label="Actualités">
       <div class="xh-slides">
@@ -626,24 +636,20 @@
 
         <form class="nx-card nx-express" id="nx-express">
             <p class="nx-card-title">Cotation express</p>
-            <label class="nx-field">Départ
-              <select id="nx-departure" name="departure" required>
-                <option value="port_antwerp">Anvers (Belgique)</option>
-                <option value="port_hamburg">Hambourg (Allemagne)</option>
-              </select>
+            <label class="nx-field">Localisation du véhicule
+              <input id="nx-location" name="location" type="text" placeholder="Ex. Liège, Belgique" required autocomplete="street-address" autocapitalize="off" spellcheck="false" />
             </label>
             <label class="nx-field">Destination
               <select id="nx-destination" name="destination">
-                <option value="port_douala">Douala (Cameroun)</option>
-                <option value="">Autre port en Afrique</option>
+                <option value="" selected>Sélectionnez une destination</option>
+                ${RORO_DESTINATIONS.filter((destination) => !destination.id.endsWith('_transit')).map((destination) => `<option value="${destination.id}">${esc(destination.label)}</option>`).join('')}
               </select>
             </label>
             <label class="nx-field">Type de véhicule
               <select id="nx-category" name="category">
-                <option value="car">Voiture / 4x4</option>
-                <option value="van">Utilitaire</option>
-                <option value="car">Moto</option>
-                <option value="bigvan">Engin</option>
+                <option value="van">Van</option>
+                <option value="van">Small Van</option>
+                <option value="bigvan">Big Van</option>
               </select>
             </label>
             <button class="nx-go" type="submit">Obtenir une cotation
@@ -701,7 +707,14 @@
 
         <section class="nx-card nx-partners" aria-label="Des compagnies de confiance">
           <p class="nx-kicker nx-kicker--in">Des compagnies de confiance</p>
-          <span class="nx-pill">Africa Express Line</span><span class="nx-pill">Sallaum Lines</span><span class="nx-pill">Grimaldi Lines</span><span class="nx-pill">CMA CGM</span><span class="nx-pill">MSC</span><span class="nx-pill">Hapag-Lloyd</span>
+          <div class="nx-partner-grid">
+            ${HOME_PARTNERS.map(
+              (partner) => `<div class="nx-partner">
+                <img src="${partner.logo}" alt="${esc(partner.name)}" loading="lazy" />
+                <b>${esc(partner.name)}</b>
+              </div>`
+            ).join('')}
+          </div>
         </section>
 
         <section class="nx-cta">
@@ -719,10 +732,12 @@
     if (expressForm) {
       expressForm.addEventListener('submit', (event) => {
         event.preventDefault();
-        const departure = document.getElementById('nx-departure').value;
+        const locationValue = (document.getElementById('nx-location').value || '').trim();
         const destination = document.getElementById('nx-destination').value;
         const category = document.getElementById('nx-category').value;
-        const query = new URLSearchParams({ departure, category });
+        const query = new URLSearchParams();
+        if (locationValue) query.set('location', locationValue);
+        query.set('category', category);
         if (destination) query.set('destination', destination);
         navigate('#/roro?' + query.toString());
       });
@@ -995,6 +1010,7 @@
     }
     if (params) {
       if (params.departure === 'port_antwerp' || params.departure === 'port_hamburg') s.departurePort = params.departure;
+      if (params.location) s.location = { displayName: String(params.location).slice(0, 140) };
       if (params.destination && RORO_DESTINATIONS.some((destination) => destination.id === params.destination)) s.destination = params.destination;
       if (params.category === 'car' || params.category === 'van' || params.category === 'bigvan') s.category = params.category;
     }
