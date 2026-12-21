@@ -129,7 +129,7 @@
     state.roroWidget = null;
     document.body.classList.remove('page-login');
     document.body.classList.remove('page-home');
-    try { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', '#EEF1EC'); } catch (_) { /* indisponible */ }
+    try { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', '#F7F7F5'); } catch (_) { /* indisponible */ }
   }
 
   /* -------------------------------- Shell -------------------------------- */
@@ -209,7 +209,7 @@
     if (adminMode) state.loginIntent = 'admin';
     /* Page de connexion : fond clair (pas de bande bleue au scroll, meta thème clair) */
     document.body.classList.add('page-login');
-    try { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', '#EEF1EC'); } catch (_) { /* indisponible */ }
+    try { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', '#F7F7F5'); } catch (_) { /* indisponible */ }
     const tvxMarkup = `
 <div id="tvx-root">
 
@@ -224,9 +224,9 @@
 
   <!-- Photos plein jour : camion porte-voitures vers le port / navire Ro-Ro au déchargement / terminal conteneurs -->
   <section class="tvx-gallery" aria-hidden="true">
-    <figure><img src="/img/login/vehicule.jpg?v=204" alt="" onerror="this.style.display='none'"></figure>
-    <figure><img src="/img/login/roro.jpg?v=204" alt="" onerror="this.style.display='none'"></figure>
-    <figure><img src="/img/login/conteneurs.jpg?v=204" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/login/vehicule.jpg?v=205" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/login/roro.jpg?v=205" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/login/conteneurs.jpg?v=205" alt="" onerror="this.style.display='none'"></figure>
   </section>
 
   <!-- ACCUEIL -->
@@ -335,7 +335,7 @@
       : tvxMarkup;
 
     /* Composant fourni « Travex – Page de connexion » (isolé, #tvx-root) :
-       injecté tel quel puis chargé depuis /js/tvx-login.js?v=204 (exécution une fois). */
+       injecté tel quel puis chargé depuis /js/tvx-login.js?v=205 (exécution une fois). */
     let pendingUser = null;
     const bindComponent = () => {
       if (!window.TravexLogin) return;
@@ -408,7 +408,7 @@
        sont liés à l'écran courant, recréé à chaque rendu). */
     document.querySelectorAll('script[src*="/js/tvx-login.js"]').forEach((old) => old.remove());
     const componentScript = document.createElement('script');
-    componentScript.src = '/js/tvx-login.js?v=204';
+    componentScript.src = '/js/tvx-login.js?v=205';
     componentScript.onload = bindComponent;
     componentScript.onerror = bindComponent;
     document.body.appendChild(componentScript);
@@ -618,7 +618,7 @@
     const sliders = state.content.sliders || [];
     cleanupPage();
     document.body.classList.add('page-home');
-    try { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', '#EEF1EC'); } catch (_) { /* indisponible */ }
+    try { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', '#F7F7F5'); } catch (_) { /* indisponible */ }
     shell(
       `
       <h1 class="sr-only">Travex Global Forwarding — expédition maritime de véhicules de l’Europe vers l’Afrique</h1>

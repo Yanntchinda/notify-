@@ -5,7 +5,7 @@
   font-weight: 200 800;
   font-stretch: 100%;
   font-display: swap;
-  src: url('/fonts/bricolage-grotesque-latin.woff2?v=204') format('woff2');
+  src: url('/fonts/bricolage-grotesque-latin.woff2?v=205') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -15,7 +15,7 @@
   font-style: normal;
   font-weight: 200 800;
   font-display: swap;
-  src: url('/fonts/manrope-latin.woff2?v=204') format('woff2');
+  src: url('/fonts/manrope-latin.woff2?v=205') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
@@ -23,7 +23,7 @@
   font-style: normal;
   font-weight: 200 800;
   font-display: swap;
-  src: url('/fonts/manrope-latin-ext.woff2?v=204') format('woff2');
+  src: url('/fonts/manrope-latin-ext.woff2?v=205') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
@@ -34,24 +34,24 @@
 
 :root {
   /* ============ Travex — Palette « Ocean Confiance » ============
-     Direction artistique de l’application : bleu nuit #0D1F1A, turquoise #55655E,
-     bleu clair #D9DFD8, fond #EEF1EC. Titres ultra-bold, à-plat. */
-  --logo: #0D1F1A;      /* ink — texte fort, liens, icônes, accents */
-  --deep: #0D1F1A;      /* INK — chrome, texte courant */
-  --gold: #0F3D32;      /* BLEU SIGNAL — l’accent */
-  --nav: #0D1F1A;       /* chrome quand il est requis */
-  --heading: #0D1F1A;   /* titres et chiffres */
+     Direction artistique de l’application : bleu nuit #101828, bleu signal #2563EB,
+     bleu clair #E4E7EC, fond #F7F7F5. Titres ultra-bold, à-plat. */
+  --logo: #101828;      /* ink — texte fort, liens, icônes, accents */
+  --deep: #101828;      /* INK — chrome, texte courant */
+  --gold: #2563EB;      /* BLEU SIGNAL — l’accent */
+  --nav: #101828;       /* chrome quand il est requis */
+  --heading: #101828;   /* titres et chiffres */
 
   /* Dérivés — palette Nordic Freight */
-  --logo-dark: #0F3D32; /* encre plus profonde (hover) */
-  --deep-700: #0B2E26;  /* bleu signal assombri : dégradés, tracés */
-  --gold-dark: #0B2E26; /* bleu signal assombri */
-  --gold-300: #D9DFD8;  /* bordures tintées */
-  --gold-bg: #E9EDE7;   /* fonds de notice, sélection nav */
-  --gold-line: #D9DFD8; /* liserés */
-  --light-blue: #E9EDE7;/* teintes claires */
+  --logo-dark: #0B1220; /* encre plus profonde (hover) */
+  --deep-700: #1D4ED8;  /* bleu signal assombri : dégradés, tracés */
+  --gold-dark: #1D4ED8; /* bleu signal assombri */
+  --gold-300: #E4E7EC;  /* bordures tintées */
+  --gold-bg: #EEF0F3;   /* fonds de notice, sélection nav */
+  --gold-line: #E4E7EC; /* liserés */
+  --light-blue: #EEF0F3;/* teintes claires */
   --paper: #FFFFFF;     /* fond des cartes */
-  --paper-2: #D9DFD8;   /* hairline */
+  --paper-2: #E4E7EC;   /* hairline */
 
   /* Aliases (compatibilité) */
   --navy: var(--deep);
@@ -60,10 +60,10 @@
   --teal: var(--deep-700);
   --amber: var(--gold);
   --amber-dark: var(--gold-dark);
-  --bg: #EEF1EC;        /* fond général off-white */
+  --bg: #F7F7F5;        /* fond général off-white */
   --surface: #FFFFFF;
-  --text: #EEF1EC;
-  --muted: #55655E;     /* gris bleuté */
+  --text: #F2F2EF;
+  --muted: #667085;     /* gris bleuté */
   --line: var(--paper-2);
   --danger: #ef4444;    /* rouge */
   --success: #10b981;   /* vert */
@@ -237,10 +237,10 @@ ul {
 .btn-primary {
   background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
   color: #fff;
-  box-shadow: 0 8px 20px rgba(21, 84, 70,0.24); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  box-shadow: 0 8px 20px rgba(37, 99, 235,0.24); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-primary:hover {
-  box-shadow: 0 10px 26px rgba(21, 84, 70,0.34); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  box-shadow: 0 10px 26px rgba(37, 99, 235,0.34); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-secondary {
   background: var(--paper);
@@ -255,7 +255,7 @@ ul {
   color: var(--text); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-outline:hover {
-  border-color: #55655E;
+  border-color: #667085;
   background: var(--paper); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-ghost {
@@ -277,7 +277,7 @@ ul {
 .btn-amber {
   background: var(--amber);
   color: var(--ink);
-  box-shadow: 0 8px 22px rgba(13, 31, 26,0.35); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  box-shadow: 0 8px 22px rgba(16, 24, 40,0.35); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-glass {
   background: rgba(255, 255, 255, 0.14);
@@ -376,7 +376,7 @@ ul {
 .spinner {
   width: 16px;
   height: 16px;
-  border: 2px solid rgba(13, 31, 26,0.18);
+  border: 2px solid rgba(16, 24, 40,0.18);
   border-top-color: currentColor;
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
@@ -458,7 +458,7 @@ ul {
   border-radius: 12px;
   background: linear-gradient(135deg, var(--navy), var(--blue));
   color: #fff;
-  box-shadow: 0 6px 16px rgba(13, 31, 26,0.25);
+  box-shadow: 0 6px 16px rgba(16, 24, 40,0.25);
   flex: none;
 }
 
@@ -554,7 +554,7 @@ ul {
 
 /* ------------------------------ Bottom nav ----------------------------- */
 /* Barre flottante de la maquette « Nouvelle interface mobile » :
-   pilule blanche, Accueil actif vert foncé + lime. */
+   pilule blanche, Accueil actif bleu nuit + blanc. */
 
 .bottomnav {
   position: fixed;
@@ -572,7 +572,7 @@ ul {
   padding: 0 8px calc(0px);
   padding-bottom: 0;
   background: #ffffff;
-  box-shadow: 0 8px 28px rgba(15, 61, 50, 0.18);
+  box-shadow: 0 8px 28px rgba(37, 99, 235, 0.18);
   border: none;
   border-radius: 28px;
 }
@@ -590,7 +590,7 @@ ul {
   padding: 0;
   border-radius: 20px;
   background: transparent;
-  color: #55655E;
+  color: #667085;
   font-size: 11px;
   font-weight: 700;
   text-decoration: none;
@@ -599,8 +599,8 @@ ul {
 }
 
 .nav-item.active {
-  background: #0F3D32;
-  color: #C8F560;
+  background: #101828;
+  color: #ffffff;
 }
 
 .nav-item .icon {
@@ -681,7 +681,7 @@ ul {
 .slide-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(13, 31, 26,0.78) 0%, rgba(13, 31, 26,0.18) 32%, rgba(13, 31, 26,0.28) 58%, rgba(13, 31, 26,0.88) 100%);
+  background: linear-gradient(180deg, rgba(16, 24, 40,0.78) 0%, rgba(16, 24, 40,0.18) 32%, rgba(16, 24, 40,0.28) 58%, rgba(16, 24, 40,0.88) 100%);
 }
 
 .slide-head {
@@ -795,7 +795,7 @@ ul {
   height: 4px;
   border-radius: 2px;
   border: none;
-  background: #55655E;
+  background: #667085;
   padding: 0;
   cursor: pointer;
   transition: width 0.25s ease, background 0.25s ease;
@@ -817,7 +817,7 @@ ul {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  border: 1px solid #55655E;
+  border: 1px solid #667085;
   background: rgba(255, 255, 255, 0.08);
   color: #fff;
   display: flex;
@@ -863,7 +863,7 @@ ul {
 
 .page-hero {
   background:
-    radial-gradient(circle at 85% 0%, rgba(13, 31, 26,0.22) 0, transparent 45%),
+    radial-gradient(circle at 85% 0%, rgba(16, 24, 40,0.22) 0, transparent 45%),
     linear-gradient(135deg, var(--deep) 0%, var(--deep-700) 100%);
   color: #fff;
   padding: 42px 0 76px;
@@ -1184,7 +1184,7 @@ ul {
 .filters input:focus,
 .filters select:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(21, 84, 70,0.12);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235,0.12);
   background: var(--surface);
 }
 
@@ -1277,7 +1277,7 @@ ul {
 .segmented-item input:checked + span {
   background: var(--surface);
   color: var(--text);
-  box-shadow: 0 2px 8px rgba(13, 31, 26,0.1);
+  box-shadow: 0 2px 8px rgba(16, 24, 40,0.1);
 }
 
 /* --------------------------- Enlèvement & port -------------------------- */
@@ -1326,7 +1326,7 @@ ul {
 .mode-choice:has(input:checked) {
   border-color: var(--accent);
   background: var(--paper);
-  box-shadow: 0 0 0 3px rgba(21, 84, 70,0.08);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235,0.08);
 }
 
 /* Le bloc localisation disparaît quand le client amène lui-même le véhicule au terminal. */
@@ -1392,7 +1392,7 @@ ul {
 }
 
 .service-card:hover {
-  border-color: #55655E;
+  border-color: #667085;
   transform: translateY(-2px);
 }
 
@@ -1446,7 +1446,7 @@ ul {
   width: 240px;
   height: 240px;
   border-radius: 50%;
-  background: rgba(13, 31, 26,0.16);
+  background: rgba(16, 24, 40,0.16);
 }
 
 .cta-inner {
@@ -1887,7 +1887,7 @@ ul {
 }
 
 .admin-nav-item.active {
-  background: rgba(13, 31, 26,0.16);
+  background: rgba(16, 24, 40,0.16);
   color: var(--amber);
 }
 
@@ -2175,7 +2175,7 @@ ul {
 }
 
 .quote-admin-row:hover {
-  border-color: #55655E;
+  border-color: #667085;
   background: var(--paper);
 }
 
@@ -2510,7 +2510,7 @@ ul {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: rgba(13, 31, 26,0.55);
+  background: rgba(16, 24, 40,0.55);
   backdrop-filter: blur(5px);
   display: flex;
   align-items: flex-end;
@@ -2638,7 +2638,7 @@ ul {
 }
 
 .empty-state .icon {
-  color: #55655E;
+  color: #667085;
 }
 
 .empty-state h3 {
@@ -2900,20 +2900,20 @@ ul {
 }
 
 /* ============================================================================
-   TRAVEX — Bleu & Jaune belge
-   Blanc pur #FFFFFF · encre #0D1F1A · bleu signal #0F3D32. (Nordic Freight)
+   TRAVEX — Bleu nuit & signal
+   Blanc pur #FFFFFF · encre #101828 · bleu signal #2563EB.
    Signature : deux couleurs pures, à-plat total (aucune ombre), titres
-   ultra-bold uppercase, barres jaunes épaisses sur bleu, hairlines bleutées.
+   ultra-bold uppercase, hairlines bleutées.
    Slider = pleine largeur, hauteur réduite. Boutons plats, sans ombre.
    ========================================================================== */
 
 /* ---------- Sélection & clavier ------------------------------------------ */
 ::selection {
-  background: #55655E;
-  color: #0D1F1A;
+  background: #667085;
+  color: #101828;
 }
 :focus-visible {
-  outline: 3px solid #55655E;
+  outline: 3px solid #667085;
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -2925,15 +2925,15 @@ html {
   height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #EEF1EC;
+  background: #F2F2EF;
 }
 ::-webkit-scrollbar-thumb {
-  background: #0D1F1A;
+  background: #101828;
   border-radius: 999px;
   border: 2px solid var(--bg);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #0D1F1A;
+  background: #101828;
 }
 
 /* ---------- Chaque vue entre en scène ------------------------------------ */
@@ -2947,7 +2947,7 @@ html {
   }
 }
 
-/* ---------- Eyebrow : caps bleu + barre jaune épaisse --------------------- */
+/* ---------- Eyebrow : caps accent + barre accent ---------------------------- */
 .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -2967,7 +2967,7 @@ html {
   flex: none;
 }
 
-/* ---------- Barre supérieure : blanc à hairline verte ---------------------- */
+/* ---------- Barre supérieure : blanc à hairline froide -------------------- */
 .topbar {
   height: 60px;
   background: var(--surface);
@@ -3055,11 +3055,11 @@ html {
   border: 2px solid var(--deep);
   color: var(--ink); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-primary:hover {
-  background: #D9DFD8;
+  background: #E4E7EC;
   border-color: var(--line-strong);
   color: var(--ink); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-primary:active {
-  background: #0B2E26; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  background: #1D4ED8; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-primary::after {
   content: none; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-amber {
@@ -3069,7 +3069,7 @@ html {
 .btn-amber:hover {
   background: var(--deep-700);
   border-color: var(--deep-700);
-  color: #D9DFD8; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  color: #E4E7EC; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-glass {
   background: rgba(255, 255, 255, 0.14);
   border: 2px solid rgba(255, 255, 255, 0.55);
@@ -3088,7 +3088,7 @@ html {
 .btn-ghost {
   color: var(--muted); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-ghost:hover {
-  background: #EEF1EC;
+  background: #F2F2EF;
   color: var(--ink); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-sm {
   font-size: 11.5px; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
@@ -3127,8 +3127,8 @@ html {
 }
 .slide-overlay {
   background:
-    linear-gradient(90deg, rgba(13, 31, 26,0.88) 0%, rgba(13, 31, 26,0.55) 45%, rgba(13, 31, 26,0.08) 100%),
-    linear-gradient(180deg, rgba(13, 31, 26,0.05) 0%, rgba(13, 31, 26,0.62) 100%);
+    linear-gradient(90deg, rgba(16, 24, 40,0.88) 0%, rgba(16, 24, 40,0.55) 45%, rgba(16, 24, 40,0.08) 100%),
+    linear-gradient(180deg, rgba(16, 24, 40,0.05) 0%, rgba(16, 24, 40,0.62) 100%);
 }
 .slide-eyebrow {
   font-size: 10px;
@@ -3156,7 +3156,7 @@ html {
   text-shadow: none;
 }
 .slide-sub {
-  color: #D9DFD8;
+  color: #E4E7EC;
   font-size: clamp(11px, 1.1vw, 12.5px);
   max-width: 60ch;
 }
@@ -3241,10 +3241,10 @@ html {
   letter-spacing: -0.015em;
   color: #ffffff; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .hero-fallback p {
-  color: #D9DFD8;
+  color: #E4E7EC;
 }
 
-/* ---------- Têtes de page : bleu nuit + barre jaune ------------------------- */
+/* ---------- Têtes de page : bleu nuit + filet accent -------------------------- */
 .page-hero {
   background: var(--deep);
   border-bottom: none;
@@ -3320,14 +3320,14 @@ html {
 .field textarea,
 .filters input,
 .filters select {
-  background: #EEF1EC;
+  background: #F2F2EF;
   border: 1px solid var(--paper-2);
   border-radius: var(--radius-sm);
   color: var(--text);
 }
 .field input::placeholder,
 .field textarea::placeholder {
-  color: #55655E;
+  color: #667085;
 }
 .field input:focus,
 .field select:focus,
@@ -3340,7 +3340,7 @@ html {
   outline: none;
 }
 
-/* ---------- Choix de formule : filet bleu, fond jaune pâle ---------------- */
+/* ---------- Choix de formule : filet bleu, fond teinté --------------------- */
 .mode-choice {
   border-radius: var(--radius);
   background: var(--surface);
@@ -3372,7 +3372,7 @@ html {
 }
 
 
-/* ---------- Navigation inférieure : blanc + onglet jaune pâle --------------- */
+/* ---------- Navigation inférieure : blanc + onglet actif ---------------------- */
 .nav-item:active .icon {
   transform: scale(0.9);
 }
@@ -3380,7 +3380,7 @@ html {
   transform: scale(0.9);
 }
 
-/* ---------- Bandeau CTA : bleu nuit + barre jaune verticale ---------------- */
+/* ---------- Bandeau CTA : bleu nuit + filet accent bleu ---------------------- */
 .cta-band {
   background: var(--deep);
   color: #ffffff;
@@ -3402,7 +3402,7 @@ html {
   max-width: 30ch;
 }
 .cta-inner p {
-  color: #D9DFD8;
+  color: #E4E7EC;
 }
 .cta-band .btn-glass {
   border-radius: var(--radius-sm); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
@@ -3482,13 +3482,13 @@ html {
   color: var(--ink);
 }
 .loading-block .spinner-lg {
-  border-color: rgba(13, 31, 26,0.15);
+  border-color: rgba(16, 24, 40,0.15);
   border-top-color: var(--gold);
 }
 
-/* ---------- Admin : blanc + bleu nuit + jaune -------------------------------- */
+/* ---------- Admin : blanc + bleu nuit + accent --------------------------------- */
 .admin-shell {
-  background: #EEF1EC;
+  background: #F2F2EF;
 }
 .admin-sidebar {
   background: var(--surface);
@@ -3537,8 +3537,8 @@ html {
   color: var(--ink);
 }
 .stat-amber {
-  background: #EEF1EC;
-  color: #55655E;
+  background: #F2F2EF;
+  color: #667085;
 }
 .status-processing .dot {
   background: var(--gold-dark);
@@ -3563,15 +3563,15 @@ html {
 
 /* ---------- Photos des mastheads Expédition & Services -------------------------- */
 .page-hero-roro {
-  background: linear-gradient(102deg, rgba(13, 31, 26,0.96) 0%, rgba(13, 31, 26,0.82) 42%, rgba(13, 31, 26,0.36) 100%),
+  background: linear-gradient(102deg, rgba(16, 24, 40,0.96) 0%, rgba(16, 24, 40,0.82) 42%, rgba(16, 24, 40,0.36) 100%),
               url('/img/interfaces/roro.jpg') center 42% / cover no-repeat;
 }
 .page-hero-services {
-  background: linear-gradient(102deg, rgba(13, 31, 26,0.96) 0%, rgba(13, 31, 26,0.82) 42%, rgba(13, 31, 26,0.34) 100%),
+  background: linear-gradient(102deg, rgba(16, 24, 40,0.96) 0%, rgba(16, 24, 40,0.82) 42%, rgba(16, 24, 40,0.34) 100%),
               url('/img/interfaces/services.jpg') center 45% / cover no-repeat;
 }
 
-/* ============ Accueil — design Couverture (Nordic Freight : encre #0D1F1A / bleu signal #0F3D32) ============ */
+/* ============ Accueil — design Couverture (Bleu nuit : encre #101828 / signal #2563EB) ============ */
 
 .home-section {
   padding: 26px 0;
@@ -3649,8 +3649,8 @@ html {
 }
 .roro-category.is-active {
   border-color: var(--gold);
-  background: rgba(13, 31, 26,0.06);
-  box-shadow: 0 4px 12px rgba(13, 31, 26,0.18);
+  background: rgba(16, 24, 40,0.06);
+  box-shadow: 0 4px 12px rgba(16, 24, 40,0.18);
 }
 .roro-category:focus-visible {
   outline: 3px solid var(--gold);
@@ -3702,8 +3702,8 @@ html {
   color: #10b981;
 }
 .roro-detection.is-warn {
-  background: rgba(13, 31, 26,0.1);
-  border: 1px solid rgba(13, 31, 26,0.32);
+  background: rgba(16, 24, 40,0.1);
+  border: 1px solid rgba(16, 24, 40,0.32);
   color: var(--gold-dark);
 }
 
@@ -3720,7 +3720,7 @@ html {
   padding: 22px 16px;
   border: 1.5px dashed var(--paper-2);
   border-radius: var(--radius);
-  background: #EEF1EC;
+  background: #F2F2EF;
   color: var(--ink);
   cursor: pointer;
   font-family: var(--font);
@@ -3729,7 +3729,7 @@ html {
 .roro-photo-drop:hover,
 .roro-photo-drop:focus-visible {
   border-color: var(--line-strong);
-  background: #EEF1EC;
+  background: #F2F2EF;
   outline: none;
 }
 .roro-photo-drop .icon {
@@ -3750,7 +3750,7 @@ html {
   border: 1px solid var(--paper-2);
   border-radius: var(--radius);
   overflow: hidden;
-  background: #0D1F1A;
+  background: #101828;
 }
 .roro-photo-preview[hidden] {
   display: none;
@@ -3767,7 +3767,7 @@ html {
   left: 10px;
   padding: 5px 10px;
   border-radius: 999px;
-  background: rgba(13, 31, 26,0.82);
+  background: rgba(16, 24, 40,0.82);
   color: #ffffff;
   font-size: 11px;
   font-weight: 800;
@@ -3802,7 +3802,7 @@ html {
   border: none;
   border-radius: 16px;
   background: linear-gradient(135deg, var(--deep) 0%, var(--deep-700) 100%);
-  color: #EEF1EC;
+  color: #F2F2EF;
   position: relative;
   overflow: hidden;
 }
@@ -3813,7 +3813,7 @@ html {
   right: -20%;
   width: 200px;
   height: 200px;
-  background: radial-gradient(circle, rgba(13, 31, 26,0.22) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(16, 24, 40,0.22) 0%, transparent 70%);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -3823,7 +3823,7 @@ html {
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: #55655E;
+  color: #667085;
   position: relative;
 }
 .roro-quote-price {
@@ -3838,7 +3838,7 @@ html {
 .roro-quote-price small {
   font-size: 14px;
   font-weight: 400;
-  color: #55655E;
+  color: #667085;
   letter-spacing: 0.04em;
 }
 
@@ -3872,7 +3872,7 @@ html {
   margin: 0 0 8px; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .contact-intro p {
   font-size: 13.5px;
-  color: #55655E;
+  color: #667085;
   max-width: 320px;
   margin: 0 auto;
 }
@@ -3895,7 +3895,7 @@ html {
   padding: 18px 14px;
   text-decoration: none;
   text-align: center;
-  box-shadow: 0 4px 15px rgba(13, 31, 26,0.06);
+  box-shadow: 0 4px 15px rgba(16, 24, 40,0.06);
   transition: transform 0.15s ease, border-color 0.15s ease;
 }
 .quick-card:active {
@@ -4006,12 +4006,12 @@ html {
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 .contact-input::placeholder {
-  color: #55655E;
+  color: #667085;
   font-size: 13.5px;
 }
 .contact-input:focus {
   border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(13, 31, 26,0.15);
+  box-shadow: 0 0 0 3px rgba(16, 24, 40,0.15);
 }
 .contact-textarea {
   min-height: 118px;
@@ -4048,7 +4048,7 @@ html {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: rgba(13, 31, 26,0.06);
+  background: rgba(16, 24, 40,0.06);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4091,7 +4091,7 @@ a.info-value:hover {
   right: -20%;
   width: 200px;
   height: 200px;
-  background: radial-gradient(circle, rgba(13, 31, 26,0.22) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(16, 24, 40,0.22) 0%, transparent 70%);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -4116,7 +4116,7 @@ a.info-value:hover {
   border-bottom: none;
 }
 .hours-row .day {
-  color: #55655E;
+  color: #667085;
 }
 .hours-row .time {
   font-weight: 700;
@@ -4140,7 +4140,7 @@ a.info-value:hover {
   position: fixed;
   inset: 0;
   z-index: 120;
-  background: rgba(13, 31, 26,0.96);
+  background: rgba(16, 24, 40,0.96);
   color: #ffffff;
   display: flex;
   flex-direction: column;
@@ -4168,16 +4168,16 @@ a.info-value:hover {
   animation: contactPulse 2s infinite;
 }
 @keyframes contactPulse {
-  0% { box-shadow: 0 0 0 0 rgba(13, 31, 26,0.45); }
-  70% { box-shadow: 0 0 0 22px rgba(13, 31, 26,0); }
-  100% { box-shadow: 0 0 0 0 rgba(13, 31, 26,0); }
+  0% { box-shadow: 0 0 0 0 rgba(16, 24, 40,0.45); }
+  70% { box-shadow: 0 0 0 22px rgba(16, 24, 40,0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 24, 40,0); }
 }
 .success-overlay h2 {
   font-size: 24px;
   margin: 0 0 12px; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .success-overlay p {
   font-size: 14px;
-  color: #55655E;
+  color: #667085;
   max-width: 300px;
   margin: 0 0 28px;
   line-height: 1.6;
@@ -4228,7 +4228,7 @@ a.info-value:hover {
 }
 .delivery-option.is-selected {
   border-color: var(--gold);
-  background: rgba(13, 31, 26,0.06);
+  background: rgba(16, 24, 40,0.06);
 }
 .delivery-radio {
   width: 22px;
@@ -4316,7 +4316,7 @@ a.info-value:hover {
 }
 
 .xh-top {
-  background: linear-gradient(180deg, #0D1F1A 0%, #55655E 100%);
+  background: linear-gradient(180deg, #101828 0%, #667085 100%);
   color: #ffffff;
   padding-bottom: 46px;
   position: relative;
@@ -4391,11 +4391,11 @@ a.info-value:hover {
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #8A9790;
+  color: #A9B7C8;
   margin: 0;
 }
 
-.xh-tagline::before { content: ""; width: 22px; height: 3px; background: #8A9790; border-radius: 2px; }
+.xh-tagline::before { content: ""; width: 22px; height: 3px; background: #A9B7C8; border-radius: 2px; }
 
 .xh-h1 {
   margin-top: 12px;
@@ -4406,7 +4406,7 @@ a.info-value:hover {
   color: #fff;
   text-wrap: balance; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
-.xh-lead { margin-top: 14px; font-size: 1.05rem; color: #D9DFD8; max-width: none; }
+.xh-lead { margin-top: 14px; font-size: 1.05rem; color: #E4E7EC; max-width: none; }
 
 .xh-btn {
   display: inline-flex;
@@ -4417,20 +4417,20 @@ a.info-value:hover {
   padding: 0 24px;
   margin-top: 24px;
   border-radius: 8px;
-  background: #0F3D32;
+  background: #2563EB;
   color: #fff;
   font: inherit;
   font-weight: 700;
   font-size: 1rem;
   text-decoration: none;
-  border: 2px solid #0F3D32;
+  border: 2px solid #2563EB;
   cursor: pointer;
   width: 100%;
   transition: background 0.15s, border-color 0.15s; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
-.xh-btn:hover { background: #0B2E26; border-color: #0B2E26; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.xh-btn-light { background: var(--surface); color: #0F3D32; border-color: #fff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.xh-btn-light:hover { background: #EEF1EC; border-color: #EEF1EC; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-btn:hover { background: #1D4ED8; border-color: #1D4ED8; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-btn-light { background: var(--surface); color: #2563EB; border-color: #fff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-btn-light:hover { background: #F2F2EF; border-color: #F2F2EF; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .xh-ship { display: block; width: 100%; height: auto; margin-top: 22px; }
 
 .xh-stats { margin-top: -30px; position: relative; z-index: 2; padding: 0 18px; }
@@ -4438,14 +4438,14 @@ a.info-value:hover {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   background: var(--surface);
-  border: 1px solid #D9DFD8;
+  border: 1px solid #E4E7EC;
   border-radius: 12px;
-  box-shadow: 0 10px 28px rgba(13, 31, 26,0.14);
+  box-shadow: 0 10px 28px rgba(16, 24, 40,0.14);
 }
 .xh-stat { padding: 16px 4px; text-align: center; min-width: 0; }
-.xh-stat + .xh-stat { border-left: 1px solid #D9DFD8; }
+.xh-stat + .xh-stat { border-left: 1px solid #E4E7EC; }
 .xh-stat b { display: block; font-size: clamp(1rem, 4.6vw, 1.2rem); font-weight: 800; color: var(--accent); line-height: 1.1; white-space: nowrap; }
-.xh-stat span { display: block; margin-top: 4px; font-size: 0.7rem; line-height: 1.25; color: #55655E; font-weight: 600; white-space: nowrap; }
+.xh-stat span { display: block; margin-top: 4px; font-size: 0.7rem; line-height: 1.25; color: #667085; font-weight: 600; white-space: nowrap; }
 @media (max-width: 380px) {
   .xh-stat { padding: 14px 3px; }
   .xh-stat b { font-size: 0.92rem; }
@@ -4460,7 +4460,7 @@ a.info-value:hover {
   justify-content: center;
   gap: 8px;
   padding: 14px 6px;
-  border: 1px solid #D9DFD8;
+  border: 1px solid #E4E7EC;
   border-radius: 12px;
   background: var(--surface);
   text-decoration: none;
@@ -4469,7 +4469,7 @@ a.info-value:hover {
   color: var(--text);
   transition: border-color 0.15s, background 0.15s;
 }
-.xh-q:hover { border-color: var(--accent); background: #EEF1EC; }
+.xh-q:hover { border-color: var(--accent); background: #F2F2EF; }
 .xh-q b { font-size: 0.84rem; line-height: 1.2; }
 .xh-q .icon { color: var(--accent); }
 
@@ -4490,32 +4490,32 @@ a.info-value:hover {
   letter-spacing: -0.01em;
   color: var(--heading);
   text-wrap: balance; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.xh-intro { margin-top: 10px; color: #55655E; }
+.xh-intro { margin-top: 10px; color: #667085; }
 
 .xh-cards { display: grid; gap: 12px; margin-top: 18px; }
-.xh-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 18px; border: 1px solid #D9DFD8; border-radius: 12px; background: var(--surface); }
-.xh-ic { flex: none; width: 48px; height: 48px; border-radius: 12px; background: #EEF1EC; display: grid; place-items: center; color: var(--accent); }
+.xh-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 18px; border: 1px solid #E4E7EC; border-radius: 12px; background: var(--surface); }
+.xh-ic { flex: none; width: 48px; height: 48px; border-radius: 12px; background: #F2F2EF; display: grid; place-items: center; color: var(--accent); }
 .xh-card b { display: block; font-size: 1.1rem; line-height: 1.2; }
-.xh-card span { display: block; margin-top: 5px; color: #55655E; }
+.xh-card span { display: block; margin-top: 5px; color: #667085; }
 
 .xh-how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px; }
-.xh-step { text-align: center; padding: 16px 8px; border: 1px solid #D9DFD8; border-radius: 12px; }
-.xh-step i { display: grid; place-items: center; width: 34px; height: 34px; margin: 0 auto 10px; border-radius: 50%; background: #0D1F1A; color: #fff; font-style: normal; font-weight: 800; }
+.xh-step { text-align: center; padding: 16px 8px; border: 1px solid #E4E7EC; border-radius: 12px; }
+.xh-step i { display: grid; place-items: center; width: 34px; height: 34px; margin: 0 auto 10px; border-radius: 50%; background: #101828; color: #fff; font-style: normal; font-weight: 800; }
 .xh-step b { display: block; font-size: 0.92rem; line-height: 1.2; }
-.xh-step span { display: block; margin-top: 4px; font-size: 0.78rem; line-height: 1.3; color: #55655E; }
+.xh-step span { display: block; margin-top: 4px; font-size: 0.78rem; line-height: 1.3; color: #667085; }
 
-.xh-band { background: #EEF1EC; margin-top: 40px; padding: 32px 0; }
-.xh-band--gold { background: #EEF1EC; }
-.xh-band--blue { background: #EEF1EC; }
+.xh-band { background: #F2F2EF; margin-top: 40px; padding: 32px 0; }
+.xh-band--gold { background: #F2F2EF; }
+.xh-band--blue { background: #F2F2EF; }
 .xh-band .xh-sec { padding-top: 0; }
 .xh-why { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
-.xh-w { padding: 16px; border-radius: 12px; background: var(--surface); border: 1px solid #D9DFD8; text-align: center; }
+.xh-w { padding: 16px; border-radius: 12px; background: var(--surface); border: 1px solid #E4E7EC; text-align: center; }
 .xh-w .icon, .xh-w .xh-ico { color: var(--accent); width: 28px; height: 28px; margin: 0 auto; }
 .xh-w b { display: block; margin-top: 10px; font-size: 1rem; line-height: 1.2; }
-.xh-w span { display: block; margin-top: 4px; font-size: 0.88rem; line-height: 1.4; color: #55655E; }
+.xh-w span { display: block; margin-top: 4px; font-size: 0.88rem; line-height: 1.4; color: #667085; }
 
 .xh-about .xh-h2 { font-size: 1.5rem; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.xh-t { margin-top: 12px; color: #55655E; }
+.xh-t { margin-top: 12px; color: #667085; }
 .xh-lane {
   display: grid;
   grid-template-columns: auto 1fr auto;
@@ -4524,22 +4524,22 @@ a.info-value:hover {
   margin-top: 18px;
   padding: 18px 16px;
   background: var(--surface);
-  border: 1px solid #D9DFD8;
+  border: 1px solid #E4E7EC;
   border-radius: 12px;
 }
-.xh-end i { display: block; width: 12px; height: 12px; border-radius: 50%; background: #0D1F1A; margin-bottom: 8px; }
+.xh-end i { display: block; width: 12px; height: 12px; border-radius: 50%; background: #101828; margin-bottom: 8px; }
 .xh-end.r { text-align: right; }
 .xh-end.r i { margin-left: auto; }
 .xh-end b { display: block; font-weight: 800; line-height: 1.1; }
-.xh-end span { display: block; margin-top: 2px; font-size: 0.78rem; line-height: 1.25; color: #55655E; max-width: 11ch; }
+.xh-end span { display: block; margin-top: 2px; font-size: 0.78rem; line-height: 1.25; color: #667085; max-width: 11ch; }
 .xh-end.r span { margin-left: auto; }
 .xh-line { position: relative; height: 28px; display: grid; place-items: center; min-width: 0; }
-.xh-line::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed #8A9790; }
+.xh-line::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed #A9B7C8; }
 .xh-line .icon { position: relative; width: 36px; height: 26px; padding: 0 5px; background: var(--surface); color: var(--accent); }
 
 .xh-facts { display: grid; margin: 18px 0 0; border-top: 3px solid var(--gold); background: var(--surface); }
-.xh-facts div { padding: 14px 12px; border-bottom: 1px solid #D9DFD8; display: flex; justify-content: space-between; gap: 16px; }
-.xh-facts dt { color: #55655E; }
+.xh-facts div { padding: 14px 12px; border-bottom: 1px solid #E4E7EC; display: flex; justify-content: space-between; gap: 16px; }
+.xh-facts dt { color: #667085; }
 .xh-facts dd { margin: 0; font-weight: 700; text-align: right; }
 
 .xh-partners { display: grid; gap: 10px; margin-top: 18px; }
@@ -4548,7 +4548,7 @@ a.info-value:hover {
   flex-direction: column;
   gap: 8px;
   padding: 16px;
-  border: 1px solid #D9DFD8;
+  border: 1px solid #E4E7EC;
   border-radius: 12px;
   align-items: center;
   justify-content: center;
@@ -4557,14 +4557,14 @@ a.info-value:hover {
 }
 .xh-partner img { width: 96px; height: 48px; object-fit: contain; flex: none; }
 .xh-partner b { font-size: 1rem; line-height: 1.2; }
-.xh-partner small { font-weight: 600; color: #55655E; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; flex: none; }
+.xh-partner small { font-weight: 600; color: #667085; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; flex: none; }
 
-.xh-cta { margin-top: 40px; background: #0F3D32; color: #fff; padding: 30px 18px; }
+.xh-cta { margin-top: 40px; background: #2563EB; color: #fff; padding: 30px 18px; }
 .xh-cta h2 { font-size: 1.55rem; line-height: 1.1; font-weight: 700; color: #fff; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.xh-cta p { margin-top: 8px; color: #D9DFD8; }
+.xh-cta p { margin-top: 8px; color: #E4E7EC; }
 .xh-cta .xh-btn { margin-top: 20px; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
-.xh-foot { background: #0D1F1A; color: #C9D2C7; padding: 22px 18px; font-size: 0.85rem; }
+.xh-foot { background: #101828; color: #C6CDD7; padding: 22px 18px; font-size: 0.85rem; }
 .xh-foot b { color: #fff; letter-spacing: 0.08em; }
 .xh-foot a { color: #fff; text-decoration: none; }
 
@@ -4607,7 +4607,7 @@ a.info-value:hover {
 .xh-slide-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(13, 31, 26,0.34) 0%, rgba(13, 31, 26,0.58) 45%, rgba(13, 31, 26,0.96) 100%);
+  background: linear-gradient(180deg, rgba(16, 24, 40,0.34) 0%, rgba(16, 24, 40,0.58) 45%, rgba(16, 24, 40,0.96) 100%);
 }
 .xh-slide-content {
   position: absolute;
@@ -4656,12 +4656,12 @@ a.info-value:hover {
   height: 40px;
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(13, 31, 26,0.35);
+  background: rgba(16, 24, 40,0.35);
   color: #fff;
   cursor: pointer;
   backdrop-filter: blur(4px);
 }
-.xh-slider-arrow:hover { background: rgba(13, 31, 26,0.6); }
+.xh-slider-arrow:hover { background: rgba(16, 24, 40,0.6); }
 
 @media (prefers-reduced-motion: reduce) {
   .xh-slide { transition: opacity 0.2s ease; transform: none; }
@@ -4694,7 +4694,7 @@ a.info-value:hover {
 }
 
 .lang-switch-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.14); }
-.lang-switch-btn.active { background: var(--gold, #0B2E26); color: #0F3D32; }
+.lang-switch-btn.active { background: var(--gold, #1D4ED8); color: #ffffff; }
 
 /* Variante claire pour en-têtes sombres : identique, déclinaison sur topbar claire si besoin. */
 .xh-bar .lang-switch { margin-left: auto; }
@@ -4707,7 +4707,7 @@ a.info-value:hover {
   left: 0;
   right: 0;
   z-index: 6;
-  background: rgba(13, 31, 26,0.30); /* 70 % transparent */
+  background: rgba(16, 24, 40,0.30); /* 70 % transparent */
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
@@ -4717,63 +4717,63 @@ a.info-value:hover {
 
 /* ---- Barre blanche (toutes les pages avec topbar) : contraste adapté ---- */
 .topbar .lang-switch {
-  border-color: var(--paper-2, #D9DFD8);
-  background: #EEF1EC;
+  border-color: var(--paper-2, #E4E7EC);
+  background: #F2F2EF;
 }
-.topbar .lang-switch-btn { color: #55655E; }
-.topbar .lang-switch-btn:hover { color: #0F3D32; background: #EEF1EC; }
-.topbar .lang-switch-btn.active { background: #0F3D32; color: #fff; }
+.topbar .lang-switch-btn { color: #667085; }
+.topbar .lang-switch-btn:hover { color: #2563EB; background: #F2F2EF; }
+.topbar .lang-switch-btn.active { background: #2563EB; color: #fff; }
 
 /* ============================================================
    Thème sombre « bleu nuit » — surcouche
    ============================================================ */
 :root {
   color-scheme: dark;
-  --ink: #EEF1EC;          /* texte fort sur sombre */
-  --accent: #8A9790;       /* bleu lisible sur sombre */
-  --line-strong: #B7C3B8;  /* filets marqués */
+  --ink: #F2F2EF;          /* texte fort sur sombre */
+  --accent: #A9B7C8;       /* bleu lisible sur sombre */
+  --line-strong: #B9C2CE;  /* filets marqués */
 }
 
-/* Boutons / badges sur turquoise : encre bleu nuit */
+/* Boutons / badges sur accent bleu : encre blanche */
 .btn-primary, .btn-primary:hover, .service-icon, .confirm-icon, .empty-state .icon,
 .data-table thead th, .nav-badge { color: #ffffff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-primary { background: var(--gold); border: 2px solid var(--gold); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.btn-primary:hover { background: #D9DFD8; border-color: #D9DFD8; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.btn-primary:hover { background: #E4E7EC; border-color: #E4E7EC; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-amber { background: var(--gold); border-color: var(--gold); color: #ffffff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-amber:hover { background: var(--gold-dark); border-color: var(--gold-dark); color: #ffffff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-outline { color: var(--ink); border-color: var(--line-strong); background: transparent; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.btn-outline:hover { background: #EEF1EC; border-color: #55655E; color: #fff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.btn-outline:hover { background: #F2F2EF; border-color: #667085; color: #fff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-glass:hover { background: rgba(255, 255, 255, 0.3); border-color: rgba(255, 255, 255, 0.6); color: #fff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-secondary { color: var(--ink); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.btn-ghost:hover { background: #EEF1EC; color: #fff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.btn-ghost:hover { background: #F2F2EF; color: #fff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .confirm-icon { border-color: #ffffff; }
 
 /* Barre supérieure (couche « blanche » re-peinte en sombre) */
-.topbar { background: #0D1F1A; border-bottom: 1px solid var(--line); }
+.topbar { background: #101828; border-bottom: 1px solid var(--line); }
 .topbar .brand-name { color: var(--ink); }
-.topbar .brand-name small { color: #55655E; }
+.topbar .brand-name small { color: #667085; }
 .topbar .brand-mark { background: var(--gold); color: #ffffff; }
 .topbar .brand-mark .icon, .topbar .brand-mark svg { color: #ffffff; }
 .topbar .topbar-link:hover { color: #fff; }
-.topbar .user-chip { background: #EEF1EC; border-color: var(--line-strong); color: var(--ink); }
-.topbar .user-chip:hover { border-color: #55655E; }
+.topbar .user-chip { background: #F2F2EF; border-color: var(--line-strong); color: var(--ink); }
+.topbar .user-chip:hover { border-color: #667085; }
 .topbar .user-chip .avatar { background: var(--gold); color: #ffffff; }
-.topbar .lang-switch { background: #EEF1EC; border-color: var(--line-strong); }
-.topbar .lang-switch-btn { color: #55655E; }
-.topbar .lang-switch-btn:hover { color: #fff; background: #D9DFD8; }
+.topbar .lang-switch { background: #F2F2EF; border-color: var(--line-strong); }
+.topbar .lang-switch-btn { color: #667085; }
+.topbar .lang-switch-btn:hover { color: #fff; background: #E4E7EC; }
 .topbar .lang-switch-btn.active { background: var(--gold); color: #ffffff; }
 
 /* Cartes statistiques teintées */
 .stat-amber { color: var(--gold-dark); }
-.stat-teal { color: #D9DFD8; }
+.stat-teal { color: #E4E7EC; }
 
 /* Accueil : page sombre, bandes ajustées */
-.xh-page { background: #0D1F1A; }
-.xh-band { background: #D9DFD8; }
-.xh-foot { background: #0D1F1A; }
+.xh-page { background: #101828; }
+.xh-band { background: #E4E7EC; }
+.xh-foot { background: #101828; }
 
 /* Administration */
-.admin-shell { background: #0D1F1A; }
+.admin-shell { background: #101828; }
 .admin-sidebar { background: var(--nav); border-right: 1px solid var(--line); }
 .service-card, .form-card { border-color: var(--line); }
 .service-card:hover { border-color: var(--line-strong); }
@@ -4784,7 +4784,7 @@ a.info-value:hover {
 
 /* Formulaires : réglages fins sur sombre */
 .delivery-option input, .mode-choice input { accent-color: var(--gold); }
-.mode-choice:hover { border-color: #55655E; }
+.mode-choice:hover { border-color: #667085; }
 .mode-choice:has(input:checked), .mode-choice.is-checked { border-color: var(--gold); }
 .mode-choice:has(input:checked) .mode-title, .mode-choice.is-checked .mode-title { color: var(--ink); }
 .roro-category, .roro-category .roro-category-name,
@@ -4793,21 +4793,21 @@ a.info-value:hover {
 .roro-category.is-active .roro-category-name { color: var(--gold-dark); }
 
 /* CTA « Prêt à expédier » : bouton clair posé sur le bandeau bleu nuit */
-.xh-btn-light { background: #ffffff; color: #0F3D32; border-color: #ffffff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.xh-btn-light:hover { background: #EEF1EC; border-color: #EEF1EC; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-btn-light { background: #ffffff; color: #2563EB; border-color: #ffffff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-btn-light:hover { background: #F2F2EF; border-color: #F2F2EF; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* Corrections de contraste thème sombre */
 :root {
   --surface: #ffffff;   /* cartes et champs légèrement relevés sur la colonne */
   --paper: #ffffff;
 }
-.xh-page { background: #0D1F1A; }
-.xh-top { background: linear-gradient(180deg, #0D1F1A 0%, #55655E 100%); }
+.xh-page { background: #101828; }
+.xh-top { background: linear-gradient(180deg, #101828 0%, #667085 100%); }
 .xh-card .xh-ic { color: var(--accent); }
-.xh-band.xh-band--gold { background: #EEF1EC; }
-.xh-band.xh-band--blue { background: #EEF1EC; }
-.roro-quote-label { color: #55655E; }
-.hours-row .day { color: #D9DFD8; }
+.xh-band.xh-band--gold { background: #F2F2EF; }
+.xh-band.xh-band--blue { background: #F2F2EF; }
+.roro-quote-label { color: #667085; }
+.hours-row .day { color: #E4E7EC; }
 
 /* ============================================================
    Thème « bleu doux + blanc » — surcouche finale
@@ -4815,61 +4815,61 @@ a.info-value:hover {
    ============================================================ */
 :root {
   color-scheme: light;
-  --bg: #0D1F1A;         /* bleu nuit adouci, moins noir */
+  --bg: #101828;         /* bleu nuit adouci, moins noir */
   --surface: #ffffff;
   --paper: #ffffff;
-  --paper-2: #D9DFD8;
+  --paper-2: #E4E7EC;
   --line: var(--paper-2);
-  --line-strong: #B7C3B8;
-  --text: #0D1F1A;
-  --ink: #0D1F1A;
-  --muted: #55655E;
-  --heading: #0D1F1A;
-  --accent: #0D1F1A;
-  --gold-dark: #55655E;
-  --gold-bg: #EEF1EC;
-  --gold-line: #D9DFD8;
+  --line-strong: #B9C2CE;
+  --text: #101828;
+  --ink: #101828;
+  --muted: #667085;
+  --heading: #101828;
+  --accent: #101828;
+  --gold-dark: #667085;
+  --gold-bg: #EEF0F3;
+  --gold-line: #E4E7EC;
 }
 body { background: var(--bg); }
 
 /* Accueil : sections blanches qui flottent sur le bleu adouci */
-.xh-page { background: #0D1F1A; border-left-color: transparent; border-right-color: transparent; }
+.xh-page { background: #101828; border-left-color: transparent; border-right-color: transparent; }
 .xh-sec { background: #ffffff; border-radius: 16px; margin: 16px 12px 0; padding: 24px 16px; }
 .xh-sec.xh-about { background: #ffffff; }
 .xh-quick { padding: 16px 12px 0; }
-.xh-band { margin-top: 16px; background: #D9DFD8; }
-.xh-band.xh-band--gold { background: #EEF1EC; }
-.xh-band.xh-band--blue { background: #EEF1EC; }
-.xh-ic { background: #EEF1EC; }
-.xh-q:hover { background: #EEF1EC; border-color: var(--accent); }
+.xh-band { margin-top: 16px; background: #E4E7EC; }
+.xh-band.xh-band--gold { background: #F2F2EF; }
+.xh-band.xh-band--blue { background: #F2F2EF; }
+.xh-ic { background: #F2F2EF; }
+.xh-q:hover { background: #F2F2EF; border-color: var(--accent); }
 .xh-cta { background: var(--gold); color: #ffffff; }
 .xh-cta h2 { color: #ffffff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.xh-cta p { color: #0F3D32; }
-.xh-cta .xh-btn { background: #ffffff; border-color: #ffffff; color: #D9DFD8; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.xh-cta .xh-btn:hover { background: #0B2E26; border-color: #0B2E26; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.xh-foot { background: #0D1F1A; border-top: 4px solid var(--gold); }
+.xh-cta p { color: #E4E7EC; }
+.xh-cta .xh-btn { background: #ffffff; border-color: #ffffff; color: #E4E7EC; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-cta .xh-btn:hover { background: #1D4ED8; border-color: #1D4ED8; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-foot { background: #101828; border-top: 4px solid var(--gold); }
 
 /* Barre supérieure blanche */
 /* Boutons et survols sur fond clair */
-.btn-outline { color: #0F3D32; border-color: #D9DFD8; background: #ffffff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.btn-outline:hover { background: #EEF1EC; border-color: #B7C3B8; color: #0F3D32; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.btn-secondary { color: #0F3D32; background: #ffffff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.btn-ghost:hover { background: #EEF1EC; color: #0F3D32; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.btn-outline { color: #2563EB; border-color: #E4E7EC; background: #ffffff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.btn-outline:hover { background: #F2F2EF; border-color: #98A2B3; color: #2563EB; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.btn-secondary { color: #2563EB; background: #ffffff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.btn-ghost:hover { background: #F2F2EF; color: #2563EB; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* Administration : coquille claire */
-.admin-shell { background: #D9DFD8; }
-.stat-amber { color: #55655E; }
-.stat-teal { color: #55655E; }
+.admin-shell { background: #E4E7EC; }
+.stat-amber { color: #667085; }
+.stat-teal { color: #667085; }
 
 /* Page d’erreur sur fond bleu */
-.error-page .empty-state { color: #D9DFD8; }
-.error-page .empty-state h3 { color: #EEF1EC; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-#app > .loading-block { color: #D9DFD8; }
+.error-page .empty-state { color: #E4E7EC; }
+.error-page .empty-state h3 { color: #F2F2EF; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+#app > .loading-block { color: #E4E7EC; }
 
 /* Barres de défilement sur le bleu adouci */
 ::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.08); }
-::-webkit-scrollbar-thumb { background: #0D1F1A; border: none; }
-::-webkit-scrollbar-thumb:hover { background: #55655E; }
+::-webkit-scrollbar-thumb { background: #101828; border: none; }
+::-webkit-scrollbar-thumb:hover { background: #667085; }
 .xh-band { color: var(--text); }
 
 /* ============================================================
@@ -4934,19 +4934,19 @@ h2,
 
 /* ============================================================
    Couleurs titres & boutons — surcouche finale
-   Grand titre : #0D1F1A · Sous-titres : #55655E · Boutons : #0F3D32
+   Grand titre : #101828 · Sous-titres : #667085 · Boutons : #2563EB
    ============================================================ */
 :root {
-  --heading: #0D1F1A;
-  --muted: #55655E;
-  --btn: #0D1F1A;
-  --btn-hover: #55655E;
+  --heading: #101828;
+  --muted: #667085;
+  --btn: #101828;
+  --btn-hover: #667085;
 }
 
 /* Grand titre sur surfaces claires (textes blancs conservés sur fond bleu nuit) */
 .auth-card h1,
 .confirm-card h1 {
-  color: #0D1F1A; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  color: #101828; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* Sous-titres : sections, cartes, panneaux (sur surfaces claires) */
 h2,
@@ -4955,30 +4955,30 @@ h2,
 .panel-head h2,
 .panel-head h3,
 .page-head h2 {
-  color: #55655E; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  color: #667085; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .xh-slide-title { color: #ffffff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.xh-cta h2 { color: #0F3D32; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-cta h2 { color: #ffffff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* Boutons pleins principaux */
 .btn-primary,
 .xh-btn {
-  background: #0F3D32;
-  border-color: #0F3D32;
+  background: #2563EB;
+  border-color: #2563EB;
   color: #ffffff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-primary {
   background-image: none;
-  box-shadow: 0 8px 20px rgba(13, 31, 26,0.28); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  box-shadow: 0 8px 20px rgba(16, 24, 40,0.28); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-primary:hover,
 .xh-btn:hover {
-  background: #0B2E26;
-  border-color: #0B2E26;
-  box-shadow: 0 10px 26px rgba(13, 31, 26,0.34); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  background: #1D4ED8;
+  border-color: #1D4ED8;
+  box-shadow: 0 10px 26px rgba(16, 24, 40,0.34); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
-.link-btn { color: #0F3D32; }
-.link-btn:hover { color: #0B2E26; }
+.link-btn { color: #2563EB; }
+.link-btn:hover { color: #1D4ED8; }
 
 /* Bouton d’accès principal du raccourci Cotation */
 /* ============================================================
@@ -5125,7 +5125,7 @@ body { font-size: 13.5px; font-weight: 700; font-family:'Manrope','Segoe UI',sys
 
 /* ============================================================
    Sous-titres : réduction globale — surcouche finale
-   Tous les sous-titres (400, #6E7C72) et textes
+   Tous les sous-titres (400, #98A2B3) et textes
    secondaires sont encore réduits. La bannière est exclue.
    ============================================================ */
 .xh-h2 { font-size: 0.92rem; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
@@ -5154,13 +5154,13 @@ body { font-size: 13.5px; font-weight: 700; font-family:'Manrope','Segoe UI',sys
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.groupage-contact-link:hover { color: #55655E; }
+.groupage-contact-link:hover { color: #667085; }
 
 /* ============================================================
    Page Groupage — panneau « Comment ça marche » navy, textes blancs
    ============================================================ */
 .groupage-how {
-  background: #0D1F1A;
+  background: #101828;
   border-radius: 16px;
   padding: 26px 18px 22px;
 }
@@ -5187,7 +5187,7 @@ body { font-size: 13.5px; font-weight: 700; font-family:'Manrope','Segoe UI',sys
 .fleet-card {
   margin: 0;
   background: var(--surface);
-  border: 1px solid #D9DFD8;
+  border: 1px solid #E4E7EC;
   border-radius: 12px;
   overflow: hidden;
 }
@@ -5196,11 +5196,11 @@ body { font-size: 13.5px; font-weight: 700; font-family:'Manrope','Segoe UI',sys
   aspect-ratio: 4 / 3;
   object-fit: cover;
   display: block;
-  background: #D9DFD8;
+  background: #E4E7EC;
 }
 .fleet-card figcaption { padding: 10px 12px 12px; }
 .fleet-card b { display: block; font-size: 0.9rem; line-height: 1.25; }
-.fleet-card span { display: block; margin-top: 3px; font-size: 0.75rem; color: #55655E; }
+.fleet-card span { display: block; margin-top: 3px; font-size: 0.75rem; color: #667085; }
 @media (max-width: 720px) {
   .fleet-grid { grid-template-columns: 1fr; }
 }
@@ -5256,8 +5256,8 @@ body { font-size: 13.5px; font-weight: 700; font-family:'Manrope','Segoe UI',sys
   padding: 30px 18px 14px;
   overflow: hidden;
   background:
-    radial-gradient(120% 90% at 50% -20%, rgba(13, 31, 26,0.18) 0%, rgba(13, 31, 26,0) 55%),
-    linear-gradient(165deg, #0D1F1A 0%, #55655E 100%);
+    radial-gradient(120% 90% at 50% -20%, rgba(16, 24, 40,0.18) 0%, rgba(16, 24, 40,0) 55%),
+    linear-gradient(165deg, #101828 0%, #667085 100%);
 }
 .svcslider-viewport { display: grid; }
 .svcslide {
@@ -5340,27 +5340,27 @@ body { font-size: 13.5px; font-weight: 700; font-family:'Manrope','Segoe UI',sys
 
 /* ============================================================
    DESIGN SYSTEM — surcouche finale
-   Palette « Accueil » : Principal #0F3D32, Secondaire #0B2E26,
-   Texte secondaire #55655E, Fond #EEF1EC, Cartes #FFFFFF.
+   Palette « Bleu nuit » : Principal #2563EB, Secondaire #1D4ED8,
+   Texte secondaire #667085, Fond #F7F7F5, Cartes #FFFFFF.
    Titres Bricolage Grotesque · corps Manrope · rayons 16px.
    ============================================================ */
 :root {
   /* Tokens (fournis tels quels) */
   --font-primary: 'Bricolage Grotesque','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
-  --primary: #0F3D32;
-  --secondary: #0B2E26;
-  --text-primary: #0D1F1A;
-  --text-secondary: #55655E;
+  --primary: #2563EB;
+  --secondary: #1D4ED8;
+  --text-primary: #101828;
+  --text-secondary: #667085;
   --background: #FFFFFF;
-  --background-secondary: #EEF1EC;
-  --border: #D9DFD8;   /* hairline */
+  --background-secondary: #F7F7F5;
+  --border: #E4E7EC;   /* hairline */
   --radius: 14px;
   /* Déclinaisons */
-  --primary-hover: #0B2E26;
-  --primary-deep: #0F3D32;
-  --primary-tint: #D9DFD8;
-  --primary-bg: #E9EDE7;
-  --primary-light: #55655E;
+  --primary-hover: #1D4ED8;
+  --primary-deep: #0B1220;
+  --primary-tint: #E4E7EC;
+  --primary-bg: #EEF0F3;
+  --primary-light: #98A2B3;
 }
 :root {
   /* Typographie : pile de la page de connexion partout */
@@ -5371,7 +5371,7 @@ body { font-size: 13.5px; font-weight: 700; font-family:'Manrope','Segoe UI',sys
   --paper: var(--background);
   --paper-2: var(--border);
   --line: var(--border);
-  --line-strong: #55655E;
+  --line-strong: #667085;
   --gold-line: var(--border);
   --gold-bg: var(--primary-bg);
   /* Textes */
@@ -5380,7 +5380,7 @@ body { font-size: 13.5px; font-weight: 700; font-family:'Manrope','Segoe UI',sys
   --heading: var(--text-primary);
   --muted: var(--text-secondary);
   --logo: var(--text-primary);
-  --logo-dark: #0D1F1A;
+  --logo-dark: #101828;
   /* Marque : le violet devient le navy, les accents bleu deviennent acier */
   --deep: var(--primary);
   --deep-700: var(--secondary);
@@ -5411,9 +5411,9 @@ body { font-size: 13.5px; font-weight: 700; font-family:'Manrope','Segoe UI',sys
 /* Bandeau CTA : dégradé de marque, textes blancs */
 .xh-cta { background: linear-gradient(160deg, var(--primary) 0%, var(--secondary) 100%); color: #ffffff; }
 .xh-cta h2 { color: #ffffff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.xh-cta p { color: #E9EDE7; }
+.xh-cta p { color: #EEF0F3; }
 .xh-cta .xh-btn { background: #ffffff; color: var(--primary); border-color: #ffffff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.xh-cta .xh-btn:hover { background: #E9EDE7; border-color: #E9EDE7; color: var(--primary-hover); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-cta .xh-btn:hover { background: #EEF0F3; border-color: #EEF0F3; color: var(--primary-hover); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .groupage-contact-link { color: #ffffff; }
 .groupage-contact-link:hover { color: var(--primary-tint); }
 
@@ -5473,11 +5473,11 @@ body { font-size: 13.5px; font-weight: 700; font-family:'Manrope','Segoe UI',sys
 .topbar .lang-switch-btn.active { background: #ffffff !important; color: var(--primary) !important; }
 
 /* Sélecteur de langue : textes blancs, actif = cadre bleu + texte blanc */
-.lang-switch { border-color: rgba(255, 255, 255, 0.38); background: rgba(13, 31, 26, 0.28); }
+.lang-switch { border-color: rgba(255, 255, 255, 0.38); background: rgba(16, 24, 40, 0.28); }
 .lang-switch-btn { color: #ffffff; }
 .lang-switch-btn:hover { color: #ffffff; background: rgba(255, 255, 255, 0.2); }
 .lang-switch-btn.active {
-  background: #0F3D32;
+  background: #101828;
   color: #ffffff;
   box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.75);
 }
@@ -5571,7 +5571,7 @@ body { font-size: 13.5px; font-weight: 700; font-family:'Manrope','Segoe UI',sys
   letter-spacing: 0.01em;
   transition: transform 0.15s ease, background 0.15s ease;
 }
-.xh-brand-btn:hover { background: #E9EDE7; transform: translateY(-1px); }
+.xh-brand-btn:hover { background: #EEF0F3; transform: translateY(-1px); }
 .xh-brand-btn:active { transform: translateY(1px); }
 @media (max-width: 480px) {
   .xh-brand-btn { width: 100%; justify-content: center; }
@@ -5585,14 +5585,14 @@ body { font-size: 13.5px; font-weight: 700; font-family:'Manrope','Segoe UI',sys
   letter-spacing: 0.02em;
   color: #ffffff;
   max-width: 46ch;
-  text-shadow: 0 1px 6px rgba(13, 31, 26, 0.55); font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  text-shadow: 0 1px 6px rgba(16, 24, 40, 0.55); font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* ============================================================
    Page Groupage — bannière avec image de fond (port à conteneurs)
    ============================================================ */
 .page-hero--image {
   background:
-    linear-gradient(100deg, rgba(13, 31, 26, 0.95) 0%, rgba(13, 31, 26, 0.84) 36%, rgba(13, 31, 26, 0.45) 70%, rgba(13, 31, 26, 0.22) 100%),
+    linear-gradient(100deg, rgba(16, 24, 40, 0.95) 0%, rgba(16, 24, 40, 0.84) 36%, rgba(16, 24, 40, 0.45) 70%, rgba(16, 24, 40, 0.22) 100%),
     url('/img/groupage-hero.jpg') center 38% / cover no-repeat,
     var(--deep);
   padding: 54px 0 82px;
@@ -5607,12 +5607,12 @@ body { font-size: 13.5px; font-weight: 700; font-family:'Manrope','Segoe UI',sys
   color: var(--primary);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .page-hero--image .btn-primary:hover {
-  background: #E9EDE7;
-  border-color: #E9EDE7;
+  background: #EEF0F3;
+  border-color: #EEF0F3;
   color: var(--primary-hover); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 @media (max-width: 560px) {
   .page-hero--image { background:
-    linear-gradient(180deg, rgba(13, 31, 26, 0.82) 0%, rgba(13, 31, 26, 0.66) 60%, rgba(13, 31, 26, 0.78) 100%),
+    linear-gradient(180deg, rgba(16, 24, 40, 0.82) 0%, rgba(16, 24, 40, 0.66) 60%, rgba(16, 24, 40, 0.78) 100%),
     url('/img/groupage-hero.jpg') center 30% / cover no-repeat,
     var(--deep);
   }
@@ -5652,12 +5652,12 @@ body { font-size: 13.5px; font-weight: 700; font-family:'Manrope','Segoe UI',sys
 .xh-page .xh-stat--zone b { font-size: clamp(0.5rem, 2.4vw, 0.66rem); line-height: 1.15; }
 
 #tvx-root{
-  --tvx-blue-d:#072a6b;--tvx-blue-l:#0F3D32;--tvx-ink:#0B2E26;--tvx-grey:#55655E;--tvx-line:#D9DFD8;--tvx-soft:#E9EDE7;
-  --tvx-navy:#0F3D32;--tvx-blue:#0F3D32;--tvx-blue-dark:#0F3D32;--tvx-blue-soft:#D9DFD8;--tvx-grey-soft:#E9EDE7;--tvx-bg:#EEF1EC;
+  --tvx-blue-d:#072a6b;--tvx-blue-l:#1d63e0;--tvx-ink:#0d2147;--tvx-grey:#4a5568;--tvx-line:#d7e0f0;--tvx-soft:#e9eef7;
+  --tvx-navy:#0f1b33;--tvx-blue:#1a6fe0;--tvx-blue-dark:#0b5bd3;--tvx-blue-soft:#d6e6fb;--tvx-grey-soft:#eef1f6;--tvx-bg:#f8f9fc;
   display:flex;flex-direction:column;flex-wrap:nowrap;position:relative;overflow:hidden;
   width:100%;max-width:430px;min-height:100vh;margin:0 auto;background:var(--tvx-bg);color:var(--tvx-ink);
   font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.3;text-align:left;
-  box-shadow:0 0 40px rgba(15, 61, 50,.15);-webkit-tap-highlight-color:transparent;
+  box-shadow:0 0 40px rgba(16, 24, 40,.15);-webkit-tap-highlight-color:transparent;
 }
 #tvx-root,#tvx-root *{box-sizing:border-box}
 #tvx-root *{margin:0;padding:0;float:none;letter-spacing:normal;text-transform:none;text-shadow:none;position:static;border:0;background:none;min-width:0}
@@ -5672,18 +5672,18 @@ body { font-size: 13.5px; font-weight: 700; font-family:'Manrope','Segoe UI',sys
 #tvx-root .tvx-logo{display:flex;flex-direction:column;line-height:1}
 #tvx-root .tvx-logo b{display:block;font-size:17px;font-weight:900;font-style:normal;letter-spacing:-.8px;color:var(--tvx-navy)}
 #tvx-root .tvx-logo b i{color:var(--tvx-blue);font-style:normal}
-#tvx-root .tvx-logo small{display:block;font-size:6.5px;letter-spacing:2.4px;margin-top:3px;color:#0F3D32;font-weight:500}
+#tvx-root .tvx-logo small{display:block;font-size:6.5px;letter-spacing:2.4px;margin-top:3px;color:#1a6fe0;font-weight:500}
 #tvx-root .tvx-header-sep{width:2px;height:38px;background:var(--tvx-navy);margin:0 12px;flex:none}
-#tvx-root .tvx-lang{display:flex;align-items:center;flex:1;max-width:122px;height:32px;border:1.5px solid #D9DFD8;border-radius:18px;background:#fff;overflow:hidden}
+#tvx-root .tvx-lang{display:flex;align-items:center;flex:1;max-width:122px;height:32px;border:1.5px solid #E4E7EC;border-radius:18px;background:#fff;overflow:hidden}
 #tvx-root .tvx-lang button{flex:1;height:100%;border:0;background:transparent;font:700 11px "Segoe UI",system-ui,sans-serif;color:var(--tvx-navy);cursor:pointer;border-radius:18px;width:auto;padding:0}
 #tvx-root .tvx-lang button.tvx-on{background:var(--tvx-navy);color:#fff}
 
 /* GALERIE (3 photos) */
-#tvx-root .tvx-gallery{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;height:182px;overflow:hidden;background:#D9DFD8}
+#tvx-root .tvx-gallery{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;height:182px;overflow:hidden;background:#E4E7EC}
 #tvx-root .tvx-gallery figure{position:relative;overflow:hidden;margin:0}
-#tvx-root .tvx-gallery figure:nth-child(1){background:linear-gradient(#B7C3B8,#E9EDE7 55%,#6E7C72)}
-#tvx-root .tvx-gallery figure:nth-child(2){background:linear-gradient(#D9DFD8,#6E7C72 60%,#0D1F1A)}
-#tvx-root .tvx-gallery figure:nth-child(3){background:linear-gradient(#D9DFD8,#5b7fa6 55%,#c0463a)}
+#tvx-root .tvx-gallery figure:nth-child(1){background:linear-gradient(#98A2B3,#EEF0F3 55%,#475467)}
+#tvx-root .tvx-gallery figure:nth-child(2){background:linear-gradient(#E4E7EC,#475467 60%,#101828)}
+#tvx-root .tvx-gallery figure:nth-child(3){background:linear-gradient(#E4E7EC,#5b7fa6 55%,#c0463a)}
 #tvx-root .tvx-gallery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 
 /* ECRANS (toujours empilés verticalement) */
@@ -5694,7 +5694,7 @@ body { font-size: 13.5px; font-weight: 700; font-family:'Manrope','Segoe UI',sys
 
 /* BIENVENUE */
 #tvx-root .tvx-welcome{display:block;text-align:center;padding:18px 20px 6px}
-#tvx-root .tvx-welcome p{font-size:20px;font-weight:700;color:#0D1F1A;letter-spacing:-.2px}
+#tvx-root .tvx-welcome p{font-size:20px;font-weight:700;color:#101828;letter-spacing:-.2px}
 #tvx-root .tvx-big{display:block;font-size:40px;font-weight:900;letter-spacing:-2.2px;line-height:1;margin-top:2px;color:var(--tvx-navy)}
 #tvx-root .tvx-big span{color:var(--tvx-blue)}
 #tvx-root .tvx-subtitle{display:block;font-size:12px;font-weight: 700;letter-spacing:4.8px;margin-top:10px;color:var(--tvx-navy);text-align:center; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
@@ -5725,8 +5725,8 @@ body { font-size: 13.5px; font-weight: 700; font-family:'Manrope','Segoe UI',sys
 #tvx-root .tvx-btn2 .tvx-txt b{display:block;font-size:13px;font-weight:800;line-height:1.12;letter-spacing:-.2px}
 #tvx-root .tvx-btn2 .tvx-txt span{display:block;font-size:10.5px;line-height:1.2;margin-top:3px;font-weight:400}
 #tvx-root .tvx-btn2 .tvx-chev{width:26px;height:26px;flex:none;margin-left:6px;display:block}
-#tvx-root .tvx-btn2.tvx-primary{background:linear-gradient(180deg,#0F3D32,#0B2E26);color:#fff;border:0;box-shadow:0 6px 14px rgba(15, 61, 50,.28);min-height:78px}
-#tvx-root .tvx-btn2.tvx-outline{background:#fff;border:2px solid #0D1F1A;min-height:72px}
+#tvx-root .tvx-btn2.tvx-primary{background:linear-gradient(180deg,#1a6fe0,#0b5bd3);color:#fff;border:0;box-shadow:0 6px 14px rgba(26, 111, 224,.28);min-height:78px}
+#tvx-root .tvx-btn2.tvx-outline{background:#fff;border:2px solid #101828;min-height:72px}
 #tvx-root .tvx-btn2.tvx-soft{background:var(--tvx-blue-soft);border:0;min-height:66px}
 #tvx-root .tvx-btn2.tvx-soft .tvx-txt b{font-size:14px}
 #tvx-root .tvx-btn2.tvx-soft .tvx-txt span{font-size:11px}
@@ -5742,14 +5742,14 @@ body { font-size: 13.5px; font-weight: 700; font-family:'Manrope','Segoe UI',sys
 #tvx-root .tvx-field label{display:block;font-size:13px;font-weight:700;color:var(--tvx-ink);margin-bottom:6px}
 #tvx-root .tvx-inp{display:block;position:relative}
 #tvx-root .tvx-inp input[type=text],#tvx-root .tvx-inp input[type=email],#tvx-root .tvx-inp input[type=tel],#tvx-root .tvx-inp input[type=password]{display:block;width:100%;height:auto;font:500 16px "Segoe UI",system-ui,sans-serif;color:var(--tvx-ink);padding:14px 44px 14px 14px;border:1.5px solid var(--tvx-line);border-radius:14px;background:#FFFFFF;outline:none;box-shadow:none}
-#tvx-root .tvx-inp input:focus{border-color:var(--tvx-blue-l);box-shadow:0 0 0 4px rgba(15, 61, 50,.12);background:#fff}
+#tvx-root .tvx-inp input:focus{border-color:var(--tvx-blue-l);box-shadow:0 0 0 4px rgba(26, 111, 224,.12);background:#fff}
 #tvx-root .tvx-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);padding:8px;cursor:pointer;color:var(--tvx-grey);width:auto;height:auto}
 #tvx-root .tvx-eye svg{width:22px;height:22px;display:block}
 #tvx-root .tvx-row{display:flex;flex-direction:row;justify-content:space-between;align-items:center;font-size:13px;margin:-2px 0 18px}
 #tvx-root .tvx-row a{color:var(--tvx-blue);font-weight:700;text-decoration:none}
 #tvx-root .tvx-chk{display:flex;flex-direction:row;align-items:center;gap:8px;color:var(--tvx-grey);font-size:13px}
 #tvx-root .tvx-chk input{width:17px;height:17px;accent-color:var(--tvx-blue)}
-#tvx-root .tvx-btn{display:block;width:100%;height:auto;border-radius:999px;padding:16px;font:800 17px "Segoe UI",system-ui,sans-serif;color:#fff;background:linear-gradient(180deg,#0F3D32,#0B2E26);box-shadow:0 8px 18px rgba(15, 61, 50,.3);cursor:pointer;text-align:center}
+#tvx-root .tvx-btn{display:block;width:100%;height:auto;border-radius:999px;padding:16px;font:800 17px "Segoe UI",system-ui,sans-serif;color:#fff;background:linear-gradient(180deg,#1a6fe0,#0b5bd3);box-shadow:0 8px 18px rgba(26, 111, 224,.3);cursor:pointer;text-align:center}
 #tvx-root .tvx-btn:disabled{opacity:.6}
 #tvx-root .tvx-switch{display:block;text-align:center;font-size:14px;color:var(--tvx-grey);margin-top:16px}
 #tvx-root .tvx-switch button{display:inline;width:auto;color:var(--tvx-blue);font:800 14px "Segoe UI",system-ui,sans-serif;cursor:pointer}
@@ -5771,15 +5771,15 @@ body { font-size: 13.5px; font-weight: 700; font-family:'Manrope','Segoe UI',sys
 /* Connexion — bouton « Administration » discret (sous la maquette, hors tvx-root) */
 .tvx-admin {
   display: flex; align-items: center; gap: 6px; margin: 16px auto 0;
-  padding: 6px 14px; border: 0; background: transparent; color: #55655E; cursor: pointer;
+  padding: 6px 14px; border: 0; background: transparent; color: #667085; cursor: pointer;
   font-size: 9px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.65;
 }
-.tvx-admin:hover { color: #0B2E26; opacity: 1; }
+.tvx-admin:hover { color: #1D4ED8; opacity: 1; }
 
 
 /* Connexion : supprime la bande bleue (fond navy global) au scroll */
-body.page-login{background:#EEF1EC;overscroll-behavior-y:none}
-body.page-login #tvx-root{background:#EEF1EC}
+body.page-login{background:#F7F7F5;overscroll-behavior-y:none}
+body.page-login #tvx-root{background:#F7F7F5}
 
 /* Saisie assistée du champ « Où se trouve le véhicule ? » : propositions de villes */
 .city-suggest {
@@ -5788,7 +5788,7 @@ body.page-login #tvx-root{background:#EEF1EC}
   left: 0;
   right: 0;
   z-index: 40;
-  background: #0F3D32;
+  background: #101828;
   border: 1.5px solid var(--paper-2);
   border-radius: 12px;
   padding: 6px;
@@ -5816,7 +5816,7 @@ body.page-login #tvx-root{background:#EEF1EC}
 }
 .city-suggest-item svg {
   flex: 0 0 auto;
-  color: #D9DFD8;
+  color: #E4E7EC;
 }
 .city-suggest-item:hover,
 .city-suggest-item.is-active {
@@ -5830,50 +5830,50 @@ body.page-login #tvx-root{background:#EEF1EC}
 /* ============================================================
    ACCUEIL — surcouches finales (thème « Nouvelle interface »)
    ============================================================ */
-:root { --background-secondary: #EEF1EC; }
+:root { --background-secondary: #F7F7F5; }
 body { background: var(--bg); }
 
-/* Mastheads de pages : surfaces blanches, encre, eyebrow vert profond */
+/* Mastheads de pages : surfaces blanches, encre, eyebrow accent bleu */
 .page-hero, .page-hero-small {
   background: #FFFFFF;
-  border-bottom: 1px solid #D9DFD8;
-  color: #0D1F1A;
+  border-bottom: 1px solid #E4E7EC;
+  color: #101828;
   margin-bottom: 0;
 }
 .page-hero h1, .page-hero-small h1 {
-  color: #0D1F1A;
+  color: #101828;
   text-transform: none;
 }
-.page-hero .eyebrow, .page-hero-small .eyebrow { color: #0F3D32; }
-.page-hero .eyebrow::before, .page-hero-small .eyebrow::before { background: #0F3D32; }
-.page-hero::after { border-color: rgba(13, 31, 26, 0.10); }
+.page-hero .eyebrow, .page-hero-small .eyebrow { color: #2563EB; }
+.page-hero .eyebrow::before, .page-hero-small .eyebrow::before { background: #2563EB; }
+.page-hero::after { border-color: rgba(16, 24, 40, 0.10); }
 
 /* Login / connexion : accent signal */
-#tvx-root { --tvx-navy:#0F3D32; --tvx-blue:#0F3D32; --tvx-blue-dark:#0B2E26; --tvx-bg:#EEF1EC; }
+#tvx-root { --tvx-navy:#101828; --tvx-blue:#2563EB; --tvx-blue-dark:#1D4ED8; --tvx-bg:#F7F7F5; }
 
-/* Focus clavier : anneau vert profond */
-:focus-visible { outline: 2px solid #0F3D32; outline-offset: 2px; }
+/* Focus clavier : anneau accent bleu */
+:focus-visible { outline: 2px solid #2563EB; outline-offset: 2px; }
 
 /* Cartes : hairline froide, ombre douce */
-.card, .info-card, .hours-card, .hours-card { box-shadow: 0 1px 2px rgba(13, 31, 26,.05); }
+.card, .info-card, .hours-card, .hours-card { box-shadow: 0 1px 2px rgba(16, 24, 40,.05); }
 
-/* Footer : vert profond */
-.xh-foot { background: #0F3D32; color: #C9D2C7; }
+/* Footer : bleu nuit */
+.xh-foot { background: #101828; color: #C6CDD7; }
 .xh-foot b, .xh-foot a { color: #FFFFFF; }
 .xh-foot { border-top-color: transparent; }
 
 /* ============================================================
-   ACCUEIL « NOUVELLE INTERFACE MOBILE » — maquette Travex (v204)
+   ACCUEIL « NOUVELLE INTERFACE MOBILE » — maquette Travex (v205)
    Polices : Bricolage Grotesque (titres) · Manrope (corps)
-   Fond #EEF1EC · vert profond #0F3D32 · lime #C8F560 · gris #55655E
+   Fond #F7F7F5 · bleu nuit #101828 · accent #2563EB · gris #667085
    ============================================================ */
-body.page-home { background: #EEF1EC; }
+body.page-home { background: #F7F7F5; }
 
 .nx-home {
   max-width: 422px; /* 390px + 2×16px de marges, comme la maquette */
   margin: 0 auto;
   padding: 0 16px;
-  color: #0D1F1A;
+  color: #101828;
   font-family: 'Manrope', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -5897,8 +5897,8 @@ body.page-home { background: #EEF1EC; }
   width: 40px;
   height: 40px;
   border-radius: 14px;
-  background: #0F3D32;
-  color: #C8F560;
+  background: #2563EB;
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -5918,7 +5918,7 @@ body.page-home { background: #EEF1EC; }
   font-size: 9px;
   font-weight: 700;
   letter-spacing: .24em;
-  color: #55655E;
+  color: #667085;
   margin-top: 3px;
 }
 .nx-home .lang-switch {
@@ -5934,19 +5934,19 @@ body.page-home { background: #EEF1EC; }
   border: none;
   border-radius: 999px;
   background: transparent;
-  color: #55655E;
+  color: #667085;
   font-family: 'Manrope', sans-serif;
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
 }
 .nx-home .lang-switch-btn:not(:first-child) { padding: 9px 9px; }
-.nx-home .lang-switch-btn:hover { background: #EEF1EC; color: #0F3D32; }
-.nx-home .lang-switch-btn.active { background: #0F3D32; color: #C8F560; }
+.nx-home .lang-switch-btn:hover { background: #F2F2EF; color: #2563EB; }
+.nx-home .lang-switch-btn.active { background: #2563EB; color: #ffffff; }
 
-/* Carte héro vert profond */
+/* Carte héro bleu nuit */
 .nx-hero {
-  background: #0F3D32;
+  background: #101828;
   border-radius: 34px;
   padding: 26px 18px 18px;
   color: #fff;
@@ -5966,8 +5966,8 @@ body.page-home { background: #EEF1EC; }
   display: inline-block;
   padding: 7px 12px;
   border-radius: 999px;
-  background: #1B5446;
-  color: #C8F560;
+  background: #2563EB;
+  color: #ffffff;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: .08em;
@@ -5981,12 +5981,12 @@ body.page-home { background: #EEF1EC; }
   font-weight: 800;
   letter-spacing: -.02em;
 }
-.nx-h1 span { color: #C8F560; }
+.nx-h1 span { color: #ffffff; }
 .nx-lead {
   margin: 0 0 18px;
   font-size: 14px;
   line-height: 1.55;
-  color: #CFE0D8;
+  color: #E4E7EC;
 }
 
 /* Cartes blanches génériques */
@@ -5998,7 +5998,7 @@ body.page-home { background: #EEF1EC; }
 }
 
 /* Cotation express */
-.nx-express { color: #0D1F1A; padding: 16px; }
+.nx-express { color: #101828; padding: 16px; }
 .nx-card-title {
   margin: 0;
   font-family: 'Bricolage Grotesque', sans-serif;
@@ -6010,7 +6010,7 @@ body.page-home { background: #EEF1EC; }
   margin-top: 10px;
   font-size: 11px;
   font-weight: 700;
-  color: #55655E;
+  color: #667085;
 }
 .nx-field select,
 .nx-field input {
@@ -6018,14 +6018,14 @@ body.page-home { background: #EEF1EC; }
   width: 100%;
   margin-top: 4px;
   height: 48px;
-  border: 1px solid #D9DFD8;
+  border: 1px solid #E4E7EC;
   border-radius: 14px;
-  background: #F6F8F5;
+  background: #F7F7F5;
   padding: 0 12px;
   font-family: 'Manrope', sans-serif;
   font-size: 15px;
   font-weight: 500;
-  color: #0D1F1A;
+  color: #101828;
 }
 .nx-go {
   display: flex;
@@ -6037,8 +6037,8 @@ body.page-home { background: #EEF1EC; }
   min-height: 52px;
   border: none;
   border-radius: 16px;
-  background: #C8F560;
-  color: #0D1F1A;
+  background: #2563EB;
+  color: #ffffff;
   font-family: 'Manrope', sans-serif;
   font-size: 15px;
   font-weight: 800;
@@ -6071,7 +6071,7 @@ body.page-home { background: #EEF1EC; }
 .nx-stat span {
   display: block;
   font-size: 11px;
-  color: #55655E;
+  color: #667085;
   margin-top: 2px;
 }
 
@@ -6082,7 +6082,7 @@ body.page-home { background: #EEF1EC; }
   font-weight: 700;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: #55655E;
+  color: #667085;
 }
 .nx-kicker--in { margin: 0 0 14px; }
 .nx-h2 {
@@ -6106,21 +6106,21 @@ body.page-home { background: #EEF1EC; }
   border-radius: 26px;
   padding: 18px;
   box-sizing: border-box;
-  color: #0D1F1A;
+  color: #101828;
   text-decoration: none;
 }
 .nx-svc--wide { grid-column: span 2; }
-.nx-svc--lime { background: #C8F560; }
-.nx-svc--lime .nx-p { color: #2C3D35; }
-.nx-svc--dark { background: #0F3D32; color: #fff; }
-.nx-svc--dark .nx-p { color: #CFE0D8; }
-.nx-svc--dark .nx-ic { background: #C8F560; color: #0F3D32; }
+.nx-svc--lime { background: #2563EB; color: #ffffff; }
+.nx-svc--lime .nx-p { color: #E4E7EC; }
+.nx-svc--dark { background: #101828; color: #fff; }
+.nx-svc--dark .nx-p { color: #E4E7EC; }
+.nx-svc--dark .nx-ic { background: #2563EB; color: #ffffff; }
 .nx-ic {
   width: 42px;
   height: 42px;
   border-radius: 14px;
-  background: #0F3D32;
-  color: #C8F560;
+  background: #101828;
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -6138,10 +6138,10 @@ body.page-home { background: #EEF1EC; }
   margin: 0;
   font-size: 13px;
   line-height: 1.5;
-  color: #55655E;
+  color: #667085;
 }
 .nx-p b { color: inherit; }
-.nx-svc--dark .nx-p b { color: #C8F560; }
+.nx-svc--dark .nx-p b { color: #ffffff; }
 
 /* Étapes */
 .nx-steps {
@@ -6157,15 +6157,15 @@ body.page-home { background: #EEF1EC; }
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: #0F3D32;
-  color: #C8F560;
+  background: #101828;
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: 'Bricolage Grotesque', sans-serif;
   font-weight: 800;
 }
-.nx-num--lime { background: #C8F560; color: #0D1F1A; }
+.nx-num--lime { background: #2563EB; color: #ffffff; }
 .nx-t2 {
   display: block;
   margin: 12px 0 6px;
@@ -6179,7 +6179,7 @@ body.page-home { background: #EEF1EC; }
   display: block;
   font-size: 12px;
   line-height: 1.5;
-  color: #55655E;
+  color: #667085;
 }
 
 /* Pourquoi Travex */
@@ -6200,7 +6200,7 @@ body.page-home { background: #EEF1EC; }
   margin-top: 4px;
   font-size: 13px;
   line-height: 1.5;
-  color: #55655E;
+  color: #667085;
 }
 
 /* Compagnies de confiance — logos */
@@ -6214,21 +6214,22 @@ body.page-home { background: #EEF1EC; }
   gap: 8px;
   padding: 12px 8px 10px;
   background: #fff;
-  border: 1px solid #D9DFD8;
+  border: 1px solid #E4E7EC;
   border-radius: 16px;
   text-align: center;
 }
 .nx-partner img { width: 100%; max-width: 96px; height: 40px; object-fit: contain; }
-.nx-partner b { font-size: 9.5px; line-height: 1.25; font-weight: 800; letter-spacing: .02em; color: #0D1F1A; }
+.nx-partner b { font-size: 9.5px; line-height: 1.25; font-weight: 800; letter-spacing: .02em; color: #101828; }
 @media (min-width: 520px) {
   .nx-partner-grid { grid-template-columns: repeat(6, 1fr); }
 }
 
-/* CTA lime final */
+/* CTA final — accent bleu */
 .nx-cta {
   margin-top: 12px;
   border-radius: 34px;
-  background: #C8F560;
+  background: #2563EB;
+  color: #ffffff;
   padding: 28px 22px;
   box-sizing: border-box;
 }
@@ -6239,13 +6240,13 @@ body.page-home { background: #EEF1EC; }
   line-height: 1.04;
   font-weight: 800;
   letter-spacing: -.02em;
-  color: #0D1F1A;
+  color: #101828;
 }
 .nx-cta p {
   margin: 10px 0 20px;
   font-size: 14px;
   line-height: 1.5;
-  color: #2C3D35;
+  color: #E4E7EC;
 }
 .nx-cta-go {
   display: flex;
@@ -6253,8 +6254,8 @@ body.page-home { background: #EEF1EC; }
   justify-content: center;
   min-height: 52px;
   border-radius: 16px;
-  background: #0F3D32;
-  color: #fff;
+  background: #ffffff;
+  color: #2563EB;
   font-size: 15px;
   font-weight: 800;
   text-decoration: none;
@@ -6267,7 +6268,7 @@ body.page-home { background: #EEF1EC; }
   font-size: 13px;
   font-weight: 500;
   text-align: center;
-  color: #0D1F1A;
+  color: #101828;
   text-decoration: none;
 }
 .nx-cta-mail:hover { text-decoration: underline; }
@@ -6275,7 +6276,7 @@ body.page-home { background: #EEF1EC; }
 
 /* ============================================================
    ACCUEIL — polices partout : Bricolage Grotesque (titres) · Manrope (corps)
-   Lime conservé pour l’accent sur fonds sombres (chrome slider, marque).
+   Accent bleu conservé pour les fonds sombres (chrome slider, marque).
    ============================================================ */
 body { font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif; }
 
@@ -6293,19 +6294,19 @@ h1, h2, h3,
   font-family:'Bricolage Grotesque','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif !important;
 }
 
-/* Chrome sombre / accents lime (identité « Nouvelle interface ») */
-.slider-arrow:hover, .slider-arrow:active { background:#C8F560; border-color:#C8F560; color:#0D1F1A; }
-.dot.active { background:#C8F560; }
-.slide-counter { color:#C8F560; }
-.hero-fallback { border-bottom-color:#C8F560; }
-.topbar .brand-mark { background:#0F3D32; color:#C8F560; border-radius:12px; }
-.xh-slide-cta { background:#C8F560; border-color:#C8F560; color:#0D1F1A; font-weight:800; box-shadow:0 6px 18px rgba(15,61,50,.35); }
-.xh-slide-cta:hover { background:#D7FF85; border-color:#D7FF85; color:#0D1F1A; }
-.xh-dot.active { background:#C8F560; }
-.xh-foot { background:#0F3D32; color:#CFE0D8; border-top-color: transparent; }
+/* Chrome sombre / accents bleus (identité « Nouvelle interface ») */
+.slider-arrow:hover, .slider-arrow:active { background:#2563EB; border-color:#2563EB; color:#ffffff; }
+.dot.active { background:#ffffff; }
+.slide-counter { color:#ffffff; }
+.hero-fallback { border-bottom-color:#ffffff; }
+.topbar .brand-mark { background:#2563EB; color:#ffffff; border-radius:12px; }
+.xh-slide-cta { background:#2563EB; border-color:#2563EB; color:#ffffff; font-weight:800; box-shadow:0 6px 18px rgba(37,99,235,.35); }
+.xh-slide-cta:hover { background:#1D4ED8; border-color:#1D4ED8; color:#ffffff; }
+.xh-dot.active { background:#ffffff; }
+.xh-foot { background:#101828; color:#E4E7EC; border-top-color: transparent; }
 .xh-foot b, .xh-foot a { color:#FFFFFF; }
-::-webkit-scrollbar-thumb { background:#0F3D32; }
-::-webkit-scrollbar-thumb:hover { background:#1B5446; }
+::-webkit-scrollbar-thumb { background:#101828; }
+::-webkit-scrollbar-thumb:hover { background:#1D4ED8; }
 
 /* Accueil : slider réintégré (carte héro) — pleine largeur de l’application,
    sans marges ni coins arrondis : d’un bord à l’autre. */
@@ -6315,7 +6316,7 @@ h1, h2, h3,
   margin-right: -16px;
   border-radius: 0;
   overflow: hidden;
-  background: #0F3D32;
+  background: #101828;
 }
 .nx-home .xh-slides { height: 420px; }
 @media (min-width: 720px) { .nx-home .xh-slides { height: 440px; } }
