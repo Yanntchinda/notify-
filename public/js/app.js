@@ -224,9 +224,9 @@
 
   <!-- Photos plein jour : camion porte-voitures vers le port / navire Ro-Ro au déchargement / terminal conteneurs -->
   <section class="tvx-gallery" aria-hidden="true">
-    <figure><img src="/img/login/vehicule.jpg?v=197" alt="" onerror="this.style.display='none'"></figure>
-    <figure><img src="/img/login/roro.jpg?v=197" alt="" onerror="this.style.display='none'"></figure>
-    <figure><img src="/img/login/conteneurs.jpg?v=197" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/login/vehicule.jpg?v=198" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/login/roro.jpg?v=198" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/login/conteneurs.jpg?v=198" alt="" onerror="this.style.display='none'"></figure>
   </section>
 
   <!-- ACCUEIL -->
@@ -335,7 +335,7 @@
       : tvxMarkup;
 
     /* Composant fourni « Travex – Page de connexion » (isolé, #tvx-root) :
-       injecté tel quel puis chargé depuis /js/tvx-login.js?v=197 (exécution une fois). */
+       injecté tel quel puis chargé depuis /js/tvx-login.js?v=198 (exécution une fois). */
     let pendingUser = null;
     const bindComponent = () => {
       if (!window.TravexLogin) return;
@@ -408,7 +408,7 @@
        sont liés à l'écran courant, recréé à chaque rendu). */
     document.querySelectorAll('script[src*="/js/tvx-login.js"]').forEach((old) => old.remove());
     const componentScript = document.createElement('script');
-    componentScript.src = '/js/tvx-login.js?v=197';
+    componentScript.src = '/js/tvx-login.js?v=198';
     componentScript.onload = bindComponent;
     componentScript.onerror = bindComponent;
     document.body.appendChild(componentScript);
