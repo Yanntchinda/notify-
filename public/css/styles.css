@@ -1,37 +1,3 @@
-/* ===== Inter Light — titres, sous-titres et CTA (auto-hébergé, hors-ligne OK) ===== */
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src: url('/fonts/inter-latin-300.woff2?v=195') format('woff2');
-  unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2103, U+2122, U+2191, U+2193, U+2212;
-}
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src: url('/fonts/inter-latin-ext-300.woff2?v=195') format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('/fonts/inter-latin-700.woff2?v=195') format('woff2');
-  unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2103, U+2122, U+2191, U+2193, U+2212;
-}
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('/fonts/inter-latin-ext-700.woff2?v=195') format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
 /* ===== Bricolage Grotesque — titres (auto-hébergé, hors-ligne OK) ===== */
 @font-face {
   font-family: 'Bricolage Grotesque';
@@ -39,7 +5,7 @@
   font-weight: 200 800;
   font-stretch: 100%;
   font-display: swap;
-  src: url('/fonts/bricolage-grotesque-latin.woff2?v=195') format('woff2');
+  src: url('/fonts/bricolage-grotesque-latin.woff2?v=196') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -49,7 +15,7 @@
   font-style: normal;
   font-weight: 200 800;
   font-display: swap;
-  src: url('/fonts/manrope-latin.woff2?v=195') format('woff2');
+  src: url('/fonts/manrope-latin.woff2?v=196') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
@@ -57,7 +23,7 @@
   font-style: normal;
   font-weight: 200 800;
   font-display: swap;
-  src: url('/fonts/manrope-latin-ext.woff2?v=195') format('woff2');
+  src: url('/fonts/manrope-latin-ext.woff2?v=196') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
@@ -68,24 +34,24 @@
 
 :root {
   /* ============ Travex — Palette « Ocean Confiance » ============
-     Direction artistique de l’application : bleu nuit #101828, turquoise #475467,
-     bleu clair #E4E7EC, fond #F2F2EF. Titres ultra-bold, à-plat. */
-  --logo: #101828;      /* ink — texte fort, liens, icônes, accents */
-  --deep: #101828;      /* INK — chrome, texte courant */
-  --gold: #2563EB;      /* BLEU SIGNAL — l’accent */
-  --nav: #101828;       /* chrome quand il est requis */
-  --heading: #101828;   /* titres et chiffres */
+     Direction artistique de l’application : bleu nuit #0D1F1A, turquoise #55655E,
+     bleu clair #D9DFD8, fond #EEF1EC. Titres ultra-bold, à-plat. */
+  --logo: #0D1F1A;      /* ink — texte fort, liens, icônes, accents */
+  --deep: #0D1F1A;      /* INK — chrome, texte courant */
+  --gold: #0F3D32;      /* BLEU SIGNAL — l’accent */
+  --nav: #0D1F1A;       /* chrome quand il est requis */
+  --heading: #0D1F1A;   /* titres et chiffres */
 
   /* Dérivés — palette Nordic Freight */
-  --logo-dark: #0B1220; /* encre plus profonde (hover) */
-  --deep-700: #1D4ED8;  /* bleu signal assombri : dégradés, tracés */
-  --gold-dark: #1D4ED8; /* bleu signal assombri */
-  --gold-300: #E4E7EC;  /* bordures tintées */
-  --gold-bg: #EEF0F3;   /* fonds de notice, sélection nav */
-  --gold-line: #E4E7EC; /* liserés */
-  --light-blue: #EEF0F3;/* teintes claires */
+  --logo-dark: #0F3D32; /* encre plus profonde (hover) */
+  --deep-700: #0B2E26;  /* bleu signal assombri : dégradés, tracés */
+  --gold-dark: #0B2E26; /* bleu signal assombri */
+  --gold-300: #D9DFD8;  /* bordures tintées */
+  --gold-bg: #E9EDE7;   /* fonds de notice, sélection nav */
+  --gold-line: #D9DFD8; /* liserés */
+  --light-blue: #E9EDE7;/* teintes claires */
   --paper: #FFFFFF;     /* fond des cartes */
-  --paper-2: #E4E7EC;   /* hairline */
+  --paper-2: #D9DFD8;   /* hairline */
 
   /* Aliases (compatibilité) */
   --navy: var(--deep);
@@ -94,10 +60,10 @@
   --teal: var(--deep-700);
   --amber: var(--gold);
   --amber-dark: var(--gold-dark);
-  --bg: #F7F7F5;        /* fond général off-white */
+  --bg: #EEF1EC;        /* fond général off-white */
   --surface: #FFFFFF;
-  --text: #F2F2EF;
-  --muted: #667085;     /* gris bleuté */
+  --text: #EEF1EC;
+  --muted: #55655E;     /* gris bleuté */
   --line: var(--paper-2);
   --danger: #ef4444;    /* rouge */
   --success: #10b981;   /* vert */
@@ -158,7 +124,7 @@ h3,
 h4 {
   margin: 0;
   line-height: 1.2;
-  letter-spacing: -0.015em; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  letter-spacing: -0.015em; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 p {
   margin: 0;
@@ -256,90 +222,90 @@ ul {
   border-radius: 12px;
   padding: 11px 18px;
   font-size: 14.5px;
-  font-weight: 300;
+  font-weight: 700;
   line-height: 1.2;
   transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, color 0.15s ease;
-  white-space: nowrap; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  white-space: nowrap; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn:active {
-  transform: translateY(1px); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  transform: translateY(1px); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn:disabled {
   opacity: 0.55;
-  cursor: not-allowed; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  cursor: not-allowed; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-primary {
   background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
   color: #fff;
-  box-shadow: 0 8px 20px rgba(54, 84, 119,0.24); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  box-shadow: 0 8px 20px rgba(21, 84, 70,0.24); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-primary:hover {
-  box-shadow: 0 10px 26px rgba(54, 84, 119,0.34); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  box-shadow: 0 10px 26px rgba(21, 84, 70,0.34); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-secondary {
   background: var(--paper);
-  color: var(--blue-dark); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  color: var(--blue-dark); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-secondary:hover {
-  background: var(--paper); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  background: var(--paper); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-outline {
   background: var(--surface);
   border-color: var(--line);
-  color: var(--text); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  color: var(--text); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-outline:hover {
-  border-color: #98A2B3;
-  background: var(--paper); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  border-color: #55655E;
+  background: var(--paper); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-ghost {
   background: transparent;
-  color: var(--muted); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  color: var(--muted); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-ghost:hover {
   background: var(--paper);
-  color: var(--text); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  color: var(--text); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-danger {
   background: var(--danger);
-  color: #fff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  color: #fff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-danger-ghost {
   background: #fde8e8;
-  color: var(--danger); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  color: var(--danger); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-amber {
   background: var(--amber);
   color: var(--ink);
-  box-shadow: 0 8px 22px rgba(16, 24, 40,0.35); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  box-shadow: 0 8px 22px rgba(13, 31, 26,0.35); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-glass {
   background: rgba(255, 255, 255, 0.14);
   border-color: rgba(255, 255, 255, 0.4);
   color: #fff;
-  backdrop-filter: blur(8px); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  backdrop-filter: blur(8px); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-glass:hover {
-  background: rgba(255, 255, 255, 0.24); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  background: rgba(255, 255, 255, 0.24); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 
 .btn-sm {
   padding: 8px 13px;
   font-size: 13px;
-  border-radius: 10px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  border-radius: 10px; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-xs {
   padding: 6px 10px;
   font-size: 12px;
   border-radius: 9px;
-  gap: 5px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  gap: 5px; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-lg {
   padding: 14px 20px;
-  font-size: 15.5px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  font-size: 15.5px; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-block {
-  width: 100%; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  width: 100%; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .icon-btn {
   display: inline-flex;
@@ -366,7 +332,7 @@ ul {
 
 .btn-icon-danger:hover {
   background: #fde8e8;
-  color: var(--danger); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  color: var(--danger); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .link-btn {
   border: none;
@@ -410,7 +376,7 @@ ul {
 .spinner {
   width: 16px;
   height: 16px;
-  border: 2px solid rgba(16, 24, 40,0.18);
+  border: 2px solid rgba(13, 31, 26,0.18);
   border-top-color: currentColor;
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
@@ -426,7 +392,7 @@ ul {
 .btn-primary .spinner,
 .btn-amber .spinner {
   border-color: rgba(255, 255, 255, 0.35);
-  border-top-color: #fff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  border-top-color: #fff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 @keyframes spin {
   to {
@@ -492,7 +458,7 @@ ul {
   border-radius: 12px;
   background: linear-gradient(135deg, var(--navy), var(--blue));
   color: #fff;
-  box-shadow: 0 6px 16px rgba(16, 24, 40,0.25);
+  box-shadow: 0 6px 16px rgba(13, 31, 26,0.25);
   flex: none;
 }
 
@@ -671,7 +637,7 @@ ul {
 
 .auth-card h1 {
   font-size: 24px;
-  margin-bottom: 8px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  margin-bottom: 8px; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .auth-card .link-arrow {
   margin-top: 22px;
@@ -715,7 +681,7 @@ ul {
 .slide-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(16, 24, 40,0.78) 0%, rgba(16, 24, 40,0.18) 32%, rgba(16, 24, 40,0.28) 58%, rgba(16, 24, 40,0.88) 100%);
+  background: linear-gradient(180deg, rgba(13, 31, 26,0.78) 0%, rgba(13, 31, 26,0.18) 32%, rgba(13, 31, 26,0.28) 58%, rgba(13, 31, 26,0.88) 100%);
 }
 
 .slide-head {
@@ -741,7 +707,7 @@ ul {
 .slide-brand small {
   display: block;
   margin-top: 3px;
-  font-weight: 300;
+  font-weight: 700;
   font-size: 9px;
   letter-spacing: 0.8px;
   color: var(--light-blue);
@@ -803,7 +769,7 @@ ul {
   width: auto;
   justify-content: center;
   padding-left: 22px;
-  padding-right: 22px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  padding-right: 22px; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .slider-controls {
   position: absolute;
@@ -829,7 +795,7 @@ ul {
   height: 4px;
   border-radius: 2px;
   border: none;
-  background: #475467;
+  background: #55655E;
   padding: 0;
   cursor: pointer;
   transition: width 0.25s ease, background 0.25s ease;
@@ -851,7 +817,7 @@ ul {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  border: 1px solid #475467;
+  border: 1px solid #55655E;
   background: rgba(255, 255, 255, 0.08);
   color: #fff;
   display: flex;
@@ -880,9 +846,9 @@ ul {
 
 .hero-fallback h1 {
   font-size: clamp(32px, 6vw, 56px);
-  font-weight: 300;
+  font-weight: 700;
   letter-spacing: -0.035em;
-  max-width: 700px; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  max-width: 700px; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .hero-fallback p {
   color: rgba(255, 255, 255, 0.75);
@@ -897,7 +863,7 @@ ul {
 
 .page-hero {
   background:
-    radial-gradient(circle at 85% 0%, rgba(16, 24, 40,0.22) 0, transparent 45%),
+    radial-gradient(circle at 85% 0%, rgba(13, 31, 26,0.22) 0, transparent 45%),
     linear-gradient(135deg, var(--deep) 0%, var(--deep-700) 100%);
   color: #fff;
   padding: 42px 0 76px;
@@ -918,9 +884,9 @@ ul {
 
 .page-hero h1 {
   font-size: clamp(27px, 5.4vw, 44px);
-  font-weight: 300;
+  font-weight: 700;
   letter-spacing: -0.03em;
-  max-width: 720px; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  max-width: 720px; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .page-hero .eyebrow {
   color: var(--amber);
@@ -936,7 +902,7 @@ ul {
 }
 
 .page-hero-small h1 {
-  font-size: clamp(25px, 4.6vw, 36px); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  font-size: clamp(25px, 4.6vw, 36px); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .page-grid {
   display: grid;
@@ -976,10 +942,10 @@ ul {
   align-items: center;
   gap: 8px;
   font-size: 17px;
-  font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .card-head h3 {
-  font-size: 15px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  font-size: 15px; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .card-head p {
   color: var(--muted);
@@ -1010,7 +976,7 @@ ul {
   align-items: center;
   gap: 8px;
   font-size: 17px;
-  font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .panel-head p {
   color: var(--muted);
@@ -1028,8 +994,8 @@ ul {
 
 .section-head h2 {
   font-size: clamp(22px, 4vw, 28px);
-  font-weight: 300;
-  letter-spacing: -0.025em; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  font-weight: 700;
+  letter-spacing: -0.025em; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .section-head .link-arrow {
   flex: none;
@@ -1218,7 +1184,7 @@ ul {
 .filters input:focus,
 .filters select:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(54, 84, 119,0.12);
+  box-shadow: 0 0 0 3px rgba(21, 84, 70,0.12);
   background: var(--surface);
 }
 
@@ -1311,7 +1277,7 @@ ul {
 .segmented-item input:checked + span {
   background: var(--surface);
   color: var(--text);
-  box-shadow: 0 2px 8px rgba(16, 24, 40,0.1);
+  box-shadow: 0 2px 8px rgba(13, 31, 26,0.1);
 }
 
 /* --------------------------- Enlèvement & port -------------------------- */
@@ -1360,7 +1326,7 @@ ul {
 .mode-choice:has(input:checked) {
   border-color: var(--accent);
   background: var(--paper);
-  box-shadow: 0 0 0 3px rgba(54, 84, 119,0.08);
+  box-shadow: 0 0 0 3px rgba(21, 84, 70,0.08);
 }
 
 /* Le bloc localisation disparaît quand le client amène lui-même le véhicule au terminal. */
@@ -1426,7 +1392,7 @@ ul {
 }
 
 .service-card:hover {
-  border-color: #98A2B3;
+  border-color: #55655E;
   transform: translateY(-2px);
 }
 
@@ -1444,7 +1410,7 @@ ul {
 
 .service-card h3 {
   font-size: 16.5px;
-  font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .service-card p {
   color: var(--muted);
@@ -1480,7 +1446,7 @@ ul {
   width: 240px;
   height: 240px;
   border-radius: 50%;
-  background: rgba(16, 24, 40,0.16);
+  background: rgba(13, 31, 26,0.16);
 }
 
 .cta-inner {
@@ -1494,8 +1460,8 @@ ul {
 
 .cta-inner h2 {
   font-size: 24px;
-  font-weight: 300;
-  letter-spacing: -0.025em; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  font-weight: 700;
+  letter-spacing: -0.025em; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .cta-inner p {
   color: rgba(255, 255, 255, 0.72);
@@ -1539,9 +1505,9 @@ ul {
 
 .confirm-card h1 {
   font-size: clamp(26px, 5vw, 34px);
-  font-weight: 300;
+  font-weight: 700;
   letter-spacing: -0.03em;
-  margin: 6px 0 10px; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  margin: 6px 0 10px; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .confirm-card .lead {
   margin: 0 auto;
@@ -1799,7 +1765,7 @@ ul {
 
 .reference-form h4 {
   font-size: 14px;
-  font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .profile-grid {
   display: grid;
@@ -1921,7 +1887,7 @@ ul {
 }
 
 .admin-nav-item.active {
-  background: rgba(16, 24, 40,0.16);
+  background: rgba(13, 31, 26,0.16);
   color: var(--amber);
 }
 
@@ -1963,11 +1929,11 @@ ul {
 }
 
 .admin-sidebar .btn-ghost {
-  color: rgba(255, 255, 255, 0.7); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  color: rgba(255, 255, 255, 0.7); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .admin-sidebar .btn-ghost:hover {
   background: rgba(255, 255, 255, 0.08);
-  color: #fff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  color: #fff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .admin-main {
   flex: 1;
@@ -2209,7 +2175,7 @@ ul {
 }
 
 .quote-admin-row:hover {
-  border-color: #98A2B3;
+  border-color: #55655E;
   background: var(--paper);
 }
 
@@ -2283,11 +2249,11 @@ ul {
   align-items: center;
   gap: 6px;
   font-size: 12px;
-  font-weight: 300;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--muted);
-  margin-bottom: 9px; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  margin-bottom: 9px; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .detail-list {
   display: flex;
@@ -2326,7 +2292,7 @@ ul {
   align-items: center;
   gap: 6px;
   font-size: 14px;
-  font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .respond-actions {
   display: flex;
@@ -2513,7 +2479,7 @@ ul {
 
 .admin-service-card h3 {
   font-size: 14px;
-  font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .admin-service-card p {
   font-size: 12px;
@@ -2544,7 +2510,7 @@ ul {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: rgba(16, 24, 40,0.55);
+  background: rgba(13, 31, 26,0.55);
   backdrop-filter: blur(5px);
   display: flex;
   align-items: flex-end;
@@ -2586,7 +2552,7 @@ ul {
 
 .modal-head h2 {
   font-size: 17px;
-  font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .modal-body {
   padding: 18px;
@@ -2672,12 +2638,12 @@ ul {
 }
 
 .empty-state .icon {
-  color: #98A2B3;
+  color: #55655E;
 }
 
 .empty-state h3 {
   font-size: 16px;
-  color: var(--text); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  color: var(--text); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .empty-state p {
   font-size: 13px;
@@ -2686,7 +2652,7 @@ ul {
 
 .empty-state .btn,
 .empty-state .link-arrow {
-  margin-top: 8px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  margin-top: 8px; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .loading-block {
   display: flex;
@@ -2710,7 +2676,7 @@ ul {
 
 @media (max-width: 420px) {
   .topbar-actions .btn span {
-    display: none; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+    display: none; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
   .brand-name small {
     display: none;
   }
@@ -2733,9 +2699,9 @@ ul {
     white-space: normal;
   }
   .cta-actions .btn {
-    width: 100%; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+    width: 100%; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
   .confirm-actions .btn {
-    width: 100%; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+    width: 100%; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
   .field-grid.three {
     grid-template-columns: 1fr;
   }
@@ -2935,7 +2901,7 @@ ul {
 
 /* ============================================================================
    TRAVEX — Bleu & Jaune belge
-   Blanc pur #FFFFFF · encre #101828 · bleu signal #2563EB. (Nordic Freight)
+   Blanc pur #FFFFFF · encre #0D1F1A · bleu signal #0F3D32. (Nordic Freight)
    Signature : deux couleurs pures, à-plat total (aucune ombre), titres
    ultra-bold uppercase, barres jaunes épaisses sur bleu, hairlines bleutées.
    Slider = pleine largeur, hauteur réduite. Boutons plats, sans ombre.
@@ -2943,11 +2909,11 @@ ul {
 
 /* ---------- Sélection & clavier ------------------------------------------ */
 ::selection {
-  background: #475467;
-  color: #101828;
+  background: #55655E;
+  color: #0D1F1A;
 }
 :focus-visible {
-  outline: 3px solid #475467;
+  outline: 3px solid #55655E;
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -2959,15 +2925,15 @@ html {
   height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #F2F2EF;
+  background: #EEF1EC;
 }
 ::-webkit-scrollbar-thumb {
-  background: #101828;
+  background: #0D1F1A;
   border-radius: 999px;
   border: 2px solid var(--bg);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #101828;
+  background: #0D1F1A;
 }
 
 /* ---------- Chaque vue entre en scène ------------------------------------ */
@@ -3001,7 +2967,7 @@ html {
   flex: none;
 }
 
-/* ---------- Barre supérieure : blanc à hairline bleutée -------------------- */
+/* ---------- Barre supérieure : blanc à hairline verte ---------------------- */
 .topbar {
   height: 60px;
   background: var(--surface);
@@ -3074,8 +3040,8 @@ html {
 
 /* ---------- Boutons : à-plat total, zéro ombre ---------------------------- */
 .btn {
-  font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
-  font-weight: 300;
+  font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  font-weight: 700;
   border-radius: var(--radius-sm);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -3083,53 +3049,53 @@ html {
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 .btn:active {
-  transform: translateY(1px); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  transform: translateY(1px); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-primary {
   background: var(--gold);
   border: 2px solid var(--deep);
-  color: var(--ink); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  color: var(--ink); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-primary:hover {
-  background: #E4E7EC;
+  background: #D9DFD8;
   border-color: var(--line-strong);
-  color: var(--ink); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  color: var(--ink); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-primary:active {
-  background: #1D4ED8; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  background: #0B2E26; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-primary::after {
-  content: none; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  content: none; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-amber {
   background: var(--deep);
   border: 2px solid var(--deep);
-  color: var(--gold); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  color: var(--gold); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-amber:hover {
   background: var(--deep-700);
   border-color: var(--deep-700);
-  color: #E4E7EC; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  color: #D9DFD8; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-glass {
   background: rgba(255, 255, 255, 0.14);
   border: 2px solid rgba(255, 255, 255, 0.55);
-  color: #ffffff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  color: #ffffff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-glass:hover {
   background: var(--surface);
   border-color: var(--line);
-  color: var(--ink); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  color: var(--ink); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-outline {
   border: 2px solid var(--deep);
   color: var(--ink);
-  background: transparent; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  background: transparent; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-outline:hover {
   background: var(--deep);
-  color: var(--gold); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  color: var(--gold); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-ghost {
-  color: var(--muted); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  color: var(--muted); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-ghost:hover {
-  background: #F2F2EF;
-  color: var(--ink); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  background: #EEF1EC;
+  color: var(--ink); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-sm {
-  font-size: 11.5px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  font-size: 11.5px; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .btn-lg {
   font-size: 15px;
   padding-left: 26px;
-  padding-right: 26px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  padding-right: 26px; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .link-arrow {
   font-family: var(--font);
   font-size: 11px;
@@ -3161,8 +3127,8 @@ html {
 }
 .slide-overlay {
   background:
-    linear-gradient(90deg, rgba(16, 24, 40,0.88) 0%, rgba(16, 24, 40,0.55) 45%, rgba(16, 24, 40,0.08) 100%),
-    linear-gradient(180deg, rgba(16, 24, 40,0.05) 0%, rgba(16, 24, 40,0.62) 100%);
+    linear-gradient(90deg, rgba(13, 31, 26,0.88) 0%, rgba(13, 31, 26,0.55) 45%, rgba(13, 31, 26,0.08) 100%),
+    linear-gradient(180deg, rgba(13, 31, 26,0.05) 0%, rgba(13, 31, 26,0.62) 100%);
 }
 .slide-eyebrow {
   font-size: 10px;
@@ -3190,12 +3156,12 @@ html {
   text-shadow: none;
 }
 .slide-sub {
-  color: #E4E7EC;
+  color: #D9DFD8;
   font-size: clamp(11px, 1.1vw, 12.5px);
   max-width: 60ch;
 }
 .slide-actions .btn-primary {
-  font-size: 13px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  font-size: 13px; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .slide.active img {
   animation: kenburns 12s ease forwards;
 }
@@ -3270,12 +3236,12 @@ html {
   margin-bottom: clamp(26px, 4.2vh, 44px);
 }
 .hero-fallback h1 {
-  font-weight: 300;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: -0.015em;
-  color: #ffffff; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  color: #ffffff; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .hero-fallback p {
-  color: #E4E7EC;
+  color: #D9DFD8;
 }
 
 /* ---------- Têtes de page : bleu nuit + barre jaune ------------------------- */
@@ -3299,11 +3265,11 @@ html {
   background: var(--gold);
 }
 .page-hero h1 {
-  font-weight: 300;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: -0.015em;
   color: #ffffff;
-  font-size: clamp(26px, 4.6vw, 42px); font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  font-size: clamp(26px, 4.6vw, 42px); font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .page-hero .eyebrow {
   color: var(--gold);
 }
@@ -3311,7 +3277,7 @@ html {
   background: var(--gold);
 }
 .page-hero-small h1 {
-  font-size: clamp(22px, 3.8vw, 34px); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  font-size: clamp(22px, 3.8vw, 34px); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* ---------- Cartes & coque de formulaire : blanc, hairline, zéro ombre ------ */
 .card,
@@ -3354,14 +3320,14 @@ html {
 .field textarea,
 .filters input,
 .filters select {
-  background: #F2F2EF;
+  background: #EEF1EC;
   border: 1px solid var(--paper-2);
   border-radius: var(--radius-sm);
   color: var(--text);
 }
 .field input::placeholder,
 .field textarea::placeholder {
-  color: #667085;
+  color: #55655E;
 }
 .field input:focus,
 .field select:focus,
@@ -3425,9 +3391,9 @@ html {
   content: none;
 }
 .cta-inner h2 {
-  font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
   font-style: normal;
-  font-weight: 300;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: -0.01em;
   font-size: clamp(24px, 4.2vw, 38px);
@@ -3436,10 +3402,10 @@ html {
   max-width: 30ch;
 }
 .cta-inner p {
-  color: #E4E7EC;
+  color: #D9DFD8;
 }
 .cta-band .btn-glass {
-  border-radius: var(--radius-sm); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  border-radius: var(--radius-sm); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* ---------- Services -------------------------------------------------------- */
 .service-card {
@@ -3460,8 +3426,8 @@ html {
   border: none;
 }
 .service-card h3 {
-  font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
-  font-weight: 300;
+  font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  font-weight: 700;
   color: var(--ink);
 }
 
@@ -3483,10 +3449,10 @@ html {
   box-shadow: none;
 }
 .confirm-card h1 {
-  font-weight: 300;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: -0.015em;
-  color: var(--ink); font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  color: var(--ink); font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .quote-ref {
   border: 2px dashed var(--gold-dark);
   background: var(--gold-bg);
@@ -3511,18 +3477,18 @@ html {
   border: none;
 }
 .empty-state h3 {
-  font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
-  font-weight: 300;
+  font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  font-weight: 700;
   color: var(--ink);
 }
 .loading-block .spinner-lg {
-  border-color: rgba(16, 24, 40,0.15);
+  border-color: rgba(13, 31, 26,0.15);
   border-top-color: var(--gold);
 }
 
 /* ---------- Admin : blanc + bleu nuit + jaune -------------------------------- */
 .admin-shell {
-  background: #F2F2EF;
+  background: #EEF1EC;
 }
 .admin-sidebar {
   background: var(--surface);
@@ -3571,8 +3537,8 @@ html {
   color: var(--ink);
 }
 .stat-amber {
-  background: #F2F2EF;
-  color: #475467;
+  background: #EEF1EC;
+  color: #55655E;
 }
 .status-processing .dot {
   background: var(--gold-dark);
@@ -3597,15 +3563,15 @@ html {
 
 /* ---------- Photos des mastheads Expédition & Services -------------------------- */
 .page-hero-roro {
-  background: linear-gradient(102deg, rgba(16, 24, 40,0.96) 0%, rgba(16, 24, 40,0.82) 42%, rgba(16, 24, 40,0.36) 100%),
+  background: linear-gradient(102deg, rgba(13, 31, 26,0.96) 0%, rgba(13, 31, 26,0.82) 42%, rgba(13, 31, 26,0.36) 100%),
               url('/img/interfaces/roro.jpg') center 42% / cover no-repeat;
 }
 .page-hero-services {
-  background: linear-gradient(102deg, rgba(16, 24, 40,0.96) 0%, rgba(16, 24, 40,0.82) 42%, rgba(16, 24, 40,0.34) 100%),
+  background: linear-gradient(102deg, rgba(13, 31, 26,0.96) 0%, rgba(13, 31, 26,0.82) 42%, rgba(13, 31, 26,0.34) 100%),
               url('/img/interfaces/services.jpg') center 45% / cover no-repeat;
 }
 
-/* ============ Accueil — design Couverture (Nordic Freight : encre #101828 / bleu signal #2563EB) ============ */
+/* ============ Accueil — design Couverture (Nordic Freight : encre #0D1F1A / bleu signal #0F3D32) ============ */
 
 .home-section {
   padding: 26px 0;
@@ -3626,7 +3592,7 @@ html {
 .section-subtitle {
   color: var(--muted);
   font-size: 13.5px;
-  margin: 0 0 16px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  margin: 0 0 16px; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* --- Accueil : le contenu défile, la nav reste visible --- */
 .view {
@@ -3683,8 +3649,8 @@ html {
 }
 .roro-category.is-active {
   border-color: var(--gold);
-  background: rgba(16, 24, 40,0.06);
-  box-shadow: 0 4px 12px rgba(16, 24, 40,0.18);
+  background: rgba(13, 31, 26,0.06);
+  box-shadow: 0 4px 12px rgba(13, 31, 26,0.18);
 }
 .roro-category:focus-visible {
   outline: 3px solid var(--gold);
@@ -3719,8 +3685,8 @@ html {
   margin: 10px 0 0;
   padding: 11px 13px;
   border-radius: 12px;
-  background: rgba(139, 154, 175,0.1);
-  border: 1px solid rgba(139, 154, 175,0.22);
+  background: rgba(85, 101, 94,0.1);
+  border: 1px solid rgba(85, 101, 94,0.22);
   color: var(--muted);
   font-size: 12.5px;
   font-weight: 600;
@@ -3736,8 +3702,8 @@ html {
   color: #10b981;
 }
 .roro-detection.is-warn {
-  background: rgba(16, 24, 40,0.1);
-  border: 1px solid rgba(16, 24, 40,0.32);
+  background: rgba(13, 31, 26,0.1);
+  border: 1px solid rgba(13, 31, 26,0.32);
   color: var(--gold-dark);
 }
 
@@ -3754,7 +3720,7 @@ html {
   padding: 22px 16px;
   border: 1.5px dashed var(--paper-2);
   border-radius: var(--radius);
-  background: #F2F2EF;
+  background: #EEF1EC;
   color: var(--ink);
   cursor: pointer;
   font-family: var(--font);
@@ -3763,7 +3729,7 @@ html {
 .roro-photo-drop:hover,
 .roro-photo-drop:focus-visible {
   border-color: var(--line-strong);
-  background: #F2F2EF;
+  background: #EEF1EC;
   outline: none;
 }
 .roro-photo-drop .icon {
@@ -3784,7 +3750,7 @@ html {
   border: 1px solid var(--paper-2);
   border-radius: var(--radius);
   overflow: hidden;
-  background: #101828;
+  background: #0D1F1A;
 }
 .roro-photo-preview[hidden] {
   display: none;
@@ -3801,7 +3767,7 @@ html {
   left: 10px;
   padding: 5px 10px;
   border-radius: 999px;
-  background: rgba(16, 24, 40,0.82);
+  background: rgba(13, 31, 26,0.82);
   color: #ffffff;
   font-size: 11px;
   font-weight: 800;
@@ -3820,12 +3786,12 @@ html {
   border-color: transparent;
   color: var(--ink);
   padding: 7px 11px;
-  font-size: 12px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  font-size: 12px; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .roro-photo-actions .btn:hover {
-  background: var(--surface); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  background: var(--surface); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .roro-photo-actions .btn:disabled {
   opacity: 0.6;
-  cursor: wait; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  cursor: wait; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* ----- Estimation temps réel ----- */
 .roro-quote {
@@ -3836,7 +3802,7 @@ html {
   border: none;
   border-radius: 16px;
   background: linear-gradient(135deg, var(--deep) 0%, var(--deep-700) 100%);
-  color: #F2F2EF;
+  color: #EEF1EC;
   position: relative;
   overflow: hidden;
 }
@@ -3847,7 +3813,7 @@ html {
   right: -20%;
   width: 200px;
   height: 200px;
-  background: radial-gradient(circle, rgba(16, 24, 40,0.22) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(13, 31, 26,0.22) 0%, transparent 70%);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -3857,7 +3823,7 @@ html {
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: #98A2B3;
+  color: #55655E;
   position: relative;
 }
 .roro-quote-price {
@@ -3872,7 +3838,7 @@ html {
 .roro-quote-price small {
   font-size: 14px;
   font-weight: 400;
-  color: #98A2B3;
+  color: #55655E;
   letter-spacing: 0.04em;
 }
 
@@ -3901,12 +3867,12 @@ html {
 .contact-intro h1 {
   font-size: 25px;
   line-height: 1.3;
-  font-weight: 300;
+  font-weight: 700;
   letter-spacing: -0.01em;
-  margin: 0 0 8px; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  margin: 0 0 8px; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .contact-intro p {
   font-size: 13.5px;
-  color: #98A2B3;
+  color: #55655E;
   max-width: 320px;
   margin: 0 auto;
 }
@@ -3929,7 +3895,7 @@ html {
   padding: 18px 14px;
   text-decoration: none;
   text-align: center;
-  box-shadow: 0 4px 15px rgba(16, 24, 40,0.06);
+  box-shadow: 0 4px 15px rgba(13, 31, 26,0.06);
   transition: transform 0.15s ease, border-color 0.15s ease;
 }
 .quick-card:active {
@@ -3962,7 +3928,7 @@ html {
   font-size: 11px;
   color: var(--muted);
   line-height: 1.35;
-  word-break: break-word; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  word-break: break-word; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* --- Formulaire --- */
 .contact-section {
@@ -4040,12 +4006,12 @@ html {
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 .contact-input::placeholder {
-  color: #667085;
+  color: #55655E;
   font-size: 13.5px;
 }
 .contact-input:focus {
   border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(16, 24, 40,0.15);
+  box-shadow: 0 0 0 3px rgba(13, 31, 26,0.15);
 }
 .contact-textarea {
   min-height: 118px;
@@ -4082,7 +4048,7 @@ html {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: rgba(16, 24, 40,0.06);
+  background: rgba(13, 31, 26,0.06);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4125,18 +4091,18 @@ a.info-value:hover {
   right: -20%;
   width: 200px;
   height: 200px;
-  background: radial-gradient(circle, rgba(16, 24, 40,0.22) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(13, 31, 26,0.22) 0%, transparent 70%);
   border-radius: 50%;
   pointer-events: none;
 }
 .hours-card h3 {
   font-size: 15.5px;
-  font-weight: 300;
+  font-weight: 700;
   margin: 0 0 12px;
   display: flex;
   align-items: center;
   gap: 8px;
-  position: relative; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  position: relative; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .hours-row {
   display: flex;
   justify-content: space-between;
@@ -4150,7 +4116,7 @@ a.info-value:hover {
   border-bottom: none;
 }
 .hours-row .day {
-  color: #98A2B3;
+  color: #55655E;
 }
 .hours-row .time {
   font-weight: 700;
@@ -4174,7 +4140,7 @@ a.info-value:hover {
   position: fixed;
   inset: 0;
   z-index: 120;
-  background: rgba(16, 24, 40,0.96);
+  background: rgba(13, 31, 26,0.96);
   color: #ffffff;
   display: flex;
   flex-direction: column;
@@ -4202,16 +4168,16 @@ a.info-value:hover {
   animation: contactPulse 2s infinite;
 }
 @keyframes contactPulse {
-  0% { box-shadow: 0 0 0 0 rgba(16, 24, 40,0.45); }
-  70% { box-shadow: 0 0 0 22px rgba(16, 24, 40,0); }
-  100% { box-shadow: 0 0 0 0 rgba(16, 24, 40,0); }
+  0% { box-shadow: 0 0 0 0 rgba(13, 31, 26,0.45); }
+  70% { box-shadow: 0 0 0 22px rgba(13, 31, 26,0); }
+  100% { box-shadow: 0 0 0 0 rgba(13, 31, 26,0); }
 }
 .success-overlay h2 {
   font-size: 24px;
-  margin: 0 0 12px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  margin: 0 0 12px; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .success-overlay p {
   font-size: 14px;
-  color: #98A2B3;
+  color: #55655E;
   max-width: 300px;
   margin: 0 0 28px;
   line-height: 1.6;
@@ -4232,7 +4198,7 @@ a.info-value:hover {
     grid-template-columns: 1fr;
   }
   .contact-intro h1 {
-    font-size: 22px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+    font-size: 22px; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 }
 /* ----- Acheminement : options de livraison (mockup) ----- */
 .delivery-options {
@@ -4262,7 +4228,7 @@ a.info-value:hover {
 }
 .delivery-option.is-selected {
   border-color: var(--gold);
-  background: rgba(16, 24, 40,0.06);
+  background: rgba(13, 31, 26,0.06);
 }
 .delivery-radio {
   width: 22px;
@@ -4350,7 +4316,7 @@ a.info-value:hover {
 }
 
 .xh-top {
-  background: linear-gradient(180deg, #101828 0%, #475467 100%);
+  background: linear-gradient(180deg, #0D1F1A 0%, #55655E 100%);
   color: #ffffff;
   padding-bottom: 46px;
   position: relative;
@@ -4425,22 +4391,22 @@ a.info-value:hover {
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #A9B7C8;
+  color: #8A9790;
   margin: 0;
 }
 
-.xh-tagline::before { content: ""; width: 22px; height: 3px; background: #A9B7C8; border-radius: 2px; }
+.xh-tagline::before { content: ""; width: 22px; height: 3px; background: #8A9790; border-radius: 2px; }
 
 .xh-h1 {
   margin-top: 12px;
   font-size: clamp(1.95rem, 8.8vw, 2.45rem);
   line-height: 1.05;
-  font-weight: 300;
+  font-weight: 700;
   letter-spacing: -0.01em;
   color: #fff;
-  text-wrap: balance; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  text-wrap: balance; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
-.xh-lead { margin-top: 14px; font-size: 1.05rem; color: #E4E7EC; max-width: none; }
+.xh-lead { margin-top: 14px; font-size: 1.05rem; color: #D9DFD8; max-width: none; }
 
 .xh-btn {
   display: inline-flex;
@@ -4451,20 +4417,20 @@ a.info-value:hover {
   padding: 0 24px;
   margin-top: 24px;
   border-radius: 8px;
-  background: #2563EB;
+  background: #0F3D32;
   color: #fff;
   font: inherit;
-  font-weight: 300;
+  font-weight: 700;
   font-size: 1rem;
   text-decoration: none;
-  border: 2px solid #2563EB;
+  border: 2px solid #0F3D32;
   cursor: pointer;
   width: 100%;
-  transition: background 0.15s, border-color 0.15s; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  transition: background 0.15s, border-color 0.15s; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
-.xh-btn:hover { background: #1D4ED8; border-color: #1D4ED8; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.xh-btn-light { background: var(--surface); color: #2563EB; border-color: #fff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.xh-btn-light:hover { background: #F2F2EF; border-color: #F2F2EF; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-btn:hover { background: #0B2E26; border-color: #0B2E26; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-btn-light { background: var(--surface); color: #0F3D32; border-color: #fff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-btn-light:hover { background: #EEF1EC; border-color: #EEF1EC; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .xh-ship { display: block; width: 100%; height: auto; margin-top: 22px; }
 
 .xh-stats { margin-top: -30px; position: relative; z-index: 2; padding: 0 18px; }
@@ -4472,14 +4438,14 @@ a.info-value:hover {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   background: var(--surface);
-  border: 1px solid #E4E7EC;
+  border: 1px solid #D9DFD8;
   border-radius: 12px;
-  box-shadow: 0 10px 28px rgba(16, 24, 40,0.14);
+  box-shadow: 0 10px 28px rgba(13, 31, 26,0.14);
 }
 .xh-stat { padding: 16px 4px; text-align: center; min-width: 0; }
-.xh-stat + .xh-stat { border-left: 1px solid #E4E7EC; }
+.xh-stat + .xh-stat { border-left: 1px solid #D9DFD8; }
 .xh-stat b { display: block; font-size: clamp(1rem, 4.6vw, 1.2rem); font-weight: 800; color: var(--accent); line-height: 1.1; white-space: nowrap; }
-.xh-stat span { display: block; margin-top: 4px; font-size: 0.7rem; line-height: 1.25; color: #667085; font-weight: 600; white-space: nowrap; }
+.xh-stat span { display: block; margin-top: 4px; font-size: 0.7rem; line-height: 1.25; color: #55655E; font-weight: 600; white-space: nowrap; }
 @media (max-width: 380px) {
   .xh-stat { padding: 14px 3px; }
   .xh-stat b { font-size: 0.92rem; }
@@ -4494,7 +4460,7 @@ a.info-value:hover {
   justify-content: center;
   gap: 8px;
   padding: 14px 6px;
-  border: 1px solid #E4E7EC;
+  border: 1px solid #D9DFD8;
   border-radius: 12px;
   background: var(--surface);
   text-decoration: none;
@@ -4503,7 +4469,7 @@ a.info-value:hover {
   color: var(--text);
   transition: border-color 0.15s, background 0.15s;
 }
-.xh-q:hover { border-color: var(--accent); background: #F2F2EF; }
+.xh-q:hover { border-color: var(--accent); background: #EEF1EC; }
 .xh-q b { font-size: 0.84rem; line-height: 1.2; }
 .xh-q .icon { color: var(--accent); }
 
@@ -4520,36 +4486,36 @@ a.info-value:hover {
   margin-top: 6px;
   font-size: 1.65rem;
   line-height: 1.1;
-  font-weight: 300;
+  font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--heading);
-  text-wrap: balance; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.xh-intro { margin-top: 10px; color: #667085; }
+  text-wrap: balance; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-intro { margin-top: 10px; color: #55655E; }
 
 .xh-cards { display: grid; gap: 12px; margin-top: 18px; }
-.xh-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 18px; border: 1px solid #E4E7EC; border-radius: 12px; background: var(--surface); }
-.xh-ic { flex: none; width: 48px; height: 48px; border-radius: 12px; background: #F2F2EF; display: grid; place-items: center; color: var(--accent); }
+.xh-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 18px; border: 1px solid #D9DFD8; border-radius: 12px; background: var(--surface); }
+.xh-ic { flex: none; width: 48px; height: 48px; border-radius: 12px; background: #EEF1EC; display: grid; place-items: center; color: var(--accent); }
 .xh-card b { display: block; font-size: 1.1rem; line-height: 1.2; }
-.xh-card span { display: block; margin-top: 5px; color: #667085; }
+.xh-card span { display: block; margin-top: 5px; color: #55655E; }
 
 .xh-how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px; }
-.xh-step { text-align: center; padding: 16px 8px; border: 1px solid #E4E7EC; border-radius: 12px; }
-.xh-step i { display: grid; place-items: center; width: 34px; height: 34px; margin: 0 auto 10px; border-radius: 50%; background: #101828; color: #fff; font-style: normal; font-weight: 800; }
+.xh-step { text-align: center; padding: 16px 8px; border: 1px solid #D9DFD8; border-radius: 12px; }
+.xh-step i { display: grid; place-items: center; width: 34px; height: 34px; margin: 0 auto 10px; border-radius: 50%; background: #0D1F1A; color: #fff; font-style: normal; font-weight: 800; }
 .xh-step b { display: block; font-size: 0.92rem; line-height: 1.2; }
-.xh-step span { display: block; margin-top: 4px; font-size: 0.78rem; line-height: 1.3; color: #667085; }
+.xh-step span { display: block; margin-top: 4px; font-size: 0.78rem; line-height: 1.3; color: #55655E; }
 
-.xh-band { background: #F2F2EF; margin-top: 40px; padding: 32px 0; }
-.xh-band--gold { background: #F2F2EF; }
-.xh-band--blue { background: #F2F2EF; }
+.xh-band { background: #EEF1EC; margin-top: 40px; padding: 32px 0; }
+.xh-band--gold { background: #EEF1EC; }
+.xh-band--blue { background: #EEF1EC; }
 .xh-band .xh-sec { padding-top: 0; }
 .xh-why { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
-.xh-w { padding: 16px; border-radius: 12px; background: var(--surface); border: 1px solid #E4E7EC; text-align: center; }
+.xh-w { padding: 16px; border-radius: 12px; background: var(--surface); border: 1px solid #D9DFD8; text-align: center; }
 .xh-w .icon, .xh-w .xh-ico { color: var(--accent); width: 28px; height: 28px; margin: 0 auto; }
 .xh-w b { display: block; margin-top: 10px; font-size: 1rem; line-height: 1.2; }
-.xh-w span { display: block; margin-top: 4px; font-size: 0.88rem; line-height: 1.4; color: #667085; }
+.xh-w span { display: block; margin-top: 4px; font-size: 0.88rem; line-height: 1.4; color: #55655E; }
 
-.xh-about .xh-h2 { font-size: 1.5rem; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.xh-t { margin-top: 12px; color: #667085; }
+.xh-about .xh-h2 { font-size: 1.5rem; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-t { margin-top: 12px; color: #55655E; }
 .xh-lane {
   display: grid;
   grid-template-columns: auto 1fr auto;
@@ -4558,22 +4524,22 @@ a.info-value:hover {
   margin-top: 18px;
   padding: 18px 16px;
   background: var(--surface);
-  border: 1px solid #E4E7EC;
+  border: 1px solid #D9DFD8;
   border-radius: 12px;
 }
-.xh-end i { display: block; width: 12px; height: 12px; border-radius: 50%; background: #101828; margin-bottom: 8px; }
+.xh-end i { display: block; width: 12px; height: 12px; border-radius: 50%; background: #0D1F1A; margin-bottom: 8px; }
 .xh-end.r { text-align: right; }
 .xh-end.r i { margin-left: auto; }
 .xh-end b { display: block; font-weight: 800; line-height: 1.1; }
-.xh-end span { display: block; margin-top: 2px; font-size: 0.78rem; line-height: 1.25; color: #667085; max-width: 11ch; }
+.xh-end span { display: block; margin-top: 2px; font-size: 0.78rem; line-height: 1.25; color: #55655E; max-width: 11ch; }
 .xh-end.r span { margin-left: auto; }
 .xh-line { position: relative; height: 28px; display: grid; place-items: center; min-width: 0; }
-.xh-line::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed #A9B7C8; }
+.xh-line::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed #8A9790; }
 .xh-line .icon { position: relative; width: 36px; height: 26px; padding: 0 5px; background: var(--surface); color: var(--accent); }
 
 .xh-facts { display: grid; margin: 18px 0 0; border-top: 3px solid var(--gold); background: var(--surface); }
-.xh-facts div { padding: 14px 12px; border-bottom: 1px solid #E4E7EC; display: flex; justify-content: space-between; gap: 16px; }
-.xh-facts dt { color: #667085; }
+.xh-facts div { padding: 14px 12px; border-bottom: 1px solid #D9DFD8; display: flex; justify-content: space-between; gap: 16px; }
+.xh-facts dt { color: #55655E; }
 .xh-facts dd { margin: 0; font-weight: 700; text-align: right; }
 
 .xh-partners { display: grid; gap: 10px; margin-top: 18px; }
@@ -4582,7 +4548,7 @@ a.info-value:hover {
   flex-direction: column;
   gap: 8px;
   padding: 16px;
-  border: 1px solid #E4E7EC;
+  border: 1px solid #D9DFD8;
   border-radius: 12px;
   align-items: center;
   justify-content: center;
@@ -4591,14 +4557,14 @@ a.info-value:hover {
 }
 .xh-partner img { width: 96px; height: 48px; object-fit: contain; flex: none; }
 .xh-partner b { font-size: 1rem; line-height: 1.2; }
-.xh-partner small { font-weight: 600; color: #667085; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; flex: none; }
+.xh-partner small { font-weight: 600; color: #55655E; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; flex: none; }
 
-.xh-cta { margin-top: 40px; background: #2563EB; color: #fff; padding: 30px 18px; }
-.xh-cta h2 { font-size: 1.55rem; line-height: 1.1; font-weight: 300; color: #fff; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.xh-cta p { margin-top: 8px; color: #E4E7EC; }
-.xh-cta .xh-btn { margin-top: 20px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-cta { margin-top: 40px; background: #0F3D32; color: #fff; padding: 30px 18px; }
+.xh-cta h2 { font-size: 1.55rem; line-height: 1.1; font-weight: 700; color: #fff; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-cta p { margin-top: 8px; color: #D9DFD8; }
+.xh-cta .xh-btn { margin-top: 20px; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
-.xh-foot { background: #101828; color: #C6CDD7; padding: 22px 18px; font-size: 0.85rem; }
+.xh-foot { background: #0D1F1A; color: #C9D2C7; padding: 22px 18px; font-size: 0.85rem; }
 .xh-foot b { color: #fff; letter-spacing: 0.08em; }
 .xh-foot a { color: #fff; text-decoration: none; }
 
@@ -4641,7 +4607,7 @@ a.info-value:hover {
 .xh-slide-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(16, 24, 40,0.34) 0%, rgba(16, 24, 40,0.58) 45%, rgba(16, 24, 40,0.96) 100%);
+  background: linear-gradient(180deg, rgba(13, 31, 26,0.34) 0%, rgba(13, 31, 26,0.58) 45%, rgba(13, 31, 26,0.96) 100%);
 }
 .xh-slide-content {
   position: absolute;
@@ -4653,11 +4619,11 @@ a.info-value:hover {
 .xh-slide-title {
   font-size: clamp(1.25rem, 5.2vw, 1.7rem);
   line-height: 1.12;
-  font-weight: 300;
+  font-weight: 700;
   letter-spacing: -0.01em;
   color: #fff;
   text-wrap: balance;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35); font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35); font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .xh-slide-cta { width: auto; min-height: 46px; padding: 0 20px; margin-top: 14px; }
 
 .xh-slider-controls {
@@ -4690,12 +4656,12 @@ a.info-value:hover {
   height: 40px;
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(16, 24, 40,0.35);
+  background: rgba(13, 31, 26,0.35);
   color: #fff;
   cursor: pointer;
   backdrop-filter: blur(4px);
 }
-.xh-slider-arrow:hover { background: rgba(16, 24, 40,0.6); }
+.xh-slider-arrow:hover { background: rgba(13, 31, 26,0.6); }
 
 @media (prefers-reduced-motion: reduce) {
   .xh-slide { transition: opacity 0.2s ease; transform: none; }
@@ -4728,7 +4694,7 @@ a.info-value:hover {
 }
 
 .lang-switch-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.14); }
-.lang-switch-btn.active { background: var(--gold, #1D4ED8); color: #2563EB; }
+.lang-switch-btn.active { background: var(--gold, #0B2E26); color: #0F3D32; }
 
 /* Variante claire pour en-têtes sombres : identique, déclinaison sur topbar claire si besoin. */
 .xh-bar .lang-switch { margin-left: auto; }
@@ -4741,7 +4707,7 @@ a.info-value:hover {
   left: 0;
   right: 0;
   z-index: 6;
-  background: rgba(16, 24, 40,0.30); /* 70 % transparent */
+  background: rgba(13, 31, 26,0.30); /* 70 % transparent */
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
@@ -4751,63 +4717,63 @@ a.info-value:hover {
 
 /* ---- Barre blanche (toutes les pages avec topbar) : contraste adapté ---- */
 .topbar .lang-switch {
-  border-color: var(--paper-2, #E4E7EC);
-  background: #F2F2EF;
+  border-color: var(--paper-2, #D9DFD8);
+  background: #EEF1EC;
 }
-.topbar .lang-switch-btn { color: #667085; }
-.topbar .lang-switch-btn:hover { color: #2563EB; background: #F2F2EF; }
-.topbar .lang-switch-btn.active { background: #2563EB; color: #fff; }
+.topbar .lang-switch-btn { color: #55655E; }
+.topbar .lang-switch-btn:hover { color: #0F3D32; background: #EEF1EC; }
+.topbar .lang-switch-btn.active { background: #0F3D32; color: #fff; }
 
 /* ============================================================
    Thème sombre « bleu nuit » — surcouche
    ============================================================ */
 :root {
   color-scheme: dark;
-  --ink: #F2F2EF;          /* texte fort sur sombre */
-  --accent: #A9B7C8;       /* bleu lisible sur sombre */
-  --line-strong: #B9C2CE;  /* filets marqués */
+  --ink: #EEF1EC;          /* texte fort sur sombre */
+  --accent: #8A9790;       /* bleu lisible sur sombre */
+  --line-strong: #B7C3B8;  /* filets marqués */
 }
 
 /* Boutons / badges sur turquoise : encre bleu nuit */
 .btn-primary, .btn-primary:hover, .service-icon, .confirm-icon, .empty-state .icon,
-.data-table thead th, .nav-badge { color: #ffffff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.btn-primary { background: var(--gold); border: 2px solid var(--gold); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.btn-primary:hover { background: #E4E7EC; border-color: #E4E7EC; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.btn-amber { background: var(--gold); border-color: var(--gold); color: #ffffff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.btn-amber:hover { background: var(--gold-dark); border-color: var(--gold-dark); color: #ffffff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.btn-outline { color: var(--ink); border-color: var(--line-strong); background: transparent; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.btn-outline:hover { background: #F2F2EF; border-color: #98A2B3; color: #fff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.btn-glass:hover { background: rgba(255, 255, 255, 0.3); border-color: rgba(255, 255, 255, 0.6); color: #fff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.btn-secondary { color: var(--ink); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.btn-ghost:hover { background: #F2F2EF; color: #fff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.data-table thead th, .nav-badge { color: #ffffff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.btn-primary { background: var(--gold); border: 2px solid var(--gold); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.btn-primary:hover { background: #D9DFD8; border-color: #D9DFD8; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.btn-amber { background: var(--gold); border-color: var(--gold); color: #ffffff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.btn-amber:hover { background: var(--gold-dark); border-color: var(--gold-dark); color: #ffffff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.btn-outline { color: var(--ink); border-color: var(--line-strong); background: transparent; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.btn-outline:hover { background: #EEF1EC; border-color: #55655E; color: #fff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.btn-glass:hover { background: rgba(255, 255, 255, 0.3); border-color: rgba(255, 255, 255, 0.6); color: #fff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.btn-secondary { color: var(--ink); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.btn-ghost:hover { background: #EEF1EC; color: #fff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .confirm-icon { border-color: #ffffff; }
 
 /* Barre supérieure (couche « blanche » re-peinte en sombre) */
-.topbar { background: #101828; border-bottom: 1px solid var(--line); }
+.topbar { background: #0D1F1A; border-bottom: 1px solid var(--line); }
 .topbar .brand-name { color: var(--ink); }
-.topbar .brand-name small { color: #667085; }
+.topbar .brand-name small { color: #55655E; }
 .topbar .brand-mark { background: var(--gold); color: #ffffff; }
 .topbar .brand-mark .icon, .topbar .brand-mark svg { color: #ffffff; }
 .topbar .topbar-link:hover { color: #fff; }
-.topbar .user-chip { background: #F2F2EF; border-color: var(--line-strong); color: var(--ink); }
-.topbar .user-chip:hover { border-color: #98A2B3; }
+.topbar .user-chip { background: #EEF1EC; border-color: var(--line-strong); color: var(--ink); }
+.topbar .user-chip:hover { border-color: #55655E; }
 .topbar .user-chip .avatar { background: var(--gold); color: #ffffff; }
-.topbar .lang-switch { background: #F2F2EF; border-color: var(--line-strong); }
-.topbar .lang-switch-btn { color: #667085; }
-.topbar .lang-switch-btn:hover { color: #fff; background: #E4E7EC; }
+.topbar .lang-switch { background: #EEF1EC; border-color: var(--line-strong); }
+.topbar .lang-switch-btn { color: #55655E; }
+.topbar .lang-switch-btn:hover { color: #fff; background: #D9DFD8; }
 .topbar .lang-switch-btn.active { background: var(--gold); color: #ffffff; }
 
 /* Cartes statistiques teintées */
 .stat-amber { color: var(--gold-dark); }
-.stat-teal { color: #E4E7EC; }
+.stat-teal { color: #D9DFD8; }
 
 /* Accueil : page sombre, bandes ajustées */
-.xh-page { background: #101828; }
-.xh-band { background: #E4E7EC; }
-.xh-foot { background: #101828; }
+.xh-page { background: #0D1F1A; }
+.xh-band { background: #D9DFD8; }
+.xh-foot { background: #0D1F1A; }
 
 /* Administration */
-.admin-shell { background: #101828; }
+.admin-shell { background: #0D1F1A; }
 .admin-sidebar { background: var(--nav); border-right: 1px solid var(--line); }
 .service-card, .form-card { border-color: var(--line); }
 .service-card:hover { border-color: var(--line-strong); }
@@ -4818,7 +4784,7 @@ a.info-value:hover {
 
 /* Formulaires : réglages fins sur sombre */
 .delivery-option input, .mode-choice input { accent-color: var(--gold); }
-.mode-choice:hover { border-color: #98A2B3; }
+.mode-choice:hover { border-color: #55655E; }
 .mode-choice:has(input:checked), .mode-choice.is-checked { border-color: var(--gold); }
 .mode-choice:has(input:checked) .mode-title, .mode-choice.is-checked .mode-title { color: var(--ink); }
 .roro-category, .roro-category .roro-category-name,
@@ -4827,21 +4793,21 @@ a.info-value:hover {
 .roro-category.is-active .roro-category-name { color: var(--gold-dark); }
 
 /* CTA « Prêt à expédier » : bouton clair posé sur le bandeau bleu nuit */
-.xh-btn-light { background: #ffffff; color: #2563EB; border-color: #ffffff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.xh-btn-light:hover { background: #F2F2EF; border-color: #F2F2EF; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-btn-light { background: #ffffff; color: #0F3D32; border-color: #ffffff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-btn-light:hover { background: #EEF1EC; border-color: #EEF1EC; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* Corrections de contraste thème sombre */
 :root {
   --surface: #ffffff;   /* cartes et champs légèrement relevés sur la colonne */
   --paper: #ffffff;
 }
-.xh-page { background: #101828; }
-.xh-top { background: linear-gradient(180deg, #101828 0%, #475467 100%); }
+.xh-page { background: #0D1F1A; }
+.xh-top { background: linear-gradient(180deg, #0D1F1A 0%, #55655E 100%); }
 .xh-card .xh-ic { color: var(--accent); }
-.xh-band.xh-band--gold { background: #F2F2EF; }
-.xh-band.xh-band--blue { background: #F2F2EF; }
-.roro-quote-label { color: #98A2B3; }
-.hours-row .day { color: #E4E7EC; }
+.xh-band.xh-band--gold { background: #EEF1EC; }
+.xh-band.xh-band--blue { background: #EEF1EC; }
+.roro-quote-label { color: #55655E; }
+.hours-row .day { color: #D9DFD8; }
 
 /* ============================================================
    Thème « bleu doux + blanc » — surcouche finale
@@ -4849,61 +4815,61 @@ a.info-value:hover {
    ============================================================ */
 :root {
   color-scheme: light;
-  --bg: #101828;         /* bleu nuit adouci, moins noir */
+  --bg: #0D1F1A;         /* bleu nuit adouci, moins noir */
   --surface: #ffffff;
   --paper: #ffffff;
-  --paper-2: #E4E7EC;
+  --paper-2: #D9DFD8;
   --line: var(--paper-2);
-  --line-strong: #B9C2CE;
-  --text: #101828;
-  --ink: #101828;
-  --muted: #667085;
-  --heading: #101828;
-  --accent: #101828;
-  --gold-dark: #475467;
-  --gold-bg: #F2F2EF;
-  --gold-line: #E0E6ED;
+  --line-strong: #B7C3B8;
+  --text: #0D1F1A;
+  --ink: #0D1F1A;
+  --muted: #55655E;
+  --heading: #0D1F1A;
+  --accent: #0D1F1A;
+  --gold-dark: #55655E;
+  --gold-bg: #EEF1EC;
+  --gold-line: #D9DFD8;
 }
 body { background: var(--bg); }
 
 /* Accueil : sections blanches qui flottent sur le bleu adouci */
-.xh-page { background: #101828; border-left-color: transparent; border-right-color: transparent; }
+.xh-page { background: #0D1F1A; border-left-color: transparent; border-right-color: transparent; }
 .xh-sec { background: #ffffff; border-radius: 16px; margin: 16px 12px 0; padding: 24px 16px; }
 .xh-sec.xh-about { background: #ffffff; }
 .xh-quick { padding: 16px 12px 0; }
-.xh-band { margin-top: 16px; background: #E4E7EC; }
-.xh-band.xh-band--gold { background: #F2F2EF; }
-.xh-band.xh-band--blue { background: #F2F2EF; }
-.xh-ic { background: #F2F2EF; }
-.xh-q:hover { background: #F2F2EF; border-color: var(--accent); }
+.xh-band { margin-top: 16px; background: #D9DFD8; }
+.xh-band.xh-band--gold { background: #EEF1EC; }
+.xh-band.xh-band--blue { background: #EEF1EC; }
+.xh-ic { background: #EEF1EC; }
+.xh-q:hover { background: #EEF1EC; border-color: var(--accent); }
 .xh-cta { background: var(--gold); color: #ffffff; }
-.xh-cta h2 { color: #ffffff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.xh-cta p { color: #2563EB; }
-.xh-cta .xh-btn { background: #ffffff; border-color: #ffffff; color: #E4E7EC; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.xh-cta .xh-btn:hover { background: #1D4ED8; border-color: #1D4ED8; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.xh-foot { background: #101828; border-top: 4px solid var(--gold); }
+.xh-cta h2 { color: #ffffff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-cta p { color: #0F3D32; }
+.xh-cta .xh-btn { background: #ffffff; border-color: #ffffff; color: #D9DFD8; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-cta .xh-btn:hover { background: #0B2E26; border-color: #0B2E26; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-foot { background: #0D1F1A; border-top: 4px solid var(--gold); }
 
 /* Barre supérieure blanche */
 /* Boutons et survols sur fond clair */
-.btn-outline { color: #2563EB; border-color: #E4E7EC; background: #ffffff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.btn-outline:hover { background: #F2F2EF; border-color: #B9C2CE; color: #2563EB; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.btn-secondary { color: #2563EB; background: #ffffff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.btn-ghost:hover { background: #F2F2EF; color: #2563EB; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.btn-outline { color: #0F3D32; border-color: #D9DFD8; background: #ffffff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.btn-outline:hover { background: #EEF1EC; border-color: #B7C3B8; color: #0F3D32; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.btn-secondary { color: #0F3D32; background: #ffffff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.btn-ghost:hover { background: #EEF1EC; color: #0F3D32; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* Administration : coquille claire */
-.admin-shell { background: #E4E7EC; }
-.stat-amber { color: #475467; }
-.stat-teal { color: #475467; }
+.admin-shell { background: #D9DFD8; }
+.stat-amber { color: #55655E; }
+.stat-teal { color: #55655E; }
 
 /* Page d’erreur sur fond bleu */
-.error-page .empty-state { color: #E4E7EC; }
-.error-page .empty-state h3 { color: #F2F2EF; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-#app > .loading-block { color: #E4E7EC; }
+.error-page .empty-state { color: #D9DFD8; }
+.error-page .empty-state h3 { color: #EEF1EC; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+#app > .loading-block { color: #D9DFD8; }
 
 /* Barres de défilement sur le bleu adouci */
 ::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.08); }
-::-webkit-scrollbar-thumb { background: #101828; border: none; }
-::-webkit-scrollbar-thumb:hover { background: #667085; }
+::-webkit-scrollbar-thumb { background: #0D1F1A; border: none; }
+::-webkit-scrollbar-thumb:hover { background: #55655E; }
 .xh-band { color: var(--text); }
 
 /* ============================================================
@@ -4913,8 +4879,8 @@ body { background: var(--bg); }
 h1,
 .xh-h1,
 .xh-slide-title {
-  font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
-  font-weight: 300;
+  font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.12;
 }
@@ -4922,23 +4888,23 @@ h1,
 .xh-h1 {
   font-size: clamp(1.95rem, 8.8vw, 2.45rem);
   line-height: 1.12;
-  color: #ffffff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  color: #ffffff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .contact-intro h1,
 .page-hero h1,
 .auth-card h1,
 .confirm-card h1,
 .xh-slide-title {
-  font-weight: 300;
+  font-weight: 700;
   letter-spacing: -0.015em;
-  line-height: 1.18; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  line-height: 1.18; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .xh-slide-title {
   font-size: clamp(1.35rem, 5.6vw, 1.9rem);
-  line-height: 1.15; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  line-height: 1.15; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .contact-intro h1 {
-  font-size: 26px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  font-size: 26px; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 h2,
 .xh-h2,
@@ -4946,13 +4912,13 @@ h2,
 .card-title,
 .panel-head h3,
 .empty-state h3 {
-  font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
-  font-weight: 300;
+  font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  font-weight: 700;
   letter-spacing: 0.005em;
 }
 
-.xh-h2 { font-size: 1.6rem; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.xh-about .xh-h2 { font-size: 1.45rem; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-h2 { font-size: 1.6rem; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-about .xh-h2 { font-size: 1.45rem; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn,
 .xh-btn,
@@ -4962,25 +4928,25 @@ h2,
 .upload-btn,
 .lang-switch-btn,
 .subject-chip {
-  font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
-  font-weight: 300;
+  font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  font-weight: 700;
 }
 
 /* ============================================================
    Couleurs titres & boutons — surcouche finale
-   Grand titre : #101828 · Sous-titres : #667085 · Boutons : #2563EB
+   Grand titre : #0D1F1A · Sous-titres : #55655E · Boutons : #0F3D32
    ============================================================ */
 :root {
-  --heading: #101828;
-  --muted: #667085;
-  --btn: #101828;
-  --btn-hover: #475467;
+  --heading: #0D1F1A;
+  --muted: #55655E;
+  --btn: #0D1F1A;
+  --btn-hover: #55655E;
 }
 
 /* Grand titre sur surfaces claires (textes blancs conservés sur fond bleu nuit) */
 .auth-card h1,
 .confirm-card h1 {
-  color: #101828; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  color: #0D1F1A; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* Sous-titres : sections, cartes, panneaux (sur surfaces claires) */
 h2,
@@ -4989,30 +4955,30 @@ h2,
 .panel-head h2,
 .panel-head h3,
 .page-head h2 {
-  color: #667085; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  color: #55655E; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
-.xh-slide-title { color: #ffffff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.xh-cta h2 { color: #2563EB; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-slide-title { color: #ffffff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-cta h2 { color: #0F3D32; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* Boutons pleins principaux */
 .btn-primary,
 .xh-btn {
-  background: #2563EB;
-  border-color: #2563EB;
-  color: #ffffff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  background: #0F3D32;
+  border-color: #0F3D32;
+  color: #ffffff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-primary {
   background-image: none;
-  box-shadow: 0 8px 20px rgba(16, 24, 40,0.28); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  box-shadow: 0 8px 20px rgba(13, 31, 26,0.28); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .btn-primary:hover,
 .xh-btn:hover {
-  background: #1D4ED8;
-  border-color: #1D4ED8;
-  box-shadow: 0 10px 26px rgba(16, 24, 40,0.34); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  background: #0B2E26;
+  border-color: #0B2E26;
+  box-shadow: 0 10px 26px rgba(13, 31, 26,0.34); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
-.link-btn { color: #2563EB; }
-.link-btn:hover { color: #1D4ED8; }
+.link-btn { color: #0F3D32; }
+.link-btn:hover { color: #0B2E26; }
 
 /* Bouton d’accès principal du raccourci Cotation */
 /* ============================================================
@@ -5026,41 +4992,41 @@ h2,
 .xh-h2,
 .xh-cta h2,
 .card-title {
-  overflow-wrap: break-word; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  overflow-wrap: break-word; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .page-hero h1 {
   font-size: clamp(22px, 4.4vw, 33px);
   line-height: 1.2;
-  letter-spacing: -0.01em; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  letter-spacing: -0.01em; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .contact-intro h1 {
   font-size: 21px;
-  line-height: 1.25; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  line-height: 1.25; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .confirm-card h1 {
-  font-size: clamp(22px, 4.6vw, 29px); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  font-size: clamp(22px, 4.6vw, 29px); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .auth-card h1 {
-  font-size: 21px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  font-size: 21px; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .xh-h1 {
   font-size: clamp(1.55rem, 7.4vw, 2rem);
-  line-height: 1.18; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  line-height: 1.18; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .xh-slide-title {
   font-size: clamp(1.08rem, 4.6vw, 1.42rem);
-  line-height: 1.22; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  line-height: 1.22; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .xh-h2 {
   font-size: 1.32rem;
-  line-height: 1.2; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  line-height: 1.2; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .xh-about .xh-h2 {
-  font-size: 1.22rem; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  font-size: 1.22rem; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .xh-cta h2 {
   font-size: 1.28rem;
-  line-height: 1.2; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  line-height: 1.2; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .card-title {
   font-size: 16px;
@@ -5081,23 +5047,23 @@ body { font-size: 14.5px; }
 .filters input,
 .filters select { font-size: 13.5px; }
 
-.btn { font-size: 13px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.btn { font-size: 13px; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* Grands titres */
 .page-hero h1 {
-  font-size: clamp(19px, 4vw, 28px); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.contact-intro h1 { font-size: 18px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.confirm-card h1 { font-size: clamp(19px, 4.1vw, 25px); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.auth-card h1 { font-size: 18px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.xh-h1 { font-size: clamp(1.34rem, 6.4vw, 1.72rem); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.xh-slide-title { font-size: clamp(1.14rem, 5vw, 1.48rem); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  font-size: clamp(19px, 4vw, 28px); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.contact-intro h1 { font-size: 18px; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.confirm-card h1 { font-size: clamp(19px, 4.1vw, 25px); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.auth-card h1 { font-size: 18px; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-h1 { font-size: clamp(1.34rem, 6.4vw, 1.72rem); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-slide-title { font-size: clamp(1.14rem, 5vw, 1.48rem); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* Sous-titres */
-.xh-h2 { font-size: 1.16rem; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.xh-about .xh-h2 { font-size: 1.08rem; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.xh-cta h2 { font-size: 1.13rem; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-h2 { font-size: 1.16rem; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-about .xh-h2 { font-size: 1.08rem; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-cta h2 { font-size: 1.13rem; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .card-title { font-size: 14.5px; }
-.section-subtitle { font-size: 12px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.section-subtitle { font-size: 12px; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* Tableaux */
 .data-table { font-size: 11.5px; }
@@ -5115,7 +5081,7 @@ body { font-size: 14.5px; }
    Les écritures de la bannière (hero/slider : .xh-slide-kicker,
    .xh-slide-title, .xh-h1 de secours) NE sont PAS touchées.
    ============================================================ */
-body { font-size: 13.5px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+body { font-size: 13.5px; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 .lead { font-size: 13px; }
 
@@ -5126,20 +5092,20 @@ body { font-size: 13.5px; font-weight: 300; font-family: 'Inter','Segoe UI',syst
 .filters input,
 .filters select { font-size: 12.5px; }
 
-.btn { font-size: 12px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.btn { font-size: 12px; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* Grands titres hors bannière */
-.page-hero h1 { font-size: clamp(17px, 3.6vw, 25px); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.contact-intro h1 { font-size: 16.5px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.confirm-card h1 { font-size: clamp(17px, 3.6vw, 22px); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.auth-card h1 { font-size: 16.5px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.page-hero h1 { font-size: clamp(17px, 3.6vw, 25px); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.contact-intro h1 { font-size: 16.5px; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.confirm-card h1 { font-size: clamp(17px, 3.6vw, 22px); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.auth-card h1 { font-size: 16.5px; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* Sous-titres */
-.xh-h2 { font-size: 1.05rem; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.xh-about .xh-h2 { font-size: 0.98rem; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.xh-cta h2 { font-size: 1.02rem; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-h2 { font-size: 1.05rem; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-about .xh-h2 { font-size: 0.98rem; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-cta h2 { font-size: 1.02rem; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .card-title { font-size: 13px; }
-.section-subtitle { font-size: 11px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.section-subtitle { font-size: 11px; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* Tableaux */
 .data-table { font-size: 10.5px; }
@@ -5159,18 +5125,18 @@ body { font-size: 13.5px; font-weight: 300; font-family: 'Inter','Segoe UI',syst
 
 /* ============================================================
    Sous-titres : réduction globale — surcouche finale
-   Tous les sous-titres (400, #8B9AAF) et textes
+   Tous les sous-titres (400, #6E7C72) et textes
    secondaires sont encore réduits. La bannière est exclue.
    ============================================================ */
-.xh-h2 { font-size: 0.92rem; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.xh-about .xh-h2 { font-size: 0.86rem; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.xh-cta h2 { font-size: 0.9rem; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-h2 { font-size: 0.92rem; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-about .xh-h2 { font-size: 0.86rem; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-cta h2 { font-size: 0.9rem; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .card-title { font-size: 11.5px; }
-.section-subtitle { font-size: 10px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.section-subtitle { font-size: 10px; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .panel-head h2,
-.panel-head h3 { font-size: 14.5px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.panel-head h3 { font-size: 14.5px; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .panel-head p { font-size: 11.5px; }
-.empty-state h3 { font-size: 13.5px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.empty-state h3 { font-size: 13.5px; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .empty-state p { font-size: 11.5px; }
 .lead { font-size: 11.5px; }
 .xh-t,
@@ -5179,7 +5145,7 @@ body { font-size: 13.5px; font-weight: 300; font-family: 'Inter','Segoe UI',syst
 /* ============================================================
    Page publicitaire Groupage — petites retouches
    ============================================================ */
-.page-hero .btn { margin-top: 18px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.page-hero .btn { margin-top: 18px; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .groupage-contact-link {
   display: inline-block;
   margin-top: 12px;
@@ -5188,19 +5154,19 @@ body { font-size: 13.5px; font-weight: 300; font-family: 'Inter','Segoe UI',syst
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.groupage-contact-link:hover { color: #475467; }
+.groupage-contact-link:hover { color: #55655E; }
 
 /* ============================================================
    Page Groupage — panneau « Comment ça marche » navy, textes blancs
    ============================================================ */
 .groupage-how {
-  background: #101828;
+  background: #0D1F1A;
   border-radius: 16px;
   padding: 26px 18px 22px;
 }
 .groupage-how .eyebrow { color: #ffffff; }
 .groupage-how .eyebrow::before { background: var(--gold); }
-.groupage-how .xh-h2 { color: #ffffff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.groupage-how .xh-h2 { color: #ffffff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .groupage-how .xh-step {
   background: rgba(255, 255, 255, 0.07);
   border-color: rgba(255, 255, 255, 0.2);
@@ -5221,7 +5187,7 @@ body { font-size: 13.5px; font-weight: 300; font-family: 'Inter','Segoe UI',syst
 .fleet-card {
   margin: 0;
   background: var(--surface);
-  border: 1px solid #E4E7EC;
+  border: 1px solid #D9DFD8;
   border-radius: 12px;
   overflow: hidden;
 }
@@ -5230,11 +5196,11 @@ body { font-size: 13.5px; font-weight: 300; font-family: 'Inter','Segoe UI',syst
   aspect-ratio: 4 / 3;
   object-fit: cover;
   display: block;
-  background: #E4E7EC;
+  background: #D9DFD8;
 }
 .fleet-card figcaption { padding: 10px 12px 12px; }
 .fleet-card b { display: block; font-size: 0.9rem; line-height: 1.25; }
-.fleet-card span { display: block; margin-top: 3px; font-size: 0.75rem; color: #667085; }
+.fleet-card span { display: block; margin-top: 3px; font-size: 0.75rem; color: #55655E; }
 @media (max-width: 720px) {
   .fleet-grid { grid-template-columns: 1fr; }
 }
@@ -5244,12 +5210,12 @@ body { font-size: 13.5px; font-weight: 300; font-family: 'Inter','Segoe UI',syst
    (bannière/hero/slider EXCLUS : .xh-top, .xh-slide-*, .xh-h1, .xh-tagline, .xh-lead)
    Portée stricte : .xh-page (ne touche pas les autres pages)
    ============================================================ */
-.xh-page .xh-stat b { font-size: clamp(0.66rem, 3vw, 0.8rem); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-page .xh-stat b { font-size: clamp(0.66rem, 3vw, 0.8rem); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .xh-page .xh-stat span { font-size: 0.55rem; }
 .xh-page .xh-q b { font-size: 0.62rem; }
 .xh-page .xh-eyebrow { font-size: 9px; }
-.xh-page .xh-h2 { font-size: 0.78rem; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.xh-page .xh-about .xh-h2 { font-size: 0.72rem; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-page .xh-h2 { font-size: 0.78rem; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-page .xh-about .xh-h2 { font-size: 0.72rem; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .xh-page .xh-card b { font-size: 0.88rem; }
 .xh-page .xh-card span { font-size: 0.68rem; }
 .xh-page .xh-step i { font-size: 0.75rem; }
@@ -5262,9 +5228,9 @@ body { font-size: 13.5px; font-weight: 300; font-family: 'Inter','Segoe UI',syst
 .xh-page .xh-end span { font-size: 0.66rem; }
 .xh-page .xh-partner b { font-size: 0.8rem; }
 .xh-page .xh-partner small { font-size: 0.6rem; }
-.xh-page .xh-cta h2 { font-size: 0.78rem; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-page .xh-cta h2 { font-size: 0.78rem; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .xh-page .xh-cta p { font-size: 0.68rem; }
-.xh-page .xh-btn { font-size: 10.5px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-page .xh-btn { font-size: 10.5px; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .xh-page .xh-foot { font-size: 0.7rem; }
 
 
@@ -5290,8 +5256,8 @@ body { font-size: 13.5px; font-weight: 300; font-family: 'Inter','Segoe UI',syst
   padding: 30px 18px 14px;
   overflow: hidden;
   background:
-    radial-gradient(120% 90% at 50% -20%, rgba(16, 24, 40,0.18) 0%, rgba(16, 24, 40,0) 55%),
-    linear-gradient(165deg, #101828 0%, #475467 100%);
+    radial-gradient(120% 90% at 50% -20%, rgba(13, 31, 26,0.18) 0%, rgba(13, 31, 26,0) 55%),
+    linear-gradient(165deg, #0D1F1A 0%, #55655E 100%);
 }
 .svcslider-viewport { display: grid; }
 .svcslide {
@@ -5374,27 +5340,27 @@ body { font-size: 13.5px; font-weight: 300; font-family: 'Inter','Segoe UI',syst
 
 /* ============================================================
    DESIGN SYSTEM — surcouche finale
-   Palette Nordic Freight : Principal #2563EB, Secondaire #1D4ED8,
-   Texte secondaire #667085, Fond #F7F7F5, Cartes #FFFFFF.
-   Pile de la page de connexion partout · rayons 16px.
+   Palette « Accueil » : Principal #0F3D32, Secondaire #0B2E26,
+   Texte secondaire #55655E, Fond #EEF1EC, Cartes #FFFFFF.
+   Titres Bricolage Grotesque · corps Manrope · rayons 16px.
    ============================================================ */
 :root {
   /* Tokens (fournis tels quels) */
-  --font-primary: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
-  --primary: #2563EB;
-  --secondary: #1D4ED8;
-  --text-primary: #101828;
-  --text-secondary: #667085;
+  --font-primary: 'Bricolage Grotesque','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  --primary: #0F3D32;
+  --secondary: #0B2E26;
+  --text-primary: #0D1F1A;
+  --text-secondary: #55655E;
   --background: #FFFFFF;
-  --background-secondary: #F7F7F5;
-  --border: #E4E7EC;   /* hairline */
+  --background-secondary: #EEF1EC;
+  --border: #D9DFD8;   /* hairline */
   --radius: 14px;
   /* Déclinaisons */
-  --primary-hover: #1D4ED8;
-  --primary-deep: #0B1220;
-  --primary-tint: #E4E7EC;
-  --primary-bg: #EEF0F3;
-  --primary-light: #98A2B3;
+  --primary-hover: #0B2E26;
+  --primary-deep: #0F3D32;
+  --primary-tint: #D9DFD8;
+  --primary-bg: #E9EDE7;
+  --primary-light: #55655E;
 }
 :root {
   /* Typographie : pile de la page de connexion partout */
@@ -5405,7 +5371,7 @@ body { font-size: 13.5px; font-weight: 300; font-family: 'Inter','Segoe UI',syst
   --paper: var(--background);
   --paper-2: var(--border);
   --line: var(--border);
-  --line-strong: #98A2B3;
+  --line-strong: #55655E;
   --gold-line: var(--border);
   --gold-bg: var(--primary-bg);
   /* Textes */
@@ -5414,7 +5380,7 @@ body { font-size: 13.5px; font-weight: 300; font-family: 'Inter','Segoe UI',syst
   --heading: var(--text-primary);
   --muted: var(--text-secondary);
   --logo: var(--text-primary);
-  --logo-dark: #101828;
+  --logo-dark: #0D1F1A;
   /* Marque : le violet devient le navy, les accents bleu deviennent acier */
   --deep: var(--primary);
   --deep-700: var(--secondary);
@@ -5444,10 +5410,10 @@ body { font-size: 13.5px; font-weight: 300; font-family: 'Inter','Segoe UI',syst
 
 /* Bandeau CTA : dégradé de marque, textes blancs */
 .xh-cta { background: linear-gradient(160deg, var(--primary) 0%, var(--secondary) 100%); color: #ffffff; }
-.xh-cta h2 { color: #ffffff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.xh-cta p { color: #E8ECF2; }
-.xh-cta .xh-btn { background: #ffffff; color: var(--primary); border-color: #ffffff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
-.xh-cta .xh-btn:hover { background: #E8ECF2; border-color: #E8ECF2; color: var(--primary-hover); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-cta h2 { color: #ffffff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-cta p { color: #E9EDE7; }
+.xh-cta .xh-btn { background: #ffffff; color: var(--primary); border-color: #ffffff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-cta .xh-btn:hover { background: #E9EDE7; border-color: #E9EDE7; color: var(--primary-hover); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .groupage-contact-link { color: #ffffff; }
 .groupage-contact-link:hover { color: var(--primary-tint); }
 
@@ -5461,7 +5427,7 @@ body { font-size: 13.5px; font-weight: 300; font-family: 'Inter','Segoe UI',syst
 .svcdot.active { background: #ffffff; }
 .groupage-how .xh-step i { background: #ffffff; color: var(--primary); }
 .brand-mark { background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); }
-.btn-amber { color: #ffffff; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.btn-amber { color: #ffffff; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* Bannière : bouton « Demander une cotation » réduit */
 .xh-hero .xh-btn,
@@ -5471,7 +5437,7 @@ body { font-size: 13.5px; font-weight: 300; font-family: 'Inter','Segoe UI',syst
   padding: 0 12px;
   margin-top: 12px;
   font-size: 0.72rem;
-  gap: 6px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  gap: 6px; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* ============================================================
    En-tête public (.topbar) : chrome violet de marque,
@@ -5507,11 +5473,11 @@ body { font-size: 13.5px; font-weight: 300; font-family: 'Inter','Segoe UI',syst
 .topbar .lang-switch-btn.active { background: #ffffff !important; color: var(--primary) !important; }
 
 /* Sélecteur de langue : textes blancs, actif = cadre bleu + texte blanc */
-.lang-switch { border-color: rgba(255, 255, 255, 0.38); background: rgba(16, 24, 40, 0.28); }
+.lang-switch { border-color: rgba(255, 255, 255, 0.38); background: rgba(13, 31, 26, 0.28); }
 .lang-switch-btn { color: #ffffff; }
 .lang-switch-btn:hover { color: #ffffff; background: rgba(255, 255, 255, 0.2); }
 .lang-switch-btn.active {
-  background: #2563EB;
+  background: #0F3D32;
   color: #ffffff;
   box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.75);
 }
@@ -5605,7 +5571,7 @@ body { font-size: 13.5px; font-weight: 300; font-family: 'Inter','Segoe UI',syst
   letter-spacing: 0.01em;
   transition: transform 0.15s ease, background 0.15s ease;
 }
-.xh-brand-btn:hover { background: #ECEFF4; transform: translateY(-1px); }
+.xh-brand-btn:hover { background: #E9EDE7; transform: translateY(-1px); }
 .xh-brand-btn:active { transform: translateY(1px); }
 @media (max-width: 480px) {
   .xh-brand-btn { width: 100%; justify-content: center; }
@@ -5615,38 +5581,38 @@ body { font-size: 13.5px; font-weight: 300; font-family: 'Inter','Segoe UI',syst
 .xh-slide-sub {
   margin: 6px 0 0;
   font-size: 0.85rem;
-  font-weight: 300;
+  font-weight: 700;
   letter-spacing: 0.02em;
   color: #ffffff;
   max-width: 46ch;
-  text-shadow: 0 1px 6px rgba(16, 24, 40, 0.55); font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  text-shadow: 0 1px 6px rgba(13, 31, 26, 0.55); font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* ============================================================
    Page Groupage — bannière avec image de fond (port à conteneurs)
    ============================================================ */
 .page-hero--image {
   background:
-    linear-gradient(100deg, rgba(16, 30, 51, 0.95) 0%, rgba(16, 24, 40, 0.84) 36%, rgba(16, 24, 40, 0.45) 70%, rgba(16, 24, 40, 0.22) 100%),
+    linear-gradient(100deg, rgba(13, 31, 26, 0.95) 0%, rgba(13, 31, 26, 0.84) 36%, rgba(13, 31, 26, 0.45) 70%, rgba(13, 31, 26, 0.22) 100%),
     url('/img/groupage-hero.jpg') center 38% / cover no-repeat,
     var(--deep);
   padding: 54px 0 82px;
 }
 .page-hero--image::after { display: none; }
 .page-hero--image .eyebrow { color: #ffffff; }
-.page-hero--image h1 { color: #ffffff; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.page-hero--image h1 { color: #ffffff; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .page-hero--image .lead { color: rgba(255, 255, 255, 0.92); text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4); }
 .page-hero--image .btn-primary {
   background: #ffffff;
   border-color: #ffffff;
   color: var(--primary);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .page-hero--image .btn-primary:hover {
-  background: #ECEFF4;
-  border-color: #ECEFF4;
-  color: var(--primary-hover); font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  background: #E9EDE7;
+  border-color: #E9EDE7;
+  color: var(--primary-hover); font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 @media (max-width: 560px) {
   .page-hero--image { background:
-    linear-gradient(180deg, rgba(16, 30, 51, 0.82) 0%, rgba(16, 24, 40, 0.66) 60%, rgba(16, 24, 40, 0.78) 100%),
+    linear-gradient(180deg, rgba(13, 31, 26, 0.82) 0%, rgba(13, 31, 26, 0.66) 60%, rgba(13, 31, 26, 0.78) 100%),
     url('/img/groupage-hero.jpg') center 30% / cover no-repeat,
     var(--deep);
   }
@@ -5658,9 +5624,9 @@ body { font-size: 13.5px; font-weight: 300; font-family: 'Inter','Segoe UI',syst
    (surcouche finale ciblée)
    ============================================================ */
 .xh-page .xh-eyebrow { font-size: 12px; }
-.xh-page .xh-h2 { font-size: 1.1rem; line-height: 1.15; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.xh-page .xh-h2 { font-size: 1.1rem; line-height: 1.15; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 .groupage-how .eyebrow { font-size: 12.5px; }
-.groupage-how .xh-h2 { font-size: 1.1rem; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+.groupage-how .xh-h2 { font-size: 1.1rem; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 
 /* ============================================================
    Page Groupage — resserre l’espace entre la bannière image et
@@ -5686,16 +5652,16 @@ body { font-size: 13.5px; font-weight: 300; font-family: 'Inter','Segoe UI',syst
 .xh-page .xh-stat--zone b { font-size: clamp(0.5rem, 2.4vw, 0.66rem); line-height: 1.15; }
 
 #tvx-root{
-  --tvx-blue-d:#072a6b;--tvx-blue-l:#1d63e0;--tvx-ink:#0d2147;--tvx-grey:#4a5568;--tvx-line:#d7e0f0;--tvx-soft:#e9eef7;
-  --tvx-navy:#0f1b33;--tvx-blue:#1a6fe0;--tvx-blue-dark:#0b5bd3;--tvx-blue-soft:#d6e6fb;--tvx-grey-soft:#eef1f6;--tvx-bg:#f8f9fc;
+  --tvx-blue-d:#072a6b;--tvx-blue-l:#0F3D32;--tvx-ink:#0B2E26;--tvx-grey:#55655E;--tvx-line:#D9DFD8;--tvx-soft:#E9EDE7;
+  --tvx-navy:#0F3D32;--tvx-blue:#0F3D32;--tvx-blue-dark:#0F3D32;--tvx-blue-soft:#D9DFD8;--tvx-grey-soft:#E9EDE7;--tvx-bg:#EEF1EC;
   display:flex;flex-direction:column;flex-wrap:nowrap;position:relative;overflow:hidden;
   width:100%;max-width:430px;min-height:100vh;margin:0 auto;background:var(--tvx-bg);color:var(--tvx-ink);
-  font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.3;text-align:left;
-  box-shadow:0 0 40px rgba(10,58,143,.15);-webkit-tap-highlight-color:transparent;
+  font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.3;text-align:left;
+  box-shadow:0 0 40px rgba(15, 61, 50,.15);-webkit-tap-highlight-color:transparent;
 }
 #tvx-root,#tvx-root *{box-sizing:border-box}
 #tvx-root *{margin:0;padding:0;float:none;letter-spacing:normal;text-transform:none;text-shadow:none;position:static;border:0;background:none;min-width:0}
-#tvx-root div,#tvx-root section,#tvx-root header,#tvx-root form,#tvx-root p,#tvx-root h1,#tvx-root h2,#tvx-root label,#tvx-root span,#tvx-root b,#tvx-root small{font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif; font-weight: 300;}
+#tvx-root div,#tvx-root section,#tvx-root header,#tvx-root form,#tvx-root p,#tvx-root h1,#tvx-root h2,#tvx-root label,#tvx-root span,#tvx-root b,#tvx-root small{font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif; font-weight: 700;}
 
 /* ============================================================
    Écran d’accueil/connexion — maquette travex-accueil.html, logo droit, galerie plein jour (v158)
@@ -5706,18 +5672,18 @@ body { font-size: 13.5px; font-weight: 300; font-family: 'Inter','Segoe UI',syst
 #tvx-root .tvx-logo{display:flex;flex-direction:column;line-height:1}
 #tvx-root .tvx-logo b{display:block;font-size:17px;font-weight:900;font-style:normal;letter-spacing:-.8px;color:var(--tvx-navy)}
 #tvx-root .tvx-logo b i{color:var(--tvx-blue);font-style:normal}
-#tvx-root .tvx-logo small{display:block;font-size:6.5px;letter-spacing:2.4px;margin-top:3px;color:#243252;font-weight:500}
+#tvx-root .tvx-logo small{display:block;font-size:6.5px;letter-spacing:2.4px;margin-top:3px;color:#0F3D32;font-weight:500}
 #tvx-root .tvx-header-sep{width:2px;height:38px;background:var(--tvx-navy);margin:0 12px;flex:none}
-#tvx-root .tvx-lang{display:flex;align-items:center;flex:1;max-width:122px;height:32px;border:1.5px solid #cfd6e4;border-radius:18px;background:#fff;overflow:hidden}
+#tvx-root .tvx-lang{display:flex;align-items:center;flex:1;max-width:122px;height:32px;border:1.5px solid #D9DFD8;border-radius:18px;background:#fff;overflow:hidden}
 #tvx-root .tvx-lang button{flex:1;height:100%;border:0;background:transparent;font:700 11px "Segoe UI",system-ui,sans-serif;color:var(--tvx-navy);cursor:pointer;border-radius:18px;width:auto;padding:0}
 #tvx-root .tvx-lang button.tvx-on{background:var(--tvx-navy);color:#fff}
 
 /* GALERIE (3 photos) */
-#tvx-root .tvx-gallery{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;height:182px;overflow:hidden;background:#dfe4ec}
+#tvx-root .tvx-gallery{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;height:182px;overflow:hidden;background:#D9DFD8}
 #tvx-root .tvx-gallery figure{position:relative;overflow:hidden;margin:0}
-#tvx-root .tvx-gallery figure:nth-child(1){background:linear-gradient(#b9c6d6,#e8edf3 55%,#8c97a6)}
-#tvx-root .tvx-gallery figure:nth-child(2){background:linear-gradient(#cfd7e0,#8e9aa9 60%,#2c2f35)}
-#tvx-root .tvx-gallery figure:nth-child(3){background:linear-gradient(#cfdcea,#5b7fa6 55%,#c0463a)}
+#tvx-root .tvx-gallery figure:nth-child(1){background:linear-gradient(#B7C3B8,#E9EDE7 55%,#6E7C72)}
+#tvx-root .tvx-gallery figure:nth-child(2){background:linear-gradient(#D9DFD8,#6E7C72 60%,#0D1F1A)}
+#tvx-root .tvx-gallery figure:nth-child(3){background:linear-gradient(#D9DFD8,#5b7fa6 55%,#c0463a)}
 #tvx-root .tvx-gallery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 
 /* ECRANS (toujours empilés verticalement) */
@@ -5728,17 +5694,17 @@ body { font-size: 13.5px; font-weight: 300; font-family: 'Inter','Segoe UI',syst
 
 /* BIENVENUE */
 #tvx-root .tvx-welcome{display:block;text-align:center;padding:18px 20px 6px}
-#tvx-root .tvx-welcome p{font-size:20px;font-weight:300;color:#1d2a44;letter-spacing:-.2px}
+#tvx-root .tvx-welcome p{font-size:20px;font-weight:700;color:#0D1F1A;letter-spacing:-.2px}
 #tvx-root .tvx-big{display:block;font-size:40px;font-weight:900;letter-spacing:-2.2px;line-height:1;margin-top:2px;color:var(--tvx-navy)}
 #tvx-root .tvx-big span{color:var(--tvx-blue)}
-#tvx-root .tvx-subtitle{display:block;font-size:12px;font-weight: 300;letter-spacing:4.8px;margin-top:10px;color:var(--tvx-navy);text-align:center; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+#tvx-root .tvx-subtitle{display:block;font-size:12px;font-weight: 700;letter-spacing:4.8px;margin-top:10px;color:var(--tvx-navy);text-align:center; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 #tvx-root .tvx-bar{display:block;width:52px;height:4px;border-radius:3px;background:var(--tvx-blue);margin:14px auto 18px}
 
 /* INTRO (solutions multimodales) */
 #tvx-root .tvx-intro{display:flex;flex-direction:row;align-items:center;padding:0 16px 18px}
 #tvx-root .tvx-intro>svg{width:48px;height:auto;flex:none;display:block}
 #tvx-root .tvx-vsep{display:block;flex:none;width:2px;align-self:stretch;background:var(--tvx-navy);margin:0 14px}
-#tvx-root .tvx-intro h1{display:block;font-size:13px;line-height:1.2;font-weight: 300;letter-spacing:-.2px;color:var(--tvx-navy); font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+#tvx-root .tvx-intro h1{display:block;font-size:13px;line-height:1.2;font-weight: 700;letter-spacing:-.2px;color:var(--tvx-navy); font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 #tvx-root .tvx-intro p{display:block;font-size:9.5px;line-height:1.35;margin-top:4px;color:var(--tvx-navy)}
 
 /* BANDEAU PRISE EN CHARGE */
@@ -5759,8 +5725,8 @@ body { font-size: 13.5px; font-weight: 300; font-family: 'Inter','Segoe UI',syst
 #tvx-root .tvx-btn2 .tvx-txt b{display:block;font-size:13px;font-weight:800;line-height:1.12;letter-spacing:-.2px}
 #tvx-root .tvx-btn2 .tvx-txt span{display:block;font-size:10.5px;line-height:1.2;margin-top:3px;font-weight:400}
 #tvx-root .tvx-btn2 .tvx-chev{width:26px;height:26px;flex:none;margin-left:6px;display:block}
-#tvx-root .tvx-btn2.tvx-primary{background:linear-gradient(180deg,#0a68e0,#0a56c4);color:#fff;border:0;box-shadow:0 6px 14px rgba(10,86,196,.28);min-height:78px}
-#tvx-root .tvx-btn2.tvx-outline{background:#fff;border:2px solid #111a2e;min-height:72px}
+#tvx-root .tvx-btn2.tvx-primary{background:linear-gradient(180deg,#0F3D32,#0B2E26);color:#fff;border:0;box-shadow:0 6px 14px rgba(15, 61, 50,.28);min-height:78px}
+#tvx-root .tvx-btn2.tvx-outline{background:#fff;border:2px solid #0D1F1A;min-height:72px}
 #tvx-root .tvx-btn2.tvx-soft{background:var(--tvx-blue-soft);border:0;min-height:66px}
 #tvx-root .tvx-btn2.tvx-soft .tvx-txt b{font-size:14px}
 #tvx-root .tvx-btn2.tvx-soft .tvx-txt span{font-size:11px}
@@ -5770,20 +5736,20 @@ body { font-size: 13.5px; font-weight: 300; font-family: 'Inter','Segoe UI',syst
 #tvx-root .tvx-form{display:block;padding-top:6px}
 #tvx-root .tvx-back{display:inline-flex;flex-direction:row;align-items:center;gap:6px;color:var(--tvx-blue);font:700 14px "Segoe UI",system-ui,sans-serif;cursor:pointer;margin-bottom:10px;padding:6px 0;width:auto}
 #tvx-root .tvx-back svg{width:18px;height:18px;display:block}
-#tvx-root .tvx-form h2{display:block;font-size:26px;font-weight: 300;color:var(--tvx-blue-d); font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+#tvx-root .tvx-form h2{display:block;font-size:26px;font-weight: 700;color:var(--tvx-blue-d); font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 #tvx-root .tvx-form p.tvx-lead{display:block;color:var(--tvx-grey);font-size:14px;margin:4px 0 18px}
 #tvx-root .tvx-field{display:block;margin-bottom:14px}
 #tvx-root .tvx-field label{display:block;font-size:13px;font-weight:700;color:var(--tvx-ink);margin-bottom:6px}
 #tvx-root .tvx-inp{display:block;position:relative}
-#tvx-root .tvx-inp input[type=text],#tvx-root .tvx-inp input[type=email],#tvx-root .tvx-inp input[type=tel],#tvx-root .tvx-inp input[type=password]{display:block;width:100%;height:auto;font:500 16px "Segoe UI",system-ui,sans-serif;color:var(--tvx-ink);padding:14px 44px 14px 14px;border:1.5px solid var(--tvx-line);border-radius:14px;background:#f8faff;outline:none;box-shadow:none}
-#tvx-root .tvx-inp input:focus{border-color:var(--tvx-blue-l);box-shadow:0 0 0 4px rgba(29,99,224,.12);background:#fff}
+#tvx-root .tvx-inp input[type=text],#tvx-root .tvx-inp input[type=email],#tvx-root .tvx-inp input[type=tel],#tvx-root .tvx-inp input[type=password]{display:block;width:100%;height:auto;font:500 16px "Segoe UI",system-ui,sans-serif;color:var(--tvx-ink);padding:14px 44px 14px 14px;border:1.5px solid var(--tvx-line);border-radius:14px;background:#FFFFFF;outline:none;box-shadow:none}
+#tvx-root .tvx-inp input:focus{border-color:var(--tvx-blue-l);box-shadow:0 0 0 4px rgba(15, 61, 50,.12);background:#fff}
 #tvx-root .tvx-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);padding:8px;cursor:pointer;color:var(--tvx-grey);width:auto;height:auto}
 #tvx-root .tvx-eye svg{width:22px;height:22px;display:block}
 #tvx-root .tvx-row{display:flex;flex-direction:row;justify-content:space-between;align-items:center;font-size:13px;margin:-2px 0 18px}
 #tvx-root .tvx-row a{color:var(--tvx-blue);font-weight:700;text-decoration:none}
 #tvx-root .tvx-chk{display:flex;flex-direction:row;align-items:center;gap:8px;color:var(--tvx-grey);font-size:13px}
 #tvx-root .tvx-chk input{width:17px;height:17px;accent-color:var(--tvx-blue)}
-#tvx-root .tvx-btn{display:block;width:100%;height:auto;border-radius:999px;padding:16px;font:800 17px "Segoe UI",system-ui,sans-serif;color:#fff;background:linear-gradient(180deg,#0e4aa8,#082f77);box-shadow:0 8px 18px rgba(8,47,119,.3);cursor:pointer;text-align:center}
+#tvx-root .tvx-btn{display:block;width:100%;height:auto;border-radius:999px;padding:16px;font:800 17px "Segoe UI",system-ui,sans-serif;color:#fff;background:linear-gradient(180deg,#0F3D32,#0B2E26);box-shadow:0 8px 18px rgba(15, 61, 50,.3);cursor:pointer;text-align:center}
 #tvx-root .tvx-btn:disabled{opacity:.6}
 #tvx-root .tvx-switch{display:block;text-align:center;font-size:14px;color:var(--tvx-grey);margin-top:16px}
 #tvx-root .tvx-switch button{display:inline;width:auto;color:var(--tvx-blue);font:800 14px "Segoe UI",system-ui,sans-serif;cursor:pointer}
@@ -5796,7 +5762,7 @@ body { font-size: 13.5px; font-weight: 300; font-family: 'Inter','Segoe UI',syst
   #tvx-root .tvx-gallery{height:150px}
   #tvx-root .tvx-welcome .tvx-big{font-size:34px}
   #tvx-root .tvx-welcome p{font-size:18px}
-  #tvx-root .tvx-intro h1{font-size:16px; font-weight: 300; font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  #tvx-root .tvx-intro h1{font-size:16px; font-weight: 700; font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
   #tvx-root .tvx-intro p{font-size:12px}
   #tvx-root .tvx-btn2 .tvx-txt b{font-size:15.5px}
   #tvx-root .tvx-btn2 .tvx-txt span{font-size:12.5px}
@@ -5805,15 +5771,15 @@ body { font-size: 13.5px; font-weight: 300; font-family: 'Inter','Segoe UI',syst
 /* Connexion — bouton « Administration » discret (sous la maquette, hors tvx-root) */
 .tvx-admin {
   display: flex; align-items: center; gap: 6px; margin: 16px auto 0;
-  padding: 6px 14px; border: 0; background: transparent; color: #7C8794; cursor: pointer;
+  padding: 6px 14px; border: 0; background: transparent; color: #55655E; cursor: pointer;
   font-size: 9px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.65;
 }
-.tvx-admin:hover { color: #0a3a8f; opacity: 1; }
+.tvx-admin:hover { color: #0B2E26; opacity: 1; }
 
 
 /* Connexion : supprime la bande bleue (fond navy global) au scroll */
-body.page-login{background:#f8f9fc;overscroll-behavior-y:none}
-body.page-login #tvx-root{background:#f8f9fc}
+body.page-login{background:#EEF1EC;overscroll-behavior-y:none}
+body.page-login #tvx-root{background:#EEF1EC}
 
 /* Saisie assistée du champ « Où se trouve le véhicule ? » : propositions de villes */
 .city-suggest {
@@ -5822,7 +5788,7 @@ body.page-login #tvx-root{background:#f8f9fc}
   left: 0;
   right: 0;
   z-index: 40;
-  background: #1E3860;
+  background: #0F3D32;
   border: 1.5px solid var(--paper-2);
   border-radius: 12px;
   padding: 6px;
@@ -5850,7 +5816,7 @@ body.page-login #tvx-root{background:#f8f9fc}
 }
 .city-suggest-item svg {
   flex: 0 0 auto;
-  color: #E4E7EC;
+  color: #D9DFD8;
 }
 .city-suggest-item:hover,
 .city-suggest-item.is-active {
@@ -5858,46 +5824,46 @@ body.page-login #tvx-root{background:#f8f9fc}
 }
 
 
-/* ===== Slider : titres en gras (Inter 700 chargé) ===== */
-.xh-slide-title { font-family: 'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif; font-weight: 700; }
+/* ===== Slider : titres en gras (Bricolage Grotesque) ===== */
+.xh-slide-title { font-family:'Bricolage Grotesque','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif; font-weight: 800; }
 
 /* ============================================================
-   NORDIC FREIGHT — surcouches finales (clair & technique)
+   ACCUEIL — surcouches finales (thème « Nouvelle interface »)
    ============================================================ */
-:root { --background-secondary: #F7F7F5; }
+:root { --background-secondary: #EEF1EC; }
 body { background: var(--bg); }
 
-/* Mastheads de pages : surfaces blanches, encre, eyebrow bleu */
+/* Mastheads de pages : surfaces blanches, encre, eyebrow vert profond */
 .page-hero, .page-hero-small {
   background: #FFFFFF;
-  border-bottom: 1px solid #E4E7EC;
-  color: #101828;
+  border-bottom: 1px solid #D9DFD8;
+  color: #0D1F1A;
   margin-bottom: 0;
 }
 .page-hero h1, .page-hero-small h1 {
-  color: #101828;
+  color: #0D1F1A;
   text-transform: none;
 }
-.page-hero .eyebrow, .page-hero-small .eyebrow { color: #2563EB; }
-.page-hero .eyebrow::before, .page-hero-small .eyebrow::before { background: #2563EB; }
-.page-hero::after { border-color: rgba(16, 24, 40, 0.10); }
+.page-hero .eyebrow, .page-hero-small .eyebrow { color: #0F3D32; }
+.page-hero .eyebrow::before, .page-hero-small .eyebrow::before { background: #0F3D32; }
+.page-hero::after { border-color: rgba(13, 31, 26, 0.10); }
 
 /* Login / connexion : accent signal */
-#tvx-root { --tvx-navy:#101828; --tvx-blue:#2563EB; --tvx-blue-dark:#1D4ED8; --tvx-bg:#F7F7F5; }
+#tvx-root { --tvx-navy:#0F3D32; --tvx-blue:#0F3D32; --tvx-blue-dark:#0B2E26; --tvx-bg:#EEF1EC; }
 
-/* Focus clavier : anneau bleu signal */
-:focus-visible { outline: 2px solid #2563EB; outline-offset: 2px; }
+/* Focus clavier : anneau vert profond */
+:focus-visible { outline: 2px solid #0F3D32; outline-offset: 2px; }
 
 /* Cartes : hairline froide, ombre douce */
-.card, .info-card, .hours-card, .hours-card { box-shadow: 0 1px 2px rgba(16,24,40,.05); }
+.card, .info-card, .hours-card, .hours-card { box-shadow: 0 1px 2px rgba(13, 31, 26,.05); }
 
-/* Footer : encre profonde */
-.xh-foot { background: #0B1220; color: #C7CDD6; }
+/* Footer : vert profond */
+.xh-foot { background: #0F3D32; color: #C9D2C7; }
 .xh-foot b, .xh-foot a { color: #FFFFFF; }
 .xh-foot { border-top-color: transparent; }
 
 /* ============================================================
-   ACCUEIL « NOUVELLE INTERFACE MOBILE » — maquette Travex (v195)
+   ACCUEIL « NOUVELLE INTERFACE MOBILE » — maquette Travex (v196)
    Polices : Bricolage Grotesque (titres) · Manrope (corps)
    Fond #EEF1EC · vert profond #0F3D32 · lime #C8F560 · gris #55655E
    ============================================================ */
@@ -6295,3 +6261,50 @@ body.page-home { background: #EEF1EC; }
 }
 .nx-cta-mail:hover { text-decoration: underline; }
 
+
+/* ============================================================
+   ACCUEIL — polices partout : Bricolage Grotesque (titres) · Manrope (corps)
+   Lime conservé pour l’accent sur fonds sombres (chrome slider, marque).
+   ============================================================ */
+body { font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif; }
+
+h1, h2, h3,
+.card-title, .page-head h2,
+.panel-head h2, .panel-head h3,
+.page-hero h1, .page-hero-small h1,
+.contact-intro h1, .confirm-card h1, .auth-card h1, .empty-state h3,
+.xh-h1, .xh-h2, .xh-about .xh-h2, .xh-slide-title, .xh-cta h2 {
+  font-family:'Bricolage Grotesque','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.015em;
+}
+#tvx-root .tvx-big, #tvx-root .tvx-logo b, #tvx-root .tvx-form h2 {
+  font-family:'Bricolage Grotesque','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif !important;
+}
+
+/* Chrome sombre / accents lime (identité « Nouvelle interface ») */
+.slider-arrow:hover, .slider-arrow:active { background:#C8F560; border-color:#C8F560; color:#0D1F1A; }
+.dot.active { background:#C8F560; }
+.slide-counter { color:#C8F560; }
+.hero-fallback { border-bottom-color:#C8F560; }
+.topbar .brand-mark { background:#0F3D32; color:#C8F560; border-radius:12px; }
+.xh-slide-cta { background:#C8F560; border-color:#C8F560; color:#0D1F1A; font-weight:800; box-shadow:0 6px 18px rgba(15,61,50,.35); }
+.xh-slide-cta:hover { background:#D7FF85; border-color:#D7FF85; color:#0D1F1A; }
+.xh-dot.active { background:#C8F560; }
+.xh-foot { background:#0F3D32; color:#CFE0D8; border-top-color: transparent; }
+.xh-foot b, .xh-foot a { color:#FFFFFF; }
+::-webkit-scrollbar-thumb { background:#0F3D32; }
+::-webkit-scrollbar-thumb:hover { background:#1B5446; }
+
+/* Accueil : slider réintégré (carte héro), arrondi façon maquette */
+.nx-home .xh-slider {
+  margin-top: 2px;
+  border-radius: 34px;
+  overflow: hidden;
+  background: #0F3D32;
+}
+.nx-home .xh-slides { height: 420px; }
+@media (min-width: 720px) { .nx-home .xh-slides { height: 440px; } }
+.nx-home .xh-slide-content { padding: 18px 18px 58px; }
+.nx-home .xh-slide-title { font-size: clamp(1.35rem, 5.6vw, 1.65rem); }
+.nx-express { margin-top: 12px; }

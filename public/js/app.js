@@ -129,7 +129,7 @@
     state.roroWidget = null;
     document.body.classList.remove('page-login');
     document.body.classList.remove('page-home');
-    try { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', '#F7F7F5'); } catch (_) { /* indisponible */ }
+    try { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', '#EEF1EC'); } catch (_) { /* indisponible */ }
   }
 
   /* -------------------------------- Shell -------------------------------- */
@@ -209,7 +209,7 @@
     if (adminMode) state.loginIntent = 'admin';
     /* Page de connexion : fond clair (pas de bande bleue au scroll, meta thème clair) */
     document.body.classList.add('page-login');
-    try { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', '#f8f9fc'); } catch (_) { /* indisponible */ }
+    try { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', '#EEF1EC'); } catch (_) { /* indisponible */ }
     const tvxMarkup = `
 <div id="tvx-root">
 
@@ -224,9 +224,9 @@
 
   <!-- Photos plein jour : camion porte-voitures vers le port / navire Ro-Ro au déchargement / terminal conteneurs -->
   <section class="tvx-gallery" aria-hidden="true">
-    <figure><img src="/img/login/vehicule.jpg?v=195" alt="" onerror="this.style.display='none'"></figure>
-    <figure><img src="/img/login/roro.jpg?v=195" alt="" onerror="this.style.display='none'"></figure>
-    <figure><img src="/img/login/conteneurs.jpg?v=195" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/login/vehicule.jpg?v=196" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/login/roro.jpg?v=196" alt="" onerror="this.style.display='none'"></figure>
+    <figure><img src="/img/login/conteneurs.jpg?v=196" alt="" onerror="this.style.display='none'"></figure>
   </section>
 
   <!-- ACCUEIL -->
@@ -335,7 +335,7 @@
       : tvxMarkup;
 
     /* Composant fourni « Travex – Page de connexion » (isolé, #tvx-root) :
-       injecté tel quel puis chargé depuis /js/tvx-login.js?v=195 (exécution une fois). */
+       injecté tel quel puis chargé depuis /js/tvx-login.js?v=196 (exécution une fois). */
     let pendingUser = null;
     const bindComponent = () => {
       if (!window.TravexLogin) return;
@@ -408,7 +408,7 @@
        sont liés à l'écran courant, recréé à chaque rendu). */
     document.querySelectorAll('script[src*="/js/tvx-login.js"]').forEach((old) => old.remove());
     const componentScript = document.createElement('script');
-    componentScript.src = '/js/tvx-login.js?v=195';
+    componentScript.src = '/js/tvx-login.js?v=196';
     componentScript.onload = bindComponent;
     componentScript.onerror = bindComponent;
     document.body.appendChild(componentScript);
@@ -605,11 +605,13 @@
   }
 
   function renderHome() {
+    const sliders = state.content.sliders || [];
     cleanupPage();
     document.body.classList.add('page-home');
     try { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', '#EEF1EC'); } catch (_) { /* indisponible */ }
     shell(
       `
+      <h1 class="sr-only">Travex Global Forwarding — expédition maritime de véhicules de l’Europe vers l’Afrique</h1>
       <div class="nx-home">
 
         <header class="nx-head">
@@ -620,13 +622,9 @@
           ${langSwitchHtml()}
         </header>
 
-        <section class="nx-hero">
-          <svg class="nx-ship" viewBox="0 0 200 90" fill="none" stroke="#C8F560" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 66h170l-16 16H28z"/><path d="M30 66V42h96v24M126 66V50h30l14 16"/><path d="M46 42v-8h24v8M78 42v-8h24v8"/><path d="M0 88q25-8 50 0t50 0 50 0 50 0"/></svg>
-          <span class="nx-badge">EUROPE → AFRIQUE &amp; MOYEN-ORIENT</span>
-          <h1 class="nx-h1">Votre véhicule, <span>notre engagement !</span></h1>
-          <p class="nx-lead">De l’enlèvement chez le vendeur jusqu’au port d’arrivée de votre choix, TRAVEX s’occupe de tout.</p>
+        ${sliderHtml(sliders)}
 
-          <form class="nx-card nx-express" id="nx-express">
+        <form class="nx-card nx-express" id="nx-express">
             <p class="nx-card-title">Cotation express</p>
             <label class="nx-field">Départ
               <select id="nx-departure" name="departure" required>
@@ -651,8 +649,7 @@
             <button class="nx-go" type="submit">Obtenir une cotation
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
-          </form>
-        </section>
+        </form>
 
         <div class="nx-stats" aria-label="Travex en bref">
           <div class="nx-stat"><b>+80</b><span>Ports desservis</span></div>
@@ -717,6 +714,7 @@
       `,
       { active: 'home', topbar: false }
     );
+    if (sliders.length) initSlider();
     const expressForm = document.getElementById('nx-express');
     if (expressForm) {
       expressForm.addEventListener('submit', (event) => {

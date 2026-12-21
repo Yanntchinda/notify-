@@ -261,6 +261,8 @@ async function main() {
   await wait(700);
   const homeHtml = vdoc.getElementById('app') ? vdoc.getElementById('app').innerHTML : vdoc.body.innerHTML;
   if (!/nx-home/.test(homeHtml) || !/Cotation express/.test(homeHtml)) throw new Error('Nouvelle page d’accueil (maquette « Nouvelle interface mobile ») absente');
+  if (!/xh-slider/.test(homeHtml) || !/xh-slide(?!-)|xh-slide active/.test(homeHtml)) throw new Error('Slider absent de l’accueil');
+  if (!/Votre véhicule, notre engagement|Cotation sous 24 h|Fret aérien/.test(homeHtml)) throw new Error('Textes du slider absents de l’accueil');
   if (!/Obtenir une cotation/.test(homeHtml)) throw new Error('CTA « Obtenir une cotation » absent de l’accueil');
   if (!/Un transport simple et sécurisé/.test(homeHtml) || !/Trois étapes, sans complication/.test(homeHtml)) throw new Error('Sections « Nos services » / « Comment ça marche » absentes de l’accueil');
   if (!/Pourquoi Travex/.test(homeHtml) || !/Ce qui fait la différence/.test(homeHtml)) throw new Error('Section « Pourquoi Travex » absente de l’accueil');
@@ -268,8 +270,8 @@ async function main() {
   for (const name of ['Africa Express Line', 'Sallaum Lines', 'Grimaldi Lines', 'CMA CGM', 'MSC', 'Hapag-Lloyd']) {
     if (!homeHtml.includes(name)) throw new Error(`Compagnie absente de l’accueil : ${name}`);
   }
-  if (/À propos de Travex|hero-slider|xh-slider|xh-quick|xh-brand/.test(homeHtml)) throw new Error('Une ancienne section est encore visible sur l’accueil');
-  console.log('✓ Accueil : maquette « Nouvelle interface mobile » (héro, cotation express, chiffres, services, étapes, pourquoi, compagnies)');
+  if (/À propos de Travex|xh-quick|xh-brand-panel/.test(homeHtml)) throw new Error('Une ancienne section est encore visible sur l’accueil');
+  console.log('✓ Accueil : maquette « Nouvelle interface mobile » (slider, cotation express, chiffres, services, étapes, pourquoi, compagnies)');
 
   /* --------- Page publicitaire : Groupage & conteneurs --------- */
   vwindow.location.hash = '#/groupage';
