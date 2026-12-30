@@ -137,6 +137,13 @@ async function main() {
   if (vwindow.location.hash !== '#/roro' || !vdoc.getElementById('roro-brand') || vwindow.sessionStorage.getItem('transit_visitor') !== '1')
     throw new Error('La cotation doit ouvrir directement l’expédition en visiteur hors ligne');
   console.log('✓ Bouton de cotation : accès direct à l’expédition hors ligne');
+  vwindow.location.hash = '#/home';
+  await wait(700);
+  const portsSlide = [...vdoc.querySelectorAll('.xh-slide')].find((slide) => slide.querySelector('img')?.getAttribute('src').includes('/img/slider/slide-ports.jpg'));
+  if (!portsSlide || !/Plus de 80 ports desservis/.test(portsSlide.textContent)) throw new Error('La diapositive des ports est absente hors ligne');
+  console.log('✓ Nouvelle diapositive des ports disponible hors ligne');
+  vwindow.location.hash = '#/roro';
+  await wait(900);
 
   const address = vdoc.getElementById('roro-address');
   address.value = 'Liège, Belgique';
