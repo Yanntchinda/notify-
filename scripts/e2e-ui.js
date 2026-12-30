@@ -87,6 +87,9 @@ async function main() {
   const vwindow = visitorDom.window;
   const vdoc = vwindow.document;
   await wait(1800);
+  if (vdoc.querySelector('.login-v2-welcome') || !vdoc.querySelector('.tvx-header .travex-logo'))
+    throw new Error('Le bloc de bienvenue doit être supprimé et le logo de l’en-tête conservé');
+  console.log('✓ Bloc de bienvenue supprimé, logo de l’en-tête conservé');
   for (const [selector, text] of [
     ['#btn-visitor', 'Continuer en tant que visiteur'],
     ['#btn-signup', 'créer de compte'],
