@@ -289,7 +289,11 @@ async function main() {
   console.log('✓ Accueil : maquette « Nouvelle interface mobile » (slider, cotation express, chiffres, services, étapes, pourquoi, compagnies)');
 
   if (/groupage|sammelgut|sammelladung|\blcl\b/i.test(homeHtml)) throw new Error('Offre retirée encore présente sur l’accueil');
-  if (vdoc.querySelectorAll('.xh-slide').length !== 4) throw new Error('Le slider doit contenir quatre images');
+  const slides = [...vdoc.querySelectorAll('.xh-slide')];
+  if (slides.length !== 2) throw new Error('Le slider doit contenir deux images');
+  if (slides.some((slide) => /conteneur|container|fret[\s-]*a[eé]rien|air[\s-]*(freight|cargo)/i.test(slide.innerHTML)))
+    throw new Error('Une référence au fret aérien ou aux conteneurs reste dans le slider');
+  if (!/Conteneurs/.test(homeHtml) || !/Fret aérien/.test(homeHtml)) throw new Error('Les services hors slider doivent rester disponibles');
   vwindow.location.hash = '#/groupage';
   await wait(700);
   if (vdoc.querySelector('[href="#/groupage"]') || !vdoc.querySelector('.nx-home')) throw new Error('L’ancienne page de groupage reste accessible');

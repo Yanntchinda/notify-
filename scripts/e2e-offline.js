@@ -119,15 +119,17 @@ async function main() {
   const oldDb = JSON.parse(vwindow.localStorage.getItem('travex_local_db_v1'));
   const oldQuoteId = oldDb.quotes[0].id;
   oldDb.sliders.push({ id: 'slide8', src: '/img/slider/slide-groupage.jpg', caption: 'Groupage maritime', order: 4 });
+  oldDb.sliders.push({ id: 'slide7', src: '/img/slider/slide-conteneur.jpg', caption: 'Besoin d’un conteneur ?', order: 3 });
+  oldDb.sliders.push({ id: 'slide9', src: '/img/slider/slide-fret-aerien.jpg', caption: 'Fret aérien', order: 5 });
   oldDb.services.push({ id: 'svc_groupage', name: 'Groupage & consolidation', active: true });
   vwindow.localStorage.setItem('travex_local_db_v1', JSON.stringify(oldDb));
   const publicContent = await vwindow.T.localApi.request('GET', '/api/content');
-  if (publicContent.sliders.some((s) => s.id === 'slide8') || publicContent.services.some((s) => s.id === 'svc_groupage'))
+  if (publicContent.sliders.some((s) => ['slide7', 'slide8', 'slide9'].includes(s.id)) || publicContent.services.some((s) => s.id === 'svc_groupage'))
     throw new Error('Une ancienne offre de groupage reste visible hors ligne');
   const preserved = JSON.parse(vwindow.localStorage.getItem('travex_local_db_v1'));
-  if (!preserved.sliders.some((s) => s.id === 'slide8') || !preserved.services.some((s) => s.id === 'svc_groupage') || !preserved.quotes.some((q) => q.id === oldQuoteId))
+  if (!['slide7', 'slide8', 'slide9'].every((id) => preserved.sliders.some((s) => s.id === id)) || !preserved.services.some((s) => s.id === 'svc_groupage') || !preserved.quotes.some((q) => q.id === oldQuoteId))
     throw new Error('Des données historiques ont été supprimées hors ligne');
-  console.log('✓ Ancien groupage masqué hors ligne, données existantes conservées');
+  console.log('✓ Anciennes diapositives masquées hors ligne, données existantes conservées');
   const guest = vdoc.querySelector('[data-act="guest"]');
   if (!guest) throw new Error('Accès visiteur introuvable');
   guest.click();

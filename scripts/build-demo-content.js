@@ -15,10 +15,11 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const isAvailableContent = require('../public/js/content-policy');
+const { isAvailableSlider } = isAvailableContent;
 const data = require(path.join(ROOT, 'server', 'db')).load();
 
 const content = {
-  sliders: data.sliders.filter(isAvailableContent).sort((a, b) => (a.order || 0) - (b.order || 0)),
+  sliders: data.sliders.filter(isAvailableSlider).sort((a, b) => (a.order || 0) - (b.order || 0)),
   /* Ignorer les départs créés par les tests UI automatiques (MV UI Test). */
   departures: data.departures.filter((d) => d.status !== 'departed' && !/^MV UI Test\b/.test(String(d.ship || ''))),
   ports: data.ports,

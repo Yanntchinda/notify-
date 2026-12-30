@@ -64,7 +64,7 @@ async function main() {
 
   /* Contenu public */
   const content = await anonymous.get('/api/content');
-  assert(content.status === 200 && content.data.sliders.length === 4, 'Contenu public : 4 images de slider');
+  assert(content.status === 200 && content.data.sliders.length === 2, 'Contenu public : 2 images de slider');
   assert(content.data.departures.length >= 5, 'Contenu public : prochains départs triés');
   assert(content.data.ports.length === 24, 'Contenu public : 24 ports');
   assert(content.data.containers.length === 3 && content.data.services.length === 3, 'Catalogue conteneurs et services');
@@ -295,23 +295,26 @@ async function main() {
   const ctDelete = await admin.del(`/api/admin/containers/${newContainer.data.container.id}`);
   assert(ctDelete.status === 200, 'Suppression d’un type de conteneur');
 
-  /* Slider : minimum 4, maximum 6 ; les éléments retirés restent stockés. */
-  const addSlider = await admin.post('/api/admin/sliders', { src: '/img/slider/slide2.jpg', caption: 'Test slider', sub: 'Test' });
-  const addSlider2 = await admin.post('/api/admin/sliders', { src: '/img/slider/slide3.jpg', caption: 'Test slider 2', sub: 'Test' });
-  assert(addSlider.status === 201 && addSlider2.status === 201, 'Ajout de deux images au slider');
+  /* Slider : minimum 2, maximum 6 ; les éléments retirés restent stockés. */
+  const addedSliders = [];
+  for (let i = 0; i < 4; i += 1) {
+    const result = await admin.post('/api/admin/sliders', { src: '/img/slider/slide2.jpg', caption: `Test ${i}`, sub: 'Test' });
+    if (result.status === 201) addedSliders.push(result.data.slider.id);
+  }
+  assert(addedSliders.length === 4, 'Ajout de quatre images au slider');
   const tooMany = await admin.post('/api/admin/sliders', { src: '/img/slider/slide3.jpg', caption: 'Trop', sub: 'Trop' });
   assert(tooMany.status === 400, 'Maximum de 6 images respecté');
   const slidersNow = await admin.get('/api/admin/sliders');
   assert(slidersNow.data.sliders.length === 6, 'Slider à 6 images');
-  const delSlider = await admin.del(`/api/admin/sliders/${addSlider.data.slider.id}`);
-  const delSlider2 = await admin.del(`/api/admin/sliders/${addSlider2.data.slider.id}`);
-  assert(delSlider.status === 200 && delSlider2.status === 200, 'Suppression des deux images ajoutées');
+  const deletions = [];
+  for (const id of addedSliders) deletions.push(await admin.del(`/api/admin/sliders/${id}`));
+  assert(deletions.length === 4 && deletions.every((r) => r.status === 200), 'Suppression des quatre images ajoutées');
   const slidersAfter = await admin.get('/api/admin/sliders');
-  assert(slidersAfter.data.sliders.length === 4, 'Slider revenu à 4 images');
+  assert(slidersAfter.data.sliders.length === 2, 'Slider revenu à 2 images');
   const tooFew = await admin.del(`/api/admin/sliders/${slidersAfter.data.sliders[0].id}`);
-  assert(tooFew.status === 400, 'Minimum de 4 images respecté');
+  assert(tooFew.status === 400, 'Minimum de 2 images respecté');
   const reorder = await admin.post('/api/admin/sliders/reorder', { ids: slidersAfter.data.sliders.map((s) => s.id).reverse() });
-  assert(reorder.status === 200 && reorder.data.sliders[0].id === slidersAfter.data.sliders[3].id, 'Réordonnancement du slider');
+  assert(reorder.status === 200 && reorder.data.sliders[0].id === slidersAfter.data.sliders[1].id, 'Réordonnancement du slider');
   await admin.post('/api/admin/sliders/reorder', { ids: reorder.data.sliders.map((s) => s.id).reverse() });
 
   /* Services CRUD */

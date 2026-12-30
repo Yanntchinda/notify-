@@ -14,6 +14,7 @@ window.T = window.T || {};
 (function () {
   const CFG = (window.APP_CONFIG || {});
   const isAvailableContent = T.isAvailableContent;
+  const isAvailableSlider = T.isAvailableSlider;
   let client = null;
 
   function configured() {
@@ -171,7 +172,7 @@ window.T = window.T || {};
     ]);
     const upcoming = unwrap(departures).map(toDeparture).filter((d) => d.status !== 'departed');
     return {
-      sliders: unwrap(sliders).map(toSlider).filter(isAvailableContent),
+      sliders: unwrap(sliders).map(toSlider).filter(isAvailableSlider),
       departures: upcoming,
       ports: unwrap(ports).map(toPort),
       containers: unwrap(containers).filter((c) => c.active !== false).map(toContainer),
@@ -353,7 +354,7 @@ window.T = window.T || {};
       return { containers: unwrap(await sb().from('containers').select('*')).map(toContainer).filter((c) => c.active !== false) };
     }
     if (method === 'GET' && path === '/api/sliders') {
-      return { sliders: unwrap(await sb().from('sliders').select('*').order('order')).map(toSlider).filter(isAvailableContent) };
+      return { sliders: unwrap(await sb().from('sliders').select('*').order('order')).map(toSlider).filter(isAvailableSlider) };
     }
     if (method === 'GET' && path === '/api/services') {
       return { services: unwrap(await sb().from('services').select('*')).map(toService).filter((s) => s.active !== false && isAvailableContent(s)) };
@@ -527,7 +528,7 @@ window.T = window.T || {};
       return { containers: unwrap(await sb().from('containers').select('*')).map(toContainer) };
     }
     if (method === 'GET' && path === '/api/admin/sliders') {
-      return { sliders: unwrap(await sb().from('sliders').select('*').order('order')).map(toSlider).filter(isAvailableContent) };
+      return { sliders: unwrap(await sb().from('sliders').select('*').order('order')).map(toSlider).filter(isAvailableSlider) };
     }
     if (method === 'GET' && path === '/api/admin/services') {
       return { services: unwrap(await sb().from('services').select('*')).map(toService).filter(isAvailableContent) };
@@ -676,7 +677,7 @@ window.T = window.T || {};
 
     /* --- Sliders --- */
     if (method === 'POST' && path === '/api/admin/sliders') {
-      const sliders = unwrap(await sb().from('sliders').select('*')).filter(isAvailableContent);
+      const sliders = unwrap(await sb().from('sliders').select('*')).filter(isAvailableSlider);
       if (sliders.length >= 6) throw fail('Le slider contient déjà 6 images (maximum)');
       if (!body.src) throw fail('Image requise');
       const order = Math.max(0, ...sliders.map((slider) => slider.order || 0)) + 1;
@@ -692,8 +693,8 @@ window.T = window.T || {};
     }
     if (method === 'DELETE' && route('/api/admin/sliders/:id')) {
       const params = route('/api/admin/sliders/:id');
-      const sliders = unwrap(await sb().from('sliders').select('*')).filter(isAvailableContent);
-      if (sliders.length <= 4) throw fail('Le slider doit conserver au moins 4 images');
+      const sliders = unwrap(await sb().from('sliders').select('*')).filter(isAvailableSlider);
+      if (sliders.length <= 2) throw fail('Le slider doit conserver au moins 2 images');
       unwrap(await sb().from('sliders').delete().eq('id', params.id));
       return { ok: true };
     }
@@ -702,7 +703,7 @@ window.T = window.T || {};
       for (let index = 0; index < ids.length; index += 1) {
         await sb().from('sliders').update({ order: index + 1 }).eq('id', ids[index]);
       }
-      return { ok: true, sliders: unwrap(await sb().from('sliders').select('*').order('order')).map(toSlider).filter(isAvailableContent) };
+      return { ok: true, sliders: unwrap(await sb().from('sliders').select('*').order('order')).map(toSlider).filter(isAvailableSlider) };
     }
 
     /* --- Services --- */

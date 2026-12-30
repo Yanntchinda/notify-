@@ -112,6 +112,7 @@
   }
 
   const isAvailableContent = T.isAvailableContent;
+  const isAvailableSlider = T.isAvailableSlider;
 
   async function refreshContent() {
     state.content = await T.api.get('/api/content');
@@ -152,7 +153,7 @@
     const user = state.user;
     return `<header class="topbar">
       <a class="brand" href="#/home" aria-label="Travex Global Forwarding — accueil">
-        <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=230" alt="Travex Global Forwarding" />
+        <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=231" alt="Travex Global Forwarding" />
       </a>
       <div class="topbar-actions">
         ${langSwitchHtml()}
@@ -214,7 +215,7 @@
 <div id="tvx-root">
 
   <header class="tvx-header">
-    <div class="tvx-logo"><img class="travex-logo" src="/img/brand/travex-logo.jpg?v=230" alt="Travex Global Forwarding"></div>
+    <div class="tvx-logo"><img class="travex-logo" src="/img/brand/travex-logo.jpg?v=231" alt="Travex Global Forwarding"></div>
     <div class="tvx-lang" data-tvx="lang" role="group" aria-label="Langue">
       <button type="button" data-l="de" class="tvx-on">DE</button><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button>
     </div>
@@ -292,7 +293,7 @@
       : tvxMarkup;
 
     /* Composant fourni « Travex – Page de connexion » (isolé, #tvx-root) :
-       injecté tel quel puis chargé depuis /js/tvx-login.js?v=230 (exécution une fois). */
+       injecté tel quel puis chargé depuis /js/tvx-login.js?v=231 (exécution une fois). */
     let pendingUser = null;
     const bindComponent = () => {
       if (!window.TravexLogin) return;
@@ -365,7 +366,7 @@
        sont liés à l'écran courant, recréé à chaque rendu). */
     document.querySelectorAll('script[src*="/js/tvx-login.js"]').forEach((old) => old.remove());
     const componentScript = document.createElement('script');
-    componentScript.src = '/js/tvx-login.js?v=230';
+    componentScript.src = '/js/tvx-login.js?v=231';
     componentScript.onload = bindComponent;
     componentScript.onerror = bindComponent;
     document.body.appendChild(componentScript);
@@ -398,7 +399,7 @@
       <div class="auth-page">
         <div class="auth-card">
           <div class="brand brand-center">
-            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=230" alt="Travex Global Forwarding" />
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=231" alt="Travex Global Forwarding" />
           </div>
           <h1>Nouveau mot de passe</h1>
           <p class="form-intro">Choisissez un nouveau mot de passe pour votre compte.</p>
@@ -458,7 +459,7 @@
           .map(
             (slider, index) => `
           <div class="xh-slide ${index === 0 ? 'active' : ''}${/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? ' xh-slide--partners' : ''}" data-index="${index}">
-            <img src="${esc(/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? '/img/slider/slide-partenaires.jpg?v=230' : slider.src)}" alt="${esc(T.i18n.t(slider.caption))}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
+            <img src="${esc(/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? '/img/slider/slide-partenaires.jpg?v=231' : slider.src)}" alt="${esc(T.i18n.t(slider.caption))}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
             <div class="xh-slide-overlay"></div>
             <div class="xh-slide-content">
               <h2 class="xh-slide-title">${esc(T.i18n.t(slider.caption))}</h2>
@@ -532,7 +533,7 @@
   }
 
   function renderHome() {
-    const sliders = (state.content.sliders || []).filter(isAvailableContent);
+    const sliders = (state.content.sliders || []).filter(isAvailableSlider);
     cleanupPage();
     document.body.classList.add('page-home');
     try { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', '#F7F7F5'); } catch (_) { /* indisponible */ }
@@ -543,7 +544,7 @@
 
         <header class="nx-head">
           <a class="nx-brand" href="#/home" aria-label="TRAVEX Global Forwarding — accueil">
-            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=230" alt="Travex Global Forwarding" />
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=231" alt="Travex Global Forwarding" />
           </a>
           ${langSwitchHtml()}
         </header>
@@ -2454,7 +2455,7 @@
       <div class="admin-shell">
         <aside class="admin-sidebar">
           <a class="brand" href="#/home">
-            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=230" alt="Travex Global Forwarding" />
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=231" alt="Travex Global Forwarding" />
           </a>
           <nav class="admin-nav" aria-label="Administration">
             ${ADMIN_SECTIONS.map(
@@ -2547,7 +2548,7 @@
       } else if (state.adminSection === 'slider') {
         const data = await T.api.get('/api/admin/sliders');
         state.adminData = { ...(state.adminData || {}), sliders: data.sliders };
-        root.innerHTML = adminSlidersHtml(data.sliders.filter(isAvailableContent));
+        root.innerHTML = adminSlidersHtml(data.sliders.filter(isAvailableSlider));
         bindAdminSliders();
       } else if (state.adminSection === 'services') {
         const data = await T.api.get('/api/admin/services');
@@ -3193,7 +3194,7 @@
   function adminSlidersHtml(sliders) {
     return `<div class="panel">
       <div class="panel-head">
-        <div><h2>Slider d’accueil</h2><p>${sliders.length} image(s) — entre 4 et 6 images, défilement toutes les 5 secondes.</p></div>
+        <div><h2>Slider d’accueil</h2><p>${sliders.length} image(s) — entre 2 et 6 images, défilement toutes les 5 secondes.</p></div>
         <button class="btn btn-primary btn-sm" id="add-slider" type="button" ${sliders.length >= 6 ? 'disabled' : ''}>${icon('plus', 16)} Ajouter une image</button>
       </div>
       <div class="slider-admin-list">
@@ -3226,7 +3227,7 @@
     });
     $$('[data-delete-slider]').forEach((btn) => {
       btn.addEventListener('click', async () => {
-        if (!(await confirmDialog('Supprimer cette image ?', 'Le slider doit conserver au moins 4 images.', { confirmLabel: 'Supprimer' }))) return;
+        if (!(await confirmDialog('Supprimer cette image ?', 'Le slider doit conserver au moins 2 images.', { confirmLabel: 'Supprimer' }))) return;
         try {
           await T.api.del(`/api/admin/sliders/${btn.dataset.deleteSlider}`);
           toast('Image supprimée.', 'success');
@@ -3238,7 +3239,7 @@
       });
     });
     const reorder = async (id, direction) => {
-      const sliders = state.content.sliders.filter(isAvailableContent).sort((a, b) => (a.order || 0) - (b.order || 0));
+      const sliders = state.content.sliders.filter(isAvailableSlider).sort((a, b) => (a.order || 0) - (b.order || 0));
       const index = sliders.findIndex((s) => s.id === id);
       const target = index + direction;
       if (target < 0 || target >= sliders.length) return;
