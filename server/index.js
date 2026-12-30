@@ -11,6 +11,7 @@ const cookieParser = require('cookie-parser');
 const db = require('./db');
 const { seedIfEmpty } = require('./seed');
 const mailer = require('./mailer');
+const isAvailableContent = require('../public/js/content-policy');
 
 const app = express();
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
@@ -360,11 +361,11 @@ app.get('/api/content', (req, res) => {
   const data = db.load();
   const departures = data.departures.filter((d) => d.status !== 'departed');
   res.json({
-    sliders: data.sliders.slice().sort((a, b) => (a.order || 0) - (b.order || 0)),
+    sliders: data.sliders.filter(isAvailableContent).sort((a, b) => (a.order || 0) - (b.order || 0)),
     departures,
     ports: data.ports,
     containers: data.containers.filter((c) => c.active !== false),
-    services: data.services.filter((s) => s.active !== false),
+    services: data.services.filter((s) => s.active !== false && isAvailableContent(s)),
   });
 });
 
@@ -380,10 +381,10 @@ app.get('/api/containers', (req, res) => {
 });
 app.get('/api/sliders', (req, res) => {
   const data = db.load();
-  res.json({ sliders: data.sliders.slice().sort((a, b) => (a.order || 0) - (b.order || 0)) });
+  res.json({ sliders: data.sliders.filter(isAvailableContent).sort((a, b) => (a.order || 0) - (b.order || 0)) });
 });
 app.get('/api/services', (req, res) => {
-  res.json({ services: db.load().services.filter((s) => s.active !== false) });
+  res.json({ services: db.load().services.filter((s) => s.active !== false && isAvailableContent(s)) });
 });
 
 /* --------------------------------- Quotes -------------------------------- */
@@ -536,7 +537,7 @@ app.post('/api/quotes', (req, res) => {
     if (!['neuf', 'occasion'].includes(payload.condition)) return bad(res, 'Choisissez l’état souhaité');
   }
   if (type === 'service') {
-    const service = data.services.find((s) => s.id === payload.serviceId);
+    const service = data.services.find((s) => s.id === payload.serviceId && isAvailableContent(s));
     if (!service) return bad(res, 'Sélectionnez un service');
     payload.serviceName = service.name;
   }
@@ -654,9 +655,9 @@ app.get('/api/admin/containers', requireAdmin, (req, res) => {
   res.json({ containers: db.load().containers });
 });
 app.get('/api/admin/sliders', requireAdmin, (req, res) => {
-  res.json({ sliders: db.load().sliders.slice().sort((a, b) => (a.order || 0) - (b.order || 0)) });
+  res.json({ sliders: db.load().sliders.filter(isAvailableContent).sort((a, b) => (a.order || 0) - (b.order || 0)) });
 });
-app.get('/api/admin/services', requireAdmin, (req, res) => res.json({ services: db.load().services }));
+app.get('/api/admin/services', requireAdmin, (req, res) => res.json({ services: db.load().services.filter(isAvailableContent) }));
 
 app.get('/api/admin/stats', requireAdmin, (req, res) => {
   const data = db.load();
@@ -877,7 +878,7 @@ app.delete('/api/admin/containers/:id', requireAdmin, (req, res) => {
 /* Sliders */
 app.post('/api/admin/sliders', requireAdmin, (req, res) => {
   const data = db.load();
-  if (data.sliders.length >= 6) return bad(res, 'Le slider contient déjà 6 images (maximum)');
+  if (data.sliders.filter(isAvailableContent).length >= 6) return bad(res, 'Le slider contient déjà 6 images (maximum)');
   const src = str(req.body.src, 500);
   if (!src) return bad(res, 'Image requise');
   const order = Math.max(0, ...data.sliders.map((s) => s.order || 0)) + 1;
@@ -906,9 +907,9 @@ app.put('/api/admin/sliders/:id', requireAdmin, (req, res) => {
 
 app.delete('/api/admin/sliders/:id', requireAdmin, (req, res) => {
   const data = db.load();
-  if (data.sliders.length <= 5) return bad(res, 'Le slider doit conserver au moins 5 images');
+  if (data.sliders.filter(isAvailableContent).length <= 4) return bad(res, 'Le slider doit conserver au moins 4 images');
   data.sliders = data.sliders.filter((s) => s.id !== req.params.id);
-  data.sliders.forEach((s, index) => (s.order = index + 1));
+  data.sliders.filter(isAvailableContent).forEach((s, index) => (s.order = index + 1));
   db.save();
   res.json({ ok: true });
 });
@@ -916,7 +917,8 @@ app.delete('/api/admin/sliders/:id', requireAdmin, (req, res) => {
 app.post('/api/admin/sliders/reorder', requireAdmin, (req, res) => {
   const data = db.load();
   const ids = Array.isArray(req.body.ids) ? req.body.ids : [];
-  if (ids.length !== data.sliders.length || !ids.every((id) => data.sliders.some((s) => s.id === id))) {
+  const visible = data.sliders.filter(isAvailableContent);
+  if (ids.length !== visible.length || new Set(ids).size !== ids.length || !ids.every((id) => visible.some((s) => s.id === id))) {
     return bad(res, 'Ordre invalide');
   }
   ids.forEach((id, index) => {
@@ -924,7 +926,7 @@ app.post('/api/admin/sliders/reorder', requireAdmin, (req, res) => {
     slider.order = index + 1;
   });
   db.save();
-  res.json({ ok: true, sliders: data.sliders.slice().sort((a, b) => a.order - b.order) });
+  res.json({ ok: true, sliders: data.sliders.filter(isAvailableContent).sort((a, b) => a.order - b.order) });
 });
 
 /* Services */

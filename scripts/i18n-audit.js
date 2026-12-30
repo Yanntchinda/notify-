@@ -144,7 +144,6 @@ async function auditLocale(lang) {
   const visitorRoutes = [
     ['home', '#/home', 1200],
     ['roro', '#/roro', 1000],
-    ['groupage', '#/groupage', 1000],
     ['services', '#/services', 1000],
     ['service_camion', '#/service/svc_routier', 1000],
     ['contact', '#/contact', 1000],

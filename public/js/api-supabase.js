@@ -13,6 +13,7 @@ window.T = window.T || {};
 
 (function () {
   const CFG = (window.APP_CONFIG || {});
+  const isAvailableContent = T.isAvailableContent;
   let client = null;
 
   function configured() {
@@ -170,11 +171,11 @@ window.T = window.T || {};
     ]);
     const upcoming = unwrap(departures).map(toDeparture).filter((d) => d.status !== 'departed');
     return {
-      sliders: unwrap(sliders).map(toSlider),
+      sliders: unwrap(sliders).map(toSlider).filter(isAvailableContent),
       departures: upcoming,
       ports: unwrap(ports).map(toPort),
       containers: unwrap(containers).filter((c) => c.active !== false).map(toContainer),
-      services: unwrap(services).filter((s) => s.active !== false).map(toService),
+      services: unwrap(services).filter((s) => s.active !== false).map(toService).filter(isAvailableContent),
     };
   }
 
@@ -265,7 +266,11 @@ window.T = window.T || {};
       if (!['neuf', 'occasion'].includes(payload.condition)) throw fail('Choisissez l’état souhaité');
       payload.quantity = Math.max(1, Math.min(100, Number(payload.quantity) || 1));
     }
-    if (type === 'service' && !payload.serviceId) throw fail('Sélectionnez un service');
+    if (type === 'service') {
+      if (!payload.serviceId) throw fail('Sélectionnez un service');
+      const service = unwrap(await sb().from('services').select('*').eq('id', payload.serviceId).single(), 'Service introuvable');
+      if (!isAvailableContent(service)) throw fail('Sélectionnez un service');
+    }
 
     let distance = null;
     if (body.distance && typeof body.distance === 'object') {
@@ -348,10 +353,10 @@ window.T = window.T || {};
       return { containers: unwrap(await sb().from('containers').select('*')).map(toContainer).filter((c) => c.active !== false) };
     }
     if (method === 'GET' && path === '/api/sliders') {
-      return { sliders: unwrap(await sb().from('sliders').select('*').order('order')).map(toSlider) };
+      return { sliders: unwrap(await sb().from('sliders').select('*').order('order')).map(toSlider).filter(isAvailableContent) };
     }
     if (method === 'GET' && path === '/api/services') {
-      return { services: unwrap(await sb().from('services').select('*')).map(toService).filter((s) => s.active !== false) };
+      return { services: unwrap(await sb().from('services').select('*')).map(toService).filter((s) => s.active !== false && isAvailableContent(s)) };
     }
 
     /* --------------------------- Espace client ------------------------- */
@@ -522,10 +527,10 @@ window.T = window.T || {};
       return { containers: unwrap(await sb().from('containers').select('*')).map(toContainer) };
     }
     if (method === 'GET' && path === '/api/admin/sliders') {
-      return { sliders: unwrap(await sb().from('sliders').select('*').order('order')).map(toSlider) };
+      return { sliders: unwrap(await sb().from('sliders').select('*').order('order')).map(toSlider).filter(isAvailableContent) };
     }
     if (method === 'GET' && path === '/api/admin/services') {
-      return { services: unwrap(await sb().from('services').select('*')).map(toService) };
+      return { services: unwrap(await sb().from('services').select('*')).map(toService).filter(isAvailableContent) };
     }
     if (method === 'GET' && path === '/api/admin/notifications') {
       const rows = unwrap(await sb().from('notifications').select('*').is('user_id', null).order('created_at', { ascending: false }));
@@ -671,7 +676,7 @@ window.T = window.T || {};
 
     /* --- Sliders --- */
     if (method === 'POST' && path === '/api/admin/sliders') {
-      const sliders = unwrap(await sb().from('sliders').select('order'));
+      const sliders = unwrap(await sb().from('sliders').select('*')).filter(isAvailableContent);
       if (sliders.length >= 6) throw fail('Le slider contient déjà 6 images (maximum)');
       if (!body.src) throw fail('Image requise');
       const order = Math.max(0, ...sliders.map((slider) => slider.order || 0)) + 1;
@@ -687,8 +692,8 @@ window.T = window.T || {};
     }
     if (method === 'DELETE' && route('/api/admin/sliders/:id')) {
       const params = route('/api/admin/sliders/:id');
-      const sliders = unwrap(await sb().from('sliders').select('id'));
-      if (sliders.length <= 5) throw fail('Le slider doit conserver au moins 5 images');
+      const sliders = unwrap(await sb().from('sliders').select('*')).filter(isAvailableContent);
+      if (sliders.length <= 4) throw fail('Le slider doit conserver au moins 4 images');
       unwrap(await sb().from('sliders').delete().eq('id', params.id));
       return { ok: true };
     }
@@ -697,7 +702,7 @@ window.T = window.T || {};
       for (let index = 0; index < ids.length; index += 1) {
         await sb().from('sliders').update({ order: index + 1 }).eq('id', ids[index]);
       }
-      return { ok: true, sliders: unwrap(await sb().from('sliders').select('*').order('order')).map(toSlider) };
+      return { ok: true, sliders: unwrap(await sb().from('sliders').select('*').order('order')).map(toSlider).filter(isAvailableContent) };
     }
 
     /* --- Services --- */

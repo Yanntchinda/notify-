@@ -64,10 +64,10 @@ async function main() {
 
   /* Contenu public */
   const content = await anonymous.get('/api/content');
-  assert(content.status === 200 && content.data.sliders.length === 5, 'Contenu public : 5 images de slider');
+  assert(content.status === 200 && content.data.sliders.length === 4, 'Contenu public : 4 images de slider');
   assert(content.data.departures.length >= 5, 'Contenu public : prochains départs triés');
   assert(content.data.ports.length === 24, 'Contenu public : 24 ports');
-  assert(content.data.containers.length === 3 && content.data.services.length === 4, 'Catalogue conteneurs et services');
+  assert(content.data.containers.length === 3 && content.data.services.length === 3, 'Catalogue conteneurs et services');
 
   /* Cotations visiteur */
   const roro = await anonymous.post('/api/quotes', {
@@ -295,22 +295,23 @@ async function main() {
   const ctDelete = await admin.del(`/api/admin/containers/${newContainer.data.container.id}`);
   assert(ctDelete.status === 200, 'Suppression d’un type de conteneur');
 
-  /* Slider : minimum 5, maximum 6 */
+  /* Slider : minimum 4, maximum 6 ; les éléments retirés restent stockés. */
   const addSlider = await admin.post('/api/admin/sliders', { src: '/img/slider/slide2.jpg', caption: 'Test slider', sub: 'Test' });
-  assert(addSlider.status === 201, 'Ajout d’une 6e image au slider');
+  const addSlider2 = await admin.post('/api/admin/sliders', { src: '/img/slider/slide3.jpg', caption: 'Test slider 2', sub: 'Test' });
+  assert(addSlider.status === 201 && addSlider2.status === 201, 'Ajout de deux images au slider');
   const tooMany = await admin.post('/api/admin/sliders', { src: '/img/slider/slide3.jpg', caption: 'Trop', sub: 'Trop' });
   assert(tooMany.status === 400, 'Maximum de 6 images respecté');
   const slidersNow = await admin.get('/api/admin/sliders');
   assert(slidersNow.data.sliders.length === 6, 'Slider à 6 images');
   const delSlider = await admin.del(`/api/admin/sliders/${addSlider.data.slider.id}`);
-  assert(delSlider.status === 200, 'Suppression d’une image du slider');
+  const delSlider2 = await admin.del(`/api/admin/sliders/${addSlider2.data.slider.id}`);
+  assert(delSlider.status === 200 && delSlider2.status === 200, 'Suppression des deux images ajoutées');
   const slidersAfter = await admin.get('/api/admin/sliders');
-  assert(slidersAfter.data.sliders.length === 5, 'Slider revenu à 5 images');
+  assert(slidersAfter.data.sliders.length === 4, 'Slider revenu à 4 images');
   const tooFew = await admin.del(`/api/admin/sliders/${slidersAfter.data.sliders[0].id}`);
-  assert(tooFew.status === 400, 'Minimum de 5 images respecté');
+  assert(tooFew.status === 400, 'Minimum de 4 images respecté');
   const reorder = await admin.post('/api/admin/sliders/reorder', { ids: slidersAfter.data.sliders.map((s) => s.id).reverse() });
-  assert(reorder.status === 200 && reorder.data.sliders[0].id === slidersAfter.data.sliders[4].id, 'Réordonnancement du slider');
-  /* Le test réordonnancé laisse la base locale dans le désordre : on remet l’ordre d’origine. */
+  assert(reorder.status === 200 && reorder.data.sliders[0].id === slidersAfter.data.sliders[3].id, 'Réordonnancement du slider');
   await admin.post('/api/admin/sliders/reorder', { ids: reorder.data.sliders.map((s) => s.id).reverse() });
 
   /* Services CRUD */

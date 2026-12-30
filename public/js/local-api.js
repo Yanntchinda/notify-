@@ -15,6 +15,7 @@
  */
 window.T = window.T || {};
 T.localApi = (() => {
+  const isAvailableContent = T.isAvailableContent;
   const DB_KEY = 'travex_local_db_v1';
   const SESSION_KEY = 'travex_local_session';
   const YEAR = new Date().getFullYear();
@@ -268,11 +269,11 @@ T.localApi = (() => {
     if (method === 'GET' && path === '/api/content') {
       const departures = db.departures.filter((d) => d.status !== 'departed');
       return {
-        sliders: db.sliders.slice().sort((a, b) => (a.order || 0) - (b.order || 0)),
+        sliders: db.sliders.filter(isAvailableContent).sort((a, b) => (a.order || 0) - (b.order || 0)),
         departures,
         ports: db.ports,
         containers: db.containers.filter((c) => c.active !== false),
-        services: db.services.filter((s) => s.active !== false),
+        services: db.services.filter((s) => s.active !== false && isAvailableContent(s)),
       };
     }
 
@@ -332,7 +333,7 @@ T.localApi = (() => {
         if (!['neuf', 'occasion'].includes(p.condition)) throw fail('Choisissez l’état souhaité');
       }
       if (type === 'service') {
-        const service = db.services.find((s) => s.id === p.serviceId);
+        const service = db.services.find((s) => s.id === p.serviceId && isAvailableContent(s));
         if (!service) throw fail('Sélectionnez un service');
         p.serviceName = service.name;
       }
@@ -569,9 +570,10 @@ T.localApi = (() => {
       }
 
       /* Sliders */
-      if (method === 'GET' && path === '/api/admin/sliders') return { sliders: clone(db.sliders.slice().sort((a, b) => (a.order || 0) - (b.order || 0))) };
+      if (method === 'GET' && path === '/api/admin/sliders') return { sliders: clone(db.sliders.filter(isAvailableContent).sort((a, b) => (a.order || 0) - (b.order || 0))) };
       if (method === 'POST' && path === '/api/admin/sliders') {
         const payload = data(body);
+        if (db.sliders.filter(isAvailableContent).length >= 6) throw fail('Le slider contient déjà 6 images (maximum)');
         if (!str(payload.src, 500)) throw fail('Image requise');
         const order = (db.sliders.reduce((max, s) => Math.max(max, s.order || 0), 0)) + 1;
         const slider = { id: uid('slider'), src: str(payload.src, 500000), caption: str(payload.caption, 120), sub: str(payload.sub, 200), order };
@@ -589,6 +591,7 @@ T.localApi = (() => {
         return { ok: true, slider };
       }
       if (method === 'DELETE' && sliderId) {
+        if (db.sliders.filter(isAvailableContent).length <= 4) throw fail('Le slider doit conserver au moins 4 images');
         db.sliders = db.sliders.filter((s) => s.id !== sliderId.id);
         save(db);
         return { ok: true };
@@ -602,7 +605,7 @@ T.localApi = (() => {
       }
 
       /* Services */
-      if (method === 'GET' && path === '/api/admin/services') return { services: clone(db.services) };
+      if (method === 'GET' && path === '/api/admin/services') return { services: clone(db.services.filter(isAvailableContent)) };
       if (method === 'POST' && path === '/api/admin/services') {
         const payload = data(body);
         if (!str(payload.name, 80)) throw fail('Le nom du service est obligatoire');

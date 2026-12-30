@@ -111,6 +111,8 @@
     }
   }
 
+  const isAvailableContent = T.isAvailableContent;
+
   async function refreshContent() {
     state.content = await T.api.get('/api/content');
   }
@@ -150,7 +152,7 @@
     const user = state.user;
     return `<header class="topbar">
       <a class="brand" href="#/home" aria-label="Travex Global Forwarding — accueil">
-        <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=229" alt="Travex Global Forwarding" />
+        <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=230" alt="Travex Global Forwarding" />
       </a>
       <div class="topbar-actions">
         ${langSwitchHtml()}
@@ -175,7 +177,6 @@
     const items = [
       { id: 'home', label: 'Accueil', href: '#/home', icon: 'home' },
       { id: 'roro', label: 'Expédition', href: '#/roro', icon: 'truck' },
-      { id: 'groupage', label: 'Groupage', href: '#/groupage', icon: 'container' },
       { id: 'contact', label: 'Contact', href: '#/contact', icon: 'chat' },
     ];
     return `<nav class="bottomnav" aria-label="Navigation principale">
@@ -213,7 +214,7 @@
 <div id="tvx-root">
 
   <header class="tvx-header">
-    <div class="tvx-logo"><img class="travex-logo" src="/img/brand/travex-logo.jpg?v=229" alt="Travex Global Forwarding"></div>
+    <div class="tvx-logo"><img class="travex-logo" src="/img/brand/travex-logo.jpg?v=230" alt="Travex Global Forwarding"></div>
     <div class="tvx-lang" data-tvx="lang" role="group" aria-label="Langue">
       <button type="button" data-l="de" class="tvx-on">DE</button><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button>
     </div>
@@ -225,7 +226,7 @@
       <span class="login-v2-icon" aria-hidden="true">${icon('ship', 30)}</span>
       <div class="login-v2-card-content">
         <h1 data-i="introTitle">Solutions multimodales pour vos expéditions</h1>
-        <p data-i="introText">Véhicules, camions, engins (BTP / CTP), conteneurs complets (FCL) et marchandises en groupage (LCL)</p>
+        <p data-i="introText">Véhicules, camions, engins (BTP / CTP) et conteneurs complets (FCL)</p>
       </div>
     </section>
     <section class="login-v2-card login-v2-pickup">
@@ -291,7 +292,7 @@
       : tvxMarkup;
 
     /* Composant fourni « Travex – Page de connexion » (isolé, #tvx-root) :
-       injecté tel quel puis chargé depuis /js/tvx-login.js?v=229 (exécution une fois). */
+       injecté tel quel puis chargé depuis /js/tvx-login.js?v=230 (exécution une fois). */
     let pendingUser = null;
     const bindComponent = () => {
       if (!window.TravexLogin) return;
@@ -364,7 +365,7 @@
        sont liés à l'écran courant, recréé à chaque rendu). */
     document.querySelectorAll('script[src*="/js/tvx-login.js"]').forEach((old) => old.remove());
     const componentScript = document.createElement('script');
-    componentScript.src = '/js/tvx-login.js?v=229';
+    componentScript.src = '/js/tvx-login.js?v=230';
     componentScript.onload = bindComponent;
     componentScript.onerror = bindComponent;
     document.body.appendChild(componentScript);
@@ -397,7 +398,7 @@
       <div class="auth-page">
         <div class="auth-card">
           <div class="brand brand-center">
-            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=229" alt="Travex Global Forwarding" />
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=230" alt="Travex Global Forwarding" />
           </div>
           <h1>Nouveau mot de passe</h1>
           <p class="form-intro">Choisissez un nouveau mot de passe pour votre compte.</p>
@@ -457,7 +458,7 @@
           .map(
             (slider, index) => `
           <div class="xh-slide ${index === 0 ? 'active' : ''}${/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? ' xh-slide--partners' : ''}" data-index="${index}">
-            <img src="${esc(/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? '/img/slider/slide-partenaires.jpg?v=229' : slider.src)}" alt="${esc(T.i18n.t(slider.caption))}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
+            <img src="${esc(/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? '/img/slider/slide-partenaires.jpg?v=230' : slider.src)}" alt="${esc(T.i18n.t(slider.caption))}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
             <div class="xh-slide-overlay"></div>
             <div class="xh-slide-content">
               <h2 class="xh-slide-title">${esc(T.i18n.t(slider.caption))}</h2>
@@ -530,47 +531,8 @@
     start();
   }
 
-  /* Slider des 3 formules (page Groupage) : crossfade + flèches + points, auto 4,5 s */
-  function initSvcSlider() {
-    const root = document.getElementById('svc-slider');
-    if (!root) return;
-    const slides = $$('.svcslide', root);
-    const dots = $$('[data-svc-dot]', root);
-    if (!slides.length) return;
-    let index = 0;
-    let paused = false;
-
-    const show = (next) => {
-      index = (next + slides.length) % slides.length;
-      slides.forEach((slide, i) => slide.classList.toggle('active', i === index));
-      dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
-    };
-    const start = () => {
-      if (state.sliderTimer) clearInterval(state.sliderTimer);
-      state.sliderTimer = setInterval(() => {
-        if (!paused) show(index + 1);
-      }, 4500);
-    };
-
-    const prev = $('[data-svc-prev]', root);
-    const next = $('[data-svc-next]', root);
-    if (prev) prev.addEventListener('click', () => { paused = false; show(index - 1); start(); });
-    if (next) next.addEventListener('click', () => { paused = false; show(index + 1); start(); });
-    dots.forEach((dot) => {
-      dot.addEventListener('click', () => { paused = false; show(Number(dot.dataset.svcDot)); start(); });
-    });
-    root.addEventListener('mouseenter', () => (paused = true));
-    root.addEventListener('mouseleave', () => (paused = false));
-    root.addEventListener('touchstart', () => (paused = true), { passive: true });
-    root.addEventListener('touchend', () => (paused = false), { passive: true });
-    root.addEventListener('focusin', () => (paused = true));
-    root.addEventListener('focusout', () => (paused = false));
-    if (state.sliderTimer) clearInterval(state.sliderTimer);
-    start();
-  }
-
   function renderHome() {
-    const sliders = state.content.sliders || [];
+    const sliders = (state.content.sliders || []).filter(isAvailableContent);
     cleanupPage();
     document.body.classList.add('page-home');
     try { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', '#F7F7F5'); } catch (_) { /* indisponible */ }
@@ -581,7 +543,7 @@
 
         <header class="nx-head">
           <a class="nx-brand" href="#/home" aria-label="TRAVEX Global Forwarding — accueil">
-            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=229" alt="Travex Global Forwarding" />
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=230" alt="Travex Global Forwarding" />
           </a>
           ${langSwitchHtml()}
         </header>
@@ -630,11 +592,6 @@
             <span class="nx-t">Conteneurs</span>
             <span class="nx-p">20’, 40’, High Cube, Reefer, NOR. Cotation sous 24 h.</span>
           </div>
-          <a class="nx-svc nx-svc--dark" href="#/groupage">
-            <span class="nx-ic">${icon('box', 22)}</span>
-            <span class="nx-t">Groupage Douala</span>
-            <span class="nx-p">Dès <b>700 €/m³</b>, transit de 14 jours.</span>
-          </a>
           <div class="nx-svc nx-svc--wide">
             <span class="nx-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14l-7-2 1-2 8 0 5-6 2 1-3 7 5 0 1 2-5 1-3 6-2-1z"/></svg></span>
             <span class="nx-t">Fret aérien Douala ⇄ Europe</span>
@@ -1760,81 +1717,6 @@
     });
   }
 
-  /* ------------------ Publicité : Groupage & conteneurs ------------------ */
-  function renderGroupage() {
-    shell(
-      `
-      <section class="page-hero page-hero--image">
-        <div class="container">
-          <p class="eyebrow">Groupage &amp; conteneurs</p>
-          <h1>Des conteneurs à votre disposition</h1>
-          <p class="lead">Groupage (LCL) ou conteneur complet (FCL) : vos marchandises trouvent toujours une place — depuis Anvers et Hambourg, vers nos ports d’Afrique.</p>
-          <a class="btn btn-primary" href="#/service/svc_groupage">Obtenir une cotation ${icon('arrow-right', 18)}</a>
-        </div>
-      </section>
-
-      <div class="container section">
-        <div class="svcslider" id="svc-slider" aria-roledescription="carousel" aria-label="Nos services">
-          <div class="svcslider-viewport">
-            <div class="svcslide active" data-index="0"><span class="svcslide-ic">${icon('container', 34)}</span><b>Conteneurs 20’ &amp; 40’</b><p>Dry ou High Cube : chargés à votre adresse ou à notre dépôt, selon vos besoins.</p></div>
-            <div class="svcslide" data-index="1"><span class="svcslide-ic">${icon('box', 34)}</span><b>Groupage (LCL)</b><p>Vos lots partagent un conteneur : vous ne payez que l’espace réellement utilisé.</p></div>
-            <div class="svcslide" data-index="2"><span class="svcslide-ic">${icon('ship', 34)}</span><b>Conteneur complet (FCL)</b><p>Un conteneur entier dédié, scellé jusqu’au port d’arrivée.</p></div>
-          </div>
-          <div class="svcslider-nav">
-            <button class="svcslider-arrow" type="button" data-svc-prev aria-label="Service précédent">${icon('chevron-left', 20)}</button>
-            <div class="svcslider-dots">
-              <button class="svcdot active" type="button" data-svc-dot="0" aria-label="Conteneurs 20’ &amp; 40’"></button>
-              <button class="svcdot" type="button" data-svc-dot="1" aria-label="Groupage (LCL)"></button>
-              <button class="svcdot" type="button" data-svc-dot="2" aria-label="Conteneur complet (FCL)"></button>
-            </div>
-            <button class="svcslider-arrow" type="button" data-svc-next aria-label="Service suivant">${icon('chevron-right', 20)}</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="container section">
-        <p class="eyebrow">Nos conteneurs</p>
-        <h2 class="xh-h2">Le format qu’il vous faut</h2>
-        <div class="fleet-grid">
-          <figure class="fleet-card">
-            <img src="/img/containers/20ft.jpg" alt="Conteneur 20 pieds Travex" loading="lazy" />
-            <figcaption><b>Conteneur 20 pieds</b><span>33,2 m³ — 6,06 × 2,44 × 2,59 m</span></figcaption>
-          </figure>
-          <figure class="fleet-card">
-            <img src="/img/containers/40ft.jpg" alt="Conteneur 40 pieds Travex" loading="lazy" />
-            <figcaption><b>Conteneur 40 pieds</b><span>67,7 m³ — 12,19 × 2,44 × 2,59 m</span></figcaption>
-          </figure>
-          <figure class="fleet-card">
-            <img src="/img/containers/40ft-hc.jpg" alt="Conteneur 40 pieds High Cube Travex" loading="lazy" />
-            <figcaption><b>Conteneur 40 pieds High Cube</b><span>76,4 m³ — 12,19 × 2,44 × 2,90 m</span></figcaption>
-          </figure>
-        </div>
-      </div>
-
-      <div class="container section">
-        <div class="groupage-how">
-        <p class="eyebrow">Comment ça marche</p>
-        <h2 class="xh-h2">Trois étapes, sans complication</h2>
-        <div class="xh-how">
-          <div class="xh-step"><i>1</i><b>Cotation groupage</b><span>Réponse sous 24 h ouvrées</span></div>
-          <div class="xh-step"><i>2</i><b>Chargement</b><span>Conteneur scellé au départ</span></div>
-          <div class="xh-step"><i>3</i><b>Arrivée</b><span>En Afrique et au Moyen-Orient</span></div>
-        </div>
-        </div>
-      </div>
-
-      <section class="xh-cta">
-        <h2>Vos marchandises ont une place</h2>
-        <p>Cotation sous 24 h ouvrées, du lundi au samedi.</p>
-        <a class="xh-btn" href="#/service/svc_groupage">Obtenir une cotation ${icon('arrow-right', 20)}</a><br />
-        <a class="groupage-contact-link" href="#/contact">Nous contacter</a>
-      </section>
-      `,
-      { active: 'groupage' }
-    );
-    initSvcSlider();
-  }
-
   function renderContact() {
     const contact = state.user ? { name: state.user.name, email: state.user.email, phone: state.user.phone } : loadContact();
     const prefillReply = contact.email || contact.phone || '';
@@ -2005,14 +1887,14 @@
   /* ------------------------------- Services ------------------------------ */
 
   function renderServices() {
-    const services = state.content.services;
+    const services = state.content.services.filter(isAvailableContent);
     shell(
       `
       <section class="page-hero page-hero-services">
         <div class="container">
           <p class="eyebrow">Autres services</p>
           <h1>Un accompagnement<br />de bout en bout</h1>
-          <p class="lead">Dédouanement, transport routier, assurance cargo ou groupage : demandez votre cotation pour chaque service.</p>
+          <p class="lead">Dédouanement, transport routier et assurance cargo : demandez votre cotation pour chaque service.</p>
         </div>
       </section>
       <div class="container">
@@ -2035,7 +1917,7 @@
   }
 
   function renderServiceQuote(id) {
-    const service = state.content.services.find((s) => s.id === id);
+    const service = state.content.services.find((s) => s.id === id && isAvailableContent(s));
     if (!service) {
       shell(`<div class="container section">${emptyState('grid', 'Service introuvable', 'Ce service n’est plus disponible.', '<a class="btn btn-primary" href="#/services">Voir les services</a>')}</div>`, {
         active: 'services',
@@ -2572,7 +2454,7 @@
       <div class="admin-shell">
         <aside class="admin-sidebar">
           <a class="brand" href="#/home">
-            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=229" alt="Travex Global Forwarding" />
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=230" alt="Travex Global Forwarding" />
           </a>
           <nav class="admin-nav" aria-label="Administration">
             ${ADMIN_SECTIONS.map(
@@ -2665,12 +2547,12 @@
       } else if (state.adminSection === 'slider') {
         const data = await T.api.get('/api/admin/sliders');
         state.adminData = { ...(state.adminData || {}), sliders: data.sliders };
-        root.innerHTML = adminSlidersHtml(data.sliders);
+        root.innerHTML = adminSlidersHtml(data.sliders.filter(isAvailableContent));
         bindAdminSliders();
       } else if (state.adminSection === 'services') {
         const data = await T.api.get('/api/admin/services');
         state.adminData = { ...(state.adminData || {}), services: data.services };
-        root.innerHTML = adminServicesHtml(data.services);
+        root.innerHTML = adminServicesHtml(data.services.filter(isAvailableContent));
         bindAdminServices();
       } else if (state.adminSection === 'users') {
         const data = await T.api.get('/api/admin/users');
@@ -3311,7 +3193,7 @@
   function adminSlidersHtml(sliders) {
     return `<div class="panel">
       <div class="panel-head">
-        <div><h2>Slider d’accueil</h2><p>${sliders.length} image(s) — entre 5 et 6 images, défilement toutes les 5 secondes.</p></div>
+        <div><h2>Slider d’accueil</h2><p>${sliders.length} image(s) — entre 4 et 6 images, défilement toutes les 5 secondes.</p></div>
         <button class="btn btn-primary btn-sm" id="add-slider" type="button" ${sliders.length >= 6 ? 'disabled' : ''}>${icon('plus', 16)} Ajouter une image</button>
       </div>
       <div class="slider-admin-list">
@@ -3344,7 +3226,7 @@
     });
     $$('[data-delete-slider]').forEach((btn) => {
       btn.addEventListener('click', async () => {
-        if (!(await confirmDialog('Supprimer cette image ?', 'Le slider doit conserver au moins 5 images.', { confirmLabel: 'Supprimer' }))) return;
+        if (!(await confirmDialog('Supprimer cette image ?', 'Le slider doit conserver au moins 4 images.', { confirmLabel: 'Supprimer' }))) return;
         try {
           await T.api.del(`/api/admin/sliders/${btn.dataset.deleteSlider}`);
           toast('Image supprimée.', 'success');
@@ -3356,7 +3238,7 @@
       });
     });
     const reorder = async (id, direction) => {
-      const sliders = state.content.sliders.slice().sort((a, b) => (a.order || 0) - (b.order || 0));
+      const sliders = state.content.sliders.filter(isAvailableContent).sort((a, b) => (a.order || 0) - (b.order || 0));
       const index = sliders.findIndex((s) => s.id === id);
       const target = index + direction;
       if (target < 0 || target >= sliders.length) return;
@@ -3670,7 +3552,6 @@
     if (path === 'roro') return renderRoro(params);
     if (path === 'roro/coordonnees') return renderRoroContact();
     if (path === 'services') return renderServices();
-    if (path === 'groupage') return renderGroupage();
     if (path === 'contact') return renderContact();
     if (path.startsWith('service/')) return renderServiceQuote(path.split('/')[1]);
     if (path === 'account') return renderAccount();

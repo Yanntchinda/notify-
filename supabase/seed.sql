@@ -56,6 +56,5 @@ insert into public.sliders (id, src, caption, sub, "order", active) values ('sli
 insert into public.services (id, name, icon, description, "order", active) values ('svc_dedouanement', 'Dédouanement & transit', '🛃', 'Prise en charge des formalités douanières à l’import comme à l’export : documents, déclarations, suivi.', null, true);
 insert into public.services (id, name, icon, description, "order", active) values ('svc_routier', 'Transport routier', '🚛', 'Enlèvement de votre véhicule et acheminement jusqu’au port, partout en Afrique de l’Ouest et du Centre.', null, true);
 insert into public.services (id, name, icon, description, "order", active) values ('svc_assurance', 'Assurance cargo', '🛡️', 'Assurance ad valorem pour vos véhicules et marchandises, de la prise en charge jusqu’à la livraison.', null, true);
-insert into public.services (id, name, icon, description, "order", active) values ('svc_groupage', 'Groupage & consolidation', '📦', 'Regroupement de plusieurs expéditions pour réduire les coûts et optimiser le remplissage.', null, true);
 
 commit;

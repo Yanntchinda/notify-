@@ -288,18 +288,15 @@ async function main() {
   if (/À propos de Travex|xh-quick|xh-brand-panel/.test(homeHtml)) throw new Error('Une ancienne section est encore visible sur l’accueil');
   console.log('✓ Accueil : maquette « Nouvelle interface mobile » (slider, cotation express, chiffres, services, étapes, pourquoi, compagnies)');
 
-  /* --------- Page publicitaire : Groupage & conteneurs --------- */
+  if (/groupage|sammelgut|sammelladung|\blcl\b/i.test(homeHtml)) throw new Error('Offre retirée encore présente sur l’accueil');
+  if (vdoc.querySelectorAll('.xh-slide').length !== 4) throw new Error('Le slider doit contenir quatre images');
   vwindow.location.hash = '#/groupage';
   await wait(700);
-  const groupageHtml = vdoc.getElementById('app') ? vdoc.getElementById('app').innerHTML : vdoc.body.innerHTML;
-  if (!/Des conteneurs à votre disposition/.test(groupageHtml)) throw new Error('Page Groupage absente (titre héro)');
-  if (!/Conteneurs 20’ &amp; 40’|Conteneurs 20’ & 40’/.test(groupageHtml)) throw new Error('Argument « Conteneurs 20′ & 40′ » absent');
-  if (!/Groupage \(LCL\)/.test(groupageHtml) || !/Conteneur complet \(FCL\)/.test(groupageHtml)) throw new Error('Arguments LCL/FCL absents');
-  if (!/svc_groupage/.test(groupageHtml)) throw new Error('Lien « Obtenir une cotation » (groupage) absent');
-  if (!/img\/containers\/20ft\.jpg/.test(groupageHtml) || !/img\/containers\/40ft\.jpg/.test(groupageHtml) || !/img\/containers\/40ft-hc\.jpg/.test(groupageHtml)) throw new Error('Images des conteneurs absentes de la page Groupage');
-  if (!/svc-slider/.test(groupageHtml)) throw new Error('Slider des services absent de la page Groupage');
-  if (!/bottomnav/.test(groupageHtml) || !/Groupage/.test(groupageHtml)) throw new Error('Onglet Groupage absent de la barre de navigation');
-  console.log('✓ Page Groupage : publicité conteneurs à disposition (LCL/FCL) avec CTA cotation');
+  if (vdoc.querySelector('[href="#/groupage"]') || !vdoc.querySelector('.nx-home')) throw new Error('L’ancienne page de groupage reste accessible');
+  vwindow.location.hash = '#/service/svc_groupage';
+  await wait(700);
+  if (!/Service introuvable/.test(vdoc.body.textContent)) throw new Error('L’ancienne cotation reste accessible');
+  console.log('✓ Groupage retiré du slider, de l’accueil et des anciens liens');
 
   /* --------- Dépôt direct : références seules, ni ville ni distance --------- */
   vwindow.location.hash = '#/home';
