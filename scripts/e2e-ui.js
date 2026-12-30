@@ -151,7 +151,7 @@ async function main() {
   destinationSel.value = 'port_cotonou';
   destinationSel.dispatchEvent(new vwindow.Event('change', { bubbles: true }));
   await wait(150);
-  if (!/1\s*105,65/.test(quotePrice.textContent)) throw new Error(`Enlèvement (270,65 €) + transit Cotonou/Car (835 € TTC) devraient donner 1 105,65 € TTC : ${quotePrice.textContent}`);
+  if (!/1\s*093,25/.test(quotePrice.textContent)) throw new Error(`Enlèvement (258,25 €) + transit Cotonou/Car (835 € TTC) devraient donner 1 093,25 € TTC : ${quotePrice.textContent}`);
   if (quoteLabel.textContent.trim() !== 'Estimation expédition') throw new Error(`Le libellé devrait être « Estimation expédition » : ${quoteLabel.textContent}`);
   if (vdoc.getElementById('roro-quote-transport') || vdoc.getElementById('roro-quote-pickup') || vdoc.getElementById('roro-quote-category') || vdoc.getElementById('roro-quote-dimensions') || vdoc.getElementById('roro-quote-photo') || vdoc.getElementById('roro-quote-lines')) {
     throw new Error('Les lignes de détail de la cotation (catégorie, transport, enlèvement, dimensions, photo) devraient être absentes');
@@ -159,11 +159,11 @@ async function main() {
   const smallVanBtn = Array.from(vdoc.querySelectorAll('.roro-category')).find((button) => button.dataset.category === 'van');
   smallVanBtn.click();
   await wait(150);
-  if (!/1\s*215,65/.test(quotePrice.textContent)) throw new Error(`Cotonou/Small Van + enlèvement devraient afficher 1 215,65 € TTC : ${quotePrice.textContent}`);
+  if (!/1\s*203,25/.test(quotePrice.textContent)) throw new Error(`Cotonou/Small Van + enlèvement devraient afficher 1 203,25 € TTC : ${quotePrice.textContent}`);
   const carBtn = Array.from(vdoc.querySelectorAll('.roro-category')).find((button) => button.dataset.category === 'car');
   carBtn.click();
   await wait(150);
-  if (!/1\s*105,65/.test(quotePrice.textContent)) throw new Error(`Le retour à Car devrait réafficher 1 105,65 € TTC : ${quotePrice.textContent}`);
+  if (!/1\s*093,25/.test(quotePrice.textContent)) throw new Error(`Le retour à Car devrait réafficher 1 093,25 € TTC : ${quotePrice.textContent}`);
   const bigVanBtn = Array.from(vdoc.querySelectorAll('.roro-category')).find((button) => button.dataset.category === 'bigvan');
   bigVanBtn.click();
   await wait(150);
@@ -173,8 +173,8 @@ async function main() {
   if (bigVanNote && bigVanNote.hidden) throw new Error('La note « sur cotation » devrait être visible pour Big Van');
   carBtn.click();
   await wait(150);
-  if (!/1\s*105,65/.test(quotePrice.textContent)) throw new Error('Le retour à Car devrait réafficher 1 105,65 € TTC');
-  console.log('✓ Un seul prix, sans lignes de détail : enlèvement (270,65 €) + transit (835 € / 945 € Car–Small Van) = 1 105,65 € / 1 215,65 € TTC');
+  if (!/1\s*093,25/.test(quotePrice.textContent)) throw new Error('Le retour à Car devrait réafficher 1 093,25 € TTC');
+  console.log('✓ Un seul prix, sans lignes de détail : enlèvement (258,25 €) + transit (835 € / 945 € Car–Small Van) = 1 093,25 € / 1 203,25 € TTC');
   console.log('✓ Big Van : demande sur cotation, aucune estimation affichée');
 
   /* Détection automatique : 4,9 × 1,8 × 1,6 m → Car */
@@ -245,7 +245,7 @@ async function main() {
   if (!vdoc.querySelector('.confirm-card')) throw new Error('Confirmation Expédition absente');
   const confirmText = vdoc.querySelector('.confirm-card').textContent.replace(/\s+/g, ' ');
   noKm(confirmText, 'sur la page de confirmation');
-  if (!/Enlèvement estimé : 270,65/.test(confirmText)) throw new Error('Estimation d’enlèvement absente de la confirmation');
+  if (!/Enlèvement estimé : 258,25/.test(confirmText)) throw new Error('Estimation d’enlèvement absente de la confirmation');
   if (!/Adresse de l’expéditeur : Rue des Forges 12/.test(confirmText)) throw new Error('Adresse de l’expéditeur absente de la confirmation');
   if (!/Destinataire : Awa Ngono/.test(confirmText)) throw new Error('Destinataire absent de la confirmation');
   if (!/Contact du destinataire : \+237 ?6? ?99 ?88 ?77 ?66 · awa.ngono@example.cm/.test(confirmText)) throw new Error('Contact du destinataire absent de la confirmation');
@@ -253,7 +253,7 @@ async function main() {
   if (!/Port d'Anvers/.test(confirmText)) throw new Error('Port de départ absent de la confirmation');
   if (!/Destination : Cotonou \(Bénin\)/.test(confirmText)) throw new Error('Destination absente de la confirmation');
   if (!/Cotation estimée : 835/.test(confirmText)) throw new Error('Cotation estimée absente de la confirmation');
-  if (!/Cotation estimée totale \(expédition \+ enlèvement\) : 1\s*105,65/.test(confirmText)) throw new Error(`Total expédition + enlèvement absent de la confirmation : ${confirmText}`);
+  if (!/Cotation estimée totale \(expédition \+ enlèvement\) : 1\s*093,25/.test(confirmText)) throw new Error(`Total expédition + enlèvement absent de la confirmation : ${confirmText}`);
   if (/Votre trajet|Destination du véhicule|Port de Douala/.test(confirmText)) throw new Error('Un sélecteur de trajet est encore demandé au client');
   console.log('✓ Demande Expédition confirmée avec le montant de l’enlèvement seul :', vdoc.querySelector('.quote-ref strong').textContent.trim());
 
@@ -263,6 +263,7 @@ async function main() {
   const homeHtml = vdoc.getElementById('app') ? vdoc.getElementById('app').innerHTML : vdoc.body.innerHTML;
   if (!/nx-home/.test(homeHtml) || !/Cotation express/.test(homeHtml)) throw new Error('Nouvelle page d’accueil (maquette « Nouvelle interface mobile ») absente');
   if (!/xh-slider/.test(homeHtml) || !/xh-slide(?!-)|xh-slide active/.test(homeHtml)) throw new Error('Slider absent de l’accueil');
+  if (!vdoc.querySelector('.nx-head + .xh-slider') || vdoc.querySelector('.nx-intro')) throw new Error('Le slider doit suivre directement l’en-tête, sans bandeau supplémentaire');
   if (!/Votre véhicule, notre engagement|Cotation sous 24 h|Fret aérien/.test(homeHtml)) throw new Error('Textes du slider absents de l’accueil');
   if (!/Obtenir une cotation/.test(homeHtml)) throw new Error('CTA « Obtenir une cotation » absent de l’accueil');
   if (!/Un transport simple et sécurisé/.test(homeHtml) || !/Trois étapes, sans complication/.test(homeHtml)) throw new Error('Sections « Nos services » / « Comment ça marche » absentes de l’accueil');

@@ -5,7 +5,7 @@
   font-weight: 200 800;
   font-stretch: 100%;
   font-display: swap;
-  src: url('/fonts/bricolage-grotesque-latin.woff2?v=208') format('woff2');
+  src: url('/fonts/bricolage-grotesque-latin.woff2?v=223') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -15,7 +15,7 @@
   font-style: normal;
   font-weight: 200 800;
   font-display: swap;
-  src: url('/fonts/manrope-latin.woff2?v=208') format('woff2');
+  src: url('/fonts/manrope-latin.woff2?v=223') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
@@ -23,7 +23,7 @@
   font-style: normal;
   font-weight: 200 800;
   font-display: swap;
-  src: url('/fonts/manrope-latin-ext.woff2?v=208') format('woff2');
+  src: url('/fonts/manrope-latin-ext.woff2?v=223') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
@@ -6362,3 +6362,375 @@ h1, h2, h3,
 
 /* Marque bleue sur la page d’accueil. */
 .nx-head .nx-word, .nx-head .nx-word small { color: #2563EB; }
+
+/* Accueil sobre — adapté de la maquette fournie. */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('/fonts/plus-jakarta-sans-latin.woff2?v=223') format('woff2');
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
+body.page-home { background: #F4F3F0; }
+.page-home .nx-home { background: #F4F3F0; color: #1E2329; font-family: 'Plus Jakarta Sans', sans-serif; }
+.page-home .nx-home h1, .page-home .nx-home h2, .page-home .nx-home .nx-t,
+.page-home .nx-home .nx-t2, .page-home .nx-home .nx-word,
+.page-home .nx-home .nx-why-item b, .page-home .nx-home button,
+.page-home .nx-home input, .page-home .nx-home select { font-family: 'Plus Jakarta Sans', sans-serif !important; }
+.page-home .nx-head { padding: 24px 4px 18px; }
+.page-home .nx-mark { display: none; }
+.page-home .nx-head .nx-word { color: #1E2329; }
+.page-home .nx-word b { font-size: 22px; letter-spacing: .2em; }
+.page-home .nx-head .nx-word small { color: #5F666E; font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: .3em; }
+.page-home .nx-home .lang-switch { background: transparent; border-radius: 0; }
+.page-home .nx-home .lang-switch-btn, .page-home .nx-home .lang-switch-btn:not(:first-child) { border-radius: 0; padding: 10px 7px; color: #5F666E; border-bottom: 2px solid transparent; }
+.page-home .nx-home .lang-switch-btn.active { background: transparent; color: #34506B; border-bottom-color: #34506B; }
+.page-home .nx-home .xh-slider { margin-top: 2px; }
+.page-home .nx-express { border: 1px solid #DAD8D2; border-radius: 20px; }
+.page-home .nx-field { color: #5F666E; }
+.page-home .nx-field input, .page-home .nx-field select { background: #F4F3F0; border-color: #DAD8D2; color: #1E2329; }
+.page-home .nx-go { background: #34506B; color: #fff; }
+.page-home .nx-stats { display: flex; gap: 0; background: #fff; border: 1px solid #DAD8D2; border-radius: 20px; padding: 16px 0; }
+.page-home .nx-stat { flex: 1; border-radius: 0; padding: 0 4px; }
+.page-home .nx-stat + .nx-stat { border-left: 1px solid #DAD8D2; }
+.page-home .nx-stat b { color: #1E2329; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; }
+.page-home .nx-stat span { color: #5F666E; }
+.page-home .nx-home > .nx-kicker, .page-home .nx-why-section .nx-kicker, .page-home .nx-partners .nx-kicker { background: transparent; padding: 0; color: #34506B; font-size: 11px; letter-spacing: .16em; }
+.page-home .nx-home > .nx-kicker { margin: 44px 4px 0; }
+.page-home .nx-home > .nx-h2, .page-home .nx-why-section .nx-h2 { background: transparent; padding: 0; color: #1E2329; margin: 8px 4px 18px; font-size: 26px; line-height: 1.15; }
+.page-home .nx-services { display: block; padding: 0 4px; }
+.page-home .nx-services .nx-svc { display: grid; grid-template-columns: 46px minmax(0, 1fr); column-gap: 14px; align-items: center; padding: 18px 0; border-top: 1px solid #DAD8D2; border-radius: 0; background: transparent; color: #1E2329; }
+.page-home .nx-services .nx-svc:last-child { border-bottom: 1px solid #DAD8D2; }
+.page-home .nx-services .nx-ic { grid-row: 1 / 3; width: 46px; height: 46px; border-radius: 14px; background: #E4EAF0; color: #34506B; }
+.page-home .nx-services .nx-t { margin: 0; font-size: 16px; color: #1E2329; }
+.page-home .nx-services .nx-p { margin-top: 3px; color: #5F666E; font-size: 13.5px; }
+.page-home .nx-services .nx-p b { color: inherit; }
+.page-home .nx-steps { position: relative; background: transparent; border-radius: 0; padding: 0 4px; gap: 10px; }
+.page-home .nx-steps::before { content: ''; position: absolute; left: 24px; right: 24px; top: 19px; height: 1px; background: #B9B6AE; }
+.page-home .nx-step { position: relative; }
+.page-home .nx-num, .page-home .nx-num--lime { background: #1E2329; color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; }
+.page-home .nx-t2 { color: #1E2329; font-size: 14px; }
+.page-home .nx-p2 { color: #5F666E; }
+.page-home .nx-why-section { margin-top: 44px; padding: 24px 20px; background: #fff; border: 1px solid #DAD8D2; border-radius: 24px; }
+.page-home .nx-why-section .nx-kicker { margin: 0; }
+.page-home .nx-why-section .nx-h2 { margin-left: 0; font-size: 23px; }
+.page-home .nx-why { display: flex; flex-direction: column; gap: 16px; }
+.page-home .nx-why-item { position: relative; padding: 0 0 0 30px; border-radius: 0; }
+.page-home .nx-why-item::before { content: '✓'; position: absolute; left: 0; top: 0; color: #34506B; font-size: 20px; font-weight: 700; }
+.page-home .nx-why-item b { font-size: 15px; color: #1E2329; }
+.page-home .nx-why-item span { color: #5F666E; margin-top: 2px; }
+.page-home .nx-partners { margin-top: 44px; padding: 0; background: transparent; }
+.page-home .nx-partners .nx-kicker { margin: 0 4px 18px; }
+.page-home .nx-partner { border-color: #DAD8D2; border-radius: 14px; }
+.page-home .nx-cta { margin-top: 44px; background: #34506B; border-radius: 28px; padding: 30px 22px; }
+.page-home .nx-cta h2 { color: #fff; font-size: 28px; line-height: 1.12; }
+.page-home .nx-cta p, .page-home .nx-cta .nx-cta-mail { color: #fff; }
+.page-home .nx-cta-go { color: #1E2329; border-radius: 14px; }
+.page-home .bottomnav { left: 0; right: 0; bottom: 0; max-width: 422px; width: 100%; border-radius: 0; border-top: 1px solid #DAD8D2; box-shadow: none; padding-bottom: env(safe-area-inset-bottom); height: calc(68px + env(safe-area-inset-bottom)); }
+.page-home .bottomnav .nav-item { background: transparent; color: #5F666E; }
+.page-home .bottomnav .nav-item.active { color: #34506B; }
+.page-home .bottomnav .nav-item.active::after { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #34506B; }
+
+/* Identité définitive et typographie demandée. */
+@font-face {
+  font-family: 'Travex Roboto';
+  src: url('/fonts/roboto-latin-500.woff2?v=223') format('woff2');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Travex Roboto';
+  src: url('/fonts/roboto-latin-ext-500.woff2?v=223') format('woff2');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+body, html body :is(#travex-typography, *):is(#travex-font-size, *) {
+  font-family: 'Travex Roboto', Roboto, sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 12px !important;
+  text-align: center !important;
+  letter-spacing: normal !important;
+}
+.travex-logo { display: block; width: 150px; max-width: 100%; height: auto; object-fit: contain; background: #fff; border-radius: 4px; }
+.nx-brand .travex-logo { width: 154px; }
+.topbar .travex-logo { width: 128px; }
+.admin-sidebar .travex-logo { width: 150px; }
+#tvx-root .tvx-logo .travex-logo { display: block; width: 145px; max-width: 100%; height: auto; }
+#tvx-root .travex-logo--welcome { display: block; width: 210px; max-width: 90%; height: auto; margin: 8px auto 0; }
+.page-home .nx-cta h2, .page-home .nx-cta p, .page-home .nx-cta-mail,
+.xh-slide-title, .xh-slide-sub, .xh-slide-cta, .xh-cta h2, .xh-cta p,
+.xh-foot, .xh-foot a, .roro-quote-label, .roro-quote-price,
+.roro-quote-price small, #tvx-root .tvx-primary .tvx-txt,
+#tvx-root .tvx-primary .tvx-txt b, #tvx-root .tvx-primary .tvx-txt span { color: #fff; }
+
+/* Bannière Groupage : aucun contour ni ombre grise, y compris autour du titre. */
+.page-hero.page-hero--image {
+  background: linear-gradient(180deg, rgba(11, 18, 32, .76), rgba(11, 18, 32, .84)), url('/img/groupage-hero.jpg') center / cover no-repeat #0B1220;
+  border: 0;
+  box-shadow: none;
+}
+.page-hero.page-hero--image .container,
+.page-hero.page-hero--image h1,
+.page-hero.page-hero--image .lead,
+.page-hero.page-hero--image .eyebrow { border: 0; box-shadow: none; text-shadow: none; color: #FFFFFF; }
+.page-hero.page-hero--image .btn-primary { box-shadow: none; border: 0; background: #245FBC; color: #FFFFFF; }
+
+/* Nouvelle page de connexion : un accès clair, mobile et sombre. */
+body.page-login { background: #080F1D; }
+body.page-login #tvx-root { max-width: 460px; min-height: 100vh; background: #0B1424; box-shadow: none; }
+#tvx-root .tvx-header { padding: 18px 20px; background: #0B1424; gap: 12px; }
+#tvx-root .tvx-logo .travex-logo { width: 148px; border-radius: 5px; }
+#tvx-root .tvx-lang { flex: none; width: 126px; height: 36px; background: #17263A; border: 1px solid #344A64; border-radius: 12px; }
+#tvx-root .tvx-lang button { border-radius: 9px; color: #FFF; }
+#tvx-root .tvx-lang button.tvx-on { background: #245FBC; }
+#tvx-root .tvx-screen[data-screen="welcome"] { padding: 0 16px 32px; }
+#tvx-root .login-hero { position: relative; display: flex; align-items: flex-end; min-height: 250px; padding: 22px; overflow: hidden; border: 1px solid #30425A; border-radius: 22px; background: linear-gradient(180deg, rgba(8, 15, 29, .15), rgba(8, 15, 29, .92)), url('/img/login/roro.jpg?v=223') center / cover no-repeat #17263A; }
+#tvx-root .login-hero-content { position: relative; width: 100%; }
+#tvx-root .login-hero .login-eyebrow { display: inline-block; color: #FFF; background: #245FBC; border-radius: 999px; padding: 6px 12px; }
+#tvx-root .login-hero h1 { margin: 14px 0 10px; color: #FFF; line-height: 1.4; }
+#tvx-root .login-hero .login-hero-description { color: #FFF; line-height: 1.6; }
+#tvx-root .login-panel { padding: 24px 0 0; }
+#tvx-root .login-panel-heading { padding: 0 8px 18px; }
+#tvx-root .login-panel-heading h2, #tvx-root .login-panel-heading p { color: #FFF; }
+#tvx-root .login-panel-heading p { margin-top: 6px; line-height: 1.5; }
+#tvx-root .tvx-actions { display: flex; flex-direction: column; gap: 10px; padding: 0; }
+#tvx-root .login-choice { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 70px; padding: 12px; border: 1px solid #354B66; border-radius: 16px; background: #192B41; color: #FFF; cursor: pointer; }
+#tvx-root .login-choice--primary { border-color: #397FE4; background: #245FBC; }
+#tvx-root .login-choice--guest { background: transparent; border-color: #455B75; }
+#tvx-root .login-choice-icon { display: grid; flex: none; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,.12); color: #FFF; }
+#tvx-root .login-choice-icon svg { width: 20px; height: 20px; }
+#tvx-root .login-choice-text { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 4px; color: #FFF; }
+#tvx-root .login-choice-text b, #tvx-root .login-choice-text span, #tvx-root .login-choice-arrow { color: #FFF; line-height: 1.4; }
+#tvx-root .login-choice-arrow { flex: none; width: 22px; }
+#tvx-root .login-choice:hover { border-color: #A9CBFF; }
+#tvx-root .login-choice:focus-visible { outline: 3px solid #A9CBFF; outline-offset: 3px; }
+#tvx-root .tvx-admin { justify-content: center; color: #FFF; opacity: 1; }
+#tvx-root .tvx-screen[data-screen="login"], #tvx-root .tvx-screen[data-screen="signup"] { padding: 16px 16px 32px; }
+#tvx-root .tvx-form { padding: 22px 18px; background: #17263A; border: 1px solid #354B66; border-radius: 20px; }
+#tvx-root .tvx-form h2, #tvx-root .tvx-form p.tvx-lead, #tvx-root .tvx-field label { color: #FFF; }
+#tvx-root .tvx-form .tvx-back { margin: 0 auto 18px; padding: 8px 12px; border: 1px solid #526C8C; border-radius: 10px; color: #FFF; }
+#tvx-root .tvx-form .tvx-inp input { min-height: 50px; background: #0B1424; color: #FFF; border: 1px solid #526C8C; }
+#tvx-root .tvx-form .tvx-inp input:focus { background: #0B1424; border-color: #A9CBFF; outline: 2px solid #A9CBFF; outline-offset: 1px; }
+#tvx-root .tvx-eye { color: #FFF; }
+#tvx-root .tvx-row { gap: 10px; flex-wrap: wrap; }
+#tvx-root .tvx-btn { min-height: 50px; border-radius: 13px; background: #245FBC; color: #FFF; box-shadow: none; }
+#tvx-root .tvx-switch, #tvx-root .tvx-switch button { color: #FFF; }
+#tvx-root .tvx-switch button { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Thème clair : surfaces lumineuses, accents bleus et texte contrasté. */
+:root {
+  color-scheme: light;
+  --bg: #F7F7F5;
+  --surface: #FFFFFF;
+  --paper: #FFFFFF;
+  --paper-2: #E4E7EC;
+  --line: #E4E7EC;
+  --line-strong: #B9C2CE;
+  --text: #101828;
+  --ink: #101828;
+  --heading: #101828;
+  --muted: #475467;
+  --accent: #245FBC;
+  --gold-bg: #EEF4FF;
+  --gold-line: #C7D7F2;
+}
+body, body.page-home, body.page-login, .view, .admin-shell, .admin-content,
+.page-home .nx-home, .auth-page, .confirmation-page { background: #F7F7F5; color: #101828; }
+.card, .panel, .form-card, .service-card, .auth-card, .confirm-card,
+.info-card, .hours-card, .stat-card, .admin-sidebar, .admin-topbar,
+.fleet-card, .delivery-option, .mode-choice, .roro-category,
+.page-home .nx-express, .page-home .nx-stats, .page-home .nx-stat,
+.page-home .nx-why-section, .page-home .nx-why-item,
+.page-home .nx-partner, .page-home .bottomnav, .bottomnav {
+  background: #FFFFFF;
+  color: #101828;
+  border-color: #E4E7EC;
+}
+h1, h2, h3, h4, .card-title, .page-head h2, .panel-head h2, .panel-head h3,
+.field label, .form-group label, .contact-label, .info-label, .info-value,
+.service-card h3, .confirm-card h1, .auth-card h1, .stat-card strong,
+.roro-category, .roro-category .roro-category-name, .mode-title,
+.page-home .nx-card-title, .page-home .nx-field,
+.page-home .nx-stat b, .page-home .nx-stat span,
+.page-home .nx-home > .nx-kicker, .page-home .nx-home > .nx-h2,
+.page-home .nx-why-section .nx-kicker, .page-home .nx-why-section .nx-h2,
+.page-home .nx-partners .nx-kicker, .page-home .nx-partner b,
+.page-home .nx-why-item b, .page-home .nx-why-item span,
+.page-home .nx-t2, .page-home .nx-p2,
+.page-home .nx-services .nx-svc, .page-home .nx-services .nx-t,
+.page-home .nx-services .nx-p, .page-home .nx-services .nx-p b,
+.fleet-card b, .fleet-card span { color: #101828; }
+.page-home .nx-partners, .page-home .nx-steps,
+.page-home .nx-services .nx-svc { background: transparent; }
+.page-home .nx-services .nx-svc { border-color: #E4E7EC; }
+.page-home .nx-home .lang-switch-btn, .page-home .bottomnav .nav-item, .nav-item { color: #475467; }
+.page-home .nx-home .lang-switch-btn.active, .page-home .bottomnav .nav-item.active { color: #245FBC; }
+.page-home .nx-home .lang-switch-btn.active { border-bottom-color: #245FBC; }
+.page-home .bottomnav .nav-item.active::after { background: #245FBC; }
+.nav-item.active { background: #245FBC; color: #FFFFFF; }
+.page-home .bottomnav .nav-item.active { background: transparent; }
+.page-home .nx-services .nx-ic { background: #E8F0FC; color: #245FBC; }
+.page-home .nx-why-item::before { color: #245FBC; }
+.page-home .nx-num, .page-home .nx-num--lime { background: #245FBC; color: #FFFFFF; }
+.page-home .nx-go, .btn-primary, .btn-amber { background: #245FBC; color: #FFFFFF; border-color: #245FBC; }
+.btn-primary:hover, .btn-amber:hover { background: #1D4ED8; color: #FFFFFF; border-color: #1D4ED8; }
+.btn-outline, .btn-secondary, .btn-ghost { background: #FFFFFF; color: #245FBC; border-color: #B9C2CE; }
+.btn-outline:hover, .btn-secondary:hover, .btn-ghost:hover { background: #EEF4FF; color: #1D4ED8; }
+.field input, .field select, .field textarea, .filters input, .filters select,
+.contact-input, .page-home .nx-field input, .page-home .nx-field select {
+  background: #FFFFFF; border-color: #B9C2CE; color: #101828;
+}
+.field input:focus, .field select:focus, .field textarea:focus { background: #FFFFFF; color: #101828; border-color: #245FBC; }
+input::placeholder, textarea::placeholder { color: #667085; opacity: 1; }
+.delivery-option.is-selected, .mode-choice.is-checked, .mode-choice:has(input:checked),
+.roro-category.is-active { background: #EEF4FF; border-color: #245FBC; color: #101828; }
+.page-hero:not(.page-hero--image), .page-hero-small, .contact-intro { background: #FFFFFF; color: #101828; border-color: #E4E7EC; }
+.page-hero:not(.page-hero--image) h1, .page-hero-small h1,
+.page-hero:not(.page-hero--image) .eyebrow, .page-hero:not(.page-hero--image) .lead,
+.contact-intro h1, .contact-intro p { color: #101828; }
+/* Le texte reste blanc sur les photographies et les bandeaux bleus. */
+.page-hero.page-hero--image h1, .page-hero.page-hero--image .lead,
+.page-hero.page-hero--image .eyebrow, .xh-cta h2, .xh-cta p,
+.page-home .nx-cta h2, .page-home .nx-cta p, .page-home .nx-cta-mail { color: #FFFFFF; }
+
+/* Connexion claire : même structure et mêmes actions. */
+body.page-login, body.page-login #tvx-root { background: #F7F7F5; color: #101828; }
+#tvx-root { --tvx-bg: #F7F7F5; --tvx-ink: #101828; --tvx-grey: #475467; --tvx-line: #B9C2CE; color: #101828; }
+#tvx-root .tvx-header { background: #F7F7F5; }
+#tvx-root .tvx-lang { background: #FFFFFF; border-color: #D0D5DD; }
+#tvx-root .tvx-lang button { color: #101828; }
+#tvx-root .tvx-lang button.tvx-on { background: #245FBC; color: #FFFFFF; }
+#tvx-root .login-panel-heading h2, #tvx-root .login-panel-heading p { color: #101828; }
+#tvx-root .login-choice { background: #FFFFFF; color: #101828; border-color: #D0D5DD; }
+#tvx-root .login-choice-icon { background: #E8F0FC; color: #245FBC; }
+#tvx-root .login-choice-text, #tvx-root .login-choice-text b,
+#tvx-root .login-choice-text span, #tvx-root .login-choice-arrow { color: #101828; }
+#tvx-root .login-choice--primary { background: #245FBC; border-color: #245FBC; }
+#tvx-root .login-choice--primary .login-choice-icon { background: rgba(255,255,255,.16); color: #FFFFFF; }
+#tvx-root .login-choice--primary .login-choice-text, #tvx-root .login-choice--primary .login-choice-text b,
+#tvx-root .login-choice--primary .login-choice-text span, #tvx-root .login-choice--primary .login-choice-arrow { color: #FFFFFF; }
+#tvx-root .tvx-admin { color: #475467; }
+#tvx-root .tvx-form { background: #FFFFFF; border-color: #D0D5DD; }
+#tvx-root .tvx-form h2, #tvx-root .tvx-form p.tvx-lead, #tvx-root .tvx-field label,
+#tvx-root .tvx-form .tvx-back, #tvx-root .tvx-chk, #tvx-root .tvx-row a,
+#tvx-root .tvx-switch, #tvx-root .tvx-switch button, #tvx-root .tvx-eye { color: #101828; }
+#tvx-root .tvx-form .tvx-inp input, #tvx-root .tvx-form .tvx-inp input:focus { background: #FFFFFF; color: #101828; border-color: #B9C2CE; }
+#tvx-root .tvx-form .tvx-inp input:focus { border-color: #245FBC; outline-color: #245FBC; }
+#tvx-root .login-hero h1, #tvx-root .login-hero .login-eyebrow,
+#tvx-root .login-hero .login-hero-description, #tvx-root .tvx-btn { color: #FFFFFF; }
+
+/* Connexion : adaptation responsive de la maquette Travex accueil v2. */
+body.page-login { background: #F7F7F5; }
+body.page-login #tvx-root { max-width: 460px; background: #F7F7F5; overflow: hidden; }
+#tvx-root .tvx-header { position: relative; z-index: 1; background: #05245C; padding: 14px 16px; }
+#tvx-root .tvx-lang { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.65); }
+#tvx-root .tvx-lang button { color: #FFFFFF; }
+#tvx-root .tvx-lang button.tvx-on { background: #FFFFFF; color: #07194A; }
+#tvx-root .tvx-screen[data-screen="welcome"] { position: relative; padding: 0 12px 30px; background: linear-gradient(180deg,#06275C 0,#154A86 22%,#8FB4DA 43%,#5D82AB 62%,#0B2C60 100%); }
+#tvx-root .login-v2-scene { position: relative; margin: 0 -12px; height: clamp(160px, 48vw, 220px); background: linear-gradient(180deg, rgba(5,36,92,.15), rgba(6,39,92,.08) 58%, #154A86), url('/img/login/accueil-v2.jpg?v=223') center / cover no-repeat; }
+#tvx-root .login-v2-welcome { padding: 12px 0 20px; }
+#tvx-root .login-v2-welcome p { color: #FFFFFF; margin-bottom: 10px; }
+#tvx-root .login-v2-welcome .travex-logo { display: block; width: 210px; max-width: 75%; height: auto; margin: 0 auto; border-radius: 5px; }
+#tvx-root .login-v2-card { display: flex; align-items: center; gap: 14px; width: 100%; margin-bottom: 12px; padding: 17px 14px; border: 1px solid rgba(255,255,255,.8); border-radius: 16px; background: #EDF4FF; color: #07194A; }
+#tvx-root .login-v2-icon { display: grid; flex: none; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: #DCEAFB; color: #0750A8; }
+#tvx-root .login-v2-icon svg { width: 27px; height: 27px; }
+#tvx-root .login-v2-card-content { flex: 1; min-width: 0; }
+#tvx-root .login-v2-card h1, #tvx-root .login-v2-card p, #tvx-root .login-v2-card p span { color: #07194A; line-height: 1.55; }
+#tvx-root .login-v2-card-content p { margin-top: 8px; }
+#tvx-root .login-v2-pickup p { flex: 1; min-width: 0; }
+#tvx-root .tvx-actions { gap: 10px; }
+#tvx-root .login-choice { min-height: 72px; border: 1px solid #B9CCE7; background: #EDF4FF; color: #07194A; }
+#tvx-root .login-choice-icon { border-radius: 50%; background: #DCEAFB; color: #0750A8; }
+#tvx-root .login-choice-text, #tvx-root .login-choice-text b, #tvx-root .login-choice-text span, #tvx-root .login-choice-arrow { color: #07194A; }
+#tvx-root .login-choice-arrow { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid #9DB4D7; border-radius: 50%; }
+#tvx-root .login-choice--primary { background: linear-gradient(105deg,#052461,#0A50B8 65%,#06347F); border-color: #4D86DC; }
+#tvx-root .login-choice--primary .login-choice-icon { background: rgba(255,255,255,.16); color: #FFFFFF; }
+#tvx-root .login-choice--primary .login-choice-text, #tvx-root .login-choice--primary .login-choice-text b, #tvx-root .login-choice--primary .login-choice-text span, #tvx-root .login-choice--primary .login-choice-arrow { color: #FFFFFF; }
+#tvx-root .tvx-screen[data-screen="welcome"] .tvx-admin { color: #FFFFFF; }
+#tvx-root .tvx-screen[data-screen="login"], #tvx-root .tvx-screen[data-screen="signup"] { background: #F7F7F5; }
+
+/* Accueil : texte centré et taille uniforme, sans changer les autres pages. */
+html body.page-home .nx-home :is(#travex-typography, *):is(#travex-font-size, *),
+html body.page-home .bottomnav :is(#travex-typography, *):is(#travex-font-size, *) {
+  font-size: 12px !important;
+  text-align: center !important;
+}
+.page-home .nx-home { text-align: center; }
+.page-home .nx-home .xh-slide-content { display: flex; flex-direction: column; align-items: center; }
+.page-home .nx-home .xh-slide-title, .page-home .nx-home .xh-slide-sub { width: 100%; text-align: center; }
+.page-home .nx-home .xh-slide-cta { align-self: center; justify-content: center; }
+.page-home .nx-services .nx-svc { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.page-home .nx-services .nx-t, .page-home .nx-services .nx-p { width: 100%; text-align: center; }
+.page-home .nx-step { display: flex; flex-direction: column; align-items: center; }
+.page-home .nx-step .nx-t2, .page-home .nx-step .nx-p2 { width: 100%; }
+.page-home .nx-why-item { padding: 0; }
+.page-home .nx-why-item::before { position: static; display: block; margin-bottom: 4px; }
+.page-home .nx-partner img { margin-inline: auto; }
+.page-home .nx-field input, .page-home .nx-field select { text-align: center; text-align-last: center; }
+
+/* Bannière : retrouver les tailles du titre, sous-titre et bouton. */
+html body.page-home .nx-home .xh-slide-title:is(#travex-typography, *):is(#travex-font-size, *) { font-size: clamp(1.35rem, 5.6vw, 1.65rem) !important; }
+html body.page-home .nx-home .xh-slide-sub:is(#travex-typography, *):is(#travex-font-size, *) { font-size: 0.85rem !important; }
+html body.page-home .nx-home .xh-slide-cta:is(#travex-typography, *):is(#travex-font-size, *) { font-size: 0.72rem !important; }
+
+/* Le visuel partenaires contient les logos : conserver l'image entière. */
+.nx-home .xh-slide--partners { background: #071D46; }
+.nx-home .xh-slide--partners img { position: absolute; top: 0; left: 0; width: 100%; height: calc(100% - 130px); object-fit: contain; object-position: center; }
+.nx-home .xh-slide--partners .xh-slide-overlay { background: linear-gradient(180deg, transparent 60%, #071D46 75%); }
+
+/* Page de connexion : cartes centrées, texte lisible sur petit écran. */
+#tvx-root .login-v2-intro, #tvx-root .login-v2-pickup {
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+#tvx-root .login-v2-card-content, #tvx-root .login-v2-pickup p {
+  flex: none;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+#tvx-root .login-v2-intro h1, #tvx-root .login-v2-intro p,
+#tvx-root .login-v2-pickup p, #tvx-root .login-v2-pickup p span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+/* Recentrage des deux panneaux : l’icône et les textes occupent toute la carte. */
+#tvx-root .tvx-screen .login-v2-card.login-v2-intro,
+#tvx-root .tvx-screen .login-v2-card.login-v2-pickup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  width: 100%;
+  max-width: 100%;
+  padding: 16px;
+}
+#tvx-root .tvx-screen .login-v2-card .login-v2-card-content,
+#tvx-root .tvx-screen .login-v2-pickup > p {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#tvx-root .tvx-screen .login-v2-card h1,
+#tvx-root .tvx-screen .login-v2-card p {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  padding: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center !important;
+}
+#tvx-root .tvx-screen .login-v2-card p span { display: inline; white-space: normal; }

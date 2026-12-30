@@ -150,8 +150,7 @@
     const user = state.user;
     return `<header class="topbar">
       <a class="brand" href="#/home" aria-label="Travex Global Forwarding — accueil">
-        <span class="brand-mark">${icon('ship', 22)}</span>
-        <span class="brand-name">TRAVEX<small>Global Forwarding</small></span>
+        <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=223" alt="Travex Global Forwarding" />
       </a>
       <div class="topbar-actions">
         ${langSwitchHtml()}
@@ -213,84 +212,45 @@
     const tvxMarkup = `
 <div id="tvx-root">
 
-  <!-- Header (maquette travex-accueil.html) -->
   <header class="tvx-header">
-    <div class="tvx-logo"><b>TRAVE<i>X</i></b><small>GLOBAL FORWARDING</small></div>
-    <div class="tvx-header-sep"></div>
+    <div class="tvx-logo"><img class="travex-logo" src="/img/brand/travex-logo.jpg?v=223" alt="Travex Global Forwarding"></div>
     <div class="tvx-lang" data-tvx="lang" role="group" aria-label="Langue">
       <button type="button" data-l="de" class="tvx-on">DE</button><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button>
     </div>
   </header>
 
-  <!-- Photos plein jour : camion porte-voitures vers le port / navire Ro-Ro au déchargement / terminal conteneurs -->
-  <section class="tvx-gallery" aria-hidden="true">
-    <figure><img src="/img/login/vehicule.jpg?v=208" alt="" onerror="this.style.display='none'"></figure>
-    <figure><img src="/img/login/roro.jpg?v=208" alt="" onerror="this.style.display='none'"></figure>
-    <figure><img src="/img/login/conteneurs.jpg?v=208" alt="" onerror="this.style.display='none'"></figure>
-  </section>
-
-  <!-- ACCUEIL -->
   <section class="tvx-screen tvx-on" data-screen="welcome">
-    <div class="tvx-welcome">
+    <div class="login-v2-scene" aria-hidden="true"></div>
+    <div class="login-v2-welcome">
       <p data-i="welcome">Bienvenue chez</p>
-      <div class="tvx-big">TRAVE<span>X</span></div>
-      <div class="tvx-subtitle">GLOBAL FORWARDING</div>
-      <span class="tvx-bar"></span>
+      <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=223" alt="Travex Global Forwarding">
     </div>
-    <div class="tvx-intro">
-      <svg viewBox="0 0 90 70" fill="none" stroke="#0f1b33" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M22 22h26v-8H34v8"/><path d="M26 22v-6h8"/>
-        <path d="M8 28h50l-6 12H14z"/>
-        <rect x="52" y="40" width="34" height="16" rx="2"/>
-        <path d="M60 40v16M68 40v16M76 40v16"/>
-        <path d="M4 60q5-5 10 0t10 0" stroke="#1a6fe0"/>
-      </svg>
-      <span class="tvx-vsep"></span>
-      <div>
+    <section class="login-v2-card login-v2-intro">
+      <span class="login-v2-icon" aria-hidden="true">${icon('ship', 30)}</span>
+      <div class="login-v2-card-content">
         <h1 data-i="introTitle">Solutions multimodales pour vos expéditions</h1>
         <p data-i="introText">Véhicules, camions, engins (BTP / CTP), conteneurs complets (FCL) et marchandises en groupage (LCL)</p>
       </div>
-    </div>
-    <div class="tvx-pickup">
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <path d="M24 3C14.6 3 8 10 8 18.5 8 30 24 45 24 45s16-15 16-26.5C40 10 33.4 3 24 3z" fill="#1a6fe0"/>
-        <circle cx="24" cy="18.5" r="6.5" fill="#fff"/>
-      </svg>
-      <span class="tvx-vsep"></span>
-      <p><b data-i="pickup1">De la prise en charge du lieu où se trouve votre véhicule</b> <span data-i="pickup2">(Belgique, Allemagne,</span> <b data-i="pickup3">France, Suisse, etc.)</b><br><b data-i="pickup4">jusqu’au port d’arrivée.</b></p>
-    </div>
-    <nav class="tvx-actions">
-      <button type="button" class="tvx-btn2 tvx-primary" data-act="guest" id="btn-visitor">
-        <span class="tvx-ico">
-          <svg viewBox="0 0 60 60" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M22 24h16v-8H30v8"/><path d="M12 30h36l-5 10H17z"/>
-            <path d="M6 50q6-5 12 0t12 0 12 0 12 0" stroke="#4aa3ff"/>
-          </svg>
-        </span>
-        <span class="tvx-vsep"></span>
-        <span class="tvx-txt"><b data-i="guest">Continuer en tant que visiteur</b><span data-i="guestSub">Obtenir une cotation sans créer de compte</span></span>
-        <svg class="tvx-chev" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5l10 10-10 10"/></svg>
+    </section>
+    <section class="login-v2-card login-v2-pickup">
+      <span class="login-v2-icon" aria-hidden="true">${icon('pin', 26)}</span>
+      <p><span data-i="pickup1">De la prise en charge du lieu où se trouve votre véhicule</span> <span data-i="pickup2">(Belgique, Allemagne,</span> <span data-i="pickup3">France, Suisse, etc.)</span> <span data-i="pickup4">jusqu’au port d’arrivée.</span></p>
+    </section>
+    <nav class="tvx-actions" aria-label="Accès au compte">
+      <button type="button" class="login-choice login-choice--primary" data-act="guest" id="btn-visitor">
+        <span class="login-choice-icon" aria-hidden="true">${icon('ship', 22)}</span>
+        <span class="login-choice-text"><b data-i="guest">Continuer en tant que visiteur</b><span data-i="guestSub">Obtenir une cotation sans créer de compte</span></span>
+        <span class="login-choice-arrow" aria-hidden="true">›</span>
       </button>
-      <button type="button" class="tvx-btn2 tvx-outline" data-go="signup" id="btn-signup">
-        <span class="tvx-ico">
-          <svg viewBox="0 0 60 60" fill="none" stroke="#0f1b33" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="26" cy="20" r="10"/><path d="M6 52c0-11 9-18 20-18s20 7 20 18z"/>
-            <path d="M46 8v14M39 15h14"/>
-          </svg>
-        </span>
-        <span class="tvx-vsep"></span>
-        <span class="tvx-txt"><b data-i="create">Créer un compte</b><span data-i="createSub">S’inscrire pour accéder à son espace client</span></span>
-        <svg class="tvx-chev" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5l10 10-10 10"/></svg>
+      <button type="button" class="login-choice" data-go="signup" id="btn-signup">
+        <span class="login-choice-icon" aria-hidden="true">${icon('user', 22)}</span>
+        <span class="login-choice-text"><b data-i="create">Créer un compte</b><span data-i="createSub">S’inscrire pour accéder à son espace client</span></span>
+        <span class="login-choice-arrow" aria-hidden="true">›</span>
       </button>
-      <button type="button" class="tvx-btn2 tvx-soft" data-go="login" id="btn-login">
-        <span class="tvx-ico">
-          <svg viewBox="0 0 60 60" fill="none" stroke="#0f1b33" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="30" cy="19" r="11"/><path d="M8 54c0-12 10-19 22-19s22 7 22 19z"/>
-          </svg>
-        </span>
-        <span class="tvx-vsep"></span>
-        <span class="tvx-txt"><b data-i="login">Se connecter</b><span data-i="loginSub">Accéder à mon espace client</span></span>
-        <svg class="tvx-chev" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5l10 10-10 10"/></svg>
+      <button type="button" class="login-choice" data-go="login" id="btn-login">
+        <span class="login-choice-icon" aria-hidden="true">${icon('user', 22)}</span>
+        <span class="login-choice-text"><b data-i="login">Se connecter</b><span data-i="loginSub">Accéder à mon espace client</span></span>
+        <span class="login-choice-arrow" aria-hidden="true">›</span>
       </button>
       <button type="button" class="tvx-admin" id="btn-admin-access">${icon('lock', 12)}<span>Administration</span></button>
     </nav>
@@ -303,8 +263,8 @@
       <h2 data-i="login">Se connecter</h2>
       <p class="tvx-lead" data-i="loginLead">Accédez à votre espace client Travex.</p>
       <div class="tvx-msg" data-msg="login"></div>
-      <div class="tvx-field"><label data-i="email">Adresse e-mail</label><div class="tvx-inp"><input data-f="lEmail" type="email" autocomplete="email" inputmode="email" placeholder="nom@exemple.com"></div></div>
-      <div class="tvx-field"><label data-i="password">Mot de passe</label><div class="tvx-inp"><input data-f="lPass" type="password" autocomplete="current-password" placeholder="••••••••"><button type="button" class="tvx-eye" data-eye="lPass" aria-label="Afficher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+      <div class="tvx-field"><label for="tvx-lEmail" data-i="email">Adresse e-mail</label><div class="tvx-inp"><input id="tvx-lEmail" data-f="lEmail" type="email" autocomplete="email" inputmode="email" placeholder="nom@exemple.com"></div></div>
+      <div class="tvx-field"><label for="tvx-lPass" data-i="password">Mot de passe</label><div class="tvx-inp"><input id="tvx-lPass" data-f="lPass" type="password" autocomplete="current-password" placeholder="••••••••"><button type="button" class="tvx-eye" data-eye="lPass" aria-label="Afficher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
       <div class="tvx-row"><label class="tvx-chk"><input type="checkbox" data-f="remember"><span data-i="remember">Se souvenir de moi</span></label><a href="#" data-act="forgot" data-i="forgot">Mot de passe oublié ?</a></div>
       <button class="tvx-btn" type="submit" data-i="loginBtn">Se connecter</button>
       <p class="tvx-switch"><span data-i="noAcc">Pas encore de compte ?</span> <button type="button" data-go="signup" data-i="create">Créer un compte</button></p>
@@ -318,10 +278,10 @@
       <h2 data-i="create">Créer un compte</h2>
       <p class="tvx-lead" data-i="signupLead">Enregistrez vos références pour demander vos cotations plus vite.</p>
       <div class="tvx-msg" data-msg="signup"></div>
-      <div class="tvx-field"><label data-i="name">Nom complet</label><div class="tvx-inp"><input data-f="sName" type="text" autocomplete="name" placeholder="Jean Dupont"></div></div>
-      <div class="tvx-field"><label data-i="email">Adresse e-mail</label><div class="tvx-inp"><input data-f="sEmail" type="email" autocomplete="email" inputmode="email" placeholder="nom@exemple.com"></div></div>
-      <div class="tvx-field"><label data-i="phone">Téléphone / WhatsApp</label><div class="tvx-inp"><input data-f="sPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+237 6XX XX XX XX"></div></div>
-      <div class="tvx-field"><label data-i="password">Mot de passe</label><div class="tvx-inp"><input data-f="sPass" type="password" autocomplete="new-password" placeholder="••••••••"><button type="button" class="tvx-eye" data-eye="sPass" aria-label="Afficher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+      <div class="tvx-field"><label for="tvx-sName" data-i="name">Nom complet</label><div class="tvx-inp"><input id="tvx-sName" data-f="sName" type="text" autocomplete="name" placeholder="Jean Dupont"></div></div>
+      <div class="tvx-field"><label for="tvx-sEmail" data-i="email">Adresse e-mail</label><div class="tvx-inp"><input id="tvx-sEmail" data-f="sEmail" type="email" autocomplete="email" inputmode="email" placeholder="nom@exemple.com"></div></div>
+      <div class="tvx-field"><label for="tvx-sPhone" data-i="phone">Téléphone / WhatsApp</label><div class="tvx-inp"><input id="tvx-sPhone" data-f="sPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+237 6XX XX XX XX"></div></div>
+      <div class="tvx-field"><label for="tvx-sPass" data-i="password">Mot de passe</label><div class="tvx-inp"><input id="tvx-sPass" data-f="sPass" type="password" autocomplete="new-password" placeholder="••••••••"><button type="button" class="tvx-eye" data-eye="sPass" aria-label="Afficher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
       <button class="tvx-btn" type="submit" data-i="signupBtn">Créer mon compte</button>
       <p class="tvx-switch"><span data-i="haveAcc">Déjà un compte ?</span> <button type="button" data-go="login" data-i="login">Se connecter</button></p>
     </form>
@@ -335,7 +295,7 @@
       : tvxMarkup;
 
     /* Composant fourni « Travex – Page de connexion » (isolé, #tvx-root) :
-       injecté tel quel puis chargé depuis /js/tvx-login.js?v=208 (exécution une fois). */
+       injecté tel quel puis chargé depuis /js/tvx-login.js?v=223 (exécution une fois). */
     let pendingUser = null;
     const bindComponent = () => {
       if (!window.TravexLogin) return;
@@ -408,7 +368,7 @@
        sont liés à l'écran courant, recréé à chaque rendu). */
     document.querySelectorAll('script[src*="/js/tvx-login.js"]').forEach((old) => old.remove());
     const componentScript = document.createElement('script');
-    componentScript.src = '/js/tvx-login.js?v=208';
+    componentScript.src = '/js/tvx-login.js?v=223';
     componentScript.onload = bindComponent;
     componentScript.onerror = bindComponent;
     document.body.appendChild(componentScript);
@@ -441,8 +401,7 @@
       <div class="auth-page">
         <div class="auth-card">
           <div class="brand brand-center">
-            <span class="brand-mark">${icon('ship', 26)}</span>
-            <span class="brand-name">TRAVEX<small>Global Forwarding</small></span>
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=223" alt="Travex Global Forwarding" />
           </div>
           <h1>Nouveau mot de passe</h1>
           <p class="form-intro">Choisissez un nouveau mot de passe pour votre compte.</p>
@@ -501,8 +460,8 @@
         ${sliders
           .map(
             (slider, index) => `
-          <div class="xh-slide ${index === 0 ? 'active' : ''}" data-index="${index}">
-            <img src="${esc(slider.src)}" alt="${esc(T.i18n.t(slider.caption))}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
+          <div class="xh-slide ${index === 0 ? 'active' : ''}${/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? ' xh-slide--partners' : ''}" data-index="${index}">
+            <img src="${esc(/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? '/img/slider/slide-partenaires.jpg?v=223' : slider.src)}" alt="${esc(T.i18n.t(slider.caption))}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
             <div class="xh-slide-overlay"></div>
             <div class="xh-slide-content">
               <h2 class="xh-slide-title">${esc(T.i18n.t(slider.caption))}</h2>
@@ -626,8 +585,7 @@
 
         <header class="nx-head">
           <a class="nx-brand" href="#/home" aria-label="TRAVEX Global Forwarding — accueil">
-            <span class="nx-mark" aria-hidden="true">T</span>
-            <span class="nx-word"><b>TRAVEX</b><small>GLOBAL FORWARDING</small></span>
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=223" alt="Travex Global Forwarding" />
           </a>
           ${langSwitchHtml()}
         </header>
@@ -696,6 +654,7 @@
           <div class="nx-step"><span class="nx-num nx-num--lime">3</span><span class="nx-t2">Arrivée</span><span class="nx-p2">En Afrique et au Moyen-Orient</span></div>
         </div>
 
+        <section class="nx-why-section">
         <p class="nx-kicker">Pourquoi Travex</p>
         <h2 class="nx-h2">Ce qui fait la différence</h2>
         <div class="nx-why">
@@ -704,6 +663,8 @@
           <div class="nx-card nx-why-item"><b>Équipe à l’écoute</b><span>Un suivi de la demande à l’arrivée.</span></div>
           <div class="nx-card nx-why-item"><b>Sans compte</b><span>Cotation possible en visiteur.</span></div>
         </div>
+
+        </section>
 
         <section class="nx-card nx-partners" aria-label="Des compagnies de confiance">
           <p class="nx-kicker nx-kicker--in">Des compagnies de confiance</p>
@@ -750,12 +711,9 @@
   /* Le client saisit la localisation de son véhicule. L'application retient
      automatiquement le port de départ le plus proche (Anvers ou
      Hambourg), calcule la distance et, si Travex doit déplacer le véhicule,
-     la multiplie par le prix au kilomètre. Ni GPS, ni carte, ni sélecteur de pays. */
+     applique le tarif progressif cumulé. Ni GPS, ni carte, ni sélecteur de pays. */
 
-  /* Enlèvement : forfait de 227 € couvrant le premier km, puis 0,43 € par km supplémentaire — même tarif partout, quel que soit le lieu du véhicule. */
-  const PORTAGE_PRICE_PER_KM = 0.43;
-  const PORTAGE_BASE_AMOUNT = 227;
-  const PORTAGE_INCLUDED_KM = 1;
+  /* Forfait 0–70 km, puis tranches cumulées selon la distance. */
   const PORTAGE_CURRENCY = 'EUR';
 
   function loadingPorts() {
@@ -776,16 +734,10 @@
   }
 
   function portageEstimate(distance) {
-    if (!distance || !Number.isFinite(distance.km) || distance.km <= 0) return null;
-    const billableKm = Math.max(0, distance.km - PORTAGE_INCLUDED_KM);
-    const amount = Math.round((PORTAGE_BASE_AMOUNT + billableKm * PORTAGE_PRICE_PER_KM) * 100) / 100;
-    return {
-      km: distance.km,
-      baseAmount: PORTAGE_BASE_AMOUNT,
-      pricePerKm: PORTAGE_PRICE_PER_KM,
-      amount,
-      currency: PORTAGE_CURRENCY,
-    };
+    if (!distance) return null;
+    const amount = T.pickupPricing.calculate(distance.km);
+    if (amount === null) return null;
+    return { km: distance.km, amount, currency: PORTAGE_CURRENCY };
   }
 
   /* Saisie assistée du champ « Où se trouve le véhicule ? » : suggestions
@@ -1782,7 +1734,7 @@
                 automatic: true,
                 distanceKm: distance ? Math.round(distance.km * 10) / 10 : null,
                 distanceMode: distance ? distance.mode : null,
-                pricePerKm: PORTAGE_PRICE_PER_KM,
+                pricingScheme: 'cumulative-distance-v1',
                 amount: estimate ? estimate.amount : null,
                 currency: PORTAGE_CURRENCY,
               }
@@ -2624,8 +2576,7 @@
       <div class="admin-shell">
         <aside class="admin-sidebar">
           <a class="brand" href="#/home">
-            <span class="brand-mark">${icon('ship', 22)}</span>
-            <span class="brand-name">TRAVEX<small>Espace administrateur</small></span>
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=223" alt="Travex Global Forwarding" />
           </a>
           <nav class="admin-nav" aria-label="Administration">
             ${ADMIN_SECTIONS.map(

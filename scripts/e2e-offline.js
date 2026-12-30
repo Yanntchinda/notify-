@@ -167,7 +167,7 @@ async function main() {
   const confirmCard = vdoc.querySelector('.confirm-card');
   if (!confirmCard) throw new Error('Confirmation d’expédition absente hors ligne');
   const confirmText = confirmCard.textContent.replace(/\s+/g, ' ');
-  if (!/270,65/.test(confirmText)) throw new Error(`Enlèvement estimé (270,65 €) absent de la confirmation : ${confirmText}`);
+  if (!/258,25/.test(confirmText)) throw new Error(`Enlèvement estimé (258,25 €) absent de la confirmation : ${confirmText}`);
   const numberMatch = confirmText.match(/RR-\d{4}-\d{4}/);
   if (!numberMatch) throw new Error(`Numéro de demande absent de la confirmation : ${confirmText}`);
   const quoteNumber = numberMatch[0];
