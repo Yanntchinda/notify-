@@ -91,7 +91,7 @@ async function main() {
     throw new Error('Le bloc de bienvenue doit être supprimé et le logo de l’en-tête conservé');
   console.log('✓ Bloc de bienvenue supprimé, logo de l’en-tête conservé');
   for (const [selector, text] of [
-    ['#btn-visitor', 'Continuer en tant que visiteur'],
+    ['#btn-visitor', 'Obtenir une cotation'],
     ['#btn-signup', 'créer de compte'],
     ['#btn-login', 'Accéder à mon espace client'],
   ]) {
@@ -101,9 +101,10 @@ async function main() {
   }
   console.log('✓ Libellés des trois boutons de connexion en français');
   vdoc.querySelector('[data-act="guest"]').click();
-  await wait(500);
-  vwindow.location.hash = '#/roro';
-  await wait(900);
+  await wait(1400);
+  if (vwindow.location.hash !== '#/roro' || !vdoc.getElementById('roro-brand') || vwindow.sessionStorage.getItem('transit_visitor') !== '1')
+    throw new Error('Le bouton de cotation doit ouvrir directement l’expédition en mode visiteur');
+  console.log('✓ Bouton de cotation : accès direct à l’expédition en visiteur');
 
   /* L’onglet ne propose plus ni départ, ni port, ni trajet à choisir : seul le port le plus proche est retenu. */
   if (vdoc.querySelector('.trajet-card, #roro-departures, #roro-from-country, #roro-to-country')) {

@@ -133,9 +133,10 @@ async function main() {
   const guest = vdoc.querySelector('[data-act="guest"]');
   if (!guest) throw new Error('Accès visiteur introuvable');
   guest.click();
-  await wait(500);
-  vwindow.location.hash = '#/roro';
-  await wait(900);
+  await wait(1400);
+  if (vwindow.location.hash !== '#/roro' || !vdoc.getElementById('roro-brand') || vwindow.sessionStorage.getItem('transit_visitor') !== '1')
+    throw new Error('La cotation doit ouvrir directement l’expédition en visiteur hors ligne');
+  console.log('✓ Bouton de cotation : accès direct à l’expédition hors ligne');
 
   const address = vdoc.getElementById('roro-address');
   address.value = 'Liège, Belgique';
