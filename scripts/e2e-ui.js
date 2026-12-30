@@ -291,8 +291,9 @@ async function main() {
 
   if (/groupage|sammelgut|sammelladung|\blcl\b/i.test(homeHtml)) throw new Error('Offre retirée encore présente sur l’accueil');
   const slides = [...vdoc.querySelectorAll('.xh-slide')];
-  if (slides.length !== 3) throw new Error('Le slider doit contenir trois images');
+  if (slides.length !== 4) throw new Error('Le slider doit contenir quatre images');
   if (!slides.some((slide) => slide.querySelector('img')?.getAttribute('src').includes('/img/slider/slide-ports.jpg') && /Plus de 80 ports desservis/.test(slide.textContent))) throw new Error('Image ou texte des 80 ports absent du slider');
+  if (!slides.some((slide) => slide.querySelector('img')?.getAttribute('src').includes('/img/slider/slide-references.jpg') && /Votre véhicule, vos références, TRAVEX se charge de tout/.test(slide.textContent))) throw new Error('Image ou texte des références absent du slider');
   if (slides.some((slide) => /conteneur|container|fret[\s-]*a[eé]rien|air[\s-]*(freight|cargo)/i.test(slide.innerHTML)))
     throw new Error('Une référence au fret aérien ou aux conteneurs reste dans le slider');
   if (!/Conteneurs/.test(homeHtml) || !/Fret aérien/.test(homeHtml)) throw new Error('Les services hors slider doivent rester disponibles');
