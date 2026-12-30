@@ -24,7 +24,7 @@ async function createDom() {
     virtualConsole,
     beforeParse(window) {
       window.scrollTo = () => {};
-      try { window.localStorage.setItem('transit_lang', 'fr'); } catch (_) { /* noop */ }
+      try { window.localStorage.setItem('transit_lang', 'fr'); window.localStorage.setItem('travex_lang', 'fr'); } catch (_) { /* noop */ }
       window.HTMLElement.prototype.scrollIntoView = () => {};
       let cookie = '';
       const json = (data) =>
@@ -87,6 +87,16 @@ async function main() {
   const vwindow = visitorDom.window;
   const vdoc = vwindow.document;
   await wait(1800);
+  for (const [selector, text] of [
+    ['#btn-visitor', 'Continuer en tant que visiteur'],
+    ['#btn-signup', 'créer de compte'],
+    ['#btn-login', 'Accéder à mon espace client'],
+  ]) {
+    const button = vdoc.querySelector(selector);
+    if (!button || button.textContent.trim().replace(/\s+/g, ' ').replace(/\s*›$/, '') !== text)
+      throw new Error(`Libellé incorrect pour ${selector}: ${button?.textContent}`);
+  }
+  console.log('✓ Libellés des trois boutons de connexion en français');
   vdoc.querySelector('[data-act="guest"]').click();
   await wait(500);
   vwindow.location.hash = '#/roro';
