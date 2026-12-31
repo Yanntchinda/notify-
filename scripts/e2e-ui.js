@@ -316,7 +316,11 @@ async function main() {
   if (!slides.some((slide) => slide.querySelector('img')?.getAttribute('src').includes('/img/slider/slide-references.jpg') && /Votre véhicule, vos références, TRAVEX se charge de tout/.test(slide.textContent))) throw new Error('Image ou texte des références absent du slider');
   if (slides.some((slide) => /conteneur|container|fret[\s-]*a[eé]rien|air[\s-]*(freight|cargo)/i.test(slide.innerHTML)))
     throw new Error('Une référence au fret aérien ou aux conteneurs reste dans le slider');
-  if (!/Conteneurs/.test(homeHtml) || !/Fret aérien/.test(homeHtml)) throw new Error('Les services hors slider doivent rester disponibles');
+  if (vdoc.querySelectorAll('.nx-services .nx-svc').length !== 1 || !/Expédition RoRo/.test(vdoc.querySelector('.nx-services')?.textContent || ''))
+    throw new Error('Seule l’expédition RoRo doit rester dans les services de l’accueil');
+  if (/20’, 40’, High Cube, Reefer, NOR|Fret aérien Douala|Enveloppes, petits colis et bagages accompagnés/.test(homeHtml))
+    throw new Error('Les blocs conteneurs et fret aérien doivent être retirés de l’accueil');
+  console.log('✓ Blocs conteneurs et fret aérien retirés de l’accueil');
   vwindow.location.hash = '#/groupage';
   await wait(700);
   if (vdoc.querySelector('[href="#/groupage"]') || !vdoc.querySelector('.nx-home')) throw new Error('L’ancienne page de groupage reste accessible');
