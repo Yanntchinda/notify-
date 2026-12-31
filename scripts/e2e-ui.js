@@ -120,6 +120,7 @@ async function main() {
   if (vdoc.getElementById('roro-vin').required || vdoc.getElementById('roro-photo-input').required ||
       ['roro-brand', 'roro-model', 'roro-year'].some((id) => !vdoc.getElementById(id).required) ||
       vdoc.getElementById('roro-categories').getAttribute('aria-required') !== 'true') throw new Error('Champs obligatoires / facultatifs incorrects');
+  if (vdoc.getElementById('roro-vehicle-section').hidden || !vdoc.getElementById('roro-route-section').hidden || !vdoc.getElementById('roro-vehicle-next').disabled) throw new Error('Étape 1 : seul le véhicule doit être visible et requis');
   console.log('✓ Ordre des champs véhicule et indications obligatoire / facultatif');
   if (vdoc.querySelector('#roro-length, #roro-width, #roro-height, #roro-detection') || vdoc.querySelector('.roro-category.is-active')) throw new Error('Les dimensions doivent être absentes et la catégorie choisie manuellement');
   if ([...vdoc.querySelectorAll('.roro-category-name')].map((e) => e.textContent.trim()).join('|') !== 'Car|Van|Big Van') throw new Error('Les catégories attendues sont Car, Van et Big Van');
@@ -249,11 +250,18 @@ async function main() {
   console.log('✓ Photo facultative, champs requis et attente de l’envoi vérifiés');
   if (!nextBtn) throw new Error('Le bouton « Votre expédition » est absent de l’étape 1');
   if (nextBtn.disabled) throw new Error('Le bouton « Votre expédition » devrait être actif');
-  if (!/Votre expédition/.test(nextBtn.textContent)) throw new Error('Le bouton ne porte pas le libellé « Votre expédition »');
+  const vehicleNext = vdoc.getElementById('roro-vehicle-next');
+  if (vehicleNext.disabled) throw new Error('Le véhicule complet doit permettre de passer à l’étape 2');
+  vehicleNext.click();
+  if (!vdoc.getElementById('roro-vehicle-section').hidden || vdoc.getElementById('roro-route-section').hidden || !/2 sur 3/.test(vdoc.getElementById('roro-progress').textContent)) throw new Error('Étape 2 non affichée');
+  vdoc.getElementById('roro-back-vehicle').click();
+  if (vdoc.getElementById('roro-vehicle-section').hidden || vdoc.getElementById('roro-brand').value !== 'Toyota') throw new Error('Retour véhicule : valeurs perdues');
+  vehicleNext.click();
+  if (!/Continuer vers les coordonnées/.test(nextBtn.textContent)) throw new Error('Libellé de l’étape 2 incorrect');
   nextBtn.click();
   await wait(800);
   if (!vdoc.getElementById('roro-contact-form')) throw new Error('La page cachée des coordonnées devrait s’afficher');
-  if (!/Envoyer ma commande/.test(vdoc.getElementById('roro-submit').textContent)) throw new Error('Le bouton final doit s’appeler « Envoyer ma commande »');
+  if (!/Envoyer ma demande/.test(vdoc.getElementById('roro-submit').textContent) || !/Étape 3 sur 3/.test(vdoc.body.textContent) || !/1\s*093,25/.test(vdoc.getElementById('roro-recap').parentElement.textContent)) throw new Error('Étape 3 ou estimation incorrecte');
   vdoc.getElementById('roro-name').value = 'Utilisateur UI';
   vdoc.getElementById('roro-phone').value = '+237699000111';
   vdoc.getElementById('roro-email').value = 'ui.test@example.cm';
@@ -267,7 +275,16 @@ async function main() {
     vdoc.getElementById(id).dispatchEvent(new vwindow.Event('input', { bubbles: true }));
   });
   await wait(150);
-  if (hiddenSubmit.disabled) throw new Error('Le bouton « Envoyer ma commande » devrait être actif avec tous les champs remplis');
+  if (hiddenSubmit.disabled) throw new Error('Le bouton « Envoyer ma demande » devrait être actif avec tous les champs remplis');
+  vdoc.querySelector('a[href="#/roro?edit=1"]').click();
+  await wait(900);
+  if (vdoc.getElementById('roro-brand').value !== 'Toyota' || vdoc.getElementById('roro-vin').value !== 'VINTEST1234567890' || vdoc.getElementById('roro-photo-preview').hidden) throw new Error('Retour : véhicule, VIN ou photo perdus');
+  vdoc.getElementById('roro-vehicle-next').click();
+  if (vdoc.getElementById('roro-destination').value !== 'port_cotonou') throw new Error('Retour : destination perdue');
+  vdoc.getElementById('roro-next').click();
+  await wait(900);
+  if (vdoc.getElementById('roro-name').value !== 'Utilisateur UI' || vdoc.getElementById('roro-recipient-name').value !== 'Awa Ngono') throw new Error('Retour : coordonnées perdues');
+  console.log('✓ Retour entre les trois étapes sans perte du véhicule, de la photo ni des coordonnées');
   vdoc.getElementById('roro-contact-form').dispatchEvent(new vwindow.Event('submit', { bubbles: true, cancelable: true }));
   await wait(2500);
   if (!vdoc.querySelector('.confirm-card')) throw new Error('Confirmation Expédition absente');
@@ -353,6 +370,7 @@ async function main() {
   await attachPhoto(vwindow, vdoc, wait);
   const nextBtnDrop = vdoc.getElementById('roro-next');
   if (!nextBtnDrop) throw new Error('Le bouton « Votre expédition » est absent (dépôt direct)');
+  vdoc.getElementById('roro-vehicle-next').click();
   nextBtnDrop.click();
   await wait(800);
   if (!vdoc.getElementById('roro-contact-form')) throw new Error('La page cachée des coordonnées devrait s’afficher (dépôt direct)');

@@ -15,6 +15,18 @@ window.T = window.T || {};
 
   /* Dictionnaire : clé = chaîne française EXACTE (texte affiché), valeur = traduction. */
   const EN = {
+    'Enlèvement par Travex': 'Pickup by Travex',
+    'Dépôt au port par mes soins': 'I will deliver to the port',
+    'Étape 1 sur 3': 'Step 1 of 3',
+    'Étape 2 sur 3': 'Step 2 of 3',
+    'Étape 3 sur 3': 'Step 3 of 3',
+    'Votre véhicule': 'Your vehicle',
+    'Renseignez les informations de votre véhicule.': 'Enter your vehicle details.',
+    'Choisissez l’acheminement et la destination.': 'Choose delivery and destination.',
+    'Continuer vers l’expédition': 'Continue to shipping',
+    'Continuer vers les coordonnées': 'Continue to contact details',
+    'Retour au véhicule': 'Back to vehicle',
+    'Estimation :': 'Estimate:',
     'GLOBAL FORWARDING': 'GLOBAL FORWARDING',
     'EUROPE → AFRIQUE & MOYEN-ORIENT': 'EUROPE → AFRICA & MIDDLE EAST',
     'Votre véhicule,': 'Your vehicle,',
@@ -662,6 +674,18 @@ window.T = window.T || {};
   };
 
   const DE = {
+    'Enlèvement par Travex': 'Abholung durch Travex',
+    'Dépôt au port par mes soins': 'Ich bringe das Fahrzeug zum Hafen',
+    'Étape 1 sur 3': 'Schritt 1 von 3',
+    'Étape 2 sur 3': 'Schritt 2 von 3',
+    'Étape 3 sur 3': 'Schritt 3 von 3',
+    'Votre véhicule': 'Ihr Fahrzeug',
+    'Renseignez les informations de votre véhicule.': 'Geben Sie Ihre Fahrzeugdaten ein.',
+    'Choisissez l’acheminement et la destination.': 'Wählen Sie Transport und Zielhafen.',
+    'Continuer vers l’expédition': 'Weiter zum Versand',
+    'Continuer vers les coordonnées': 'Weiter zu den Kontaktdaten',
+    'Retour au véhicule': 'Zurück zum Fahrzeug',
+    'Estimation :': 'Schätzung:',
     'GLOBAL FORWARDING': 'GLOBAL FORWARDING',
     'EUROPE → AFRIQUE & MOYEN-ORIENT': 'EUROPA → AFRIKA & MITTLERER OSTEN',
     'Votre véhicule,': 'Ihr Fahrzeug,',

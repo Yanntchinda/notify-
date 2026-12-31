@@ -165,6 +165,8 @@ async function main() {
   if (vdoc.querySelector('#roro-length, #roro-width, #roro-height, #roro-detection')) throw new Error('Les dimensions doivent être absentes');
   vdoc.querySelector('[data-category=car]').click();
   if (nextBtn.disabled) throw new Error('Le bouton « Votre expédition » est désactivé hors ligne');
+  vdoc.getElementById('roro-vehicle-next').click();
+  if (vdoc.getElementById('roro-route-section').hidden) throw new Error('Étape expédition absente hors ligne');
   nextBtn.click();
   await wait(800);
   const submit = vdoc.getElementById('roro-submit');

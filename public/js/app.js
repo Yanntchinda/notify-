@@ -153,7 +153,7 @@
     const user = state.user;
     return `<header class="topbar">
       <a class="brand" href="#/home" aria-label="Travex Global Forwarding — accueil">
-        <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=240" alt="Travex Global Forwarding" />
+        <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=241" alt="Travex Global Forwarding" />
       </a>
       <div class="topbar-actions">
         ${langSwitchHtml()}
@@ -215,7 +215,7 @@
 <div id="tvx-root">
 
   <header class="tvx-header">
-    <div class="tvx-logo"><img class="travex-logo" src="/img/brand/travex-logo.jpg?v=240" alt="Travex Global Forwarding"></div>
+    <div class="tvx-logo"><img class="travex-logo" src="/img/brand/travex-logo.jpg?v=241" alt="Travex Global Forwarding"></div>
     <div class="tvx-lang" data-tvx="lang" role="group" aria-label="Langue">
       <button type="button" data-l="de" class="tvx-on">DE</button><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button>
     </div>
@@ -293,7 +293,7 @@
       : tvxMarkup;
 
     /* Composant fourni « Travex – Page de connexion » (isolé, #tvx-root) :
-       injecté tel quel puis chargé depuis /js/tvx-login.js?v=240 (exécution une fois). */
+       injecté tel quel puis chargé depuis /js/tvx-login.js?v=241 (exécution une fois). */
     let pendingUser = null;
     const bindComponent = () => {
       if (!window.TravexLogin) return;
@@ -366,7 +366,7 @@
        sont liés à l'écran courant, recréé à chaque rendu). */
     document.querySelectorAll('script[src*="/js/tvx-login.js"]').forEach((old) => old.remove());
     const componentScript = document.createElement('script');
-    componentScript.src = '/js/tvx-login.js?v=240';
+    componentScript.src = '/js/tvx-login.js?v=241';
     componentScript.onload = bindComponent;
     componentScript.onerror = bindComponent;
     document.body.appendChild(componentScript);
@@ -399,7 +399,7 @@
       <div class="auth-page">
         <div class="auth-card">
           <div class="brand brand-center">
-            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=240" alt="Travex Global Forwarding" />
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=241" alt="Travex Global Forwarding" />
           </div>
           <h1>Nouveau mot de passe</h1>
           <p class="form-intro">Choisissez un nouveau mot de passe pour votre compte.</p>
@@ -459,7 +459,7 @@
           .map(
             (slider, index) => `
           <div class="xh-slide ${index === 0 ? 'active' : ''}${/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? ' xh-slide--partners' : ''}" data-index="${index}">
-            <img src="${esc(/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? '/img/slider/slide-partenaires.jpg?v=240' : slider.src)}" alt="${esc(T.i18n.t(slider.caption))}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
+            <img src="${esc(/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? '/img/slider/slide-partenaires.jpg?v=241' : slider.src)}" alt="${esc(T.i18n.t(slider.caption))}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
             <div class="xh-slide-overlay"></div>
             <div class="xh-slide-content">
               <h2 class="xh-slide-title">${esc(T.i18n.t(slider.caption))}</h2>
@@ -534,8 +534,8 @@
 
   // Diapositive intégrée : visible aussi avec les anciennes données locales.
   const BUILT_IN_SLIDES = [
-    { id: 'slide-ports', src: '/img/slider/slide-ports.jpg?v=240', caption: 'Plus de 80 ports desservis', sub: '' },
-    { id: 'slide-references', src: '/img/slider/slide-references.jpg?v=240', caption: 'Votre véhicule, vos références, TRAVEX se charge de tout', sub: '' },
+    { id: 'slide-ports', src: '/img/slider/slide-ports.jpg?v=241', caption: 'Plus de 80 ports desservis', sub: '' },
+    { id: 'slide-references', src: '/img/slider/slide-references.jpg?v=241', caption: 'Votre véhicule, vos références, TRAVEX se charge de tout', sub: '' },
   ];
 
   function renderHome() {
@@ -554,7 +554,7 @@
 
         <header class="nx-head">
           <a class="nx-brand" href="#/home" aria-label="TRAVEX Global Forwarding — accueil">
-            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=240" alt="Travex Global Forwarding" />
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=241" alt="Travex Global Forwarding" />
           </a>
           ${langSwitchHtml()}
         </header>
@@ -1031,8 +1031,15 @@
   }
 
   function renderRoro(params) {
-    state.roro = initRoroState(params || {});
+    const editing = params && params.edit === '1' && state.roro && state.roro.draft;
+    state.roro = editing ? state.roro : initRoroState(params || {});
     const s = state.roro;
+    if (editing) {
+      s.vehicle = s.draft.vehicle;
+      s.destination = s.draft.destinationId;
+      s.departurePort = s.draft.departurePortId;
+      if (s.draft.location) s.location = { ...s.draft.location, displayName: s.draft.pickupAddress };
+    }
     const vehicle = s.vehicle || {};
     const contact = state.user ? { name: state.user.name, email: state.user.email, phone: state.user.phone } : loadContact();
     const withPickupBool = s.mode !== 'dropoff';
@@ -1041,15 +1048,16 @@
       `
       <section class="contact-intro">
         <div class="container">
-          <h1>Votre véhicule, vos références<br />et c’est tout</h1>
-          <p>Étape 1 sur 2 — véhicule, acheminement et destination. À l’étape suivante, vos coordonnées pour l’envoi de la commande.</p>
+          <p class="eyebrow" id="roro-progress" aria-live="polite">Étape 1 sur 3</p>
+          <h1 id="roro-title">Votre véhicule</h1>
+          <p id="roro-intro">Renseignez les informations de votre véhicule.</p>
         </div>
       </section>
 
       <div class="container contact-section form-section">
         <form id="roro-form" class="roro-form" novalidate>
 
-          <section class="card form-card" aria-labelledby="roro-step-vehicle">
+          <section class="card form-card" id="roro-vehicle-section" aria-labelledby="roro-step-vehicle">
             <h2 class="card-title" id="roro-step-vehicle">Véhicule</h2>
             <div class="form-group">
               <label class="contact-label" for="roro-vin"><span>VIN / Numéro de châssis</span> <span class="label-optional">facultatif</span></label>
@@ -1109,19 +1117,21 @@
             }
           </section>
 
-          <section class="card form-card" aria-labelledby="roro-step-route">
+          <button class="btn btn-primary btn-block btn-lg" id="roro-vehicle-next" type="button" disabled>Continuer vers l’expédition ${icon('arrow-right', 18)}</button>
+
+          <section class="card form-card" id="roro-route-section" aria-labelledby="roro-step-route" hidden>
             <h2 class="card-title" id="roro-step-route">Acheminement &amp; destination</h2>
 
             <div class="delivery-options" role="radiogroup" aria-label="Acheminement jusqu’au port">
               <label class="delivery-option${s.mode === 'pickup' ? ' is-selected' : ''}">
                 <input type="radio" name="roro-mode" value="pickup" ${s.mode === 'pickup' ? 'checked' : ''} />
                 <span class="delivery-radio"></span>
-                <span class="delivery-text">Je souhaite que vous déplaciez mon véhicule jusqu’au port</span>
+                <span class="delivery-text">Enlèvement par Travex</span>
               </label>
               <label class="delivery-option${s.mode === 'dropoff' ? ' is-selected' : ''}">
                 <input type="radio" name="roro-mode" value="dropoff" ${s.mode === 'dropoff' ? 'checked' : ''} />
                 <span class="delivery-radio"></span>
-                <span class="delivery-text">Je vais déplacer mon véhicule moi-même jusqu’au port</span>
+                <span class="delivery-text">Dépôt au port par mes soins</span>
               </label>
             </div>
 
@@ -1159,8 +1169,8 @@
           </section>
 
 
-          <button class="btn btn-primary btn-block btn-lg" id="roro-next" type="button" disabled>Votre expédition ${icon('arrow-right', 18)}</button>
-          <p class="form-hint contact-note">${icon('lock', 14)} Étape 1 sur 2 — véhicule, acheminement et destination. Cliquez sur « Votre expédition » pour saisir vos coordonnées et envoyer votre commande.</p>
+          <button class="btn btn-outline btn-block" id="roro-back-vehicle" type="button" hidden>Retour au véhicule</button>
+          <button class="btn btn-primary btn-block btn-lg" id="roro-next" type="button" disabled hidden>Continuer vers les coordonnées ${icon('arrow-right', 18)}</button>
         </form>
       </div>
 
@@ -1178,6 +1188,24 @@
     const dropoffHelp = document.getElementById('roro-dropoff-help');
     const destinationSel = document.getElementById('roro-destination');
     const nextBtn = document.getElementById('roro-next');
+    const vehicleNext = document.getElementById('roro-vehicle-next');
+    const backVehicle = document.getElementById('roro-back-vehicle');
+    const vehicleSection = document.getElementById('roro-vehicle-section');
+    const routeSection = document.getElementById('roro-route-section');
+    const showStep = (step) => {
+      const route = step === 2;
+      vehicleSection.hidden = route;
+      vehicleNext.hidden = route;
+      routeSection.hidden = !route;
+      backVehicle.hidden = !route;
+      nextBtn.hidden = !route;
+      document.getElementById('roro-progress').textContent = L(route ? 'Étape 2 sur 3' : 'Étape 1 sur 3');
+      document.getElementById('roro-title').textContent = L(route ? 'Votre expédition' : 'Votre véhicule');
+      document.getElementById('roro-intro').textContent = L(route ? 'Choisissez l’acheminement et la destination.' : 'Renseignez les informations de votre véhicule.');
+      window.scrollTo(0, 0);
+    };
+    vehicleNext.addEventListener('click', () => { if (!vehicleNext.disabled) showStep(2); });
+    backVehicle.addEventListener('click', () => showStep(1));
 
     const currentMode = () => {
       const checked = document.querySelector('input[name="roro-mode"]:checked');
@@ -1211,15 +1239,17 @@
     let photoUploading = false;
     const validate = () => {
       const mode = currentMode();
-      const ok =
+      const vehicleOk =
         !!RORO_CATEGORIES[s.category] &&
         !photoUploading &&
         !!(brandInput() && brandInput().value.trim()) &&
         !!(modelInput() && modelInput().value.trim()) &&
-        !!(yearInput() && yearInput().value.trim()) &&
+        !!(yearInput() && yearInput().value.trim());
+      const ok = vehicleOk &&
         (mode === 'dropoff' || !!(inputEl && inputEl.value.trim())) &&
         !!(destinationSel && destinationSel.value) &&
         true;
+      if (vehicleNext) vehicleNext.disabled = !vehicleOk;
       if (nextBtn) nextBtn.disabled = !ok;
     };
     const refreshQuoteBox = () => {
@@ -1351,6 +1381,7 @@
       };
       reader.readAsDataURL(file);
     };
+    if (s.photoUrl) showPhoto(s.photoUrl, L('Photo ajoutée'));
     if (photoEmpty && photoInput) photoEmpty.addEventListener('click', () => photoInput.click());
     if (photoInput) photoInput.addEventListener('change', () => handlePhotoFile(photoInput.files && photoInput.files[0]));
     if (photoReplace && photoInput) photoReplace.addEventListener('click', () => photoInput.click());
@@ -1479,6 +1510,7 @@
         distance: distance || null,
         pickupAddress: inputEl ? inputEl.value.trim() : '',
         photoUrl: s.photoUrl,
+        quoteText: priceEl ? priceEl.textContent.trim() : '',
       };
       navigate('#/roro/coordonnees');
     });
@@ -1493,7 +1525,7 @@
       location.hash = '#/roro';
       return;
     }
-    const contact = state.user ? { name: state.user.name, email: state.user.email, phone: state.user.phone } : loadContact();
+    const contact = s.contact || (state.user ? { name: state.user.name, email: state.user.email, phone: state.user.phone } : loadContact());
     const modeLine = draft.mode === 'pickup'
       ? `Travex déplace le véhicule jusqu’au port${draft.pickupAddress ? ` — ${esc(draft.pickupAddress)}` : ''}`
       : 'Vous déposez le véhicule au terminal';
@@ -1502,7 +1534,7 @@
       `
       <section class="contact-intro">
         <div class="container">
-          <p class="eyebrow">Votre expédition — étape 2 sur 2</p>
+          <p class="eyebrow">Étape 3 sur 3</p>
           <h1>Vos coordonnées</h1>
           <p>Expéditeur et destinataire du véhicule — nécessaires pour la livraison et les documents d’export.</p>
         </div>
@@ -1516,7 +1548,8 @@
             <p style="margin: 2px 0 8px;"><strong>Véhicule :</strong> ${esc([draft.brand, draft.model].filter(Boolean).join(' ') || '—')}${draft.year ? ` (${esc(draft.year)})` : ''}</p>
             <p style="margin: 2px 0 8px;"><strong>Acheminement :</strong> ${modeLine}</p>
             <p style="margin: 2px 0 8px;"><strong>Destination :</strong> ${esc(draft.destinationLabel || '—')}</p>
-            <a class="link-arrow" href="#/roro">${icon('chevron-left', 14)} Modifier le véhicule et la destination</a>
+            <p style="margin: 2px 0 8px;"><strong>Estimation :</strong> ${esc(draft.quoteText || '—')}</p>
+            <a class="link-arrow" href="#/roro?edit=1">${icon('chevron-left', 14)} Modifier le véhicule et la destination</a>
           </section>
 
           <section class="card form-card" aria-labelledby="roro-step-contact">
@@ -1535,7 +1568,7 @@
             <div class="form-group"><label class="contact-label" for="roro-recipient-address">Adresse du destinataire <span class="required">*</span></label><input class="contact-input" id="roro-recipient-address" type="text" value="${esc(contact.recipientAddress || '')}" placeholder="Ex. Quartier Bonabéri, Douala, Cameroun" autocomplete="off" /></div>
           </section>
 
-          <button class="btn btn-primary btn-block btn-lg" id="roro-submit" type="submit" disabled>Envoyer ma commande ${icon('send', 18)}</button>
+          <button class="btn btn-primary btn-block btn-lg" id="roro-submit" type="submit" disabled>Envoyer ma demande ${icon('send', 18)}</button>
           <p class="form-hint contact-note">${icon('lock', 14)} Aucun compte requis. Un numéro de commande vous est confirmé à l’écran, et Travex vous répond par e-mail ou WhatsApp.</p>
         </form>
       </div>
@@ -1571,6 +1604,7 @@
         !!(recipientEmailInput() && recipientEmailInput().value.trim()) &&
         !!(recipientAddressInput() && recipientAddressInput().value.trim());
       if (submitBtn) submitBtn.disabled = !ok;
+      s.contact = { name: nameInput().value, phone: phoneInput().value, email: emailInput().value, address: senderAddressInput().value, recipientName: recipientNameInput().value, recipientPhone: recipientPhoneInput().value, recipientEmail: recipientEmailInput().value, recipientAddress: recipientAddressInput().value };
     };
     ['roro-name', 'roro-phone', 'roro-email', 'roro-sender-address', 'roro-recipient-name', 'roro-recipient-phone', 'roro-recipient-email', 'roro-recipient-address'].forEach((id) => {
       const el = document.getElementById(id);
@@ -2402,7 +2436,7 @@
       <div class="admin-shell">
         <aside class="admin-sidebar">
           <a class="brand" href="#/home">
-            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=240" alt="Travex Global Forwarding" />
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=241" alt="Travex Global Forwarding" />
           </a>
           <nav class="admin-nav" aria-label="Administration">
             ${ADMIN_SECTIONS.map(
