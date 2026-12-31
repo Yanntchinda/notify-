@@ -155,17 +155,16 @@ async function main() {
   setDim('roro-brand', 'Toyota');
   setDim('roro-model', 'Hilux');
   setDim('roro-year', '2021');
-  setDim('roro-length', '4.9');
-  setDim('roro-width', '1.8');
-  setDim('roro-height', '1.6');
   await wait(150);
   const destinationSel = vdoc.getElementById('roro-destination');
   destinationSel.value = 'port_cotonou';
   destinationSel.dispatchEvent(new vwindow.Event('change', { bubbles: true }));
   await wait(150);
   await attachPhoto(vwindow, vdoc);
-
   const nextBtn = vdoc.getElementById('roro-next');
+  if (!nextBtn.disabled) throw new Error('La catégorie doit être choisie avant de continuer');
+  if (vdoc.querySelector('#roro-length, #roro-width, #roro-height, #roro-detection')) throw new Error('Les dimensions doivent être absentes');
+  vdoc.querySelector('[data-category=car]').click();
   if (nextBtn.disabled) throw new Error('Le bouton « Votre expédition » est désactivé hors ligne');
   nextBtn.click();
   await wait(800);
@@ -205,6 +204,9 @@ async function main() {
   if (!localDb.quotes.some((q) => q.number === quoteNumber)) {
     throw new Error('La demande n’a pas été persistée dans le stockage local');
   }
+  const savedQuote = localDb.quotes.find((q) => q.number === quoteNumber);
+  if (savedQuote.payload.category !== 'car' || 'dimensions' in savedQuote.payload.vehicle) throw new Error('La catégorie seule doit être enregistrée sans dimensions');
+  console.log('✓ Catégorie enregistrée sans dimensions hors ligne');
   if (!(localDb.seq && localDb.seq.RR >= 3)) throw new Error('La séquence de numérotation locale n’a pas été incrémentée');
   console.log('✓ Demande persistée dans localStorage (backend local)');
 

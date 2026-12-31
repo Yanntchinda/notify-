@@ -114,6 +114,8 @@ async function main() {
     if (!vdoc.getElementById(id)) throw new Error(`Le champ ${id} est absent du formulaire Expédition`);
   }
   if (vdoc.querySelectorAll('.roro-category').length !== 3) throw new Error('Les trois cartes de catégorie ne sont pas affichées');
+  if (vdoc.querySelector('#roro-length, #roro-width, #roro-height, #roro-detection') || vdoc.querySelector('.roro-category.is-active')) throw new Error('Les dimensions doivent être absentes et la catégorie choisie manuellement');
+  if ([...vdoc.querySelectorAll('.roro-category-name')].map((e) => e.textContent.trim()).join('|') !== 'Car|Van|Big Van') throw new Error('Les catégories attendues sont Car, Van et Big Van');
   const destinationSel = vdoc.getElementById('roro-destination');
   if (!destinationSel) throw new Error('Le sélecteur de destination est absent');
   if (destinationSel.querySelectorAll('option').length !== 22) throw new Error('La destination et ses 21 choix ne sont pas affichés');
@@ -165,6 +167,9 @@ async function main() {
   destinationSel.value = 'port_cotonou';
   destinationSel.dispatchEvent(new vwindow.Event('change', { bubbles: true }));
   await wait(150);
+  if (/\d/.test(quotePrice.textContent) || !/catégorie/i.test(quoteLabel.textContent)) throw new Error('Le client doit choisir une catégorie avant le calcul du prix');
+  vdoc.querySelector('[data-category=car]').click();
+  await wait(150);
   if (!/1\s*093,25/.test(quotePrice.textContent)) throw new Error(`Enlèvement (258,25 €) + transit Cotonou/Car (835 € TTC) devraient donner 1 093,25 € TTC : ${quotePrice.textContent}`);
   if (quoteLabel.textContent.trim() !== 'Estimation expédition') throw new Error(`Le libellé devrait être « Estimation expédition » : ${quoteLabel.textContent}`);
   if (vdoc.getElementById('roro-quote-transport') || vdoc.getElementById('roro-quote-pickup') || vdoc.getElementById('roro-quote-category') || vdoc.getElementById('roro-quote-dimensions') || vdoc.getElementById('roro-quote-photo') || vdoc.getElementById('roro-quote-lines')) {
@@ -191,21 +196,7 @@ async function main() {
   console.log('✓ Un seul prix, sans lignes de détail : enlèvement (258,25 €) + transit (835 € / 945 € Car–Small Van) = 1 093,25 € / 1 203,25 € TTC');
   console.log('✓ Big Van : demande sur cotation, aucune estimation affichée');
 
-  /* Détection automatique : 4,9 × 1,8 × 1,6 m → Car */
-  const setDim = (id, value) => {
-    const el = vdoc.getElementById(id);
-    el.value = value;
-    el.dispatchEvent(new vwindow.Event('input', { bubbles: true }));
-  };
-  setDim('roro-length', '4.9');
-  setDim('roro-width', '1.8');
-  setDim('roro-height', '1.6');
-  await wait(150);
-  const detection = vdoc.getElementById('roro-detection');
-  if (!detection.classList.contains('is-success') || !/Car/.test(detection.textContent)) {
-    throw new Error(`La détection devrait annoncer une Car : ${detection.textContent}`);
-  }
-  console.log('✓ Détection automatique des dimensions : Car (4,9 × 1,8 × 1,6 m)');
+  console.log('✓ Catégorie choisie manuellement, sans saisie de dimensions');
 
   // Le client qui amène son véhicule au terminal ne doit plus rien saisir du tout.
   const pickupBlock = vdoc.getElementById('roro-pickup');
@@ -314,9 +305,7 @@ async function main() {
   vdoc.querySelector('input[name="roro-mode"][value="dropoff"]').dispatchEvent(new vwindow.Event('change', { bubbles: true }));
   await wait(400);
   if (!vdoc.getElementById('roro-pickup').hidden) throw new Error('Le formulaire de dépôt direct est incomplet');
-  setDim('roro-length', '4.9');
-  setDim('roro-width', '1.8');
-  setDim('roro-height', '1.6');
+  vdoc.querySelector('[data-category=car]').click();
   await wait(150);
   vdoc.getElementById('roro-brand').value = 'Mercedes';
   vdoc.getElementById('roro-model').value = 'Sprinter';

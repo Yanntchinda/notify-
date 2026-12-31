@@ -153,7 +153,7 @@
     const user = state.user;
     return `<header class="topbar">
       <a class="brand" href="#/home" aria-label="Travex Global Forwarding — accueil">
-        <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=234" alt="Travex Global Forwarding" />
+        <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=235" alt="Travex Global Forwarding" />
       </a>
       <div class="topbar-actions">
         ${langSwitchHtml()}
@@ -215,7 +215,7 @@
 <div id="tvx-root">
 
   <header class="tvx-header">
-    <div class="tvx-logo"><img class="travex-logo" src="/img/brand/travex-logo.jpg?v=234" alt="Travex Global Forwarding"></div>
+    <div class="tvx-logo"><img class="travex-logo" src="/img/brand/travex-logo.jpg?v=235" alt="Travex Global Forwarding"></div>
     <div class="tvx-lang" data-tvx="lang" role="group" aria-label="Langue">
       <button type="button" data-l="de" class="tvx-on">DE</button><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button>
     </div>
@@ -293,7 +293,7 @@
       : tvxMarkup;
 
     /* Composant fourni « Travex – Page de connexion » (isolé, #tvx-root) :
-       injecté tel quel puis chargé depuis /js/tvx-login.js?v=234 (exécution une fois). */
+       injecté tel quel puis chargé depuis /js/tvx-login.js?v=235 (exécution une fois). */
     let pendingUser = null;
     const bindComponent = () => {
       if (!window.TravexLogin) return;
@@ -366,7 +366,7 @@
        sont liés à l'écran courant, recréé à chaque rendu). */
     document.querySelectorAll('script[src*="/js/tvx-login.js"]').forEach((old) => old.remove());
     const componentScript = document.createElement('script');
-    componentScript.src = '/js/tvx-login.js?v=234';
+    componentScript.src = '/js/tvx-login.js?v=235';
     componentScript.onload = bindComponent;
     componentScript.onerror = bindComponent;
     document.body.appendChild(componentScript);
@@ -399,7 +399,7 @@
       <div class="auth-page">
         <div class="auth-card">
           <div class="brand brand-center">
-            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=234" alt="Travex Global Forwarding" />
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=235" alt="Travex Global Forwarding" />
           </div>
           <h1>Nouveau mot de passe</h1>
           <p class="form-intro">Choisissez un nouveau mot de passe pour votre compte.</p>
@@ -459,7 +459,7 @@
           .map(
             (slider, index) => `
           <div class="xh-slide ${index === 0 ? 'active' : ''}${/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? ' xh-slide--partners' : ''}" data-index="${index}">
-            <img src="${esc(/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? '/img/slider/slide-partenaires.jpg?v=234' : slider.src)}" alt="${esc(T.i18n.t(slider.caption))}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
+            <img src="${esc(/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? '/img/slider/slide-partenaires.jpg?v=235' : slider.src)}" alt="${esc(T.i18n.t(slider.caption))}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
             <div class="xh-slide-overlay"></div>
             <div class="xh-slide-content">
               <h2 class="xh-slide-title">${esc(T.i18n.t(slider.caption))}</h2>
@@ -534,8 +534,8 @@
 
   // Diapositive intégrée : visible aussi avec les anciennes données locales.
   const BUILT_IN_SLIDES = [
-    { id: 'slide-ports', src: '/img/slider/slide-ports.jpg?v=234', caption: 'Plus de 80 ports desservis', sub: '' },
-    { id: 'slide-references', src: '/img/slider/slide-references.jpg?v=234', caption: 'Votre véhicule, vos références, TRAVEX se charge de tout', sub: '' },
+    { id: 'slide-ports', src: '/img/slider/slide-ports.jpg?v=235', caption: 'Plus de 80 ports desservis', sub: '' },
+    { id: 'slide-references', src: '/img/slider/slide-references.jpg?v=235', caption: 'Votre véhicule, vos références, TRAVEX se charge de tout', sub: '' },
   ];
 
   function renderHome() {
@@ -554,7 +554,7 @@
 
         <header class="nx-head">
           <a class="nx-brand" href="#/home" aria-label="TRAVEX Global Forwarding — accueil">
-            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=234" alt="Travex Global Forwarding" />
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=235" alt="Travex Global Forwarding" />
           </a>
           ${langSwitchHtml()}
         </header>
@@ -573,9 +573,10 @@
               </select>
             </label>
             <label class="nx-field">Type de véhicule
-              <select id="nx-category" name="category">
+              <select id="nx-category" name="category" required>
+                <option value="" selected>Sélectionnez une catégorie</option>
+                <option value="car">Car</option>
                 <option value="van">Van</option>
-                <option value="van">Small Van</option>
                 <option value="bigvan">Big Van</option>
               </select>
             </label>
@@ -664,7 +665,7 @@
         const category = document.getElementById('nx-category').value;
         const query = new URLSearchParams();
         if (locationValue) query.set('location', locationValue);
-        query.set('category', category);
+        if (category) query.set('category', category);
         if (destination) query.set('destination', destination);
         navigate('#/roro?' + query.toString());
       });
@@ -916,9 +917,8 @@
       distance: null,
       vehicle: null,
       mode: params && params.mode === 'dropoff' ? 'dropoff' : 'pickup',
-      category: 'car',
+      category: null,
       price: null,
-      dimensions: { length: null, width: null, height: null },
       photoFile: null,
       photoUrl: null,
     };
@@ -938,9 +938,9 @@
   const CONTACT_SUBJECTS = ['Cotation expédition', 'Suivi de véhicule', 'Assurance cargo', 'Autre demande'];
 
   const RORO_CATEGORIES = {
-    car: { label: 'Car', desc: 'Max 23 cbm' },
-    van: { label: 'Small Van', desc: 'Max 20 cbm' },
-    bigvan: { label: 'Big Van', desc: 'Max 30 cbm' },
+    car: { label: 'Car' },
+    van: { label: 'Van' },
+    bigvan: { label: 'Big Van' },
   };
 
   /* Grille tarifaire expédition par destination (€ TTC) — carte fournie par Travex.
@@ -1036,33 +1036,9 @@
         return `<button type="button" class="roro-category${active ? ' is-active' : ''}" data-category="${key}" role="radio" aria-checked="${active ? 'true' : 'false'}">
           <span class="roro-category-icon">${RORO_CATEGORY_SVG[key]}</span>
           <span class="roro-category-name">${esc(cat.label)}</span>
-          <span class="roro-category-desc">${esc(cat.desc)}</span>
         </button>`;
       })
       .join('');
-  }
-
-  function roroDimensions() {
-    return { length: null, width: null, height: null };
-  }
-
-  /* Détection automatique (mockup) : il faut les 3 dimensions.
-     > 7 m / > 2,3 m / > 3 m → Big Van ; L 5–7, l 1,9–2,3, H 2–3 → Small Van ;
-     ≤ 5 / ≤ 2 / ≤ 1,8 → Car ; sinon dimensions ambiguës. */
-  function roroDetectCategory(dim) {
-    const { length, width, height } = dim;
-    if (length == null || width == null || height == null) return { status: 'incomplete' };
-    if (length > 7 || width > 2.3 || height > 3) {
-      const reason = length > 7 ? 'L > 7 m' : width > 2.3 ? 'l > 2,3 m' : 'H > 3 m';
-      return { status: 'detected', category: 'bigvan', name: 'Big Van', reason };
-    }
-    if (length >= 5 && length <= 7 && width >= 1.9 && width <= 2.3 && height >= 2 && height <= 3) {
-      return { status: 'detected', category: 'van', name: 'Small Van', reason: 'L 5–7 m, l 1,9–2,3 m, H 2–3 m' };
-    }
-    if (length <= 5 && width <= 2 && height <= 1.8) {
-      return { status: 'detected', category: 'car', name: 'Car', reason: 'L ≤ 5 m, l ≤ 2 m, H ≤ 1,8 m' };
-    }
-    return { status: 'ambiguous' };
   }
 
   function renderRoro(params) {
@@ -1104,16 +1080,6 @@
               <div class="roro-categories" id="roro-categories" role="radiogroup" aria-labelledby="roro-category-label">
                 ${roroCategoryButtons(s.category)}
               </div>
-            </div>
-
-            <div class="form-group">
-              <span class="contact-label">Dimensions du véhicule <span class="required">*</span></span>
-              <div class="roro-dims">
-                <input class="contact-input" id="roro-length" type="number" min="0" max="30" step="0.1" inputmode="decimal" placeholder="Long. (m)" aria-label="Longueur en mètres" />
-                <input class="contact-input" id="roro-width" type="number" min="0" max="10" step="0.1" inputmode="decimal" placeholder="Larg. (m)" aria-label="Largeur en mètres" />
-                <input class="contact-input" id="roro-height" type="number" min="0" max="10" step="0.1" inputmode="decimal" placeholder="Haut. (m)" aria-label="Hauteur en mètres" />
-              </div>
-              <p class="roro-detection" id="roro-detection" aria-live="polite">${icon('info', 14)}<span>Remplissez les 3 dimensions pour une détection automatique</span></p>
             </div>
 
             <div class="form-group">
@@ -1242,17 +1208,14 @@
     const currentDestination = () => RORO_DESTINATIONS.find((destination) => destination.id === (destinationSel ? destinationSel.value : '')) || null;
 
     const priceEl = document.getElementById('roro-quote-price');
-    const detectionEl = document.getElementById('roro-detection');
     const categoryWrap = document.getElementById('roro-categories');
 
-    const fmtDim = (value) => (value == null || !Number.isFinite(value) ? null : String(Math.round(value * 10) / 10));
     /* Montant complet : « 1 105,65 » ou « 835 » selon les centimes, français. */
     const fmtEuroParts = (n) => Number(n).toLocaleString(intlTag(), { minimumFractionDigits: Number.isInteger(Number(n)) ? 0 : 2, maximumFractionDigits: 2 });
     const validate = () => {
-      const dims = s.dimensions;
       const mode = currentMode();
       const ok =
-        dims.length > 0 && dims.width > 0 && dims.height > 0 &&
+        !!RORO_CATEGORIES[s.category] &&
         !!s.photoUrl &&
         !!(brandInput() && brandInput().value.trim()) &&
         !!(modelInput() && modelInput().value.trim()) &&
@@ -1276,6 +1239,8 @@
       if (isQuote) {
         priceHtml = 'Sur cotation <small>après étude</small>';
         quoteLabel = 'Big Van — demande sur cotation';
+      } else if (!s.category && destinationSel && destinationSel.value) {
+        quoteLabel = 'Choisissez la catégorie du véhicule';
       } else if (rate != null && pickup) {
         priceHtml = `${fmtEuroParts(rate + pickup.amount)}&nbsp;€ <small>TTC</small>`;
         quoteLabel = 'Estimation expédition';
@@ -1298,12 +1263,6 @@
       }
       validate();
     };
-    const setDetection = (kind, messageHtml) => {
-      if (!detectionEl) return;
-      detectionEl.classList.remove('is-info', 'is-success', 'is-warn');
-      detectionEl.classList.add(kind === 'success' ? 'is-success' : kind === 'warn' ? 'is-warn' : 'is-info');
-      detectionEl.innerHTML = `${icon(kind === 'success' ? 'check' : kind === 'warn' ? 'alert' : 'info', 14)}<span>${messageHtml}</span>`;
-    };
     const paintCategory = (key) => {
       if (!RORO_CATEGORIES[key]) return;
       s.category = key;
@@ -1317,37 +1276,6 @@
         paintCategory(button.dataset.category);
       });
     }
-    const dimInputs = [
-      ['roro-length', 'length'],
-      ['roro-width', 'width'],
-      ['roro-height', 'height'],
-    ];
-    const readDimensions = () => {
-      const dim = roroDimensions();
-      dimInputs.forEach(([id, key]) => {
-        const input = document.getElementById(id);
-        const value = input ? parseFloat(input.value) : NaN;
-        dim[key] = Number.isFinite(value) && value > 0 ? Math.round(value * 10) / 10 : null;
-      });
-      return dim;
-    };
-    dimInputs.forEach(([id]) => {
-      const input = document.getElementById(id);
-      if (!input) return;
-      input.addEventListener('input', () => {
-        s.dimensions = readDimensions();
-        const detected = roroDetectCategory(s.dimensions);
-        if (detected.status === 'incomplete') {
-          setDetection('info', 'Remplissez les 3 dimensions pour une détection automatique');
-        } else if (detected.status === 'ambiguous') {
-          setDetection('warn', 'Dimensions ambiguës — choisissez manuellement la catégorie');
-        } else {
-          setDetection('success', `Votre véhicule correspond à un <strong>${esc(detected.name)}</strong> (${esc(detected.reason)})`);
-          if (s.category !== detected.category) s.category = detected.category;
-        }
-        refreshQuoteBox();
-      });
-    });
     if (destinationSel) destinationSel.addEventListener('change', refreshQuoteBox);
     const departureChange = departureSel();
     if (departureChange) departureChange.addEventListener('change', refreshQuoteBox);
@@ -1506,7 +1434,6 @@
         brand: brandInput().value.trim(),
         model: modelInput().value.trim(),
         year: yearInput().value,
-        dimensions: { ...s.dimensions },
       };
 
       /* La ville a pu être saisie sans appuyer sur Entrée : on tente la résolution avant de refuser. */
@@ -2465,7 +2392,7 @@
       <div class="admin-shell">
         <aside class="admin-sidebar">
           <a class="brand" href="#/home">
-            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=234" alt="Travex Global Forwarding" />
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=235" alt="Travex Global Forwarding" />
           </a>
           <nav class="admin-nav" aria-label="Administration">
             ${ADMIN_SECTIONS.map(
