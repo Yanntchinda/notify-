@@ -100,6 +100,13 @@ async function main() {
       throw new Error(`Libellé incorrect pour ${selector}: ${button?.textContent}`);
   }
   console.log('✓ Libellés des trois boutons de connexion en français');
+  const loginContacts = vdoc.querySelector('.login-contact-links');
+  const [website, telephone] = loginContacts?.querySelectorAll('a') || [];
+  if (!website || website.textContent.trim() !== 'www.travexglobalforwarding.com' || website.getAttribute('href') !== 'https://www.travexglobalforwarding.com' ||
+      !telephone || telephone.textContent.trim() !== '+49 179 50618495' || telephone.getAttribute('href') !== 'tel:+4917950618495' ||
+      loginContacts.nextElementSibling?.id !== 'btn-admin-access') throw new Error('Coordonnées incorrectes ou mal placées sur la connexion');
+  console.log('✓ Site et téléphone accessibles avant Administration');
+
   vdoc.querySelector('[data-act="guest"]').click();
   await wait(1400);
   if (vwindow.location.hash !== '#/roro' || !vdoc.getElementById('roro-brand') || vwindow.sessionStorage.getItem('transit_visitor') !== '1')

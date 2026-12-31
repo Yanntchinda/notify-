@@ -153,7 +153,7 @@
     const user = state.user;
     return `<header class="topbar">
       <a class="brand" href="#/home" aria-label="Travex Global Forwarding — accueil">
-        <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=241" alt="Travex Global Forwarding" />
+        <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=242" alt="Travex Global Forwarding" />
       </a>
       <div class="topbar-actions">
         ${langSwitchHtml()}
@@ -215,7 +215,7 @@
 <div id="tvx-root">
 
   <header class="tvx-header">
-    <div class="tvx-logo"><img class="travex-logo" src="/img/brand/travex-logo.jpg?v=241" alt="Travex Global Forwarding"></div>
+    <div class="tvx-logo"><img class="travex-logo" src="/img/brand/travex-logo.jpg?v=242" alt="Travex Global Forwarding"></div>
     <div class="tvx-lang" data-tvx="lang" role="group" aria-label="Langue">
       <button type="button" data-l="de" class="tvx-on">DE</button><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button>
     </div>
@@ -250,6 +250,10 @@
         <span class="login-choice-text"><b data-i="loginSub">Accéder à mon espace client</b></span>
         <span class="login-choice-arrow" aria-hidden="true">›</span>
       </button>
+      <div class="login-contact-links">
+        <a href="https://www.travexglobalforwarding.com" target="_blank" rel="noopener noreferrer">www.travexglobalforwarding.com</a>
+        <a href="tel:+4917950618495">+49 179 50618495</a>
+      </div>
       <button type="button" class="tvx-admin" id="btn-admin-access">${icon('lock', 12)}<span>Administration</span></button>
     </nav>
   </section>
@@ -293,7 +297,7 @@
       : tvxMarkup;
 
     /* Composant fourni « Travex – Page de connexion » (isolé, #tvx-root) :
-       injecté tel quel puis chargé depuis /js/tvx-login.js?v=241 (exécution une fois). */
+       injecté tel quel puis chargé depuis /js/tvx-login.js?v=242 (exécution une fois). */
     let pendingUser = null;
     const bindComponent = () => {
       if (!window.TravexLogin) return;
@@ -366,7 +370,7 @@
        sont liés à l'écran courant, recréé à chaque rendu). */
     document.querySelectorAll('script[src*="/js/tvx-login.js"]').forEach((old) => old.remove());
     const componentScript = document.createElement('script');
-    componentScript.src = '/js/tvx-login.js?v=241';
+    componentScript.src = '/js/tvx-login.js?v=242';
     componentScript.onload = bindComponent;
     componentScript.onerror = bindComponent;
     document.body.appendChild(componentScript);
@@ -399,7 +403,7 @@
       <div class="auth-page">
         <div class="auth-card">
           <div class="brand brand-center">
-            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=241" alt="Travex Global Forwarding" />
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=242" alt="Travex Global Forwarding" />
           </div>
           <h1>Nouveau mot de passe</h1>
           <p class="form-intro">Choisissez un nouveau mot de passe pour votre compte.</p>
@@ -459,7 +463,7 @@
           .map(
             (slider, index) => `
           <div class="xh-slide ${index === 0 ? 'active' : ''}${/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? ' xh-slide--partners' : ''}" data-index="${index}">
-            <img src="${esc(/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? '/img/slider/slide-partenaires.jpg?v=241' : slider.src)}" alt="${esc(T.i18n.t(slider.caption))}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
+            <img src="${esc(/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? '/img/slider/slide-partenaires.jpg?v=242' : slider.src)}" alt="${esc(T.i18n.t(slider.caption))}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
             <div class="xh-slide-overlay"></div>
             <div class="xh-slide-content">
               <h2 class="xh-slide-title">${esc(T.i18n.t(slider.caption))}</h2>
@@ -534,8 +538,8 @@
 
   // Diapositive intégrée : visible aussi avec les anciennes données locales.
   const BUILT_IN_SLIDES = [
-    { id: 'slide-ports', src: '/img/slider/slide-ports.jpg?v=241', caption: 'Plus de 80 ports desservis', sub: '' },
-    { id: 'slide-references', src: '/img/slider/slide-references.jpg?v=241', caption: 'Votre véhicule, vos références, TRAVEX se charge de tout', sub: '' },
+    { id: 'slide-ports', src: '/img/slider/slide-ports.jpg?v=242', caption: 'Plus de 80 ports desservis', sub: '' },
+    { id: 'slide-references', src: '/img/slider/slide-references.jpg?v=242', caption: 'Votre véhicule, vos références, TRAVEX se charge de tout', sub: '' },
   ];
 
   function renderHome() {
@@ -554,7 +558,7 @@
 
         <header class="nx-head">
           <a class="nx-brand" href="#/home" aria-label="TRAVEX Global Forwarding — accueil">
-            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=241" alt="Travex Global Forwarding" />
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=242" alt="Travex Global Forwarding" />
           </a>
           ${langSwitchHtml()}
         </header>
@@ -2436,7 +2440,7 @@
       <div class="admin-shell">
         <aside class="admin-sidebar">
           <a class="brand" href="#/home">
-            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=241" alt="Travex Global Forwarding" />
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=242" alt="Travex Global Forwarding" />
           </a>
           <nav class="admin-nav" aria-label="Administration">
             ${ADMIN_SECTIONS.map(
