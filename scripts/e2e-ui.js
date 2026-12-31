@@ -114,6 +114,13 @@ async function main() {
     if (!vdoc.getElementById(id)) throw new Error(`Le champ ${id} est absent du formulaire Expédition`);
   }
   if (vdoc.querySelectorAll('.roro-category').length !== 3) throw new Error('Les trois cartes de catégorie ne sont pas affichées');
+  const vehicleSection = vdoc.querySelector('[aria-labelledby="roro-step-vehicle"]');
+  const fields = [...vehicleSection.querySelectorAll('#roro-vin, #roro-categories, #roro-brand, #roro-model, #roro-year, #roro-photo-input')].map((el) => el.id);
+  if (fields.join('|') !== 'roro-vin|roro-categories|roro-brand|roro-model|roro-year|roro-photo-input') throw new Error('Ordre incorrect des champs véhicule');
+  if (vdoc.getElementById('roro-vin').required || vdoc.getElementById('roro-photo-input').required ||
+      ['roro-brand', 'roro-model', 'roro-year'].some((id) => !vdoc.getElementById(id).required) ||
+      vdoc.getElementById('roro-categories').getAttribute('aria-required') !== 'true') throw new Error('Champs obligatoires / facultatifs incorrects');
+  console.log('✓ Ordre des champs véhicule et indications obligatoire / facultatif');
   if (vdoc.querySelector('#roro-length, #roro-width, #roro-height, #roro-detection') || vdoc.querySelector('.roro-category.is-active')) throw new Error('Les dimensions doivent être absentes et la catégorie choisie manuellement');
   if ([...vdoc.querySelectorAll('.roro-category-name')].map((e) => e.textContent.trim()).join('|') !== 'Car|Van|Big Van') throw new Error('Les catégories attendues sont Car, Van et Big Van');
   const destinationSel = vdoc.getElementById('roro-destination');
@@ -217,13 +224,29 @@ async function main() {
   if (vdoc.querySelector('.estimate-idle, .estimate-card, .estimate-wrap')) throw new Error('Le détail de l’estimation est revenu au retour en mode enlèvement');
   console.log('✓ La localisation et l’estimation n’existent que pour l’enlèvement');
 
+  vdoc.getElementById('roro-vin').value = 'VINTEST1234567890';
   vdoc.getElementById('roro-brand').value = 'Toyota';
   vdoc.getElementById('roro-model').value = 'Land Cruiser';
   vdoc.getElementById('roro-year').value = '2020';
+  for (const id of ['roro-brand', 'roro-model', 'roro-year']) vdoc.getElementById(id).dispatchEvent(new vwindow.Event('input', { bubbles: true }));
   if (vdoc.getElementById('roro-name')) throw new Error('Le bloc « Vos coordonnées » doit avoir disparu de l’étape 1');
   if (vdoc.querySelector('a[href="#/roro/coordonnees"]')) throw new Error('La page des coordonnées ne doit pas être liée depuis la navigation');
-  await attachPhoto(vwindow, vdoc, wait);
   const nextBtn = vdoc.getElementById('roro-next');
+  if (nextBtn.disabled) throw new Error('La photo ne doit pas être obligatoire');
+  for (const id of ['roro-brand', 'roro-model', 'roro-year']) {
+    const el = vdoc.getElementById(id), value = el.value;
+    el.value = ''; el.dispatchEvent(new vwindow.Event('input', { bubbles: true }));
+    if (!nextBtn.disabled) throw new Error(`${id} doit être obligatoire`);
+    el.value = value; el.dispatchEvent(new vwindow.Event('input', { bubbles: true }));
+  }
+  const originalFetch = vwindow.fetch;
+  vwindow.fetch = async (...args) => { if (String(args[0]).includes('/api/public/vehicle-photo')) await wait(500); return originalFetch(...args); };
+  const photoUpload = attachPhoto(vwindow, vdoc, wait);
+  await wait(100);
+  if (!nextBtn.disabled) throw new Error('Le formulaire doit attendre l’envoi de la photo');
+  await photoUpload;
+  vwindow.fetch = originalFetch;
+  console.log('✓ Photo facultative, champs requis et attente de l’envoi vérifiés');
   if (!nextBtn) throw new Error('Le bouton « Votre expédition » est absent de l’étape 1');
   if (nextBtn.disabled) throw new Error('Le bouton « Votre expédition » devrait être actif');
   if (!/Votre expédition/.test(nextBtn.textContent)) throw new Error('Le bouton ne porte pas le libellé « Votre expédition »');
@@ -250,6 +273,7 @@ async function main() {
   if (!vdoc.querySelector('.confirm-card')) throw new Error('Confirmation Expédition absente');
   const confirmText = vdoc.querySelector('.confirm-card').textContent.replace(/\s+/g, ' ');
   noKm(confirmText, 'sur la page de confirmation');
+  if (!/VINTEST1234567890/.test(confirmText)) throw new Error('Le VIN saisi doit apparaître dans la confirmation');
   if (!/Enlèvement estimé : 258,25/.test(confirmText)) throw new Error('Estimation d’enlèvement absente de la confirmation');
   if (!/Adresse de l’expéditeur : Rue des Forges 12/.test(confirmText)) throw new Error('Adresse de l’expéditeur absente de la confirmation');
   if (!/Destinataire : Awa Ngono/.test(confirmText)) throw new Error('Destinataire absent de la confirmation');

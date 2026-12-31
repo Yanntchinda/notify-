@@ -153,7 +153,7 @@
     const user = state.user;
     return `<header class="topbar">
       <a class="brand" href="#/home" aria-label="Travex Global Forwarding — accueil">
-        <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=236" alt="Travex Global Forwarding" />
+        <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=237" alt="Travex Global Forwarding" />
       </a>
       <div class="topbar-actions">
         ${langSwitchHtml()}
@@ -215,7 +215,7 @@
 <div id="tvx-root">
 
   <header class="tvx-header">
-    <div class="tvx-logo"><img class="travex-logo" src="/img/brand/travex-logo.jpg?v=236" alt="Travex Global Forwarding"></div>
+    <div class="tvx-logo"><img class="travex-logo" src="/img/brand/travex-logo.jpg?v=237" alt="Travex Global Forwarding"></div>
     <div class="tvx-lang" data-tvx="lang" role="group" aria-label="Langue">
       <button type="button" data-l="de" class="tvx-on">DE</button><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button>
     </div>
@@ -293,7 +293,7 @@
       : tvxMarkup;
 
     /* Composant fourni « Travex – Page de connexion » (isolé, #tvx-root) :
-       injecté tel quel puis chargé depuis /js/tvx-login.js?v=236 (exécution une fois). */
+       injecté tel quel puis chargé depuis /js/tvx-login.js?v=237 (exécution une fois). */
     let pendingUser = null;
     const bindComponent = () => {
       if (!window.TravexLogin) return;
@@ -366,7 +366,7 @@
        sont liés à l'écran courant, recréé à chaque rendu). */
     document.querySelectorAll('script[src*="/js/tvx-login.js"]').forEach((old) => old.remove());
     const componentScript = document.createElement('script');
-    componentScript.src = '/js/tvx-login.js?v=236';
+    componentScript.src = '/js/tvx-login.js?v=237';
     componentScript.onload = bindComponent;
     componentScript.onerror = bindComponent;
     document.body.appendChild(componentScript);
@@ -399,7 +399,7 @@
       <div class="auth-page">
         <div class="auth-card">
           <div class="brand brand-center">
-            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=236" alt="Travex Global Forwarding" />
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=237" alt="Travex Global Forwarding" />
           </div>
           <h1>Nouveau mot de passe</h1>
           <p class="form-intro">Choisissez un nouveau mot de passe pour votre compte.</p>
@@ -459,7 +459,7 @@
           .map(
             (slider, index) => `
           <div class="xh-slide ${index === 0 ? 'active' : ''}${/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? ' xh-slide--partners' : ''}" data-index="${index}">
-            <img src="${esc(/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? '/img/slider/slide-partenaires.jpg?v=236' : slider.src)}" alt="${esc(T.i18n.t(slider.caption))}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
+            <img src="${esc(/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? '/img/slider/slide-partenaires.jpg?v=237' : slider.src)}" alt="${esc(T.i18n.t(slider.caption))}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
             <div class="xh-slide-overlay"></div>
             <div class="xh-slide-content">
               <h2 class="xh-slide-title">${esc(T.i18n.t(slider.caption))}</h2>
@@ -534,8 +534,8 @@
 
   // Diapositive intégrée : visible aussi avec les anciennes données locales.
   const BUILT_IN_SLIDES = [
-    { id: 'slide-ports', src: '/img/slider/slide-ports.jpg?v=236', caption: 'Plus de 80 ports desservis', sub: '' },
-    { id: 'slide-references', src: '/img/slider/slide-references.jpg?v=236', caption: 'Votre véhicule, vos références, TRAVEX se charge de tout', sub: '' },
+    { id: 'slide-ports', src: '/img/slider/slide-ports.jpg?v=237', caption: 'Plus de 80 ports desservis', sub: '' },
+    { id: 'slide-references', src: '/img/slider/slide-references.jpg?v=237', caption: 'Votre véhicule, vos références, TRAVEX se charge de tout', sub: '' },
   ];
 
   function renderHome() {
@@ -554,7 +554,7 @@
 
         <header class="nx-head">
           <a class="nx-brand" href="#/home" aria-label="TRAVEX Global Forwarding — accueil">
-            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=236" alt="Travex Global Forwarding" />
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=237" alt="Travex Global Forwarding" />
           </a>
           ${langSwitchHtml()}
         </header>
@@ -1062,28 +1062,33 @@
 
           <section class="card form-card" aria-labelledby="roro-step-vehicle">
             <h2 class="card-title" id="roro-step-vehicle">Véhicule</h2>
-            ${
-              state.user && state.user.vehicles && state.user.vehicles.length
-                ? `<div class="form-group"><label class="contact-label" for="roro-saved-vehicle">Référence enregistrée</label>
-                    <select class="contact-input destination-select" id="roro-saved-vehicle">
-                      <option value="">— Choisir un véhicule enregistré —</option>
-                      ${state.user.vehicles
-                        .map((v) => `<option value="${esc(v.id)}">${esc(v.brand)} ${esc(v.model)}${v.vin ? ` · ${esc(v.vin)}` : ''}</option>`)
-                        .join('')}
-                    </select>
-                  </div>`
-                : ''
-            }
+            <div class="form-group">
+              <label class="contact-label" for="roro-vin"><span>VIN / Numéro de châssis</span> <span class="label-optional">facultatif</span></label>
+              <input class="contact-input" id="roro-vin" type="text" maxlength="40" value="${esc(vehicle.vin || '')}" placeholder="VIN / Numéro de châssis" autocomplete="off" />
+            </div>
 
             <div class="form-group">
               <span class="contact-label" id="roro-category-label">Catégorie de véhicule <span class="required">*</span></span>
-              <div class="roro-categories" id="roro-categories" role="radiogroup" aria-labelledby="roro-category-label">
+              <div class="roro-categories" id="roro-categories" role="radiogroup" aria-labelledby="roro-category-label" aria-required="true">
                 ${roroCategoryButtons(s.category)}
               </div>
             </div>
 
             <div class="form-group">
-              <label class="contact-label" for="roro-photo-input">Photo du véhicule <span class="required">*</span></label>
+              <label class="contact-label" for="roro-brand">Marque <span class="required">*</span></label>
+              <input class="contact-input" id="roro-brand" type="text" required value="${esc(vehicle.brand || '')}" placeholder="Ex. Toyota" autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <label class="contact-label" for="roro-model">Modèle <span class="required">*</span></label>
+              <input class="contact-input" id="roro-model" type="text" required value="${esc(vehicle.model || '')}" placeholder="Ex. Land Cruiser" autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <label class="contact-label" for="roro-year">Année de fabrication <span class="required">*</span></label>
+              <input class="contact-input" id="roro-year" type="number" required min="1950" max="2030" value="${esc(vehicle.year || '')}" placeholder="Ex. 2020" />
+            </div>
+
+            <div class="form-group">
+              <label class="contact-label" for="roro-photo-input"><span>Photo du véhicule</span> <span class="label-optional">facultatif</span></label>
               <input id="roro-photo-input" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" hidden />
               <button type="button" class="roro-photo-drop" id="roro-photo-empty">
                 ${icon('camera', 26)}
@@ -1100,18 +1105,19 @@
               </figure>
             </div>
 
-            <div class="form-group">
-              <label class="contact-label" for="roro-brand">Marque <span class="required">*</span></label>
-              <input class="contact-input" id="roro-brand" type="text" value="${esc(vehicle.brand || '')}" placeholder="Ex. Toyota" autocomplete="off" />
-            </div>
-            <div class="form-group">
-              <label class="contact-label" for="roro-model">Modèle <span class="required">*</span></label>
-              <input class="contact-input" id="roro-model" type="text" value="${esc(vehicle.model || '')}" placeholder="Ex. Land Cruiser" autocomplete="off" />
-            </div>
-            <div class="form-group">
-              <label class="contact-label" for="roro-year">Année <span class="required">*</span></label>
-              <input class="contact-input" id="roro-year" type="number" min="1950" max="2030" value="${esc(vehicle.year || '')}" placeholder="Ex. 2020" />
-            </div>
+
+            ${
+              state.user && state.user.vehicles && state.user.vehicles.length
+                ? `<div class="form-group"><label class="contact-label" for="roro-saved-vehicle">Référence enregistrée</label>
+                    <select class="contact-input destination-select" id="roro-saved-vehicle">
+                      <option value="">— Choisir un véhicule enregistré —</option>
+                      ${state.user.vehicles
+                        .map((v) => `<option value="${esc(v.id)}">${esc(v.brand)} ${esc(v.model)}${v.vin ? ` · ${esc(v.vin)}` : ''}</option>`)
+                        .join('')}
+                    </select>
+                  </div>`
+                : ''
+            }
           </section>
 
           <section class="card form-card" aria-labelledby="roro-step-route">
@@ -1189,6 +1195,7 @@
       return checked ? checked.value : 'pickup';
     };
 
+    const vinInput = () => document.getElementById('roro-vin');
     const brandInput = () => document.getElementById('roro-brand');
     const modelInput = () => document.getElementById('roro-model');
     const yearInput = () => document.getElementById('roro-year');
@@ -1212,11 +1219,12 @@
 
     /* Montant complet : « 1 105,65 » ou « 835 » selon les centimes, français. */
     const fmtEuroParts = (n) => Number(n).toLocaleString(intlTag(), { minimumFractionDigits: Number.isInteger(Number(n)) ? 0 : 2, maximumFractionDigits: 2 });
+    let photoUploading = false;
     const validate = () => {
       const mode = currentMode();
       const ok =
         !!RORO_CATEGORIES[s.category] &&
-        !!s.photoUrl &&
+        !photoUploading &&
         !!(brandInput() && brandInput().value.trim()) &&
         !!(modelInput() && modelInput().value.trim()) &&
         !!(yearInput() && yearInput().value.trim()) &&
@@ -1316,6 +1324,11 @@
         toast('Photo trop lourde : 5 Mo maximum.', 'error');
         return;
       }
+      photoUploading = true;
+      validate();
+      if (photoEmpty) photoEmpty.disabled = true;
+      if (photoReplace) photoReplace.disabled = true;
+      if (photoRemove) photoRemove.disabled = true;
       const reader = new FileReader();
       reader.onload = async () => {
         const dataUrl = String(reader.result || '');
@@ -1332,11 +1345,21 @@
           clearPhoto();
           toast(err.message || 'Envoi de la photo impossible.', 'error');
         } finally {
+          photoUploading = false;
+          if (photoEmpty) photoEmpty.disabled = false;
           if (photoReplace) photoReplace.disabled = false;
           if (photoRemove) photoRemove.disabled = false;
+          validate();
         }
       };
-      reader.onerror = () => toast('Lecture de la photo impossible.', 'error');
+      reader.onerror = () => {
+        photoUploading = false;
+        if (photoEmpty) photoEmpty.disabled = false;
+        if (photoReplace) photoReplace.disabled = false;
+        if (photoRemove) photoRemove.disabled = false;
+        validate();
+        toast('Lecture de la photo impossible.', 'error');
+      };
       reader.readAsDataURL(file);
     };
     if (photoEmpty && photoInput) photoEmpty.addEventListener('click', () => photoInput.click());
@@ -1418,6 +1441,7 @@
           const el = document.getElementById(id);
           if (el) el.value = val || '';
         };
+        set('roro-vin', vehicle.vin);
         set('roro-brand', vehicle.brand);
         set('roro-model', vehicle.model);
         set('roro-year', vehicle.year);
@@ -1431,6 +1455,7 @@
       if (nextBtn.disabled) return;
       const mode = currentMode();
       const vehicle = {
+        ...(vinInput() && vinInput().value.trim() ? { vin: vinInput().value.trim() } : {}),
         brand: brandInput().value.trim(),
         model: modelInput().value.trim(),
         year: yearInput().value,
@@ -1447,11 +1472,6 @@
         return;
       }
       if (!vehicle.brand && !vehicle.model) return toast('Indiquez la marque et le modèle du véhicule.', 'error');
-      if (!s.photoUrl) {
-        toast('Ajoutez une photo du véhicule.', 'error');
-        if (photoEmpty) photoEmpty.focus();
-        return;
-      }
       const destination = currentDestination();
       if (!destination) return toast('Sélectionnez une destination.', 'error');
 
@@ -1612,7 +1632,7 @@
           quoteMode: isBigVan ? 'sur-devis' : 'estimate',
           roroRate: rate,
           destinationName: destination.label,
-          photo: draft.photoUrl,
+          ...(draft.photoUrl ? { photo: draft.photoUrl } : {}),
           toPortId: destination.id,
           pickup: location
             ? {
@@ -2010,6 +2030,7 @@
       const pk = p.pickup || {};
       const lines = [];
       lines.push(`<strong>Véhicule :</strong> ${esc([v.brand, v.model].filter(Boolean).join(' ') || '—')}${v.year ? ` (${esc(v.year)})` : ''}`);
+      if (v.vin) lines.push(`<strong>VIN / Numéro de châssis :</strong> ${esc(v.vin)}`);
       const catLabel = p.category && RORO_CATEGORIES[p.category] ? RORO_CATEGORIES[p.category].label : null;
       const dims = (v && v.dimensions) || {};
       const dimValues = [dims.length, dims.width, dims.height];
@@ -2392,7 +2413,7 @@
       <div class="admin-shell">
         <aside class="admin-sidebar">
           <a class="brand" href="#/home">
-            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=236" alt="Travex Global Forwarding" />
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=237" alt="Travex Global Forwarding" />
           </a>
           <nav class="admin-nav" aria-label="Administration">
             ${ADMIN_SECTIONS.map(

@@ -160,7 +160,6 @@ async function main() {
   destinationSel.value = 'port_cotonou';
   destinationSel.dispatchEvent(new vwindow.Event('change', { bubbles: true }));
   await wait(150);
-  await attachPhoto(vwindow, vdoc);
   const nextBtn = vdoc.getElementById('roro-next');
   if (!nextBtn.disabled) throw new Error('La catégorie doit être choisie avant de continuer');
   if (vdoc.querySelector('#roro-length, #roro-width, #roro-height, #roro-detection')) throw new Error('Les dimensions doivent être absentes');
@@ -206,6 +205,8 @@ async function main() {
   }
   const savedQuote = localDb.quotes.find((q) => q.number === quoteNumber);
   if (savedQuote.payload.category !== 'car' || 'dimensions' in savedQuote.payload.vehicle) throw new Error('La catégorie seule doit être enregistrée sans dimensions');
+  if (savedQuote.payload.vehicle.vin || savedQuote.payload.photo) throw new Error('VIN et photo sont facultatifs');
+  console.log('✓ Demande hors ligne sans VIN ni photo');
   console.log('✓ Catégorie enregistrée sans dimensions hors ligne');
   if (!(localDb.seq && localDb.seq.RR >= 3)) throw new Error('La séquence de numérotation locale n’a pas été incrémentée');
   console.log('✓ Demande persistée dans localStorage (backend local)');
