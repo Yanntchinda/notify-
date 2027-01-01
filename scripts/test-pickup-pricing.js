@@ -2,11 +2,9 @@
 const assert = require('node:assert/strict');
 const { calculate } = require('../public/js/pickup-pricing');
 for (const [km, expected] of [
-  [0, 242], [1, 242], [70, 242], [70.5, 242.25], [71, 242.5],
-  [102.5, 258.25], [200, 307], [201, 308.3], [400, 567],
-  [401, 567.5], [500, 617], [1000, 867],
+  [0, 200], [1, 200], [70, 200], [99.9, 200], [100, 200],
+  [100.01, 200.01], [100.05, 200.04], [100.1, 200.07], [101, 200.7],
+  [102.5, 201.75], [200, 270], [400, 410], [500, 480], [1000, 830],
 ]) assert.equal(calculate(km), expected, `${km} km`);
-for (const invalid of [-1, NaN, Infinity, '70', null, undefined]) {
-  assert.equal(calculate(invalid), null);
-}
-console.log('Tarif d’enlèvement : limites, distances fractionnaires et exemple 500 km OK.');
+for (const invalid of [-1, NaN, Infinity, '70', null, undefined]) assert.equal(calculate(invalid), null);
+console.log('Tarif d’enlèvement : forfait 200 €, 100 km inclus et 0,70 €/km vérifiés.');

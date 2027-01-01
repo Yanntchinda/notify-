@@ -2,7 +2,7 @@
 
 Application web mobile-first permettant à un client de réserver et de coter :
 
-- le transport expédition de son véhicule : **les références du véhicule suffisent** à établir la cotation. Si le client demande l'enlèvement, il ajoute la localisation du véhicule — le **port de départ le plus proche** (Anvers ou Hambourg), la **distance** et le **prix du déplacement** (forfait 227 € couvrant le premier km, puis 0,43 € par km supplémentaire) sont alors calculés automatiquement ;
+- le transport expédition de son véhicule : **les références du véhicule suffisent** à établir la cotation. Si le client demande l'enlèvement, il ajoute la localisation du véhicule — le **port de départ le plus proche** (Anvers ou Hambourg), la **distance** et le **prix du déplacement** (forfait 200 € incluant 100 km, puis 0,70 € par km supplémentaire) sont alors calculés automatiquement ;
 - un service complémentaire (dédouanement, transport routier, assurance cargo, groupage).
 
 Aucun compte n'est obligatoire : le visiteur peut envoyer une demande dans chaque onglet. Le compte client sert uniquement à conserver ses références et à suivre ses demandes. L'espace administrateur permet de piloter les départs, les ports, le slider, les services, les cotations et les utilisateurs.
@@ -203,7 +203,7 @@ Le cahier des charges listait plusieurs points à valider avant le développemen
 | Canal de réponse | E-mail (SMTP) + WhatsApp (lien), notifications in-app | Canal prioritaire |
 | Langues | **Interface traduite en français, anglais et allemand** : sélecteur FR · EN · DE intégré à l'en-tête (toutes les pages, y compris la connexion) et à la barre de l'accueil, choix mémorisé (`localStorage`), français par défaut. Les textes de démonstration portés par le CMS (slider, services) sont traduits aussi via dictionnaire ; tout contenu CMS ultérieurement modifié reste dans la langue de saisie | Traduire aussi les contenus CMS via le CMS ? |
 | Devises | Prix saisi librement par l'administrateur (FCFA, EUR…) | Devises et règles d'affichage |
-| Tarif d'enlèvement | **Forfait 227 EUR** couvrant le premier km, puis **0,43 EUR/km** supplémentaire — constants dans `public/js/app.js` (`PORTAGE_BASE_AMOUNT`, `PORTAGE_PRICE_PER_KM`, `PORTAGE_CURRENCY`) ; l'estimation est jointe à la réservation, jamais facturée d'office | Montant, devise, barème par tranche ? |
+| Tarif d'enlèvement | **Forfait 200 EUR** incluant 100 km, puis **0,70 EUR/km** supplémentaire — calcul dans `public/js/pickup-pricing.js` ; l'estimation est jointe à la réservation, jamais facturée d'office | Montant, devise, barème par tranche ? |
 | Port de chargement | Deux ports de chargement ouverts : **Anvers** et **Hambourg** (Marseille retiré) | Confirmer qu'Anvers et Hambourg restent les seuls ports |
 | Port d'arrivée et navire | Rien n'est demandé au client : l'administrateur attribue navire, port d'arrivée et date de dépôt dans la réponse (`toPortId` et `departureId` restent acceptés par l'API pour ça) | Faut-il proposer un départ au client, ou est-ce toujours à l'agence de le choisir ? |
 | Paiement | Aucun paiement en ligne : simple demande de prix | — |

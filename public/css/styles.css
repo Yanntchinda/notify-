@@ -5,7 +5,7 @@
   font-weight: 200 800;
   font-stretch: 100%;
   font-display: swap;
-  src: url('/fonts/bricolage-grotesque-latin.woff2?v=247') format('woff2');
+  src: url('/fonts/bricolage-grotesque-latin.woff2?v=248') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -15,7 +15,7 @@
   font-style: normal;
   font-weight: 200 800;
   font-display: swap;
-  src: url('/fonts/manrope-latin.woff2?v=247') format('woff2');
+  src: url('/fonts/manrope-latin.woff2?v=248') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
@@ -23,7 +23,7 @@
   font-style: normal;
   font-weight: 200 800;
   font-display: swap;
-  src: url('/fonts/manrope-latin-ext.woff2?v=247') format('woff2');
+  src: url('/fonts/manrope-latin-ext.woff2?v=248') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
@@ -6366,7 +6366,7 @@ h1, h2, h3,
 /* Accueil sobre — adapté de la maquette fournie. */
 @font-face {
   font-family: 'Plus Jakarta Sans';
-  src: url('/fonts/plus-jakarta-sans-latin.woff2?v=247') format('woff2');
+  src: url('/fonts/plus-jakarta-sans-latin.woff2?v=248') format('woff2');
   font-style: normal;
   font-weight: 400 800;
   font-display: swap;
@@ -6434,7 +6434,7 @@ body.page-home { background: #F4F3F0; }
 /* Identité définitive et typographie demandée. */
 @font-face {
   font-family: 'Travex Roboto';
-  src: url('/fonts/roboto-latin-500.woff2?v=247') format('woff2');
+  src: url('/fonts/roboto-latin-500.woff2?v=248') format('woff2');
   font-style: normal;
   font-weight: 500;
   font-display: swap;
@@ -6442,7 +6442,7 @@ body.page-home { background: #F4F3F0; }
 }
 @font-face {
   font-family: 'Travex Roboto';
-  src: url('/fonts/roboto-latin-ext-500.woff2?v=247') format('woff2');
+  src: url('/fonts/roboto-latin-ext-500.woff2?v=248') format('woff2');
   font-style: normal;
   font-weight: 500;
   font-display: swap;
@@ -6488,7 +6488,7 @@ body.page-login #tvx-root { max-width: 460px; min-height: 100vh; background: #0B
 #tvx-root .tvx-lang button { border-radius: 9px; color: #FFF; }
 #tvx-root .tvx-lang button.tvx-on { background: #245FBC; }
 #tvx-root .tvx-screen[data-screen="welcome"] { padding: 0 16px 32px; }
-#tvx-root .login-hero { position: relative; display: flex; align-items: flex-end; min-height: 250px; padding: 22px; overflow: hidden; border: 1px solid #30425A; border-radius: 22px; background: linear-gradient(180deg, rgba(8, 15, 29, .15), rgba(8, 15, 29, .92)), url('/img/login/roro.jpg?v=247') center / cover no-repeat #17263A; }
+#tvx-root .login-hero { position: relative; display: flex; align-items: flex-end; min-height: 250px; padding: 22px; overflow: hidden; border: 1px solid #30425A; border-radius: 22px; background: linear-gradient(180deg, rgba(8, 15, 29, .15), rgba(8, 15, 29, .92)), url('/img/login/roro.jpg?v=248') center / cover no-repeat #17263A; }
 #tvx-root .login-hero-content { position: relative; width: 100%; }
 #tvx-root .login-hero .login-eyebrow { display: inline-block; color: #FFF; background: #245FBC; border-radius: 999px; padding: 6px 12px; }
 #tvx-root .login-hero h1 { margin: 14px 0 10px; color: #FFF; line-height: 1.4; }
@@ -6631,7 +6631,7 @@ body.page-login #tvx-root { max-width: 460px; background: #F7F7F5; overflow: hid
 #tvx-root .tvx-lang button { color: #FFFFFF; }
 #tvx-root .tvx-lang button.tvx-on { background: #FFFFFF; color: #07194A; }
 #tvx-root .tvx-screen[data-screen="welcome"] { position: relative; padding: 0 12px 30px; background: linear-gradient(180deg,#06275C 0,#154A86 22%,#8FB4DA 43%,#5D82AB 62%,#0B2C60 100%); }
-#tvx-root .login-v2-scene { position: relative; margin: 0 -12px; height: clamp(160px, 48vw, 220px); background: linear-gradient(180deg, rgba(5,36,92,.15), rgba(6,39,92,.08) 58%, #154A86), url('/img/login/accueil-v2.jpg?v=247') center / cover no-repeat; }
+#tvx-root .login-v2-scene { position: relative; margin: 0 -12px; height: clamp(160px, 48vw, 220px); background: linear-gradient(180deg, rgba(5,36,92,.15), rgba(6,39,92,.08) 58%, #154A86), url('/img/login/accueil-v2.jpg?v=248') center / cover no-repeat; }
 #tvx-root .login-v2-welcome { padding: 12px 0 20px; }
 #tvx-root .login-v2-welcome p { color: #FFFFFF; margin-bottom: 10px; }
 #tvx-root .login-v2-welcome .travex-logo { display: block; width: 210px; max-width: 75%; height: auto; margin: 0 auto; border-radius: 5px; }

@@ -95,10 +95,10 @@ async function main() {
         portId: 'port_antwerp',
         portName: "Port d'Anvers",
         automatic: true,
-        distanceKm: 102.5,
+        distanceKm: 247.4,
         distanceMode: 'road',
-        pricePerKm: 0.43,
-        amount: 270.65,
+        pricingScheme: 'flat-100km-070-v1',
+        amount: 303.18,
         currency: 'EUR',
       },
     },
@@ -112,7 +112,7 @@ async function main() {
   });
   assert(roro.status === 201 && /^RR-\d{4}-\d{4}$/.test(roro.data.number), `Cotation Expédition créée (${roro.data.number})`);
   assert(roro.data.quote.distance && roro.data.quote.distance.km === 247.4, 'Distance enregistrée avec la demande');
-  assert(roro.data.quote.payload.pickup.amount === 270.65, 'Estimation d’enlèvement enregistrée avec la demande');
+  assert(roro.data.quote.payload.pickup.amount === 303.18 && roro.data.quote.payload.pickup.pricingScheme === 'flat-100km-070-v1', 'Estimation d’enlèvement enregistrée avec la demande');
   assert(roro.data.quote.contact.address === 'Route de Bafoussam 12, Yaoundé', 'Adresse expéditeur enregistrée avec la demande');
   assert(roro.data.quote.contact.recipientName === 'Awa Ngono', 'Nom du destinataire enregistré avec la demande');
   assert(roro.data.quote.contact.recipientPhone === '+237699887766', 'Contact du destinataire enregistré avec la demande');

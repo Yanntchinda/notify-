@@ -2,14 +2,14 @@
   "sliders": [
     {
       "id": "slide4",
-      "src": "/img/slider/slide-camion.jpg?v=247",
+      "src": "/img/slider/slide-camion.jpg?v=248",
       "caption": "Votre véhicule, notre engagement !",
       "sub": "De l’enlèvement chez le vendeur jusqu’au port d’arrivée de votre choix, TRAVEX s’occupe de tout. Obtenez votre cotation et passez commande en quelques clics !",
       "order": 1
     },
     {
       "id": "slide6",
-      "src": "/img/slider/slide-partenaires.jpg?v=247",
+      "src": "/img/slider/slide-partenaires.jpg?v=248",
       "caption": "Nos partenaires",
       "sub": "Des compagnies maritimes de confiance",
       "order": 2

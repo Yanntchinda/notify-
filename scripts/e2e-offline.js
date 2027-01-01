@@ -192,7 +192,7 @@ async function main() {
   const confirmCard = vdoc.querySelector('.confirm-card');
   if (!confirmCard) throw new Error('Confirmation d’expédition absente hors ligne');
   const confirmText = confirmCard.textContent.replace(/\s+/g, ' ');
-  if (!/258,25/.test(confirmText)) throw new Error(`Enlèvement estimé (258,25 €) absent de la confirmation : ${confirmText}`);
+  if (!/201,75/.test(confirmText)) throw new Error(`Enlèvement estimé (201,75 €) absent de la confirmation : ${confirmText}`);
   const numberMatch = confirmText.match(/RR-\d{4}-\d{4}/);
   if (!numberMatch) throw new Error(`Numéro de demande absent de la confirmation : ${confirmText}`);
   const quoteNumber = numberMatch[0];
@@ -207,6 +207,7 @@ async function main() {
   }
   const savedQuote = localDb.quotes.find((q) => q.number === quoteNumber);
   if (savedQuote.payload.category !== 'smallcar' || 'dimensions' in savedQuote.payload.vehicle) throw new Error('La catégorie seule doit être enregistrée sans dimensions');
+  if (savedQuote.payload.pickup.amount !== 201.75 || savedQuote.payload.pickup.pricingScheme !== 'flat-100km-070-v1') throw new Error('Le nouveau tarif d’enlèvement doit être conservé hors ligne');
   if (savedQuote.payload.roroRate !== 785 || savedQuote.payload.roroPricingVersion !== '2026-06-15') throw new Error('Le nouveau tarif maritime doit être enregistré hors ligne');
   if (savedQuote.payload.vehicle.vin || savedQuote.payload.photo) throw new Error('VIN et photo sont facultatifs');
   console.log('✓ Demande hors ligne sans VIN ni photo');

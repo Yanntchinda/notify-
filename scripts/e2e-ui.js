@@ -188,7 +188,7 @@ async function main() {
   destinationSel.dispatchEvent(new vwindow.Event('change', { bubbles: true }));
   await wait(150);
   if (/\d/.test(quotePrice.textContent) || !/catégorie/i.test(quoteLabel.textContent)) throw new Error('Le client doit choisir une catégorie avant le calcul du prix');
-  for (const [category, total] of [['smallcar', /1\s*043,25/], ['largecar', /1\s*093,25/], ['smallvan', /1\s*118,25/], ['bigvan', /1\s*143,25/]]) {
+  for (const [category, total] of [['smallcar', /986,75/], ['largecar', /1\s*036,75/], ['smallvan', /1\s*061,75/], ['bigvan', /1\s*086,75/]]) {
     vdoc.querySelector(`[data-category=${category}]`).click();
     await wait(100);
     if (!total.test(quotePrice.textContent)) throw new Error(`Tarif ${category} incorrect : ${quotePrice.textContent}`);
@@ -254,7 +254,7 @@ async function main() {
   nextBtn.click();
   await wait(800);
   if (!vdoc.getElementById('roro-contact-form')) throw new Error('La page cachée des coordonnées devrait s’afficher');
-  if (!/Envoyer ma demande/.test(vdoc.getElementById('roro-submit').textContent) || !/Étape 3 sur 3/.test(vdoc.body.textContent) || !/1\s*043,25/.test(vdoc.getElementById('roro-recap').parentElement.textContent)) throw new Error('Étape 3 ou estimation incorrecte');
+  if (!/Envoyer ma demande/.test(vdoc.getElementById('roro-submit').textContent) || !/Étape 3 sur 3/.test(vdoc.body.textContent) || !/986,75/.test(vdoc.getElementById('roro-recap').parentElement.textContent)) throw new Error('Étape 3 ou estimation incorrecte');
   vdoc.getElementById('roro-name').value = 'Utilisateur UI';
   vdoc.getElementById('roro-phone').value = '+237699000111';
   vdoc.getElementById('roro-email').value = 'ui.test@example.cm';
@@ -284,7 +284,7 @@ async function main() {
   const confirmText = vdoc.querySelector('.confirm-card').textContent.replace(/\s+/g, ' ');
   noKm(confirmText, 'sur la page de confirmation');
   if (!/VINTEST1234567890/.test(confirmText)) throw new Error('Le VIN saisi doit apparaître dans la confirmation');
-  if (!/Enlèvement estimé : 258,25/.test(confirmText)) throw new Error('Estimation d’enlèvement absente de la confirmation');
+  if (!/Enlèvement estimé : 201,75/.test(confirmText)) throw new Error('Estimation d’enlèvement absente de la confirmation');
   if (!/Adresse de l’expéditeur : Rue des Forges 12/.test(confirmText)) throw new Error('Adresse de l’expéditeur absente de la confirmation');
   if (!/Destinataire : Awa Ngono/.test(confirmText)) throw new Error('Destinataire absent de la confirmation');
   if (!/Contact du destinataire : \+237 ?6? ?99 ?88 ?77 ?66 · awa.ngono@example.cm/.test(confirmText)) throw new Error('Contact du destinataire absent de la confirmation');
@@ -292,7 +292,7 @@ async function main() {
   if (!/Port d'Anvers/.test(confirmText)) throw new Error('Port de départ absent de la confirmation');
   if (!/Destination : Cotonou \(Bénin\)/.test(confirmText)) throw new Error('Destination absente de la confirmation');
   if (!/Cotation estimée : 785/.test(confirmText)) throw new Error('Cotation estimée absente de la confirmation');
-  if (!/Cotation estimée totale \(expédition \+ enlèvement\) : 1\s*043,25/.test(confirmText)) throw new Error(`Total expédition + enlèvement absent de la confirmation : ${confirmText}`);
+  if (!/Cotation estimée totale \(expédition \+ enlèvement\) : 986,75/.test(confirmText)) throw new Error(`Total expédition + enlèvement absent de la confirmation : ${confirmText}`);
   if (/Votre trajet|Destination du véhicule|Port de Douala/.test(confirmText)) throw new Error('Un sélecteur de trajet est encore demandé au client');
   console.log('✓ Demande Expédition confirmée avec le montant de l’enlèvement seul :', vdoc.querySelector('.quote-ref strong').textContent.trim());
 
