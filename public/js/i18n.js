@@ -15,6 +15,12 @@ window.T = window.T || {};
 
   /* Dictionnaire : clé = chaîne française EXACTE (texte affiché), valeur = traduction. */
   const EN = {
+    'Votre demande a été acceptée.': 'Your request has been accepted.',
+    'Votre demande a été refusée.': 'Your request has been declined.',
+    'Décision enregistrée.': 'Decision saved.',
+    'Réponse enregistrée.': 'Response saved.',
+    'Accepter la demande': 'Accept request',
+    'Refuser la demande': 'Decline request',
     'Aucune connexion Internet': 'No Internet connection',
     'Serveur indisponible': 'Server unavailable',
     'Aucune connexion Internet. Vérifiez votre connexion puis réessayez.': 'No Internet connection. Check your connection and try again.',
@@ -697,6 +703,12 @@ window.T = window.T || {};
   };
 
   const DE = {
+    'Votre demande a été acceptée.': 'Ihre Anfrage wurde angenommen.',
+    'Votre demande a été refusée.': 'Ihre Anfrage wurde abgelehnt.',
+    'Décision enregistrée.': 'Entscheidung gespeichert.',
+    'Réponse enregistrée.': 'Antwort gespeichert.',
+    'Accepter la demande': 'Anfrage annehmen',
+    'Refuser la demande': 'Anfrage ablehnen',
     'Aucune connexion Internet': 'Keine Internetverbindung',
     'Serveur indisponible': 'Server nicht verfügbar',
     'Aucune connexion Internet. Vérifiez votre connexion puis réessayez.': 'Keine Internetverbindung. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.',

@@ -462,7 +462,7 @@ window.T = window.T || {};
           .single(),
         'Réponse impossible'
       );
-      await notifyClient(row, status === 'quoted' ? 'Votre cotation est disponible.' : 'Statut mis à jour', 'quote_response');
+      await notifyClient(row, status === 'accepted' ? 'Votre demande a été acceptée.' : status === 'refused' ? 'Votre demande a été refusée.' : status === 'quoted' ? 'Votre cotation est disponible.' : 'Statut mis à jour', 'quote_response');
       return { ok: true, quote: toQuote(row) };
     }
     if (method === 'PATCH' && route('/api/quotes/:id/status')) {

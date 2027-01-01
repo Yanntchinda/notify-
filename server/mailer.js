@@ -79,6 +79,7 @@ async function sendQuoteConfirmation(quote) {
 
 async function sendQuoteResponse(quote) {
   if (!quote.contact.email || !quote.adminResponse) return false;
+  const decision = quote.status === 'accepted' ? 'acceptée' : quote.status === 'refused' ? 'refusée' : '';
   return sendMail(
     quote.contact.email,
     `Réponse à votre demande de cotation ${quote.number}`,
@@ -86,6 +87,7 @@ async function sendQuoteResponse(quote) {
       `Bonjour ${quote.contact.name},`,
       `<p style="margin:0 0 12px;font-size:15px;line-height:1.6">Votre demande <strong>${escapeHtml(quote.number)}</strong> a été traitée par notre équipe.</p>
        <div style="background:#F7F7F7;border-left:4px solid #365477;border-radius:8px;padding:14px 16px;margin:18px 0;font-size:14px;line-height:1.6">
+         ${decision ? `<strong>Décision :</strong> Demande ${escapeHtml(decision)}<br><br>` : ''}
          <strong>Prix proposé :</strong> ${escapeHtml(quote.adminResponse.price || 'Sur cotation')}<br><br>
          ${escapeHtml(quote.adminResponse.message || '').replace(/\n/g, '<br>')}
        </div>

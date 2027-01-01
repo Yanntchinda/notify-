@@ -452,6 +452,18 @@ async function main() {
   firstQuote.click();
   await wait(500);
   if (!adoc.querySelector('#respond-form')) throw new Error('Formulaire de réponse absent');
+  for (const decision of ['accepted', 'refused']) {
+    const btn = adoc.querySelector(`button[name="decision"][value="${decision}"]`);
+    if (!btn) throw new Error(`Bouton ${decision} absent`);
+    btn.click();
+    await wait(900);
+    if (adoc.querySelector('#respond-form')) throw new Error(`La décision ${decision} n’a pas fermé la modale`);
+    const row = adoc.querySelector('[data-quote-id]');
+    if (!row.textContent.includes(decision === 'accepted' ? 'Acceptée' : 'Refusée')) throw new Error(`Statut ${decision} absent`);
+    row.click();
+    await wait(400);
+  }
+  console.log('✓ Décisions accepter et refuser accessibles dans la demande');
   adoc.querySelector('#rsp-price').value = '3 100 000 FCFA';
   adoc.querySelector('#rsp-message').value = 'Réponse de test UI.';
   adoc.querySelector('#respond-form').dispatchEvent(new awindow.Event('submit', { bubbles: true, cancelable: true }));

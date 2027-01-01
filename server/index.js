@@ -618,7 +618,7 @@ app.post('/api/quotes/:id/respond', requireAdmin, (req, res) => {
       quote.userId,
       'quote_response',
       `Réponse à votre demande ${quote.number}`,
-      status === 'quoted' ? 'Votre cotation est disponible.' : `Statut mis à jour : ${QUOTE_STATUS_LABELS[status] || status}`,
+      status === 'accepted' ? 'Votre demande a été acceptée.' : status === 'refused' ? 'Votre demande a été refusée.' : status === 'quoted' ? 'Votre cotation est disponible.' : `Statut mis à jour : ${QUOTE_STATUS_LABELS[status] || status}`,
       quote.id
     );
   }

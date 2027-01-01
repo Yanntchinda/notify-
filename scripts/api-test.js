@@ -270,6 +270,18 @@ async function main() {
   const statusChange = await admin.patch(`/api/quotes/${roroId}/status`, { status: 'accepted' });
   assert(statusChange.status === 200 && statusChange.data.quote.status === 'accepted', 'Changement de statut');
 
+  const attachedId = visitorForAttach.data.quote.id;
+  for (const decision of ['accepted', 'refused']) {
+    const result = await admin.post(`/api/quotes/${attachedId}/respond`, { status: decision, message: 'Décision de test' });
+    assert(result.status === 200 && result.data.quote.status === decision, `Décision administrateur ${decision} enregistrée`);
+    const history = await anonymous.get('/api/account/quotes');
+    assert(history.data.quotes.some((q) => q.id === attachedId && q.status === decision), `Décision ${decision} visible par le client`);
+    const notices = await anonymous.get('/api/account/notifications');
+    assert(notices.data.notifications.some((n) => n.quoteId === attachedId && n.title.includes(visitorForAttach.data.number) && n.message.toLowerCase().includes(decision === 'accepted' ? 'acceptée' : 'refusée')), `Notification client ${decision}`);
+  }
+  const unauthorizedDecision = await anonymous.post(`/api/quotes/${attachedId}/respond`, { status: 'accepted' });
+  assert(unauthorizedDecision.status === 403, 'Décision réservée à l’administrateur');
+
   /* Ports CRUD */
   const newPort = await admin.post('/api/admin/ports', {
     name: 'Port Test', city: 'Ville Test', country: 'Pays Test', countryCode: 'PT', role: 'both', lat: 4.1, lng: 9.8,
