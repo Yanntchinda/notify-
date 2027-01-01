@@ -324,11 +324,11 @@ async function main() {
   if (!vdoc.querySelector('.nx-head + .xh-slider') || vdoc.querySelector('.nx-intro')) throw new Error('Le slider doit suivre directement l’en-tête, sans bandeau supplémentaire');
   if (!/Votre véhicule, notre engagement|Cotation sous 24 h|Fret aérien/.test(homeHtml)) throw new Error('Textes du slider absents de l’accueil');
   const homeCtas = [...vdoc.querySelectorAll('.xh-slide-cta, .nx-go, .nx-cta-go')];
-  if (homeCtas.length !== 6 || homeCtas.some((el) => el.textContent.trim() !== 'Devis sans inscription'))
-    throw new Error('Les boutons de l’accueil doivent afficher « Devis sans inscription »');
+  if (homeCtas.length !== 6 || homeCtas.some((el) => el.textContent.trim() !== 'Devis instantané sans inscription'))
+    throw new Error('Les boutons de l’accueil doivent afficher « Devis instantané sans inscription »');
   if (homeCtas.filter((el) => el.tagName === 'A').some((el) => el.getAttribute('href') !== '#/roro'))
     throw new Error('Les liens de cotation doivent continuer à ouvrir l’expédition');
-  console.log('✓ Boutons de l’accueil : Devis sans inscription');
+  console.log('✓ Boutons de l’accueil : Devis instantané sans inscription');
   if (!/Un transport simple et sécurisé/.test(homeHtml) || !/Trois étapes, sans complication/.test(homeHtml)) throw new Error('Sections « Nos services » / « Comment ça marche » absentes de l’accueil');
   if (!/Pourquoi Travex/.test(homeHtml) || !/Ce qui fait la différence/.test(homeHtml)) throw new Error('Section « Pourquoi Travex » absente de l’accueil');
   if (!/Des compagnies de confiance/.test(homeHtml)) throw new Error('Section « Des compagnies de confiance » absente de l’accueil');
