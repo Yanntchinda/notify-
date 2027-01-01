@@ -153,7 +153,7 @@
     const user = state.user;
     return `<header class="topbar">
       <a class="brand" href="#/home" aria-label="Travex Global Forwarding — accueil">
-        <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=248" alt="Travex Global Forwarding" />
+        <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=249" alt="Travex Global Forwarding" />
       </a>
       <div class="topbar-actions">
         ${langSwitchHtml()}
@@ -215,7 +215,7 @@
 <div id="tvx-root">
 
   <header class="tvx-header">
-    <div class="tvx-logo"><img class="travex-logo" src="/img/brand/travex-logo.jpg?v=248" alt="Travex Global Forwarding"></div>
+    <div class="tvx-logo"><img class="travex-logo" src="/img/brand/travex-logo.jpg?v=249" alt="Travex Global Forwarding"></div>
     <div class="tvx-lang" data-tvx="lang" role="group" aria-label="Langue">
       <button type="button" data-l="de" class="tvx-on">DE</button><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button>
     </div>
@@ -242,7 +242,7 @@
       </button>
       <button type="button" class="login-choice" data-go="signup" id="btn-signup">
         <span class="login-choice-icon" aria-hidden="true">${icon('user', 22)}</span>
-        <span class="login-choice-text"><b data-i="choiceCreate">créer de compte</b></span>
+        <span class="login-choice-text"><b data-i="choiceCreate">Créer un compte</b></span>
         <span class="login-choice-arrow" aria-hidden="true">›</span>
       </button>
       <button type="button" class="login-choice" data-go="login" id="btn-login">
@@ -267,7 +267,7 @@
       <h2 data-i="login">Se connecter</h2>
       <p class="tvx-lead" data-i="loginLead">Accédez à votre espace client Travex.</p>
       <div class="tvx-msg" data-msg="login"></div>
-      <div class="tvx-field"><label for="tvx-lEmail" data-i="email">Adresse e-mail</label><div class="tvx-inp"><input id="tvx-lEmail" data-f="lEmail" type="email" autocomplete="email" inputmode="email" placeholder="nom@exemple.com"></div></div>
+      <div class="tvx-field"><label for="tvx-lEmail" data-i="email">Adresse e-mail</label><div class="tvx-inp"><input id="tvx-lEmail" data-f="lEmail" type="email" autocomplete="email" inputmode="email" placeholder="email@example.com"></div></div>
       <div class="tvx-field"><label for="tvx-lPass" data-i="password">Mot de passe</label><div class="tvx-inp"><input id="tvx-lPass" data-f="lPass" type="password" autocomplete="current-password" placeholder="••••••••"><button type="button" class="tvx-eye" data-eye="lPass" aria-label="Afficher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
       <div class="tvx-row"><label class="tvx-chk"><input type="checkbox" data-f="remember"><span data-i="remember">Se souvenir de moi</span></label><a href="#" data-act="forgot" data-i="forgot">Mot de passe oublié ?</a></div>
       <button class="tvx-btn" type="submit" data-i="loginBtn">Se connecter</button>
@@ -283,7 +283,7 @@
       <p class="tvx-lead" data-i="signupLead">Enregistrez vos références pour demander vos cotations plus vite.</p>
       <div class="tvx-msg" data-msg="signup"></div>
       <div class="tvx-field"><label for="tvx-sName" data-i="name">Nom complet</label><div class="tvx-inp"><input id="tvx-sName" data-f="sName" type="text" autocomplete="name" placeholder="Jean Dupont"></div></div>
-      <div class="tvx-field"><label for="tvx-sEmail" data-i="email">Adresse e-mail</label><div class="tvx-inp"><input id="tvx-sEmail" data-f="sEmail" type="email" autocomplete="email" inputmode="email" placeholder="nom@exemple.com"></div></div>
+      <div class="tvx-field"><label for="tvx-sEmail" data-i="email">Adresse e-mail</label><div class="tvx-inp"><input id="tvx-sEmail" data-f="sEmail" type="email" autocomplete="email" inputmode="email" placeholder="email@example.com"></div></div>
       <div class="tvx-field"><label for="tvx-sPhone" data-i="phone">Téléphone / WhatsApp</label><div class="tvx-inp"><input id="tvx-sPhone" data-f="sPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+237 6XX XX XX XX"></div></div>
       <div class="tvx-field"><label for="tvx-sPass" data-i="password">Mot de passe</label><div class="tvx-inp"><input id="tvx-sPass" data-f="sPass" type="password" autocomplete="new-password" placeholder="••••••••"><button type="button" class="tvx-eye" data-eye="sPass" aria-label="Afficher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
       <button class="tvx-btn" type="submit" data-i="signupBtn">Créer mon compte</button>
@@ -299,7 +299,7 @@
       : tvxMarkup;
 
     /* Composant fourni « Travex – Page de connexion » (isolé, #tvx-root) :
-       injecté tel quel puis chargé depuis /js/tvx-login.js?v=248 (exécution une fois). */
+       injecté tel quel puis chargé depuis /js/tvx-login.js?v=249 (exécution une fois). */
     let pendingUser = null;
     const bindComponent = () => {
       if (!window.TravexLogin) return;
@@ -372,7 +372,7 @@
        sont liés à l'écran courant, recréé à chaque rendu). */
     document.querySelectorAll('script[src*="/js/tvx-login.js"]').forEach((old) => old.remove());
     const componentScript = document.createElement('script');
-    componentScript.src = '/js/tvx-login.js?v=248';
+    componentScript.src = '/js/tvx-login.js?v=249';
     componentScript.onload = bindComponent;
     componentScript.onerror = bindComponent;
     document.body.appendChild(componentScript);
@@ -405,7 +405,7 @@
       <div class="auth-page">
         <div class="auth-card">
           <div class="brand brand-center">
-            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=248" alt="Travex Global Forwarding" />
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=249" alt="Travex Global Forwarding" />
           </div>
           <h1>Nouveau mot de passe</h1>
           <p class="form-intro">Choisissez un nouveau mot de passe pour votre compte.</p>
@@ -465,7 +465,7 @@
           .map(
             (slider, index) => `
           <div class="xh-slide ${index === 0 ? 'active' : ''}${/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? ' xh-slide--partners' : ''}" data-index="${index}">
-            <img src="${esc(/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? '/img/slider/slide-partenaires.jpg?v=248' : slider.src)}" alt="${esc(T.i18n.t(slider.caption))}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
+            <img src="${esc(/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? '/img/slider/slide-partenaires.jpg?v=249' : slider.src)}" alt="${esc(T.i18n.t(slider.caption))}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
             <div class="xh-slide-overlay"></div>
             <div class="xh-slide-content">
               <h2 class="xh-slide-title">${esc(T.i18n.t(slider.caption))}</h2>
@@ -540,8 +540,8 @@
 
   // Diapositive intégrée : visible aussi avec les anciennes données locales.
   const BUILT_IN_SLIDES = [
-    { id: 'slide-ports', src: '/img/slider/slide-ports.jpg?v=248', caption: 'Plus de 80 ports desservis', sub: '' },
-    { id: 'slide-references', src: '/img/slider/slide-references.jpg?v=248', caption: 'Votre véhicule, vos références, TRAVEX se charge de tout', sub: '' },
+    { id: 'slide-ports', src: '/img/slider/slide-ports.jpg?v=249', caption: 'Plus de 80 ports desservis', sub: '' },
+    { id: 'slide-references', src: '/img/slider/slide-references.jpg?v=249', caption: 'Votre véhicule, vos références, TRAVEX se charge de tout', sub: '' },
   ];
 
   function renderHome() {
@@ -560,7 +560,7 @@
 
         <header class="nx-head">
           <a class="nx-brand" href="#/home" aria-label="TRAVEX Global Forwarding — accueil">
-            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=248" alt="Travex Global Forwarding" />
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=249" alt="Travex Global Forwarding" />
           </a>
           ${langSwitchHtml()}
         </header>
@@ -2381,7 +2381,7 @@
       <div class="admin-shell">
         <aside class="admin-sidebar">
           <a class="brand" href="#/home">
-            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=248" alt="Travex Global Forwarding" />
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=249" alt="Travex Global Forwarding" />
           </a>
           <nav class="admin-nav" aria-label="Administration">
             ${ADMIN_SECTIONS.map(

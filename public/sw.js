@@ -1,50 +1,54 @@
 'use strict';
 
 /* Service worker minimal : coquille hors ligne, API toujours en réseau. */
-const CACHE = 'travex-shell-v248';
+const CACHE = 'travex-shell-v249';
 const SHELL = [
   '/',
   '/index.html',
-  '/css/styles.css',
-  '/js/api.js',
-  '/js/local-api.js',
-  '/js/content-policy.js?v=248',
-  '/js/ui.js',
-  '/js/geo.js',
-  '/js/app.js',
-  '/js/pickup-pricing.js?v=248',
-  '/js/roro-pricing.js?v=248',
+  '/css/styles.css?v=249',
+  '/vendor/supabase/supabase.js?v=249',
+  '/js/i18n.js?v=249',
+  '/js/config.js?v=249',
+  '/js/api-supabase.js?v=249',
+  '/js/api.js?v=249',
+  '/js/local-api.js?v=249',
+  '/js/content-policy.js?v=249',
+  '/js/ui.js?v=249',
+  '/js/geo.js?v=249',
+  '/js/app.js?v=249',
+  '/js/pickup-pricing.js?v=249',
+  '/js/roro-pricing.js?v=249',
   '/data/cities.json',
   '/data/gazetteer.json',
   '/data/demo-content.json',
-  '/img/icon-192.png?v=248',
-  '/img/icon-512.png?v=248',
-  '/img/icon-maskable-192.png?v=248',
-  '/img/icon-maskable-512.png?v=248',
-  '/img/brand/travex-logo.jpg?v=248',
-  '/fonts/roboto-latin-500.woff2?v=248',
-  '/fonts/roboto-latin-ext-500.woff2?v=248',
-  '/fonts/bricolage-grotesque-latin.woff2?v=248',
-  '/fonts/manrope-latin.woff2?v=248',
-  '/fonts/manrope-latin-ext.woff2?v=248',
-  '/fonts/plus-jakarta-sans-latin.woff2?v=248',
-  '/js/tvx-login.js?v=248',
-  '/img/slider/slide4.jpg?v=248',
-  '/img/slider/slide-camion.jpg?v=248',
-  '/img/slider/slide-partenaires.jpg?v=248',
-  '/img/slider/slide-ports.jpg?v=248',
-  '/img/slider/slide-references.jpg?v=248',
-  '/img/containers-port.jpg?v=248',
+  '/img/icon-192.png?v=249',
+  '/img/icon-512.png?v=249',
+  '/img/icon-maskable-192.png?v=249',
+  '/img/icon-maskable-512.png?v=249',
+  '/img/brand/travex-logo.jpg?v=249',
+  '/fonts/roboto-latin-500.woff2?v=249',
+  '/fonts/roboto-latin-ext-500.woff2?v=249',
+  '/fonts/bricolage-grotesque-latin.woff2?v=249',
+  '/fonts/manrope-latin.woff2?v=249',
+  '/fonts/manrope-latin-ext.woff2?v=249',
+  '/fonts/plus-jakarta-sans-latin.woff2?v=249',
+  '/js/tvx-login.js?v=249',
+  '/img/slider/slide4.jpg?v=249',
+  '/img/slider/slide-camion.jpg?v=249',
+  '/img/slider/slide-partenaires.jpg?v=249',
+  '/img/slider/slide-ports.jpg?v=249',
+  '/img/slider/slide-references.jpg?v=249',
+  '/img/containers-port.jpg?v=249',
   '/img/partners/africa-express-line.jpg',
   '/img/partners/sallaum-lines.webp',
   '/img/partners/grimaldi-lines.png',
   '/img/partners/cma-cgm.jpg',
   '/img/partners/msc.jpg',
   '/img/partners/hapag-lloyd.png',
-  '/img/login/accueil-v2.jpg?v=248',
-  '/img/login/vehicule.jpg?v=248',
-  '/img/login/roro.jpg?v=248',
-  '/img/login/conteneurs.jpg?v=248',
+  '/img/login/accueil-v2.jpg?v=249',
+  '/img/login/vehicule.jpg?v=249',
+  '/img/login/roro.jpg?v=249',
+  '/img/login/conteneurs.jpg?v=249',
   '/manifest.webmanifest',
 ];
 
@@ -68,7 +72,7 @@ async function networkFirst(request) {
     if (response.ok) cache.put(request, response.clone()).catch(() => {});
     return response;
   } catch (err) {
-    const cached = await caches.match(request);
+    const cached = await caches.match(request) || await caches.match(request, { ignoreSearch: true });
     if (cached) return cached;
     throw err;
   }
@@ -95,7 +99,8 @@ self.addEventListener('fetch', (event) => {
   }
   if (url.pathname.startsWith('/img/') || url.pathname.startsWith('/uploads/')) {
     event.respondWith(
-      caches.match(request).then((cached) => {
+      caches.match(request).then(async (cached) => {
+        cached = cached || await caches.match(request, { ignoreSearch: true });
         if (cached) return cached;
         return fetch(request).then((response) => {
           const copy = response.clone();

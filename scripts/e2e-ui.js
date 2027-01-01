@@ -92,7 +92,7 @@ async function main() {
   console.log('✓ Bloc de bienvenue supprimé, logo de l’en-tête conservé');
   for (const [selector, text] of [
     ['#btn-visitor', 'Devis instantané sans inscription'],
-    ['#btn-signup', 'créer de compte'],
+    ['#btn-signup', 'Créer un compte'],
     ['#btn-login', 'Accéder à mon espace client'],
   ]) {
     const button = vdoc.querySelector(selector);
