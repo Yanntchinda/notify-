@@ -15,6 +15,9 @@ window.T = window.T || {};
 
   /* Dictionnaire : clé = chaîne française EXACTE (texte affiché), valeur = traduction. */
   const EN = {
+    'Votre véhicule. Notre service.': 'Your vehicle. Our service.',
+    'Enlèvement chez le vendeur jusqu’au port de destination de votre choix.': 'Pickup from the seller to the destination port of your choice.',
+    'Demandez maintenant votre devis instantané gratuit': 'Request your free instant quote now',
     'BESOIN D’UN CONTENEUR ?': 'NEED A CONTAINER?',
     '20’, 40’ HC, Reefer, NOR, Open Top, Flat Rack.': '20’, 40’ HC, Reefer, NOR, Open Top, Flat Rack.',
     'Side Loader, châssis, chargement direct, mise à disposition le week-end.': 'Side loader, chassis, direct loading, weekend availability.',
@@ -684,6 +687,9 @@ window.T = window.T || {};
   };
 
   const DE = {
+    'Votre véhicule. Notre service.': 'Ihr Fahrzeug. Unser Service.',
+    'Enlèvement chez le vendeur jusqu’au port de destination de votre choix.': 'Abholung beim Verkäufer bis zum Zielhafen Ihrer Wahl.',
+    'Demandez maintenant votre devis instantané gratuit': 'Jetzt kostenloses Sofortangebot anfordern',
     'BESOIN D’UN CONTENEUR ?': 'SIE BENÖTIGEN EINEN CONTAINER?',
     '20’, 40’ HC, Reefer, NOR, Open Top, Flat Rack.': '20’, 40’ HC, Reefer, NOR, Open Top, Flat Rack.',
     'Side Loader, châssis, chargement direct, mise à disposition le week-end.': 'Seitenlader, Fahrgestell, Direktbeladung und Bereitstellung am Wochenende.',

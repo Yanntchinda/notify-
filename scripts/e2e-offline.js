@@ -139,6 +139,8 @@ async function main() {
   console.log('✓ Bouton de cotation : accès direct à l’expédition hors ligne');
   vwindow.location.hash = '#/home';
   await wait(700);
+  const truckSlide = [...vdoc.querySelectorAll('.xh-slide')].find((slide) => slide.querySelector('img[src*="slide-camion.jpg"]'));
+  if (!truckSlide || !truckSlide.textContent.includes('Votre véhicule. Notre service.') || !truckSlide.textContent.includes('Demandez maintenant votre devis instantané gratuit')) throw new Error('Nouveau texte du véhicule absent hors ligne');
   const portsSlide = [...vdoc.querySelectorAll('.xh-slide')].find((slide) => slide.querySelector('img')?.getAttribute('src').includes('/img/slider/slide-ports.jpg'));
   if (!portsSlide || !/Plus de 30 ports de destination desservis/.test(portsSlide.textContent)) throw new Error('La diapositive des ports est absente hors ligne');
   console.log('✓ Nouvelle diapositive des ports disponible hors ligne');

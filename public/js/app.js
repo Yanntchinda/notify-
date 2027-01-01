@@ -153,7 +153,7 @@
     const user = state.user;
     return `<header class="topbar">
       <a class="brand" href="#/home" aria-label="Travex Global Forwarding — accueil">
-        <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=255" alt="Travex Global Forwarding" />
+        <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=256" alt="Travex Global Forwarding" />
       </a>
       <div class="topbar-actions">
         ${langSwitchHtml()}
@@ -215,7 +215,7 @@
 <div id="tvx-root">
 
   <header class="tvx-header">
-    <div class="tvx-logo"><img class="travex-logo" src="/img/brand/travex-logo.jpg?v=255" alt="Travex Global Forwarding"></div>
+    <div class="tvx-logo"><img class="travex-logo" src="/img/brand/travex-logo.jpg?v=256" alt="Travex Global Forwarding"></div>
     <div class="tvx-lang" data-tvx="lang" role="group" aria-label="Langue">
       <button type="button" data-l="de" class="tvx-on">DE</button><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button>
     </div>
@@ -299,7 +299,7 @@
       : tvxMarkup;
 
     /* Composant fourni « Travex – Page de connexion » (isolé, #tvx-root) :
-       injecté tel quel puis chargé depuis /js/tvx-login.js?v=255 (exécution une fois). */
+       injecté tel quel puis chargé depuis /js/tvx-login.js?v=256 (exécution une fois). */
     let pendingUser = null;
     const bindComponent = () => {
       if (!window.TravexLogin) return;
@@ -372,7 +372,7 @@
        sont liés à l'écran courant, recréé à chaque rendu). */
     document.querySelectorAll('script[src*="/js/tvx-login.js"]').forEach((old) => old.remove());
     const componentScript = document.createElement('script');
-    componentScript.src = '/js/tvx-login.js?v=255';
+    componentScript.src = '/js/tvx-login.js?v=256';
     componentScript.onload = bindComponent;
     componentScript.onerror = bindComponent;
     document.body.appendChild(componentScript);
@@ -405,7 +405,7 @@
       <div class="auth-page">
         <div class="auth-card">
           <div class="brand brand-center">
-            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=255" alt="Travex Global Forwarding" />
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=256" alt="Travex Global Forwarding" />
           </div>
           <h1>Nouveau mot de passe</h1>
           <p class="form-intro">Choisissez un nouveau mot de passe pour votre compte.</p>
@@ -465,11 +465,11 @@
           .map(
             (slider, index) => `
           <div class="xh-slide ${index === 0 ? 'active' : ''}${/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? ' xh-slide--partners' : ''}${slider.id === 'slide-container-offer' ? ' xh-slide--container-offer' : ''}" data-index="${index}">
-            <img src="${esc(/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? '/img/slider/slide-partenaires.jpg?v=255' : slider.src)}" alt="${esc(T.i18n.t(slider.caption))}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
+            <img src="${esc(/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? '/img/slider/slide-partenaires.jpg?v=256' : slider.src)}" alt="${esc(T.i18n.t(slider.caption))}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
             <div class="xh-slide-overlay"></div>
             <div class="xh-slide-content">
               ${/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? '' : `<h2 class="xh-slide-title">${esc(T.i18n.t(slider.caption))}</h2>${(slider.lines || (slider.sub ? [slider.sub] : [])).map((line) => `<p class="xh-slide-sub">${esc(T.i18n.t(line))}</p>`).join('')}`}
-              <a class="xh-btn xh-slide-cta" href="${slider.id === 'slide-container-offer' ? '#/contact' : '#/roro'}">${slider.id === 'slide-container-offer' ? 'Nous contacter' : 'Devis instantané sans inscription'} ${icon('arrow-right', 20)}</a>
+              <a class="xh-btn xh-slide-cta" href="${slider.id === 'slide-container-offer' ? '#/contact' : '#/roro'}">${esc(T.i18n.t(slider.cta || (slider.id === 'slide-container-offer' ? 'Nous contacter' : 'Devis instantané sans inscription')))} ${icon('arrow-right', 20)}</a>
             </div>
           </div>`
           )
@@ -539,12 +539,16 @@
 
   // Diapositive intégrée : visible aussi avec les anciennes données locales.
   const BUILT_IN_SLIDES = [
-    { id: 'slide-ports', src: '/img/slider/slide-ports.jpg?v=255', caption: 'Plus de 30 ports de destination desservis', sub: '' },
-    { id: 'slide-container-offer', src: '/img/slider/slide-conteneur-nouveau.jpg?v=255', caption: 'BESOIN D’UN CONTENEUR ?', lines: ['20’, 40’ HC, Reefer, NOR, Open Top, Flat Rack.', 'Side Loader, châssis, chargement direct, mise à disposition le week-end.', 'Partenaire EOLIS Belgium et autres.', 'Partout dans le monde'] },
+    { id: 'slide-ports', src: '/img/slider/slide-ports.jpg?v=256', caption: 'Plus de 30 ports de destination desservis', sub: '' },
+    { id: 'slide-container-offer', src: '/img/slider/slide-conteneur-nouveau.jpg?v=256', caption: 'BESOIN D’UN CONTENEUR ?', lines: ['20’, 40’ HC, Reefer, NOR, Open Top, Flat Rack.', 'Side Loader, châssis, chargement direct, mise à disposition le week-end.', 'Partenaire EOLIS Belgium et autres.', 'Partout dans le monde'] },
   ];
 
   function renderHome() {
-    const sliders = (state.content.sliders || []).filter(isAvailableSlider);
+    const sliders = (state.content.sliders || []).filter(isAvailableSlider).map((slide) =>
+      slide.id === 'slide4' || String(slide.src || '').split('?')[0] === '/img/slider/slide-camion.jpg'
+        ? { ...slide, caption: 'Votre véhicule. Notre service.', sub: 'Enlèvement chez le vendeur jusqu’au port de destination de votre choix.', lines: ['Enlèvement chez le vendeur jusqu’au port de destination de votre choix.'], cta: 'Demandez maintenant votre devis instantané gratuit' }
+        : slide
+    );
     for (const builtIn of BUILT_IN_SLIDES) {
       const imagePath = builtIn.src.split('?')[0];
       const index = sliders.findIndex((slide) => slide.id === builtIn.id || String(slide.src || '').split('?')[0] === imagePath || (builtIn.id === 'slide-container-offer' && (slide.id === 'slide-references' || String(slide.src || '').split('?')[0] === '/img/slider/slide-references.jpg')));
@@ -562,7 +566,7 @@
 
         <header class="nx-head">
           <a class="nx-brand" href="#/home" aria-label="TRAVEX Global Forwarding — accueil">
-            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=255" alt="Travex Global Forwarding" />
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=256" alt="Travex Global Forwarding" />
           </a>
           ${langSwitchHtml()}
         </header>
@@ -2383,7 +2387,7 @@
       <div class="admin-shell">
         <aside class="admin-sidebar">
           <a class="brand" href="#/home">
-            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=255" alt="Travex Global Forwarding" />
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=256" alt="Travex Global Forwarding" />
           </a>
           <nav class="admin-nav" aria-label="Administration">
             ${ADMIN_SECTIONS.map(
