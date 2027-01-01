@@ -101,11 +101,16 @@ async function main() {
   }
   console.log('✓ Libellés des trois boutons de connexion en français');
   const loginContacts = vdoc.querySelector('.login-contact-links');
-  const [website, email] = loginContacts?.querySelectorAll('a') || [];
-  if (!website || website.textContent.trim() !== 'www.travexglobalforwarding.com' || website.getAttribute('href') !== 'https://www.travexglobalforwarding.com' ||
-      !email || email.textContent.trim() !== 'info@travexglobalforwarding.com' || email.getAttribute('href') !== 'mailto:info@travexglobalforwarding.com' ||
+  const contactLinks = [...(loginContacts?.querySelectorAll('a') || [])];
+  const expectedContacts = [
+    ['Office: +49 7843 4509801', 'tel:+4978434509801'],
+    ['Mobile: +49 176 50618495', 'tel:+4917650618495'],
+    ['info@travex-global-forwarding.com', 'mailto:info@travex-global-forwarding.com'],
+    ['www.travex-global-forwarding.com', 'http://www.travex-global-forwarding.com'],
+  ];
+  if (contactLinks.length !== expectedContacts.length || expectedContacts.some(([text, href], i) => contactLinks[i].textContent.trim() !== text || contactLinks[i].getAttribute('href') !== href) ||
       loginContacts.nextElementSibling?.id !== 'btn-admin-access') throw new Error('Coordonnées incorrectes ou mal placées sur la connexion');
-  console.log('✓ Site et e-mail accessibles avant Administration');
+  console.log('✓ Téléphones, e-mail et site accessibles avant Administration');
 
   vdoc.querySelector('[data-act="guest"]').click();
   await wait(1400);
