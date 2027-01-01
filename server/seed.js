@@ -89,8 +89,8 @@ function buildSeed() {
   ];
 
   const sliders = [
-    { id: 'slide4', src: '/img/slider/slide-camion.jpg?v=253', caption: 'Votre véhicule, notre engagement !', sub: 'De l’enlèvement chez le vendeur jusqu’au port d’arrivée de votre choix, TRAVEX s’occupe de tout. Obtenez votre cotation et passez commande en quelques clics !', order: 1 },
-    { id: 'slide6', src: '/img/slider/slide-partenaires.jpg?v=253', caption: 'Nos partenaires', sub: 'Des compagnies maritimes de confiance', order: 2 },
+    { id: 'slide4', src: '/img/slider/slide-camion.jpg?v=254', caption: 'Votre véhicule, notre engagement !', sub: 'De l’enlèvement chez le vendeur jusqu’au port d’arrivée de votre choix, TRAVEX s’occupe de tout. Obtenez votre cotation et passez commande en quelques clics !', order: 1 },
+    { id: 'slide6', src: '/img/slider/slide-partenaires.jpg?v=254', caption: 'Nos partenaires', sub: 'Des compagnies maritimes de confiance', order: 2 },
   ];
 
   const users = [
