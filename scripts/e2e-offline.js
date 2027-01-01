@@ -140,7 +140,7 @@ async function main() {
   vwindow.location.hash = '#/home';
   await wait(700);
   const portsSlide = [...vdoc.querySelectorAll('.xh-slide')].find((slide) => slide.querySelector('img')?.getAttribute('src').includes('/img/slider/slide-ports.jpg'));
-  if (!portsSlide || !/Plus de 80 ports desservis/.test(portsSlide.textContent)) throw new Error('La diapositive des ports est absente hors ligne');
+  if (!portsSlide || !/Plus de 40 ports desservis/.test(portsSlide.textContent)) throw new Error('La diapositive des ports est absente hors ligne');
   console.log('✓ Nouvelle diapositive des ports disponible hors ligne');
   const referencesSlide = [...vdoc.querySelectorAll('.xh-slide')].find((slide) => slide.querySelector('img')?.getAttribute('src').includes('/img/slider/slide-references.jpg'));
   if (!referencesSlide || !/Votre véhicule, vos références, TRAVEX se charge de tout/.test(referencesSlide.textContent)) throw new Error('La diapositive des références est absente hors ligne');

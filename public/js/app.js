@@ -153,7 +153,7 @@
     const user = state.user;
     return `<header class="topbar">
       <a class="brand" href="#/home" aria-label="Travex Global Forwarding — accueil">
-        <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=249" alt="Travex Global Forwarding" />
+        <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=250" alt="Travex Global Forwarding" />
       </a>
       <div class="topbar-actions">
         ${langSwitchHtml()}
@@ -215,7 +215,7 @@
 <div id="tvx-root">
 
   <header class="tvx-header">
-    <div class="tvx-logo"><img class="travex-logo" src="/img/brand/travex-logo.jpg?v=249" alt="Travex Global Forwarding"></div>
+    <div class="tvx-logo"><img class="travex-logo" src="/img/brand/travex-logo.jpg?v=250" alt="Travex Global Forwarding"></div>
     <div class="tvx-lang" data-tvx="lang" role="group" aria-label="Langue">
       <button type="button" data-l="de" class="tvx-on">DE</button><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button>
     </div>
@@ -299,7 +299,7 @@
       : tvxMarkup;
 
     /* Composant fourni « Travex – Page de connexion » (isolé, #tvx-root) :
-       injecté tel quel puis chargé depuis /js/tvx-login.js?v=249 (exécution une fois). */
+       injecté tel quel puis chargé depuis /js/tvx-login.js?v=250 (exécution une fois). */
     let pendingUser = null;
     const bindComponent = () => {
       if (!window.TravexLogin) return;
@@ -372,7 +372,7 @@
        sont liés à l'écran courant, recréé à chaque rendu). */
     document.querySelectorAll('script[src*="/js/tvx-login.js"]').forEach((old) => old.remove());
     const componentScript = document.createElement('script');
-    componentScript.src = '/js/tvx-login.js?v=249';
+    componentScript.src = '/js/tvx-login.js?v=250';
     componentScript.onload = bindComponent;
     componentScript.onerror = bindComponent;
     document.body.appendChild(componentScript);
@@ -405,7 +405,7 @@
       <div class="auth-page">
         <div class="auth-card">
           <div class="brand brand-center">
-            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=249" alt="Travex Global Forwarding" />
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=250" alt="Travex Global Forwarding" />
           </div>
           <h1>Nouveau mot de passe</h1>
           <p class="form-intro">Choisissez un nouveau mot de passe pour votre compte.</p>
@@ -465,11 +465,10 @@
           .map(
             (slider, index) => `
           <div class="xh-slide ${index === 0 ? 'active' : ''}${/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? ' xh-slide--partners' : ''}" data-index="${index}">
-            <img src="${esc(/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? '/img/slider/slide-partenaires.jpg?v=249' : slider.src)}" alt="${esc(T.i18n.t(slider.caption))}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
+            <img src="${esc(/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? '/img/slider/slide-partenaires.jpg?v=250' : slider.src)}" alt="${esc(T.i18n.t(slider.caption))}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
             <div class="xh-slide-overlay"></div>
             <div class="xh-slide-content">
-              <h2 class="xh-slide-title">${esc(T.i18n.t(slider.caption))}</h2>
-              ${slider.sub ? `<p class="xh-slide-sub">${esc(T.i18n.t(slider.sub))}</p>` : ''}
+              ${/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? '' : `<h2 class="xh-slide-title">${esc(T.i18n.t(slider.caption))}</h2>${slider.sub ? `<p class="xh-slide-sub">${esc(T.i18n.t(slider.sub))}</p>` : ''}`}
               <a class="xh-btn xh-slide-cta" href="#/roro">Devis instantané sans inscription ${icon('arrow-right', 20)}</a>
             </div>
           </div>`
@@ -540,15 +539,17 @@
 
   // Diapositive intégrée : visible aussi avec les anciennes données locales.
   const BUILT_IN_SLIDES = [
-    { id: 'slide-ports', src: '/img/slider/slide-ports.jpg?v=249', caption: 'Plus de 80 ports desservis', sub: '' },
-    { id: 'slide-references', src: '/img/slider/slide-references.jpg?v=249', caption: 'Votre véhicule, vos références, TRAVEX se charge de tout', sub: '' },
+    { id: 'slide-ports', src: '/img/slider/slide-ports.jpg?v=250', caption: 'Plus de 40 ports desservis', sub: '' },
+    { id: 'slide-references', src: '/img/slider/slide-references.jpg?v=250', caption: 'Votre véhicule, vos références, TRAVEX se charge de tout', sub: '' },
   ];
 
   function renderHome() {
     const sliders = (state.content.sliders || []).filter(isAvailableSlider);
     for (const builtIn of BUILT_IN_SLIDES) {
       const imagePath = builtIn.src.split('?')[0];
-      if (!sliders.some((slide) => slide.id === builtIn.id || String(slide.src || '').split('?')[0] === imagePath)) sliders.push(builtIn);
+      const index = sliders.findIndex((slide) => slide.id === builtIn.id || String(slide.src || '').split('?')[0] === imagePath);
+      if (index < 0) sliders.push(builtIn);
+      else if (builtIn.id === 'slide-ports') sliders[index] = { ...sliders[index], caption: builtIn.caption };
     }
     cleanupPage();
     document.body.classList.add('page-home');
@@ -560,7 +561,7 @@
 
         <header class="nx-head">
           <a class="nx-brand" href="#/home" aria-label="TRAVEX Global Forwarding — accueil">
-            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=249" alt="Travex Global Forwarding" />
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=250" alt="Travex Global Forwarding" />
           </a>
           ${langSwitchHtml()}
         </header>
@@ -581,8 +582,8 @@
             <label class="nx-field">Type de véhicule
               <select id="nx-category" name="category" required>
                 <option value="" selected>Sélectionnez une catégorie</option>
-                <option value="smallcar">Petite voiture</option>
-                <option value="largecar">Grande voiture</option>
+                <option value="smallcar">Berlin</option>
+                <option value="largecar">Cedent</option>
                 <option value="smallvan">Small Van</option>
                 <option value="bigvan">Big Van</option>
               </select>
@@ -934,8 +935,8 @@
   const CONTACT_SUBJECTS = ['Cotation expédition', 'Suivi de véhicule', 'Assurance cargo', 'Autre demande'];
 
   const RORO_CATEGORIES = {
-    smallcar: { label: 'Petite voiture' },
-    largecar: { label: 'Grande voiture' },
+    smallcar: { label: 'Berlin' },
+    largecar: { label: 'Cedent' },
     smallvan: { label: 'Small Van' },
     bigvan: { label: 'Big Van' },
   };
@@ -2381,7 +2382,7 @@
       <div class="admin-shell">
         <aside class="admin-sidebar">
           <a class="brand" href="#/home">
-            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=249" alt="Travex Global Forwarding" />
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=250" alt="Travex Global Forwarding" />
           </a>
           <nav class="admin-nav" aria-label="Administration">
             ${ADMIN_SECTIONS.map(

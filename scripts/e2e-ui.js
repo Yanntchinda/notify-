@@ -135,7 +135,7 @@ async function main() {
   if (vdoc.getElementById('roro-vehicle-section').hidden || !vdoc.getElementById('roro-route-section').hidden || !vdoc.getElementById('roro-vehicle-next').disabled) throw new Error('Étape 1 : seul le véhicule doit être visible et requis');
   console.log('✓ Ordre des champs véhicule et indications obligatoire / facultatif');
   if (vdoc.querySelector('#roro-length, #roro-width, #roro-height, #roro-detection') || vdoc.querySelector('.roro-category.is-active')) throw new Error('Les dimensions doivent être absentes et la catégorie choisie manuellement');
-  if ([...vdoc.querySelectorAll('.roro-category-name')].map((e) => e.textContent.trim()).join('|') !== 'Petite voiture|Grande voiture|Small Van|Big Van') throw new Error('Les quatre catégories de la grille sont attendues');
+  if ([...vdoc.querySelectorAll('.roro-category-name')].map((e) => e.textContent.trim()).join('|') !== 'Berlin|Cedent|Small Van|Big Van') throw new Error('Les quatre catégories de la grille sont attendues');
   const destinationSel = vdoc.getElementById('roro-destination');
   if (!destinationSel) throw new Error('Le sélecteur de destination est absent');
   if (destinationSel.querySelectorAll('option').length !== 22) throw new Error('La destination et ses 21 choix ne sont pas affichés');
@@ -322,7 +322,9 @@ async function main() {
   if (/groupage|sammelgut|sammelladung|\blcl\b/i.test(homeHtml)) throw new Error('Offre retirée encore présente sur l’accueil');
   const slides = [...vdoc.querySelectorAll('.xh-slide')];
   if (slides.length !== 4) throw new Error('Le slider doit contenir quatre images');
-  if (!slides.some((slide) => slide.querySelector('img')?.getAttribute('src').includes('/img/slider/slide-ports.jpg') && /Plus de 80 ports desservis/.test(slide.textContent))) throw new Error('Image ou texte des 80 ports absent du slider');
+  const partnersSlide = vdoc.querySelector('.xh-slide--partners');
+  if (!partnersSlide || partnersSlide.querySelector('.xh-slide-title, .xh-slide-sub')) throw new Error('La bannière partenaires ne doit plus afficher de titre ni de sous-titre');
+  if (!slides.some((slide) => slide.querySelector('img')?.getAttribute('src').includes('/img/slider/slide-ports.jpg') && /Plus de 40 ports desservis/.test(slide.textContent))) throw new Error('Image ou texte des 40 ports absent du slider');
   if (!slides.some((slide) => slide.querySelector('img')?.getAttribute('src').includes('/img/slider/slide-references.jpg') && /Votre véhicule, vos références, TRAVEX se charge de tout/.test(slide.textContent))) throw new Error('Image ou texte des références absent du slider');
   if (slides.some((slide) => /conteneur|container|fret[\s-]*a[eé]rien|air[\s-]*(freight|cargo)/i.test(slide.innerHTML)))
     throw new Error('Une référence au fret aérien ou aux conteneurs reste dans le slider');
