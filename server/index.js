@@ -11,6 +11,8 @@ const cookieParser = require('cookie-parser');
 const db = require('./db');
 const { seedIfEmpty } = require('./seed');
 const mailer = require('./mailer');
+const { createQuoteOutbox } = require('./quote-outbox');
+const quoteOutbox = createQuoteOutbox({ db, send: mailer.sendNewQuoteAlert, isConfigured: mailer.canSendQuoteAlerts });
 const isAvailableContent = require('../public/js/content-policy');
 const { isAvailableSlider } = isAvailableContent;
 
@@ -572,6 +574,7 @@ app.post('/api/quotes', (req, res) => {
     updatedAt: now(),
   };
   data.quotes.unshift(quote);
+  quoteOutbox.enqueue(data, quote.id);
   saveRefsFromQuote(req.user, type, payload);
 
   const labels = { roro: 'Expédition', container: 'Conteneur', service: 'Autre service' };
@@ -584,7 +587,7 @@ app.post('/api/quotes', (req, res) => {
   );
   db.save();
   mailer.sendQuoteConfirmation(quote).catch(() => {});
-  mailer.sendNewQuoteAlert(quote).catch(() => {});
+  quoteOutbox.run().catch((err) => console.error('File de courriels :', err.message));
   res.status(201).json({ ok: true, number, quote });
 });
 
@@ -1089,6 +1092,7 @@ app.use((err, req, res, next) => {
 });
 
 seedIfEmpty();
+quoteOutbox.start();
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
 app.listen(PORT, '0.0.0.0', () => {

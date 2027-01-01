@@ -111,6 +111,10 @@ async function sendPasswordReset(user, resetUrl) {
   );
 }
 
+function canSendQuoteAlerts() {
+  return Boolean(transporter && process.env.ADMIN_EMAIL);
+}
+
 async function sendNewQuoteAlert(quote) {
   if (!process.env.ADMIN_EMAIL) return false;
   const typeLabel = { roro: 'Expédition', container: 'Conteneur', service: 'Autre service' }[quote.type] || quote.type;
@@ -132,6 +136,12 @@ async function sendNewQuoteAlert(quote) {
          Adresse destinataire : ${escapeHtml(quote.contact.recipientAddress || '—')}<br>
          Demande : ${escapeHtml(quote.number)}
        </div>
+       <p style="font-size:14px"><strong>Détails de la cotation</strong></p>
+       <pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px">${escapeHtml(JSON.stringify({
+         ...quote.payload,
+         photo: quote.payload && quote.payload.photo ? 'Photo disponible dans le tableau de bord' : undefined,
+         distance: quote.distance || undefined,
+       }, null, 2))}</pre>
        <p style="margin:0;font-size:13px;color:#717277">Connectez-vous à l’espace administrateur pour traiter cette demande.</p>`
     )
   );
@@ -157,4 +167,4 @@ async function sendNewContactAlert(message) {
   );
 }
 
-module.exports = { sendMail, sendQuoteConfirmation, sendQuoteResponse, sendPasswordReset, sendNewQuoteAlert, sendNewContactAlert };
+module.exports = { sendMail, sendQuoteConfirmation, sendQuoteResponse, sendPasswordReset, sendNewQuoteAlert, sendNewContactAlert, canSendQuoteAlerts };

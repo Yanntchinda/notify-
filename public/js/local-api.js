@@ -187,6 +187,7 @@ T.localApi = (() => {
     const parsed = new URL(url, 'http://local');
     const path = parsed.pathname;
     const query = parsed.searchParams;
+    if (method === 'POST' && path === '/api/quotes') throw fail('Connexion Internet et serveur requis pour envoyer une cotation.', 503);
     const db = await ensureDb();
     const data = (b) => b || {};
     const match = (pattern) => route(pattern)(path);
@@ -352,7 +353,7 @@ T.localApi = (() => {
       }
       const sessionUserId = (() => { const id = getSession(); return id && db.users.find((u) => u.id === id) ? id : null; })();
       const number = nextNumber(db, type);
-      const quote = { id: uid('quote'), number, type, contact, payload: p, distance, userId: sessionUserId, status: 'received', adminResponse: null, createdAt: now(), updatedAt: now() };
+      const quote = { id: uid('quote'), number, type, contact, payload: p, distance, localOnly: true, userId: sessionUserId, status: 'received', adminResponse: null, createdAt: now(), updatedAt: now() };
       db.quotes.unshift(quote);
       const authedUser = sessionUserId ? db.users.find((u) => u.id === sessionUserId) : null;
       if (authedUser) saveRefsFromQuote(authedUser, type, p);

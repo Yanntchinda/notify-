@@ -153,7 +153,7 @@
     const user = state.user;
     return `<header class="topbar">
       <a class="brand" href="#/home" aria-label="Travex Global Forwarding — accueil">
-        <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=258" alt="Travex Global Forwarding" />
+        <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=259" alt="Travex Global Forwarding" />
       </a>
       <div class="topbar-actions">
         ${langSwitchHtml()}
@@ -215,7 +215,7 @@
 <div id="tvx-root">
 
   <header class="tvx-header">
-    <div class="tvx-logo"><img class="travex-logo" src="/img/brand/travex-logo.jpg?v=258" alt="Travex Global Forwarding"></div>
+    <div class="tvx-logo"><img class="travex-logo" src="/img/brand/travex-logo.jpg?v=259" alt="Travex Global Forwarding"></div>
     <div class="tvx-lang" data-tvx="lang" role="group" aria-label="Langue">
       <button type="button" data-l="de" class="tvx-on">DE</button><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button>
     </div>
@@ -256,7 +256,6 @@
         <a href="mailto:info@travex-global-forwarding.com">info@travex-global-forwarding.com</a>
         <a href="http://www.travex-global-forwarding.com" target="_blank" rel="noopener noreferrer">www.travex-global-forwarding.com</a>
       </div>
-      <button type="button" class="tvx-admin" id="btn-admin-access">${icon('lock', 12)}<span>Administration</span></button>
     </nav>
   </section>
 
@@ -299,7 +298,7 @@
       : tvxMarkup;
 
     /* Composant fourni « Travex – Page de connexion » (isolé, #tvx-root) :
-       injecté tel quel puis chargé depuis /js/tvx-login.js?v=258 (exécution une fois). */
+       injecté tel quel puis chargé depuis /js/tvx-login.js?v=259 (exécution une fois). */
     let pendingUser = null;
     const bindComponent = () => {
       if (!window.TravexLogin) return;
@@ -372,7 +371,7 @@
        sont liés à l'écran courant, recréé à chaque rendu). */
     document.querySelectorAll('script[src*="/js/tvx-login.js"]').forEach((old) => old.remove());
     const componentScript = document.createElement('script');
-    componentScript.src = '/js/tvx-login.js?v=258';
+    componentScript.src = '/js/tvx-login.js?v=259';
     componentScript.onload = bindComponent;
     componentScript.onerror = bindComponent;
     document.body.appendChild(componentScript);
@@ -392,8 +391,6 @@
         signupSwitch.outerHTML = `<button type="button" class="tvx-admin" id="btn-back-visitor">${icon('arrow-left', 13)}<span>Continuer en visiteur</span></button>`;
       }
     }
-    const adminAccess = $('#btn-admin-access');
-    if (adminAccess) adminAccess.addEventListener('click', () => navigate('#/login?admin=1'));
     const backVisitor = $('#btn-back-visitor');
     if (backVisitor) backVisitor.addEventListener('click', () => navigate('#/login'));
   }
@@ -405,7 +402,7 @@
       <div class="auth-page">
         <div class="auth-card">
           <div class="brand brand-center">
-            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=258" alt="Travex Global Forwarding" />
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=259" alt="Travex Global Forwarding" />
           </div>
           <h1>Nouveau mot de passe</h1>
           <p class="form-intro">Choisissez un nouveau mot de passe pour votre compte.</p>
@@ -465,7 +462,7 @@
           .map(
             (slider, index) => `
           <div class="xh-slide ${index === 0 ? 'active' : ''}${/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? ' xh-slide--partners' : ''}${slider.id === 'slide-container-offer' ? ' xh-slide--container-offer' : ''}" data-index="${index}">
-            <img src="${esc(/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? '/img/slider/slide-partenaires.jpg?v=258' : slider.src)}" alt="${esc(T.i18n.t(slider.caption))}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
+            <img src="${esc(/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? '/img/slider/slide-partenaires.jpg?v=259' : slider.src)}" alt="${esc(T.i18n.t(slider.caption))}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
             <div class="xh-slide-overlay"></div>
             <div class="xh-slide-content">
               ${/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? '' : `<h2 class="xh-slide-title">${esc(T.i18n.t(slider.caption))}</h2>${(slider.lines || (slider.sub ? [slider.sub] : [])).map((line) => `<p class="xh-slide-sub">${esc(T.i18n.t(line))}</p>`).join('')}`}
@@ -539,8 +536,8 @@
 
   // Diapositive intégrée : visible aussi avec les anciennes données locales.
   const BUILT_IN_SLIDES = [
-    { id: 'slide-ports', src: '/img/slider/slide-ports.jpg?v=258', caption: 'Plus de 30 ports de destination desservis', sub: '' },
-    { id: 'slide-container-offer', src: '/img/slider/slide-conteneur-nouveau.jpg?v=258', caption: 'BESOIN D’UN CONTENEUR ?', lines: ['20’, 40’ HC, Reefer, NOR, Open Top, Flat Rack.', 'Side Loader, châssis, chargement direct, mise à disposition le week-end.', 'Partenaire EOLIS Belgium et autres.', 'Partout dans le monde'] },
+    { id: 'slide-ports', src: '/img/slider/slide-ports.jpg?v=259', caption: 'Plus de 30 ports de destination desservis', sub: '' },
+    { id: 'slide-container-offer', src: '/img/slider/slide-conteneur-nouveau.jpg?v=259', caption: 'BESOIN D’UN CONTENEUR ?', lines: ['20’, 40’ HC, Reefer, NOR, Open Top, Flat Rack.', 'Side Loader, châssis, chargement direct, mise à disposition le week-end.', 'Partenaire EOLIS Belgium et autres.', 'Partout dans le monde'] },
   ];
 
   function renderHome() {
@@ -566,7 +563,7 @@
 
         <header class="nx-head">
           <a class="nx-brand" href="#/home" aria-label="TRAVEX Global Forwarding — accueil">
-            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=258" alt="Travex Global Forwarding" />
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=259" alt="Travex Global Forwarding" />
           </a>
           ${langSwitchHtml()}
         </header>
@@ -1946,7 +1943,7 @@
             <div class="confirm-icon">${icon('check', 38)}</div>
             <p class="eyebrow">Demande enregistrée</p>
             <h1>Merci, ${esc(quote.contact.name.split(' ')[0])} !</h1>
-            <p class="lead">Votre demande de cotation a bien été envoyée. Notre équipe vous répondra par e-mail ou WhatsApp.</p>
+            <p class="lead">${quote.localOnly ? 'Votre demande est enregistrée uniquement sur cet appareil. Elle n’a pas été envoyée et ne sera pas synchronisée automatiquement.' : 'Votre demande de cotation a bien été envoyée. Notre équipe vous répondra par e-mail ou WhatsApp.'}</p>
             <div class="quote-ref">
               <span>Votre numéro de demande</span>
               <strong>${esc(quote.number)}</strong>
@@ -2387,7 +2384,7 @@
       <div class="admin-shell">
         <aside class="admin-sidebar">
           <a class="brand" href="#/home">
-            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=258" alt="Travex Global Forwarding" />
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=259" alt="Travex Global Forwarding" />
           </a>
           <nav class="admin-nav" aria-label="Administration">
             ${ADMIN_SECTIONS.map(
@@ -3508,9 +3505,9 @@
     } catch (err) {
       document.getElementById('app').innerHTML = `<div class="error-page">${emptyState(
         'alert',
-        'Serveur indisponible',
-        'Impossible de charger les données de l’application. Vérifiez que le serveur est démarré.',
-        '<button class="btn btn-primary" onclick="location.reload()">Réessayer</button>'
+        L(err && err.code === 'OFFLINE' ? 'Aucune connexion Internet' : 'Serveur indisponible'),
+        (err && err.message) || L('Connexion au serveur impossible. Vérifiez votre connexion puis réessayez.'),
+        `<button class="btn btn-primary" onclick="location.reload()">${esc(L('Réessayer'))}</button>`
       )}</div>`;
       return;
     }

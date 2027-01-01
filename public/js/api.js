@@ -9,29 +9,33 @@ T.api = {
     return (typeof window !== 'undefined' && window.T_API_BASE) || '';
   },
 
+  /* Une demande n'est confirmée que par le serveur : aucune opération ne
+     bascule silencieusement vers la base de démonstration locale. */
   async request(method, url, body) {
+    const quoteRequest = method === 'POST' && new URL(url, location.href).pathname === '/api/quotes';
+    const translate = (text) => window.T && T.i18n ? T.i18n.t(text) : text;
+    const connectionError = (offline) => {
+      const message = offline
+        ? (quoteRequest ? 'Aucune connexion Internet. L’envoi n’a pas été confirmé. Vérifiez votre connexion et contactez-nous avant de renvoyer la demande.' : 'Aucune connexion Internet. Vérifiez votre connexion puis réessayez.')
+        : (quoteRequest ? 'Serveur indisponible. L’envoi n’a pas été confirmé. Vérifiez votre connexion et contactez-nous avant de renvoyer la demande.' : 'Connexion au serveur impossible. Vérifiez votre connexion puis réessayez.');
+      const error = new Error(translate(message));
+      error.code = offline ? 'OFFLINE' : 'API_UNREACHABLE';
+      return error;
+    };
+    if (navigator.onLine === false) throw connectionError(true);
     try {
-      /* Si une base Supabase est configurée, l'application n'utilise plus le
-         serveur Node : chaque appel est traduit en requêtes Supabase. */
-      if (window.T && T.apiSupabase && T.apiSupabase.configured()) {
-        return await T.apiSupabase.request(method, url, body);
+      const result = window.T && T.apiSupabase && T.apiSupabase.configured()
+        ? await T.apiSupabase.request(method, url, body)
+        : await T.api.rest(method, url, body);
+      if (quoteRequest && (!result || result.ok !== true || !result.quote || !result.quote.id || !result.number)) {
+        throw connectionError(false);
       }
-      return await T.api.rest(method, url, body);
+      return result;
     } catch (err) {
-      /* Serveur / API injoignables (application installée sans backend, premier
-         lancement hors réseau) : tout est traité en local, dans localStorage —
-         cotations, comptes, back-office inclus (simulation). */
-      if (err && err.code === 'API_UNREACHABLE' && window.T && T.localApi) {
-        try {
-          return await T.localApi.request(method, url, body);
-        } catch (localErr) {
-          throw localErr;
-        }
-      }
-      /* Dernier recours historique : le contenu de démonstration embarqué. */
-      if (method === 'GET' && url === '/api/content') {
-        const demo = await T.api.demoContent();
-        if (demo) return demo;
+      const networkFailure = err && (err.code === 'API_UNREACHABLE' || err.code === 'OFFLINE' ||
+        /failed to fetch|networkerror|network request failed|load failed/i.test(String(err.message || '')));
+      if (networkFailure || (quoteRequest && err && err.status >= 500)) {
+        throw connectionError(navigator.onLine === false || (err && err.code === 'OFFLINE'));
       }
       throw err;
     }

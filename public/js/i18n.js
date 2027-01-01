@@ -15,6 +15,14 @@ window.T = window.T || {};
 
   /* Dictionnaire : clé = chaîne française EXACTE (texte affiché), valeur = traduction. */
   const EN = {
+    'Aucune connexion Internet': 'No Internet connection',
+    'Serveur indisponible': 'Server unavailable',
+    'Aucune connexion Internet. Vérifiez votre connexion puis réessayez.': 'No Internet connection. Check your connection and try again.',
+    'Connexion au serveur impossible. Vérifiez votre connexion puis réessayez.': 'Cannot reach the server. Check your connection and try again.',
+    'Aucune connexion Internet. L’envoi n’a pas été confirmé. Vérifiez votre connexion et contactez-nous avant de renvoyer la demande.': 'No Internet connection. Submission could not be confirmed. Check your connection and contact us before resending the request.',
+    'Serveur indisponible. L’envoi n’a pas été confirmé. Vérifiez votre connexion et contactez-nous avant de renvoyer la demande.': 'Server unavailable. Submission could not be confirmed. Check your connection and contact us before resending the request.',
+
+    'Votre demande est enregistrée uniquement sur cet appareil. Elle n’a pas été envoyée et ne sera pas synchronisée automatiquement.': 'Your request is saved only on this device. It has not been sent and will not sync automatically.',
     'Devis gratuit instantané sans inscription': 'Free instant quote without registration',
     'Obtenir un devis gratuit instantané': 'Get a free instant quote',
     'Votre véhicule. Notre service.': 'Your vehicle. Our service.',
@@ -689,6 +697,14 @@ window.T = window.T || {};
   };
 
   const DE = {
+    'Aucune connexion Internet': 'Keine Internetverbindung',
+    'Serveur indisponible': 'Server nicht verfügbar',
+    'Aucune connexion Internet. Vérifiez votre connexion puis réessayez.': 'Keine Internetverbindung. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.',
+    'Connexion au serveur impossible. Vérifiez votre connexion puis réessayez.': 'Der Server ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.',
+    'Aucune connexion Internet. L’envoi n’a pas été confirmé. Vérifiez votre connexion et contactez-nous avant de renvoyer la demande.': 'Keine Internetverbindung. Das Senden wurde nicht bestätigt. Prüfen Sie Ihre Verbindung und kontaktieren Sie uns, bevor Sie die Anfrage erneut senden.',
+    'Serveur indisponible. L’envoi n’a pas été confirmé. Vérifiez votre connexion et contactez-nous avant de renvoyer la demande.': 'Server nicht verfügbar. Das Senden wurde nicht bestätigt. Prüfen Sie Ihre Verbindung und kontaktieren Sie uns, bevor Sie die Anfrage erneut senden.',
+
+    'Votre demande est enregistrée uniquement sur cet appareil. Elle n’a pas été envoyée et ne sera pas synchronisée automatiquement.': 'Ihre Anfrage ist nur auf diesem Gerät gespeichert. Sie wurde nicht gesendet und wird nicht automatisch synchronisiert.',
     'Devis gratuit instantané sans inscription': 'Kostenloses Sofortangebot ohne Registrierung',
     'Obtenir un devis gratuit instantané': 'Kostenloses Sofortangebot erhalten',
     'Votre véhicule. Notre service.': 'Ihr Fahrzeug. Unser Service.',

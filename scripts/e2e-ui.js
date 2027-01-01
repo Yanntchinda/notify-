@@ -108,9 +108,9 @@ async function main() {
     ['info@travex-global-forwarding.com', 'mailto:info@travex-global-forwarding.com'],
     ['www.travex-global-forwarding.com', 'http://www.travex-global-forwarding.com'],
   ];
-  if (contactLinks.length !== expectedContacts.length || expectedContacts.some(([text, href], i) => contactLinks[i].textContent.trim() !== text || contactLinks[i].getAttribute('href') !== href) ||
-      loginContacts.nextElementSibling?.id !== 'btn-admin-access') throw new Error('Coordonnées incorrectes ou mal placées sur la connexion');
-  console.log('✓ Téléphones, e-mail et site accessibles avant Administration');
+  if (contactLinks.length !== expectedContacts.length || expectedContacts.some(([text, href], i) => contactLinks[i].textContent.trim() !== text || contactLinks[i].getAttribute('href') !== href)) throw new Error('Coordonnées incorrectes ou mal placées sur la connexion');
+  if (vdoc.getElementById('btn-admin-access')) throw new Error('Le bouton public Administration doit être absent');
+  console.log('✓ Coordonnées de connexion et absence de bouton public Administration');
 
   vdoc.querySelector('[data-act="guest"]').click();
   await wait(1400);

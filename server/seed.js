@@ -89,8 +89,8 @@ function buildSeed() {
   ];
 
   const sliders = [
-    { id: 'slide4', src: '/img/slider/slide-camion.jpg?v=258', caption: 'Votre véhicule. Notre service.', sub: 'Enlèvement chez le vendeur jusqu’au port de destination de votre choix.', order: 1 },
-    { id: 'slide6', src: '/img/slider/slide-partenaires.jpg?v=258', caption: 'Nos partenaires', sub: 'Des compagnies maritimes de confiance', order: 2 },
+    { id: 'slide4', src: '/img/slider/slide-camion.jpg?v=259', caption: 'Votre véhicule. Notre service.', sub: 'Enlèvement chez le vendeur jusqu’au port de destination de votre choix.', order: 1 },
+    { id: 'slide6', src: '/img/slider/slide-partenaires.jpg?v=259', caption: 'Nos partenaires', sub: 'Des compagnies maritimes de confiance', order: 2 },
   ];
 
   const users = [
