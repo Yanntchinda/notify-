@@ -15,6 +15,12 @@ window.T = window.T || {};
 
   /* Dictionnaire : clé = chaîne française EXACTE (texte affiché), valeur = traduction. */
   const EN = {
+    'BESOIN D’UN CONTENEUR ?': 'NEED A CONTAINER?',
+    '20’, 40’ HC, Reefer, NOR, Open Top, Flat Rack.': '20’, 40’ HC, Reefer, NOR, Open Top, Flat Rack.',
+    'Side Loader, châssis, chargement direct, mise à disposition le week-end.': 'Side loader, chassis, direct loading, weekend availability.',
+    'Partenaire EOLIS Belgium et autres.': 'EOLIS Belgium and other partners.',
+    'Partout dans le monde': 'Worldwide',
+
     'Petite voiture': 'Small car',
     'Grande voiture': 'Large car',
     'Les frais annexes éventuels, notamment la manutention spéciale et l’assurance, ne sont pas inclus.': 'Additional charges, including special handling and insurance, are not included.',
@@ -267,7 +273,7 @@ window.T = window.T || {};
     'Devis instantané sans inscription': 'Instant quote without registration',
     'Plus de 40 ports desservis': 'More than 40 ports served',
     'Votre véhicule, vos références, TRAVEX se charge de tout': 'Your vehicle, your details, TRAVEX takes care of everything',
-    'Deux images intégrées supplémentaires : ports desservis et références véhicule.': 'Two additional built-in images: ports served and vehicle details.',
+    'Deux images intégrées supplémentaires : ports desservis et conteneurs.': 'Two additional built-in images: ports served and containers.',
     'Demander une cotation': 'Request a quote',
     'Référence enregistrée': 'Reference saved',
     'Ajouter un véhicule': 'Add a vehicle',
@@ -678,6 +684,12 @@ window.T = window.T || {};
   };
 
   const DE = {
+    'BESOIN D’UN CONTENEUR ?': 'SIE BENÖTIGEN EINEN CONTAINER?',
+    '20’, 40’ HC, Reefer, NOR, Open Top, Flat Rack.': '20’, 40’ HC, Reefer, NOR, Open Top, Flat Rack.',
+    'Side Loader, châssis, chargement direct, mise à disposition le week-end.': 'Seitenlader, Fahrgestell, Direktbeladung und Bereitstellung am Wochenende.',
+    'Partenaire EOLIS Belgium et autres.': 'Partner EOLIS Belgium und weitere.',
+    'Partout dans le monde': 'Weltweit',
+
     'Petite voiture': 'Kleinwagen',
     'Grande voiture': 'Großwagen',
     'Les frais annexes éventuels, notamment la manutention spéciale et l’assurance, ne sont pas inclus.': 'Mögliche Zusatzkosten, insbesondere Sonderbehandlung und Versicherung, sind nicht enthalten.',
@@ -929,7 +941,7 @@ window.T = window.T || {};
     'Devis instantané sans inscription': 'Sofortangebot ohne Registrierung',
     'Plus de 40 ports desservis': 'Mehr als 40 angelaufene Häfen',
     'Votre véhicule, vos références, TRAVEX se charge de tout': 'Ihr Fahrzeug, Ihre Angaben, TRAVEX kümmert sich um alles',
-    'Deux images intégrées supplémentaires : ports desservis et références véhicule.': 'Zwei zusätzliche integrierte Bilder: angelaufene Häfen und Fahrzeugangaben.',
+    'Deux images intégrées supplémentaires : ports desservis et conteneurs.': 'Zwei zusätzliche integrierte Bilder: angelaufene Häfen und Container.',
     'Demander une cotation': 'Angebot anfordern',
     'Référence enregistrée': 'Referenz gespeichert',
     'Ajouter un véhicule': 'Fahrzeug hinzufügen',

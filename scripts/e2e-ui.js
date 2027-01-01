@@ -305,9 +305,9 @@ async function main() {
   if (!vdoc.querySelector('.nx-head + .xh-slider') || vdoc.querySelector('.nx-intro')) throw new Error('Le slider doit suivre directement l’en-tête, sans bandeau supplémentaire');
   if (!/Votre véhicule, notre engagement|Cotation sous 24 h|Fret aérien/.test(homeHtml)) throw new Error('Textes du slider absents de l’accueil');
   const homeCtas = [...vdoc.querySelectorAll('.xh-slide-cta, .nx-go, .nx-cta-go')];
-  if (homeCtas.length !== 6 || homeCtas.some((el) => el.textContent.trim() !== 'Devis instantané sans inscription'))
+  if (homeCtas.length !== 6 || homeCtas.filter((el) => !el.closest('.xh-slide--container-offer')).some((el) => el.textContent.trim() !== 'Devis instantané sans inscription'))
     throw new Error('Les boutons de l’accueil doivent afficher « Devis instantané sans inscription »');
-  if (homeCtas.filter((el) => el.tagName === 'A').some((el) => el.getAttribute('href') !== '#/roro'))
+  if (homeCtas.filter((el) => el.tagName === 'A' && !el.closest('.xh-slide--container-offer')).some((el) => el.getAttribute('href') !== '#/roro'))
     throw new Error('Les liens de cotation doivent continuer à ouvrir l’expédition');
   console.log('✓ Boutons de l’accueil : Devis instantané sans inscription');
   if (!/Un transport simple et sécurisé/.test(homeHtml) || !/Trois étapes, sans complication/.test(homeHtml)) throw new Error('Sections « Nos services » / « Comment ça marche » absentes de l’accueil');
@@ -325,8 +325,10 @@ async function main() {
   const partnersSlide = vdoc.querySelector('.xh-slide--partners');
   if (!partnersSlide || partnersSlide.querySelector('.xh-slide-title, .xh-slide-sub')) throw new Error('La bannière partenaires ne doit plus afficher de titre ni de sous-titre');
   if (!slides.some((slide) => slide.querySelector('img')?.getAttribute('src').includes('/img/slider/slide-ports.jpg') && /Plus de 40 ports desservis/.test(slide.textContent))) throw new Error('Image ou texte des 40 ports absent du slider');
-  if (!slides.some((slide) => slide.querySelector('img')?.getAttribute('src').includes('/img/slider/slide-references.jpg') && /Votre véhicule, vos références, TRAVEX se charge de tout/.test(slide.textContent))) throw new Error('Image ou texte des références absent du slider');
-  if (slides.some((slide) => /conteneur|container|fret[\s-]*a[eé]rien|air[\s-]*(freight|cargo)/i.test(slide.innerHTML)))
+  const containerSlide = vdoc.querySelector('.xh-slide--container-offer');
+  if (!containerSlide || !containerSlide.querySelector('img')?.getAttribute('src').includes('/img/slider/slide-conteneur-nouveau.jpg') || !/BESOIN D’UN CONTENEUR/.test(containerSlide.textContent) || !/Partout dans le monde/.test(containerSlide.textContent) || containerSlide.querySelector('.xh-slide-cta')?.getAttribute('href') !== '#/contact') throw new Error('Diapositive conteneur incorrecte');
+  if (slides.some((slide) => /slide-references\.jpg|Votre véhicule, vos références, TRAVEX se charge de tout/.test(slide.innerHTML))) throw new Error('Ancienne diapositive des références encore visible');
+  if (slides.some((slide) => !slide.classList.contains('xh-slide--container-offer') && /conteneur|container|fret[\s-]*a[eé]rien|air[\s-]*(freight|cargo)/i.test(slide.innerHTML)))
     throw new Error('Une référence au fret aérien ou aux conteneurs reste dans le slider');
   if (vdoc.querySelectorAll('.nx-services .nx-svc').length !== 1 || !/Expédition maritime/.test(vdoc.querySelector('.nx-services')?.textContent || '') || vdoc.querySelector('.nx-services a')?.getAttribute('href') !== '#/roro')
     throw new Error('Seule l’expédition RoRo doit rester dans les services de l’accueil');
