@@ -153,7 +153,7 @@
     const user = state.user;
     return `<header class="topbar">
       <a class="brand" href="#/home" aria-label="Travex Global Forwarding — accueil">
-        <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=246" alt="Travex Global Forwarding" />
+        <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=247" alt="Travex Global Forwarding" />
       </a>
       <div class="topbar-actions">
         ${langSwitchHtml()}
@@ -215,7 +215,7 @@
 <div id="tvx-root">
 
   <header class="tvx-header">
-    <div class="tvx-logo"><img class="travex-logo" src="/img/brand/travex-logo.jpg?v=246" alt="Travex Global Forwarding"></div>
+    <div class="tvx-logo"><img class="travex-logo" src="/img/brand/travex-logo.jpg?v=247" alt="Travex Global Forwarding"></div>
     <div class="tvx-lang" data-tvx="lang" role="group" aria-label="Langue">
       <button type="button" data-l="de" class="tvx-on">DE</button><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button>
     </div>
@@ -299,7 +299,7 @@
       : tvxMarkup;
 
     /* Composant fourni « Travex – Page de connexion » (isolé, #tvx-root) :
-       injecté tel quel puis chargé depuis /js/tvx-login.js?v=246 (exécution une fois). */
+       injecté tel quel puis chargé depuis /js/tvx-login.js?v=247 (exécution une fois). */
     let pendingUser = null;
     const bindComponent = () => {
       if (!window.TravexLogin) return;
@@ -372,7 +372,7 @@
        sont liés à l'écran courant, recréé à chaque rendu). */
     document.querySelectorAll('script[src*="/js/tvx-login.js"]').forEach((old) => old.remove());
     const componentScript = document.createElement('script');
-    componentScript.src = '/js/tvx-login.js?v=246';
+    componentScript.src = '/js/tvx-login.js?v=247';
     componentScript.onload = bindComponent;
     componentScript.onerror = bindComponent;
     document.body.appendChild(componentScript);
@@ -405,7 +405,7 @@
       <div class="auth-page">
         <div class="auth-card">
           <div class="brand brand-center">
-            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=246" alt="Travex Global Forwarding" />
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=247" alt="Travex Global Forwarding" />
           </div>
           <h1>Nouveau mot de passe</h1>
           <p class="form-intro">Choisissez un nouveau mot de passe pour votre compte.</p>
@@ -465,7 +465,7 @@
           .map(
             (slider, index) => `
           <div class="xh-slide ${index === 0 ? 'active' : ''}${/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? ' xh-slide--partners' : ''}" data-index="${index}">
-            <img src="${esc(/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? '/img/slider/slide-partenaires.jpg?v=246' : slider.src)}" alt="${esc(T.i18n.t(slider.caption))}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
+            <img src="${esc(/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? '/img/slider/slide-partenaires.jpg?v=247' : slider.src)}" alt="${esc(T.i18n.t(slider.caption))}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
             <div class="xh-slide-overlay"></div>
             <div class="xh-slide-content">
               <h2 class="xh-slide-title">${esc(T.i18n.t(slider.caption))}</h2>
@@ -540,8 +540,8 @@
 
   // Diapositive intégrée : visible aussi avec les anciennes données locales.
   const BUILT_IN_SLIDES = [
-    { id: 'slide-ports', src: '/img/slider/slide-ports.jpg?v=246', caption: 'Plus de 80 ports desservis', sub: '' },
-    { id: 'slide-references', src: '/img/slider/slide-references.jpg?v=246', caption: 'Votre véhicule, vos références, TRAVEX se charge de tout', sub: '' },
+    { id: 'slide-ports', src: '/img/slider/slide-ports.jpg?v=247', caption: 'Plus de 80 ports desservis', sub: '' },
+    { id: 'slide-references', src: '/img/slider/slide-references.jpg?v=247', caption: 'Votre véhicule, vos références, TRAVEX se charge de tout', sub: '' },
   ];
 
   function renderHome() {
@@ -560,7 +560,7 @@
 
         <header class="nx-head">
           <a class="nx-brand" href="#/home" aria-label="TRAVEX Global Forwarding — accueil">
-            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=246" alt="Travex Global Forwarding" />
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=247" alt="Travex Global Forwarding" />
           </a>
           ${langSwitchHtml()}
         </header>
@@ -575,14 +575,15 @@
             <label class="nx-field">Destination
               <select id="nx-destination" name="destination">
                 <option value="" selected>Sélectionnez une destination</option>
-                ${RORO_DESTINATIONS.filter((destination) => !destination.id.endsWith('_transit')).map((destination) => `<option value="${destination.id}">${esc(destination.label)}</option>`).join('')}
+                ${RORO_DESTINATIONS.map((destination) => `<option value="${destination.id}">${esc(destination.label)}</option>`).join('')}
               </select>
             </label>
             <label class="nx-field">Type de véhicule
               <select id="nx-category" name="category" required>
                 <option value="" selected>Sélectionnez une catégorie</option>
-                <option value="car">Car</option>
-                <option value="van">Van</option>
+                <option value="smallcar">Petite voiture</option>
+                <option value="largecar">Grande voiture</option>
+                <option value="smallvan">Small Van</option>
                 <option value="bigvan">Big Van</option>
               </select>
             </label>
@@ -925,7 +926,7 @@
       if (params.departure === 'port_antwerp' || params.departure === 'port_hamburg') s.departurePort = params.departure;
       if (params.location) s.location = { displayName: String(params.location).slice(0, 140) };
       if (params.destination && RORO_DESTINATIONS.some((destination) => destination.id === params.destination)) s.destination = params.destination;
-      if (params.category === 'car' || params.category === 'van' || params.category === 'bigvan') s.category = params.category;
+      if (['smallcar', 'largecar', 'smallvan', 'bigvan'].includes(params.category)) s.category = params.category;
     }
     return s;
   }
@@ -933,12 +934,13 @@
   const CONTACT_SUBJECTS = ['Cotation expédition', 'Suivi de véhicule', 'Assurance cargo', 'Autre demande'];
 
   const RORO_CATEGORIES = {
-    car: { label: 'Car' },
-    van: { label: 'Van' },
+    smallcar: { label: 'Petite voiture' },
+    largecar: { label: 'Grande voiture' },
+    smallvan: { label: 'Small Van' },
     bigvan: { label: 'Big Van' },
   };
 
-  /* Grille tarifaire expédition par destination (€ TTC) — carte fournie par Travex.
+  /* Destinations de la grille tarifaire maritime fournie par Travex.
      L’estimation est indicative ; le tarif définitif est confirmé par Travex. */
   const RORO_DESTINATIONS = [
     { id: 'port_abidjan', label: 'Abidjan (Côte d’Ivoire)' },
@@ -963,63 +965,10 @@
     { id: 'port_takoradi', label: 'Takoradi (Ghana)' },
     { id: 'port_tema', label: 'Tema (Ghana)' },
   ];
-  /* Grille tarifaire expédition par port de départ et destination (€ TTC) — tarif officiel
-     Travex Global Forwarding (grille « Départ Anvers » et « Départ Hambourg »).
-     « Big Van » correspond au tarif utilitaire du tarif officiel ; les colonnes
-     « Truck / mètre linéaire » et « Truck additionnel » ne sont pas proposées en ligne.
-     L’estimation est indicative ; le tarif définitif est confirmé par Travex. */
-  const RORO_RATES = {
-    port_antwerp: {
-      port_abidjan: { car: 765, van: 935, bigvan: 1735 },
-      port_banjul: { car: 1195, van: 1360, bigvan: 2630 },
-      port_bata: { car: 1340, van: 1485, bigvan: 2480 },
-      port_casablanca: { car: 950, van: 1095, bigvan: 2175 },
-      port_conakry: { car: 1045, van: 1205, bigvan: 2255 },
-      port_conakry_transit: { car: 995, van: 1155, bigvan: 2205 },
-      port_cotonou: { car: 835, van: 945, bigvan: 1910 },
-      port_dakar: { car: 910, van: 1055, bigvan: 1735 },
-      port_dakar_transit: { car: 785, van: 930, bigvan: 1610 },
-      port_douala: { car: 775, van: 920, bigvan: 1890 },
-      port_freetown: { car: 1180, van: 1315, bigvan: 2385 },
-      port_lagos: { car: 880, van: 1005, bigvan: 1820 },
-      port_libreville: { car: 1325, van: 1490, bigvan: 2590 },
-      port_lome: { car: 790, van: 905, bigvan: 1765 },
-      port_luanda: { car: 1305, van: 1470, bigvan: 3025 },
-      port_malabo: { car: 1340, van: 1485, bigvan: 2480 },
-      port_monrovia: { car: 1315, van: 1460, bigvan: 2540 },
-      port_nouakchott: { car: 1080, van: 1240, bigvan: 2245 },
-      port_pointe_noire: { car: 1115, van: 1230, bigvan: 2400 },
-      port_takoradi: { car: 915, van: 1060, bigvan: 2115 },
-      port_tema: { car: 905, van: 1050, bigvan: 2115 },
-    },
-    port_hamburg: {
-      port_abidjan: { car: 785, van: 960, bigvan: 1760 },
-      port_banjul: { car: 1195, van: 1365, bigvan: 2645 },
-      port_bata: { car: 1190, van: 1340, bigvan: 2475 },
-      port_casablanca: { car: 940, van: 1090, bigvan: 2170 },
-      port_conakry: { car: 1065, van: 1225, bigvan: 2285 },
-      port_conakry_transit: { car: 1015, van: 1175, bigvan: 2235 },
-      port_cotonou: { car: 835, van: 950, bigvan: 1935 },
-      port_dakar: { car: 925, van: 1075, bigvan: 2010 },
-      port_dakar_transit: { car: 800, van: 950, bigvan: 1885 },
-      port_douala: { car: 800, van: 950, bigvan: 1930 },
-      port_freetown: { car: 1180, van: 1330, bigvan: 2380 },
-      port_lagos: { car: 900, van: 1050, bigvan: 1815 },
-      port_libreville: { car: 1330, van: 1500, bigvan: 2605 },
-      port_lome: { car: 800, van: 920, bigvan: 1790 },
-      port_luanda: { car: 1280, van: 1450, bigvan: 3045 },
-      port_malabo: { car: 1190, van: 1340, bigvan: 2475 },
-      port_monrovia: { car: 1350, van: 1500, bigvan: 2580 },
-      port_nouakchott: { car: 1070, van: 1235, bigvan: 2240 },
-      port_pointe_noire: { car: 1135, van: 1255, bigvan: 2420 },
-      port_takoradi: { car: 890, van: 1040, bigvan: 2115 },
-      port_tema: { car: 890, van: 1040, bigvan: 2115 },
-    },
-  };
-
   const RORO_CATEGORY_SVG = {
-    car: '<svg viewBox="0 0 64 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19.5c1.2-5 5-6.3 12.6-6.3 3.6-4.6 12-4.6 15.6 0C45 13.1 57 13.9 57 19.5"/><path d="M7 19.5h50"/><circle cx="18.5" cy="22.4" r="3.5"/><circle cx="45.5" cy="22.4" r="3.5"/><path d="M22 22.4h20"/></svg>',
-    van: '<svg viewBox="0 0 64 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6.5" width="29" height="13" rx="2"/><path d="M35 11h9.5l7.5 5v3.5H6"/><circle cx="17" cy="22.4" r="3.5"/><circle cx="46" cy="22.4" r="3.5"/><path d="M20.5 22.4h21.9"/></svg>',
+    smallcar: '<svg viewBox="0 0 64 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19.5c1.2-5 5-6.3 12.6-6.3 3.6-4.6 12-4.6 15.6 0C45 13.1 57 13.9 57 19.5"/><path d="M7 19.5h50"/><circle cx="18.5" cy="22.4" r="3.5"/><circle cx="45.5" cy="22.4" r="3.5"/><path d="M22 22.4h20"/></svg>',
+    smallvan: '<svg viewBox="0 0 64 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6.5" width="29" height="13" rx="2"/><path d="M35 11h9.5l7.5 5v3.5H6"/><circle cx="17" cy="22.4" r="3.5"/><circle cx="46" cy="22.4" r="3.5"/><path d="M20.5 22.4h21.9"/></svg>',
+    largecar: '<svg viewBox="0 0 64 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19.5c1.2-5 5-6.3 13-6.3 4-5.4 15-5.4 19 0 10 0 21 1 22 6.3H5"/><circle cx="18" cy="22.4" r="3.5"/><circle cx="47" cy="22.4" r="3.5"/></svg>',
     bigvan: '<svg viewBox="0 0 64 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="33" height="14" rx="2"/><path d="M37 11.5h10.5L56 18v1.5H37"/><circle cx="15" cy="22.4" r="3.6"/><circle cx="47" cy="22.4" r="3.6"/><path d="M18.6 22.4h24.8"/></svg>',
   };
 
@@ -1169,8 +1118,8 @@
 
             <div class="roro-quote" id="roro-quote" aria-live="polite">
               <span class="roro-quote-label" id="roro-quote-label">Estimation de votre cotation d’expédition</span>
-              <strong class="roro-quote-price" id="roro-quote-price">—&nbsp;€ <small>TTC</small></strong>
-              <p class="roro-quote-note" id="roro-quote-note" hidden>${icon('info', 16)} Les Big Van font l’objet d’une cotation personnalisée : Travex étudie votre demande et vous répond sous 24 h ouvrées. Aucun montant n’est affiché en ligne.</p>
+              <strong class="roro-quote-price" id="roro-quote-price">—&nbsp;€</strong>
+              <p class="roro-quote-note">${icon('info', 16)} Les frais annexes éventuels, notamment la manutention spéciale et l’assurance, ne sont pas inclus.</p>
             </div>
           </section>
 
@@ -1227,13 +1176,11 @@
     const currentDepartureId = () => {
       const select = departureSel();
       const value = select ? select.value : 'port_antwerp';
-      return RORO_RATES[value] ? value : 'port_antwerp';
+      return ['port_antwerp', 'port_hamburg'].includes(value) ? value : 'port_antwerp';
     };
     const currentRate = () => {
       const dest = destinationSel ? destinationSel.value : '';
-      const grid = RORO_RATES[currentDepartureId()];
-      const line = grid ? grid[dest] : null;
-      return line ? line[s.category] : null;
+      return T.roroPricing.calculate(currentDepartureId(), dest, s.category);
     };
     const currentDestination = () => RORO_DESTINATIONS.find((destination) => destination.id === (destinationSel ? destinationSel.value : '')) || null;
 
@@ -1260,33 +1207,27 @@
     };
     const refreshQuoteBox = () => {
       const mode = currentMode();
-      const isQuote = s.category === 'bigvan';
-      const rate = isQuote ? null : currentRate();
+      const rate = currentRate();
       s.price = rate;
       /* Enlèvement : le prix du trajet jusqu'au port est additionné au transit — un seul prix. */
-      const pickup = !isQuote && mode === 'pickup' ? portageEstimate(s.distance) : null;
+      const pickup = mode === 'pickup' ? portageEstimate(s.distance) : null;
       const quoteLabelEl = document.getElementById('roro-quote-label');
-      const noteEl = document.getElementById('roro-quote-note');
-      let priceHtml = '—&nbsp;€ <small>TTC</small>';
+      let priceHtml = '—&nbsp;€';
       let quoteLabel = 'Estimation de votre cotation d’expédition';
-      if (isQuote) {
-        priceHtml = 'Sur cotation <small>après étude</small>';
-        quoteLabel = 'Big Van — demande sur cotation';
-      } else if (!s.category && destinationSel && destinationSel.value) {
+      if (!s.category && destinationSel && destinationSel.value) {
         quoteLabel = 'Choisissez la catégorie du véhicule';
       } else if (rate != null && pickup) {
-        priceHtml = `${fmtEuroParts(rate + pickup.amount)}&nbsp;€ <small>TTC</small>`;
+        priceHtml = `${fmtEuroParts(rate + pickup.amount)}&nbsp;€`;
         quoteLabel = 'Estimation expédition';
       } else if (rate != null) {
-        priceHtml = `${fmtEuroParts(rate)}&nbsp;€ <small>TTC</small>`;
+        priceHtml = `${fmtEuroParts(rate)}&nbsp;€`;
       } else if (!(destinationSel && destinationSel.value)) {
         /* Aucun prix avant le choix de la destination du véhicule. */
-        priceHtml = '—&nbsp;€ <small>TTC</small>';
+        priceHtml = '—&nbsp;€';
         quoteLabel = 'Choisissez la destination du véhicule';
       }
       if (priceEl) priceEl.innerHTML = priceHtml;
       if (quoteLabelEl) quoteLabelEl.textContent = quoteLabel;
-      if (noteEl) noteEl.hidden = !isQuote;
       if (categoryWrap) {
         categoryWrap.querySelectorAll('.roro-category').forEach((button) => {
           const active = button.dataset.category === s.category;
@@ -1642,23 +1583,21 @@
       if (!contact.recipientEmail) return toast('Indiquez l’e-mail du destinataire.', 'error');
       if (!contact.recipientAddress) return toast('Indiquez l’adresse du destinataire.', 'error');
 
-      const isBigVan = draft.category === 'bigvan';
       const destination = RORO_DESTINATIONS.find((d) => d.id === draft.destinationId) || { id: draft.destinationId, label: draft.destinationLabel };
       const mode = draft.mode;
       const location = mode === 'pickup' ? draft.location : null;
       const targetPort = mode === 'pickup' ? draft.port : null;
       const distance = mode === 'pickup' ? draft.distance : null;
-      const estimate = isBigVan ? null : portageEstimate(distance);
+      const estimate = portageEstimate(distance);
       const departureGrid = draft.mode === 'pickup' && targetPort ? targetPort.id : draft.departurePortId;
-      const grid = RORO_RATES[departureGrid];
-      const line = grid ? grid[destination.id] : null;
-      const rate = isBigVan ? null : (line ? line[draft.category] : null);
+      const rate = T.roroPricing.calculate(departureGrid, destination.id, draft.category);
       setLoading(button, true, 'Envoi…');
       try {
         const payload = {
           vehicle: draft.vehicle,
           category: draft.category,
-          quoteMode: isBigVan ? 'sur-devis' : 'estimate',
+          quoteMode: 'estimate',
+          roroPricingVersion: '2026-06-15',
           roroRate: rate,
           destinationName: destination.label,
           ...(draft.photoUrl ? { photo: draft.photoUrl } : {}),
@@ -2060,7 +1999,7 @@
       const lines = [];
       lines.push(`<strong>Véhicule :</strong> ${esc([v.brand, v.model].filter(Boolean).join(' ') || '—')}${v.year ? ` (${esc(v.year)})` : ''}`);
       if (v.vin) lines.push(`<strong>VIN / Numéro de châssis :</strong> ${esc(v.vin)}`);
-      const catLabel = p.category && RORO_CATEGORIES[p.category] ? RORO_CATEGORIES[p.category].label : null;
+      const catLabel = p.category && RORO_CATEGORIES[p.category] ? RORO_CATEGORIES[p.category].label : ({ car: 'Car', van: 'Van' }[p.category] || null);
       const dims = (v && v.dimensions) || {};
       const dimValues = [dims.length, dims.width, dims.height];
       const hasDims = dimValues.some((d) => d != null);
@@ -2070,10 +2009,10 @@
       }
       if (p.destinationName) lines.push(`<strong>Destination :</strong> ${esc(p.destinationName)}`);
       if (p.quoteMode === 'sur-devis') lines.push('<strong>Cotation :</strong> sur demande — Travex vous répond sous 24 h ouvrées');
-      if (p.roroRate != null) lines.push(`<strong>Cotation estimée :</strong> ${esc(Number(p.roroRate).toLocaleString(intlTag()))} € TTC <small>(à confirmer par Travex)</small>`);
+      if (p.roroRate != null) lines.push(`<strong>Cotation estimée :</strong> ${esc(Number(p.roroRate).toLocaleString(intlTag()))} €${p.roroPricingVersion ? '' : ' TTC'} <small>(à confirmer par Travex)</small>`);
       if (p.roroRate != null && pk.mode !== 'dropoff' && pk.amount != null) {
         const total = Math.round((Number(p.roroRate) + Number(pk.amount)) * 100) / 100;
-        lines.push(`<strong>Cotation estimée totale (expédition + enlèvement) :</strong> ${esc(total.toLocaleString(intlTag(), { minimumFractionDigits: Number.isInteger(total) ? 0 : 2, maximumFractionDigits: 2 }))} € TTC <small>(à confirmer par Travex)</small>`);
+        lines.push(`<strong>Cotation estimée totale (expédition + enlèvement) :</strong> ${esc(total.toLocaleString(intlTag(), { minimumFractionDigits: Number.isInteger(total) ? 0 : 2, maximumFractionDigits: 2 }))} €${p.roroPricingVersion ? '' : ' TTC'} <small>(à confirmer par Travex)</small>`);
       }
       if (p.photo) {
         lines.push(`<strong>Photo :</strong> <a class="inline-link" href="${esc(p.photo)}" target="_blank" rel="noopener">voir la photo en grand</a><img class="quote-photo" src="${esc(p.photo)}" alt="Photo du véhicule" loading="lazy" />`);
@@ -2442,7 +2381,7 @@
       <div class="admin-shell">
         <aside class="admin-sidebar">
           <a class="brand" href="#/home">
-            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=246" alt="Travex Global Forwarding" />
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=247" alt="Travex Global Forwarding" />
           </a>
           <nav class="admin-nav" aria-label="Administration">
             ${ADMIN_SECTIONS.map(
@@ -2761,17 +2700,17 @@
         <div><dt>Véhicule</dt><dd>${esc([v.brand, v.model].filter(Boolean).join(' ') || '—')}${v.year ? ` · ${esc(v.year)}` : ''}</dd></div>
         ${(v.type || v.vin) ? `<div><dt>Type · châssis</dt><dd>${esc(v.type || '—')} · ${esc(v.vin || '—')}</dd></div>` : ''}
         ${(() => {
-          const adminCat = p.category && RORO_CATEGORIES[p.category] ? RORO_CATEGORIES[p.category].label : p.category || null;
+          const adminCat = p.category && RORO_CATEGORIES[p.category] ? RORO_CATEGORIES[p.category].label : ({ car: 'Car', van: 'Van' }[p.category] || p.category || null);
           const dims = (v && v.dimensions) || {};
           const hasDims = [dims.length, dims.width, dims.height].some((d) => d != null);
           const dimText = [dims.length, dims.width, dims.height].map((d) => (d != null ? `${d}` : '—')).join(' × ');
           const rows = [];
           rows.push(`<div><dt>Catégorie</dt><dd>${esc(adminCat || '—')}${hasDims ? ` · ${esc(dimText)} m` : ''}</dd></div>`);
           if (p.destinationName) rows.push(`<div><dt>Destination</dt><dd>${esc(p.destinationName)}</dd></div>`);
-          if (p.roroRate != null) rows.push(`<div><dt>Cotation estimée client</dt><dd>${esc(Number(p.roroRate).toLocaleString(intlTag()))} € TTC</dd></div>`);
+          if (p.roroRate != null) rows.push(`<div><dt>Cotation estimée client</dt><dd>${esc(Number(p.roroRate).toLocaleString(intlTag()))} €${p.roroPricingVersion ? '' : ' TTC'}</dd></div>`);
           if (p.roroRate != null && pk.mode !== 'dropoff' && pk.amount != null) {
             const total = Math.round((Number(p.roroRate) + Number(pk.amount)) * 100) / 100;
-            rows.push(`<div><dt>Cotation estimée totale (expédition + enlèvement)</dt><dd>${esc(total.toLocaleString(intlTag(), { minimumFractionDigits: Number.isInteger(total) ? 0 : 2, maximumFractionDigits: 2 }))} € TTC</dd></div>`);
+            rows.push(`<div><dt>Cotation estimée totale (expédition + enlèvement)</dt><dd>${esc(total.toLocaleString(intlTag(), { minimumFractionDigits: Number.isInteger(total) ? 0 : 2, maximumFractionDigits: 2 }))} €${p.roroPricingVersion ? '' : ' TTC'}</dd></div>`);
           }
           if (p.photo) rows.push(`<div><dt>Photo</dt><dd><a href="${esc(p.photo)}" target="_blank" rel="noopener"><img class="quote-photo" src="${esc(p.photo)}" alt="Photo du véhicule" loading="lazy" /></a></dd></div>`);
           return rows.join('');

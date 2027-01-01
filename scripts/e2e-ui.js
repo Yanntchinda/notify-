@@ -125,7 +125,7 @@ async function main() {
   for (const id of ['roro-brand', 'roro-model', 'roro-year']) {
     if (!vdoc.getElementById(id)) throw new Error(`Le champ ${id} est absent du formulaire Expédition`);
   }
-  if (vdoc.querySelectorAll('.roro-category').length !== 3) throw new Error('Les trois cartes de catégorie ne sont pas affichées');
+  if (vdoc.querySelectorAll('.roro-category').length !== 4) throw new Error('Les quatre cartes de catégorie ne sont pas affichées');
   const vehicleSection = vdoc.querySelector('[aria-labelledby="roro-step-vehicle"]');
   const fields = [...vehicleSection.querySelectorAll('#roro-vin, #roro-categories, #roro-brand, #roro-model, #roro-year, #roro-photo-input')].map((el) => el.id);
   if (fields.join('|') !== 'roro-vin|roro-categories|roro-brand|roro-model|roro-year|roro-photo-input') throw new Error('Ordre incorrect des champs véhicule');
@@ -135,7 +135,7 @@ async function main() {
   if (vdoc.getElementById('roro-vehicle-section').hidden || !vdoc.getElementById('roro-route-section').hidden || !vdoc.getElementById('roro-vehicle-next').disabled) throw new Error('Étape 1 : seul le véhicule doit être visible et requis');
   console.log('✓ Ordre des champs véhicule et indications obligatoire / facultatif');
   if (vdoc.querySelector('#roro-length, #roro-width, #roro-height, #roro-detection') || vdoc.querySelector('.roro-category.is-active')) throw new Error('Les dimensions doivent être absentes et la catégorie choisie manuellement');
-  if ([...vdoc.querySelectorAll('.roro-category-name')].map((e) => e.textContent.trim()).join('|') !== 'Car|Van|Big Van') throw new Error('Les catégories attendues sont Car, Van et Big Van');
+  if ([...vdoc.querySelectorAll('.roro-category-name')].map((e) => e.textContent.trim()).join('|') !== 'Petite voiture|Grande voiture|Small Van|Big Van') throw new Error('Les quatre catégories de la grille sont attendues');
   const destinationSel = vdoc.getElementById('roro-destination');
   if (!destinationSel) throw new Error('Le sélecteur de destination est absent');
   if (destinationSel.querySelectorAll('option').length !== 22) throw new Error('La destination et ses 21 choix ne sont pas affichés');
@@ -188,33 +188,14 @@ async function main() {
   destinationSel.dispatchEvent(new vwindow.Event('change', { bubbles: true }));
   await wait(150);
   if (/\d/.test(quotePrice.textContent) || !/catégorie/i.test(quoteLabel.textContent)) throw new Error('Le client doit choisir une catégorie avant le calcul du prix');
-  vdoc.querySelector('[data-category=car]').click();
-  await wait(150);
-  if (!/1\s*093,25/.test(quotePrice.textContent)) throw new Error(`Enlèvement (258,25 €) + transit Cotonou/Car (835 € TTC) devraient donner 1 093,25 € TTC : ${quotePrice.textContent}`);
-  if (quoteLabel.textContent.trim() !== 'Estimation expédition') throw new Error(`Le libellé devrait être « Estimation expédition » : ${quoteLabel.textContent}`);
-  if (vdoc.getElementById('roro-quote-transport') || vdoc.getElementById('roro-quote-pickup') || vdoc.getElementById('roro-quote-category') || vdoc.getElementById('roro-quote-dimensions') || vdoc.getElementById('roro-quote-photo') || vdoc.getElementById('roro-quote-lines')) {
-    throw new Error('Les lignes de détail de la cotation (catégorie, transport, enlèvement, dimensions, photo) devraient être absentes');
+  for (const [category, total] of [['smallcar', /1\s*043,25/], ['largecar', /1\s*093,25/], ['smallvan', /1\s*118,25/], ['bigvan', /1\s*143,25/]]) {
+    vdoc.querySelector(`[data-category=${category}]`).click();
+    await wait(100);
+    if (!total.test(quotePrice.textContent)) throw new Error(`Tarif ${category} incorrect : ${quotePrice.textContent}`);
   }
-  const smallVanBtn = Array.from(vdoc.querySelectorAll('.roro-category')).find((button) => button.dataset.category === 'van');
-  smallVanBtn.click();
-  await wait(150);
-  if (!/1\s*203,25/.test(quotePrice.textContent)) throw new Error(`Cotonou/Small Van + enlèvement devraient afficher 1 203,25 € TTC : ${quotePrice.textContent}`);
-  const carBtn = Array.from(vdoc.querySelectorAll('.roro-category')).find((button) => button.dataset.category === 'car');
-  carBtn.click();
-  await wait(150);
-  if (!/1\s*093,25/.test(quotePrice.textContent)) throw new Error(`Le retour à Car devrait réafficher 1 093,25 € TTC : ${quotePrice.textContent}`);
-  const bigVanBtn = Array.from(vdoc.querySelectorAll('.roro-category')).find((button) => button.dataset.category === 'bigvan');
-  bigVanBtn.click();
-  await wait(150);
-  if (!/Sur cotation/.test(quotePrice.textContent)) throw new Error(`Big Van devrait afficher « Sur cotation » : ${quotePrice.textContent}`);
-  if (vdoc.getElementById('roro-quote-lines')) throw new Error('La liste de lignes de la cotation ne devrait plus exister');
-  const bigVanNote = vdoc.getElementById('roro-quote-note');
-  if (bigVanNote && bigVanNote.hidden) throw new Error('La note « sur cotation » devrait être visible pour Big Van');
-  carBtn.click();
-  await wait(150);
-  if (!/1\s*093,25/.test(quotePrice.textContent)) throw new Error('Le retour à Car devrait réafficher 1 093,25 € TTC');
-  console.log('✓ Un seul prix, sans lignes de détail : enlèvement (258,25 €) + transit (835 € / 945 € Car–Small Van) = 1 093,25 € / 1 203,25 € TTC');
-  console.log('✓ Big Van : demande sur cotation, aucune estimation affichée');
+  if (!/frais annexes/i.test(vdoc.querySelector('.roro-quote-note').textContent)) throw new Error('Mention des frais annexes absente');
+  vdoc.querySelector('[data-category=smallcar]').click();
+  console.log('✓ Quatre tarifs maritimes et cumul de l’enlèvement vérifiés');
 
   console.log('✓ Catégorie choisie manuellement, sans saisie de dimensions');
 
@@ -273,7 +254,7 @@ async function main() {
   nextBtn.click();
   await wait(800);
   if (!vdoc.getElementById('roro-contact-form')) throw new Error('La page cachée des coordonnées devrait s’afficher');
-  if (!/Envoyer ma demande/.test(vdoc.getElementById('roro-submit').textContent) || !/Étape 3 sur 3/.test(vdoc.body.textContent) || !/1\s*093,25/.test(vdoc.getElementById('roro-recap').parentElement.textContent)) throw new Error('Étape 3 ou estimation incorrecte');
+  if (!/Envoyer ma demande/.test(vdoc.getElementById('roro-submit').textContent) || !/Étape 3 sur 3/.test(vdoc.body.textContent) || !/1\s*043,25/.test(vdoc.getElementById('roro-recap').parentElement.textContent)) throw new Error('Étape 3 ou estimation incorrecte');
   vdoc.getElementById('roro-name').value = 'Utilisateur UI';
   vdoc.getElementById('roro-phone').value = '+237699000111';
   vdoc.getElementById('roro-email').value = 'ui.test@example.cm';
@@ -310,8 +291,8 @@ async function main() {
   if (!/Adresse du destinataire : Quartier Bonabéri/.test(confirmText)) throw new Error('Adresse du destinataire absente de la confirmation');
   if (!/Port d'Anvers/.test(confirmText)) throw new Error('Port de départ absent de la confirmation');
   if (!/Destination : Cotonou \(Bénin\)/.test(confirmText)) throw new Error('Destination absente de la confirmation');
-  if (!/Cotation estimée : 835/.test(confirmText)) throw new Error('Cotation estimée absente de la confirmation');
-  if (!/Cotation estimée totale \(expédition \+ enlèvement\) : 1\s*093,25/.test(confirmText)) throw new Error(`Total expédition + enlèvement absent de la confirmation : ${confirmText}`);
+  if (!/Cotation estimée : 785/.test(confirmText)) throw new Error('Cotation estimée absente de la confirmation');
+  if (!/Cotation estimée totale \(expédition \+ enlèvement\) : 1\s*043,25/.test(confirmText)) throw new Error(`Total expédition + enlèvement absent de la confirmation : ${confirmText}`);
   if (/Votre trajet|Destination du véhicule|Port de Douala/.test(confirmText)) throw new Error('Un sélecteur de trajet est encore demandé au client');
   console.log('✓ Demande Expédition confirmée avec le montant de l’enlèvement seul :', vdoc.querySelector('.quote-ref strong').textContent.trim());
 
@@ -368,7 +349,7 @@ async function main() {
   vdoc.querySelector('input[name="roro-mode"][value="dropoff"]').dispatchEvent(new vwindow.Event('change', { bubbles: true }));
   await wait(400);
   if (!vdoc.getElementById('roro-pickup').hidden) throw new Error('Le formulaire de dépôt direct est incomplet');
-  vdoc.querySelector('[data-category=car]').click();
+  vdoc.querySelector('[data-category=smallcar]').click();
   await wait(150);
   vdoc.getElementById('roro-brand').value = 'Mercedes';
   vdoc.getElementById('roro-model').value = 'Sprinter';
@@ -406,7 +387,7 @@ async function main() {
   if (/Enlèvement|Distance/.test(dropoffText)) throw new Error('Une distance ou un frais apparaît en dépôt direct');
   if (!/Port de dépôt choisi : Port d’Anvers/.test(dropoffText) && !/Port de dépôt choisi : Port d'Anvers/.test(dropoffText)) throw new Error('Le port de dépôt choisi n’apparaît pas dans le récapitulatif');
   if (!/Destination : Douala \(Cameroun\)/.test(dropoffText)) throw new Error('Destination absente du récapitulatif de dépôt direct');
-  if (!/Cotation estimée : 775/.test(dropoffText)) throw new Error('Cotation estimée Douala/Car (départ Anvers) absent du récapitulatif de dépôt direct');
+  if (!/Cotation estimée : 725/.test(dropoffText)) throw new Error('Cotation estimée Douala/petite voiture (départ Anvers) absent du récapitulatif de dépôt direct');
   if (/Cotation estimée totale/.test(dropoffText)) throw new Error('Le total expédition + enlèvement ne devrait pas apparaître en dépôt direct');
   console.log('✓ Dépôt direct : cotation sur les seules références —', vdoc.querySelector('.quote-ref strong').textContent.trim());
   vwindow.close();

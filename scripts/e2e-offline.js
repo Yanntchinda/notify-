@@ -163,7 +163,7 @@ async function main() {
   const nextBtn = vdoc.getElementById('roro-next');
   if (!nextBtn.disabled) throw new Error('La catégorie doit être choisie avant de continuer');
   if (vdoc.querySelector('#roro-length, #roro-width, #roro-height, #roro-detection')) throw new Error('Les dimensions doivent être absentes');
-  vdoc.querySelector('[data-category=car]').click();
+  vdoc.querySelector('[data-category=smallcar]').click();
   if (nextBtn.disabled) throw new Error('Le bouton « Votre expédition » est désactivé hors ligne');
   vdoc.getElementById('roro-vehicle-next').click();
   if (vdoc.getElementById('roro-route-section').hidden) throw new Error('Étape expédition absente hors ligne');
@@ -206,7 +206,8 @@ async function main() {
     throw new Error('La demande n’a pas été persistée dans le stockage local');
   }
   const savedQuote = localDb.quotes.find((q) => q.number === quoteNumber);
-  if (savedQuote.payload.category !== 'car' || 'dimensions' in savedQuote.payload.vehicle) throw new Error('La catégorie seule doit être enregistrée sans dimensions');
+  if (savedQuote.payload.category !== 'smallcar' || 'dimensions' in savedQuote.payload.vehicle) throw new Error('La catégorie seule doit être enregistrée sans dimensions');
+  if (savedQuote.payload.roroRate !== 785 || savedQuote.payload.roroPricingVersion !== '2026-06-15') throw new Error('Le nouveau tarif maritime doit être enregistré hors ligne');
   if (savedQuote.payload.vehicle.vin || savedQuote.payload.photo) throw new Error('VIN et photo sont facultatifs');
   console.log('✓ Demande hors ligne sans VIN ni photo');
   console.log('✓ Catégorie enregistrée sans dimensions hors ligne');

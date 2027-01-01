@@ -524,7 +524,7 @@ app.post('/api/quotes', (req, res) => {
       }
       const price = Number(payload.basePrice);
       payload.basePrice = Number.isFinite(price) && price >= 0 && price <= 100000 ? Math.round(price) : null;
-      if (!['car', 'van', 'bigvan'].includes(payload.category)) payload.category = null;
+      if (!['car', 'van', 'smallcar', 'largecar', 'smallvan', 'bigvan'].includes(payload.category)) payload.category = null;
       const rate = Number(payload.roroRate);
       payload.roroRate = Number.isFinite(rate) && rate >= 0 && rate <= 100000 ? Math.round(rate) : null;
       if (payload.destinationName != null) payload.destinationName = str(payload.destinationName, 80);

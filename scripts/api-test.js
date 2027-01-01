@@ -153,17 +153,26 @@ async function main() {
     contact: { name: 'API Test Tarif', phone: '+32460000018', email: 'api.tarif@example.be' },
     payload: {
       vehicle: { brand: 'Renault', model: 'Clio', year: 2023 },
-      category: 'car',
-      roroRate: 835,
+      category: 'smallcar',
+      quoteMode: 'estimate',
+      roroPricingVersion: '2026-06-15',
+      roroRate: 785,
       destinationName: 'Cotonou (Bénin)',
       toPortId: 'port_cotonou',
       pickup: { mode: 'dropoff' },
     },
   });
   assert(
-    withRate.status === 201 && withRate.data.quote.payload.roroRate === 835 && withRate.data.quote.payload.destinationName === 'Cotonou (Bénin)',
-    'Cotation estimée Expédition (835 € TTC Cotonou) enregistré avec la demande'
+    withRate.status === 201 && withRate.data.quote.payload.roroRate === 785 && withRate.data.quote.payload.category === 'smallcar' && withRate.data.quote.payload.destinationName === 'Cotonou (Bénin)',
+    'Cotation estimée Expédition (785 € Cotonou) enregistrée avec la demande'
   );
+  for (const [category, roroRate] of [['largecar', 835], ['smallvan', 860], ['bigvan', 885]]) {
+    const result = await anonymous.post('/api/quotes', {
+      type: 'roro', contact: { name: 'API Test Tarif', phone: '+32460000018' },
+      payload: { vehicle: { brand: 'Renault', model: 'Test', year: 2023 }, category, quoteMode: 'estimate', roroRate, roroPricingVersion: '2026-06-15', fromPortId: 'port_antwerp', toPortId: 'port_cotonou', pickup: { mode: 'dropoff' } },
+    });
+    assert(result.status === 201 && result.data.quote.payload.category === category && result.data.quote.payload.roroRate === roroRate && result.data.quote.payload.quoteMode === 'estimate', `Catégorie ${category} et tarif ${roroRate} € enregistrés`);
+  }
   const unknownPort = await anonymous.post('/api/quotes', {
     type: 'roro',
     contact: { name: 'API Test Port Inconnu', phone: '+32460000012' },

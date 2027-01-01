@@ -15,6 +15,9 @@ window.T = window.T || {};
 
   /* Dictionnaire : clé = chaîne française EXACTE (texte affiché), valeur = traduction. */
   const EN = {
+    'Petite voiture': 'Small car',
+    'Grande voiture': 'Large car',
+    'Les frais annexes éventuels, notamment la manutention spéciale et l’assurance, ne sont pas inclus.': 'Additional charges, including special handling and insurance, are not included.',
     'Enlèvement par Travex': 'Pickup by Travex',
     'Dépôt au port par mes soins': 'I will deliver to the port',
     'Étape 1 sur 3': 'Step 1 of 3',
@@ -675,6 +678,9 @@ window.T = window.T || {};
   };
 
   const DE = {
+    'Petite voiture': 'Kleinwagen',
+    'Grande voiture': 'Großwagen',
+    'Les frais annexes éventuels, notamment la manutention spéciale et l’assurance, ne sont pas inclus.': 'Mögliche Zusatzkosten, insbesondere Sonderbehandlung und Versicherung, sind nicht enthalten.',
     'Enlèvement par Travex': 'Abholung durch Travex',
     'Dépôt au port par mes soins': 'Ich bringe das Fahrzeug zum Hafen',
     'Étape 1 sur 3': 'Schritt 1 von 3',
