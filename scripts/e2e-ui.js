@@ -91,7 +91,7 @@ async function main() {
     throw new Error('Le bloc de bienvenue doit être supprimé et le logo de l’en-tête conservé');
   console.log('✓ Bloc de bienvenue supprimé, logo de l’en-tête conservé');
   for (const [selector, text] of [
-    ['#btn-visitor', 'Devis sans inscription'],
+    ['#btn-visitor', 'Devis instantané sans inscription'],
     ['#btn-signup', 'créer de compte'],
     ['#btn-login', 'Accéder à mon espace client'],
   ]) {
