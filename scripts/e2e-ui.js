@@ -324,7 +324,7 @@ async function main() {
   if (slides.length !== 4) throw new Error('Le slider doit contenir quatre images');
   const partnersSlide = vdoc.querySelector('.xh-slide--partners');
   if (!partnersSlide || partnersSlide.querySelector('.xh-slide-title, .xh-slide-sub')) throw new Error('La bannière partenaires ne doit plus afficher de titre ni de sous-titre');
-  if (!slides.some((slide) => slide.querySelector('img')?.getAttribute('src').includes('/img/slider/slide-ports.jpg') && /Plus de 40 ports desservis/.test(slide.textContent))) throw new Error('Image ou texte des 40 ports absent du slider');
+  if (!slides.some((slide) => slide.querySelector('img')?.getAttribute('src').includes('/img/slider/slide-ports.jpg') && /Plus de 30 ports de destination desservis/.test(slide.textContent))) throw new Error('Image ou texte des 30 ports absent du slider');
   const containerSlide = vdoc.querySelector('.xh-slide--container-offer');
   if (!containerSlide || !containerSlide.querySelector('img')?.getAttribute('src').includes('/img/slider/slide-conteneur-nouveau.jpg') || !/BESOIN D’UN CONTENEUR/.test(containerSlide.textContent) || !/Partout dans le monde/.test(containerSlide.textContent) || containerSlide.querySelector('.xh-slide-cta')?.getAttribute('href') !== '#/contact') throw new Error('Diapositive conteneur incorrecte');
   if (slides.some((slide) => /slide-references\.jpg|Votre véhicule, vos références, TRAVEX se charge de tout/.test(slide.innerHTML))) throw new Error('Ancienne diapositive des références encore visible');

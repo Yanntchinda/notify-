@@ -140,7 +140,7 @@ async function main() {
   vwindow.location.hash = '#/home';
   await wait(700);
   const portsSlide = [...vdoc.querySelectorAll('.xh-slide')].find((slide) => slide.querySelector('img')?.getAttribute('src').includes('/img/slider/slide-ports.jpg'));
-  if (!portsSlide || !/Plus de 40 ports desservis/.test(portsSlide.textContent)) throw new Error('La diapositive des ports est absente hors ligne');
+  if (!portsSlide || !/Plus de 30 ports de destination desservis/.test(portsSlide.textContent)) throw new Error('La diapositive des ports est absente hors ligne');
   console.log('✓ Nouvelle diapositive des ports disponible hors ligne');
   const containerSlide = vdoc.querySelector('.xh-slide--container-offer');
   if (!containerSlide || !/BESOIN D’UN CONTENEUR/.test(containerSlide.textContent) || !/Partout dans le monde/.test(containerSlide.textContent) || !containerSlide.querySelector('img')?.src.includes('slide-conteneur-nouveau.jpg')) throw new Error('La diapositive conteneur est absente hors ligne');
