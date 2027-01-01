@@ -15,6 +15,7 @@ window.T = window.T || {};
 
   /* Dictionnaire : clé = chaîne française EXACTE (texte affiché), valeur = traduction. */
   const EN = {
+    'Devis gratuit instantané sans inscription': 'Free instant quote without registration',
     'Obtenir un devis gratuit instantané': 'Get a free instant quote',
     'Votre véhicule. Notre service.': 'Your vehicle. Our service.',
     'Enlèvement chez le vendeur jusqu’au port de destination de votre choix.': 'Pickup from the seller to the destination port of your choice.',
@@ -688,6 +689,7 @@ window.T = window.T || {};
   };
 
   const DE = {
+    'Devis gratuit instantané sans inscription': 'Kostenloses Sofortangebot ohne Registrierung',
     'Obtenir un devis gratuit instantané': 'Kostenloses Sofortangebot erhalten',
     'Votre véhicule. Notre service.': 'Ihr Fahrzeug. Unser Service.',
     'Enlèvement chez le vendeur jusqu’au port de destination de votre choix.': 'Abholung beim Verkäufer bis zum Zielhafen Ihrer Wahl.',

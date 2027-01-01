@@ -91,7 +91,7 @@ async function main() {
     throw new Error('Le bloc de bienvenue doit être supprimé et le logo de l’en-tête conservé');
   console.log('✓ Bloc de bienvenue supprimé, logo de l’en-tête conservé');
   for (const [selector, text] of [
-    ['#btn-visitor', 'Obtenir un devis gratuit instantané'],
+    ['#btn-visitor', 'Devis gratuit instantané sans inscription'],
     ['#btn-signup', 'Créer un compte'],
     ['#btn-login', 'Accéder à mon espace client'],
   ]) {
@@ -305,11 +305,11 @@ async function main() {
   if (!vdoc.querySelector('.nx-head + .xh-slider') || vdoc.querySelector('.nx-intro')) throw new Error('Le slider doit suivre directement l’en-tête, sans bandeau supplémentaire');
   if (!/Votre véhicule\. Notre service\./.test(homeHtml)) throw new Error('Textes du slider absents de l’accueil');
   const homeCtas = [...vdoc.querySelectorAll('.xh-slide-cta, .nx-go, .nx-cta-go')];
-  if (homeCtas.length !== 6 || homeCtas.filter((el) => !el.closest('.xh-slide--container-offer') && !el.closest('.xh-slide')?.querySelector('img[src*="slide-camion.jpg"]')).some((el) => el.textContent.trim() !== 'Devis instantané sans inscription'))
-    throw new Error('Les boutons de l’accueil doivent afficher « Devis instantané sans inscription »');
+  if (homeCtas.length !== 6 || homeCtas.filter((el) => !el.closest('.xh-slide--container-offer')).some((el) => el.textContent.trim() !== 'Devis gratuit instantané sans inscription'))
+    throw new Error('Les boutons de l’accueil doivent afficher « Devis gratuit instantané sans inscription »');
   if (homeCtas.filter((el) => el.tagName === 'A' && !el.closest('.xh-slide--container-offer')).some((el) => el.getAttribute('href') !== '#/roro'))
     throw new Error('Les liens de cotation doivent continuer à ouvrir l’expédition');
-  console.log('✓ Boutons de l’accueil : Devis instantané sans inscription');
+  console.log('✓ Boutons de l’accueil : Devis gratuit instantané sans inscription');
   if (!/Un transport simple et sécurisé/.test(homeHtml) || !/Trois étapes, sans complication/.test(homeHtml)) throw new Error('Sections « Nos services » / « Comment ça marche » absentes de l’accueil');
   if (!/Pourquoi Travex/.test(homeHtml) || !/Ce qui fait la différence/.test(homeHtml)) throw new Error('Section « Pourquoi Travex » absente de l’accueil');
   if (!/Des compagnies de confiance/.test(homeHtml)) throw new Error('Section « Des compagnies de confiance » absente de l’accueil');
@@ -323,7 +323,7 @@ async function main() {
   const slides = [...vdoc.querySelectorAll('.xh-slide')];
   if (slides.length !== 4) throw new Error('Le slider doit contenir quatre images');
   const truckSlide = slides.find((slide) => slide.querySelector('img[src*="slide-camion.jpg"]'));
-  if (!truckSlide || !truckSlide.textContent.includes('Votre véhicule. Notre service.') || !truckSlide.textContent.includes('Enlèvement chez le vendeur jusqu’au port de destination de votre choix.') || !truckSlide.textContent.includes('Demandez maintenant votre devis instantané gratuit') || truckSlide.querySelector('.xh-slide-cta')?.getAttribute('href') !== '#/roro') throw new Error('Texte ou lien de la diapositive véhicule incorrect');
+  if (!truckSlide || !truckSlide.textContent.includes('Votre véhicule. Notre service.') || !truckSlide.textContent.includes('Enlèvement chez le vendeur jusqu’au port de destination de votre choix.') || !truckSlide.textContent.includes('Devis gratuit instantané sans inscription') || truckSlide.querySelector('.xh-slide-cta')?.getAttribute('href') !== '#/roro') throw new Error('Texte ou lien de la diapositive véhicule incorrect');
   const partnersSlide = vdoc.querySelector('.xh-slide--partners');
   if (!partnersSlide || partnersSlide.querySelector('.xh-slide-title, .xh-slide-sub')) throw new Error('La bannière partenaires ne doit plus afficher de titre ni de sous-titre');
   if (!slides.some((slide) => slide.querySelector('img')?.getAttribute('src').includes('/img/slider/slide-ports.jpg') && /Plus de 30 ports de destination desservis/.test(slide.textContent))) throw new Error('Image ou texte des 30 ports absent du slider');
