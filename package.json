@@ -16,7 +16,8 @@
     "build:ios": "node scripts/build-mobile.js ios",
     "build:seed-sql": "node scripts/build-supabase-seed.js",
     "test:supabase": "node scripts/test-supabase.js",
-    "build:demo-content": "node scripts/build-demo-content.js"
+    "build:demo-content": "node scripts/build-demo-content.js",
+    "build:pwa": "node scripts/build-pwa.js"
   },
   "engines": {
     "node": ">=20"

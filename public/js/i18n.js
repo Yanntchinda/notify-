@@ -15,6 +15,7 @@ window.T = window.T || {};
 
   /* Dictionnaire : clé = chaîne française EXACTE (texte affiché), valeur = traduction. */
   const EN = {
+    'Vous allez être redirigé vers FormSubmit pour transmettre vos données à TRAVEX. Confirmez l’envoi sur la page suivante si nécessaire.': 'You will be redirected to FormSubmit to send your data to TRAVEX. Confirm submission on the next page if required.',
     'Votre demande a été acceptée.': 'Your request has been accepted.',
     'Votre demande a été refusée.': 'Your request has been declined.',
     'Décision enregistrée.': 'Decision saved.',
@@ -703,6 +704,7 @@ window.T = window.T || {};
   };
 
   const DE = {
+    'Vous allez être redirigé vers FormSubmit pour transmettre vos données à TRAVEX. Confirmez l’envoi sur la page suivante si nécessaire.': 'Sie werden zu FormSubmit weitergeleitet, um Ihre Daten an TRAVEX zu senden. Bestätigen Sie die Übermittlung auf der nächsten Seite, falls erforderlich.',
     'Votre demande a été acceptée.': 'Ihre Anfrage wurde angenommen.',
     'Votre demande a été refusée.': 'Ihre Anfrage wurde abgelehnt.',
     'Décision enregistrée.': 'Entscheidung gespeichert.',

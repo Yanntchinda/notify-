@@ -26,6 +26,8 @@
     debounce,
   } = T.ui;
 
+  const webPwa = !!(window.APP_CONFIG && window.APP_CONFIG.formSubmitPwa);
+
   const state = {
     user: null,
     content: null,
@@ -52,6 +54,31 @@
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+
+  /* FormSubmit traite une soumission multipart classique, y compris la photo.
+     Le navigateur quitte notre page : aucune réception ne peut être garantie ici. */
+  function sendFormSubmit(fields, photoInput) {
+    if (navigator.onLine === false) throw new Error(L('Aucune connexion Internet. Vérifiez votre connexion puis réessayez.'));
+    if (!window.confirm(L('Vous allez être redirigé vers FormSubmit pour transmettre vos données à TRAVEX. Confirmez l’envoi sur la page suivante si nécessaire.'))) return false;
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = 'https://formsubmit.co/info@travex-global-forwarding.com';
+    form.enctype = 'multipart/form-data';
+    form.hidden = true;
+    for (const [name, value] of Object.entries(fields)) {
+      if (value === undefined || value === null || value === '') continue;
+      const input = document.createElement('input');
+      input.type = 'hidden'; input.name = name; input.value = String(value);
+      form.appendChild(input);
+    }
+    if (photoInput && photoInput.files && photoInput.files.length) {
+      photoInput.name = 'Photo du véhicule';
+      form.appendChild(photoInput);
+    }
+    document.body.appendChild(form);
+    form.submit();
+    return true;
+  }
 
   function port(id) {
     return state.content ? state.content.ports.find((p) => p.id === id) : null;
@@ -153,7 +180,7 @@
     const user = state.user;
     return `<header class="topbar">
       <a class="brand" href="#/home" aria-label="Travex Global Forwarding — accueil">
-        <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=260" alt="Travex Global Forwarding" />
+        <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=261" alt="Travex Global Forwarding" />
       </a>
       <div class="topbar-actions">
         ${langSwitchHtml()}
@@ -163,7 +190,7 @@
             : ''
         }
         ${
-          user
+          webPwa ? '' : user
             ? `<a href="#/account" class="user-chip" title="${esc(user.name)}">
                 <span class="avatar">${esc(initials(user.name))}</span>
                 <span class="user-chip-name">${esc(user.name.split(' ')[0])}</span>
@@ -215,7 +242,7 @@
 <div id="tvx-root">
 
   <header class="tvx-header">
-    <div class="tvx-logo"><img class="travex-logo" src="/img/brand/travex-logo.jpg?v=260" alt="Travex Global Forwarding"></div>
+    <div class="tvx-logo"><img class="travex-logo" src="/img/brand/travex-logo.jpg?v=261" alt="Travex Global Forwarding"></div>
     <div class="tvx-lang" data-tvx="lang" role="group" aria-label="Langue">
       <button type="button" data-l="de" class="tvx-on">DE</button><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button>
     </div>
@@ -298,7 +325,7 @@
       : tvxMarkup;
 
     /* Composant fourni « Travex – Page de connexion » (isolé, #tvx-root) :
-       injecté tel quel puis chargé depuis /js/tvx-login.js?v=260 (exécution une fois). */
+       injecté tel quel puis chargé depuis /js/tvx-login.js?v=261 (exécution une fois). */
     let pendingUser = null;
     const bindComponent = () => {
       if (!window.TravexLogin) return;
@@ -371,7 +398,7 @@
        sont liés à l'écran courant, recréé à chaque rendu). */
     document.querySelectorAll('script[src*="/js/tvx-login.js"]').forEach((old) => old.remove());
     const componentScript = document.createElement('script');
-    componentScript.src = '/js/tvx-login.js?v=260';
+    componentScript.src = '/js/tvx-login.js?v=261';
     componentScript.onload = bindComponent;
     componentScript.onerror = bindComponent;
     document.body.appendChild(componentScript);
@@ -402,7 +429,7 @@
       <div class="auth-page">
         <div class="auth-card">
           <div class="brand brand-center">
-            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=260" alt="Travex Global Forwarding" />
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=261" alt="Travex Global Forwarding" />
           </div>
           <h1>Nouveau mot de passe</h1>
           <p class="form-intro">Choisissez un nouveau mot de passe pour votre compte.</p>
@@ -462,7 +489,7 @@
           .map(
             (slider, index) => `
           <div class="xh-slide ${index === 0 ? 'active' : ''}${/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? ' xh-slide--partners' : ''}${slider.id === 'slide-container-offer' ? ' xh-slide--container-offer' : ''}" data-index="${index}">
-            <img src="${esc(/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? '/img/slider/slide-partenaires.jpg?v=260' : slider.src)}" alt="${esc(T.i18n.t(slider.caption))}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
+            <img src="${esc(/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? '/img/slider/slide-partenaires.jpg?v=261' : slider.src)}" alt="${esc(T.i18n.t(slider.caption))}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
             <div class="xh-slide-overlay"></div>
             <div class="xh-slide-content">
               ${/^\/img\/slider\/slide-partenaires\.jpg(?:\?|$)/.test(slider.src || '') ? '' : `<h2 class="xh-slide-title">${esc(T.i18n.t(slider.caption))}</h2>${(slider.lines || (slider.sub ? [slider.sub] : [])).map((line) => `<p class="xh-slide-sub">${esc(T.i18n.t(line))}</p>`).join('')}`}
@@ -536,8 +563,8 @@
 
   // Diapositive intégrée : visible aussi avec les anciennes données locales.
   const BUILT_IN_SLIDES = [
-    { id: 'slide-ports', src: '/img/slider/slide-ports.jpg?v=260', caption: 'Plus de 30 ports de destination desservis', sub: '' },
-    { id: 'slide-container-offer', src: '/img/slider/slide-conteneur-nouveau.jpg?v=260', caption: 'BESOIN D’UN CONTENEUR ?', lines: ['20’, 40’ HC, Reefer, NOR, Open Top, Flat Rack.', 'Side Loader, châssis, chargement direct, mise à disposition le week-end.', 'Partenaire EOLIS Belgium et autres.', 'Partout dans le monde'] },
+    { id: 'slide-ports', src: '/img/slider/slide-ports.jpg?v=261', caption: 'Plus de 30 ports de destination desservis', sub: '' },
+    { id: 'slide-container-offer', src: '/img/slider/slide-conteneur-nouveau.jpg?v=261', caption: 'BESOIN D’UN CONTENEUR ?', lines: ['20’, 40’ HC, Reefer, NOR, Open Top, Flat Rack.', 'Side Loader, châssis, chargement direct, mise à disposition le week-end.', 'Partenaire EOLIS Belgium et autres.', 'Partout dans le monde'] },
   ];
 
   function renderHome() {
@@ -563,7 +590,7 @@
 
         <header class="nx-head">
           <a class="nx-brand" href="#/home" aria-label="TRAVEX Global Forwarding — accueil">
-            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=260" alt="Travex Global Forwarding" />
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=261" alt="Travex Global Forwarding" />
           </a>
           ${langSwitchHtml()}
         </header>
@@ -1275,6 +1302,8 @@
     };
     const clearPhoto = () => {
       s.photoUrl = null;
+      s.photoFile = null;
+      s.photoInput = null;
       s.photoName = null;
       if (photoInput) photoInput.value = '';
       if (photoPreview) photoPreview.hidden = true;
@@ -1305,8 +1334,14 @@
         if (photoReplace) photoReplace.disabled = true;
         if (photoRemove) photoRemove.disabled = true;
         try {
-          const res = await T.api.post('/api/public/vehicle-photo', { dataUrl });
-          s.photoUrl = res.url;
+          if (webPwa) {
+            s.photoInput = photoInput;
+            s.photoFile = file;
+            s.photoUrl = dataUrl;
+          } else {
+            const res = await T.api.post('/api/public/vehicle-photo', { dataUrl });
+            s.photoUrl = res.url;
+          }
           s.photoName = file.name || 'photo.jpg';
           showPhoto(dataUrl, 'Photo ajoutée');
           refreshQuoteBox();
@@ -1603,7 +1638,7 @@
           roroPricingVersion: '2026-06-15',
           roroRate: rate,
           destinationName: destination.label,
-          ...(draft.photoUrl ? { photo: draft.photoUrl } : {}),
+          ...(!webPwa && draft.photoUrl ? { photo: draft.photoUrl } : {}),
           toPortId: destination.id,
           pickup: location
             ? {
@@ -1632,6 +1667,24 @@
               to: { lat: targetPort.lat, lng: targetPort.lng, name: targetPort.name },
             }
           : null;
+        if (webPwa) {
+          sendFormSubmit({
+            _subject: 'Nouvelle demande de cotation TRAVEX',
+            _template: 'table',
+            'Nom expéditeur': contact.name, 'Téléphone expéditeur': contact.phone,
+            email: contact.email, 'Adresse expéditeur': contact.address,
+            'Nom destinataire': contact.recipientName, 'Téléphone destinataire': contact.recipientPhone,
+            'E-mail destinataire': contact.recipientEmail, 'Adresse destinataire': contact.recipientAddress,
+            VIN: draft.vehicle.vin, Catégorie: RORO_CATEGORIES[draft.category]?.label || draft.category, Marque: draft.vehicle.brand,
+            Modèle: draft.vehicle.model, Année: draft.vehicle.year,
+            Destination: destination.label, 'Port de départ': payload.fromPortId,
+            Acheminement: mode === 'pickup' ? 'Enlèvement' : 'Dépôt au port',
+            'Adresse enlèvement': draft.pickupAddress, 'Distance km': distance ? distance.km : '',
+            'Estimation enlèvement EUR': estimate ? estimate.amount : '',
+            'Estimation maritime EUR': rate != null ? rate : draft.quoteText,
+          }, s.photoInput);
+          return;
+        }
         const data = await T.api.post('/api/quotes', { type: 'roro', contact, payload, distance: distancePayload });
         state.lastQuote = data.quote;
         saveContact(contact);
@@ -1795,6 +1848,10 @@
       const button = submit;
       setLoading(button, true, 'Envoi…');
       try {
+        if (webPwa) {
+          sendFormSubmit({ _subject: 'Message de contact TRAVEX', _template: 'table', Nom: nameInput.value.trim(), Contact: replyInput.value.trim(), Sujet: currentSubject(), Message: messageInput.value.trim() });
+          return;
+        }
         await T.api.post('/api/contact', {
           name: nameInput.value.trim(),
           contact: replyInput.value.trim(),
@@ -2384,7 +2441,7 @@
       <div class="admin-shell">
         <aside class="admin-sidebar">
           <a class="brand" href="#/home">
-            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=260" alt="Travex Global Forwarding" />
+            <img class="travex-logo" src="/img/brand/travex-logo.jpg?v=261" alt="Travex Global Forwarding" />
           </a>
           <nav class="admin-nav" aria-label="Administration">
             ${ADMIN_SECTIONS.map(
@@ -3483,9 +3540,10 @@
     const { path, params } = parseHash();
     const isAdmin = state.user && state.user.role === 'admin';
 
+    if (webPwa && !['home', 'roro', 'roro/coordonnees', 'contact'].includes(path)) return renderHome();
     if (path === 'login') return renderLogin(params);
     if (path === 'reset') return renderReset(params);
-    if (!state.user && !state.visitor) return renderLogin();
+    if (!webPwa && !state.user && !state.visitor) return renderLogin();
     if (path === 'home' || path === '') return renderHome();
     if (path === 'roro') return renderRoro(params);
     if (path === 'roro/coordonnees') return renderRoroContact();
@@ -3503,13 +3561,14 @@
 
   async function boot() {
     try {
-      const me = await T.api.get('/api/auth/me');
+      const me = webPwa ? { user: null } : await T.api.get('/api/auth/me');
       state.user = me.user;
     } catch (err) {
       state.user = null;
     }
     try {
-      state.content = await T.api.get('/api/content');
+      state.content = webPwa ? await T.api.demoContent() : await T.api.get('/api/content');
+      if (!state.content) throw new Error(L('Impossible de charger le contenu.'));
     } catch (err) {
       document.getElementById('app').innerHTML = `<div class="error-page">${emptyState(
         'alert',
@@ -3520,7 +3579,7 @@
       return;
     }
     if (!location.hash) {
-      location.hash = state.user || state.visitor ? '#/home' : '#/login';
+      location.hash = webPwa || state.user || state.visitor ? '#/home' : '#/login';
     } else {
       route();
     }
